@@ -56,7 +56,7 @@ const wordReveal = {
  * `whileInView` / `initial` — they rely on the parent HeroSection grid's
  * `motion.div` variant propagation for coordinated stagger timing.
  */
-const NPM_COMMAND = "npx create-nextjs-master@latest";
+const NPM_COMMAND = "npx nextjs-master-setup@latest";
 
 export function HeroContent({ prefersReduced, downloadCount, npmVersion }) {
   const headingText = "Build a Next.js project without the setup headache.";
