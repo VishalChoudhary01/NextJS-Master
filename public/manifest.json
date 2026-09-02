@@ -1,0 +1,77 @@
+{
+  "name": "NextJS Master",
+  "short_name": "NJSM",
+  "description": "Generate a focused Next.js project from the stack and capabilities you choose. Define the project before you generate it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["developer tools", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/icons?size=72",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons?size=96",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons?size=128",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons?size=144",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons?size=152",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons?size=192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons?size=192&maskable=true",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons?size=384",
+      "sizes": "384x384",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons?size=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons?size=512&maskable=true",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Create a project",
+      "short_name": "Create",
+      "url": "/#get-started",
+      "description": "Start generating a new Next.js project"
+    }
+  ]
+}
