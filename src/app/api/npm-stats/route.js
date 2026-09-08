@@ -7,9 +7,34 @@ let cacheTimestamp = 0;
 
 const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
 
+async function fetchDownloads(period) {
+  const response = await fetch(
+    `https://api.npmjs.org/downloads/point/${period}/${PACKAGE_NAME}`,
+    {
+      next: {
+        revalidate: 600,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    return null;
+  }
+
+  const data = await response.json();
+
+  return {
+    downloads:
+      typeof data?.downloads === "number"
+        ? data.downloads
+        : null,
+    start: data?.start ?? null,
+    end: data?.end ?? null,
+  };
+}
+
 export async function GET() {
   try {
-    // Return server-side cached response when available
     if (
       cachedData &&
       Date.now() - cacheTimestamp < CACHE_DURATION
@@ -17,37 +42,25 @@ export async function GET() {
       return NextResponse.json(cachedData);
     }
 
-    const [registryRes, downloadsRes] = await Promise.all([
-      fetch(`https://registry.npmjs.org/${PACKAGE_NAME}`, {
-        headers: {
-          Accept: "application/json",
-        },
-        next: {
-          revalidate: 600,
-        },
-      }),
-
-      // IMPORTANT: last-month because UI says "downloads this month"
-      fetch(
-        `https://api.npmjs.org/downloads/point/last-month/${PACKAGE_NAME}`,
-        {
+    const [registryRes, lastDay, lastWeek, lastMonth] =
+      await Promise.all([
+        fetch(`https://registry.npmjs.org/${PACKAGE_NAME}`, {
+          headers: {
+            Accept: "application/json",
+          },
           next: {
             revalidate: 600,
           },
-        }
-      ),
-    ]);
+        }),
 
-    let registry = null;
-    let downloads = null;
+        fetchDownloads("last-day"),
+        fetchDownloads("last-week"),
+        fetchDownloads("last-month"),
+      ]);
 
-    if (registryRes.ok) {
-      registry = await registryRes.json();
-    }
-
-    if (downloadsRes.ok) {
-      downloads = await downloadsRes.json();
-    }
+    const registry = registryRes.ok
+      ? await registryRes.json()
+      : null;
 
     const latestVersion =
       registry?.["dist-tags"]?.latest ?? null;
@@ -76,14 +89,13 @@ export async function GET() {
       ok: true,
       package: PACKAGE_NAME,
 
-      downloads:
-        typeof downloads?.downloads === "number"
-          ? downloads.downloads
-          : null,
+      // Backward-compatible primary metric for the hero.
+      downloads: lastMonth?.downloads ?? null,
 
-      downloadPeriod: {
-        start: downloads?.start ?? null,
-        end: downloads?.end ?? null,
+      downloadPeriods: {
+        lastDay,
+        lastWeek,
+        lastMonth,
       },
 
       registry: {
@@ -115,6 +127,11 @@ export async function GET() {
         ok: false,
         error: "Failed to fetch npm stats",
         downloads: null,
+        downloadPeriods: {
+          lastDay: null,
+          lastWeek: null,
+          lastMonth: null,
+        },
       },
       {
         status: 500,

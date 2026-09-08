@@ -1,5 +1,4 @@
 
-
 import {
   useCallback,
   useEffect,
@@ -92,10 +91,9 @@ const NPM_COMMAND = "npx nextjs-master-setup@latest";
  * Hero content
  *
  * Design goals:
- * - Keep the left column visually tight.
- * - Let the heading use its natural width instead of forcing
- *   unnecessary line breaks.
- * - Make downloads a strong but quiet trust signal.
+ * - Give the left column enough width to let the headline breathe.
+ * - Keep the hero vertically compact and editorial.
+ * - Keep npm publishing/version as a quiet trust signal.
  * - Keep the npm command compact on desktop and safe on mobile.
  * ─────────────────────────────────────────────────────────── */
 
@@ -109,22 +107,15 @@ export function HeroContent({
 
   const [copied, setCopied] = useState(false);
 
-  const [liveDownloadCount, setLiveDownloadCount] =
-    useState(
-      typeof downloadCount === "number"
-        ? downloadCount
-        : null
-    );
-
   const [liveNpmVersion, setLiveNpmVersion] =
     useState(npmVersion ?? null);
 
-  /* ── Live npm data ───────────────────────────────────────── */
+  /* ── Live npm version ───────────────────────────────────── */
 
   useEffect(() => {
     let cancelled = false;
 
-    async function loadNpmStats() {
+    async function loadNpmVersion() {
       try {
         const response = await fetch("/api/npm-stats", {
           method: "GET",
@@ -141,13 +132,6 @@ export function HeroContent({
           return;
         }
 
-        if (
-          typeof data.downloads === "number" &&
-          data.downloads >= 0
-        ) {
-          setLiveDownloadCount(data.downloads);
-        }
-
         const latestVersion =
           data?.registry?.latestVersion;
 
@@ -156,13 +140,13 @@ export function HeroContent({
         }
       } catch (error) {
         console.error(
-          "[HeroContent] Failed to load npm stats:",
+          "[HeroContent] Failed to load npm version:",
           error
         );
       }
     }
 
-    loadNpmStats();
+    loadNpmVersion();
 
     return () => {
       cancelled = true;
@@ -193,19 +177,15 @@ export function HeroContent({
       });
   }, []);
 
-  const hasDownloads =
-    typeof liveDownloadCount === "number" &&
-    liveDownloadCount > 0;
-
   return (
     <div
       className="
         flex
         w-full
-        max-w-[650px]
+        max-w-[720px]
         flex-col
         lg:col-span-7
-        lg:justify-self-end
+        lg:justify-self-start
       "
     >
       {/* ── Eyebrow ─────────────────────────────────────────── */}
@@ -230,7 +210,7 @@ export function HeroContent({
         id="hero-heading"
         className="
           mt-7
-          max-w-[650px]
+          max-w-[720px]
           text-[2.3rem]
           font-bold
           leading-[1.07]
@@ -243,9 +223,9 @@ export function HeroContent({
           md:text-[3.25rem]
 
           lg:mt-7
-          lg:text-[3.65rem]
+          lg:text-[3.7rem]
 
-          xl:text-[3.8rem]
+          xl:text-[3.85rem]
         "
         aria-label={headingText}
       >
@@ -301,7 +281,7 @@ export function HeroContent({
         variants={fadeUp}
         className="
           mt-5
-          max-w-[560px]
+          max-w-[620px]
           text-[15px]
           leading-[1.6]
           text-muted
@@ -407,121 +387,74 @@ export function HeroContent({
         </a>
       </motion.div>
 
-      {/* ── Compact trust signal ─────────────────────────────── */}
+      {/* ── Compact npm trust ─────────────────────────────────── */}
 
       <motion.div
         variants={fadeUp}
         className="
           mt-5
-          w-fit
-          max-w-full
+          flex
+          items-center
+          gap-2.5
+          text-[12px]
+          text-muted
 
           sm:mt-6
+          sm:text-[13px]
         "
         role="status"
-        aria-live="polite"
-        aria-atomic="true"
         aria-label={
-          liveDownloadCount != null
-            ? `Published on npm with ${liveDownloadCount.toLocaleString(
-              "en-US"
-            )} downloads in the last month`
+          liveNpmVersion
+            ? `Published on npm, version ${liveNpmVersion}`
             : "Published on npm"
         }
       >
-        {/* Metadata */}
-
-        <div className="flex items-center gap-2.5 text-[12px] text-muted sm:text-[13px]">
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              className="
-                inline-block
-                size-1.5
-                shrink-0
-                rounded-full
-                bg-brand-verified
-              "
-              aria-hidden="true"
-            />
-
-            <span>Published on npm</span>
-          </span>
-
-          {liveNpmVersion && (
-            <>
-              <span
-                className="text-border/80"
-                aria-hidden="true"
-              >
-                ·
-              </span>
-
-              <span
-                className="
-                  inline-flex
-                  items-center
-                  rounded
-                  border
-                  border-border/50
-                  bg-surface-raised/50
-                  px-1.5
-                  py-0.5
-                  font-mono
-                  text-[10px]
-                  font-medium
-                  tabular-nums
-                  text-foreground/60
-                  sm:text-[11px]
-                "
-              >
-                v{liveNpmVersion}
-              </span>
-            </>
-          )}
-        </div>
-
-        {/* Large but restrained download proof */}
-
-        {hasDownloads && (
-          <div
+        <span className="inline-flex items-center gap-1.5">
+          <span
             className="
-              mt-2
-              flex
-              flex-wrap
-              items-baseline
-              gap-x-2.5
-              gap-y-0.5
+              inline-block
+              size-1.5
+              shrink-0
+              rounded-full
+              bg-brand-verified
             "
-          >
-            <AnimatedNumber
-              value={liveDownloadCount}
-              className="
-                text-[2.65rem]
-                font-semibold
-                leading-[0.95]
-                tracking-[-0.045em]
-                text-foreground/80
-                tabular-nums
+            aria-hidden="true"
+          />
 
-                sm:text-[2.8rem]
+          <span>Published on npm</span>
+        </span>
 
-                lg:text-[2.9rem]
-              "
-            />
+        {liveNpmVersion && (
+          <>
+            <span
+              className="text-border/70"
+              aria-hidden="true"
+            >
+              ·
+            </span>
 
             <span
               className="
-                text-[12px]
+                inline-flex
+                items-center
+                rounded
+                border
+                border-border/50
+                bg-surface-raised/50
+                px-1.5
+                py-0.5
+                font-mono
+                text-[10px]
                 font-medium
-                leading-none
-                text-muted
+                tabular-nums
+                text-foreground/60
 
-                sm:text-[13px]
+                sm:text-[11px]
               "
             >
-              downloads in the last month
+              v{liveNpmVersion}
             </span>
-          </div>
+          </>
         )}
       </motion.div>
 
@@ -633,9 +566,9 @@ export function HeroContent({
               select-all
               text-foreground/70
 
-              sm:max-w-[300px]
+              sm:max-w-[320px]
 
-              lg:max-w-[320px]
+              lg:max-w-[360px]
             "
             title={NPM_COMMAND}
           >

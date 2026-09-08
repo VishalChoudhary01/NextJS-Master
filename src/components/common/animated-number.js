@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import {
+  motion,
+  useReducedMotion,
+} from "motion/react";
 
 const MILESTONES = [
   100,
@@ -21,18 +29,28 @@ export function AnimatedNumber({
   value,
   className = "",
 }) {
-  const [display, setDisplay] = useState(0);
-  const [showMilestone, setShowMilestone] = useState(false);
+  const [display, setDisplay] =
+    useState(0);
 
-  const previousValue = useRef(0);
-  const animationFrame = useRef(null);
-  const milestoneTimeout = useRef(null);
+  const [showMilestone, setShowMilestone] =
+    useState(false);
 
-  const prefersReduced = useReducedMotion();
+  const previousValue =
+    useRef(0);
+
+  const animationFrame =
+    useRef(null);
+
+  const milestoneTimeout =
+    useRef(null);
+
+  const prefersReduced =
+    useReducedMotion();
 
   useEffect(() => {
     if (value == null) {
       setDisplay(0);
+      previousValue.current = 0;
       return;
     }
 
@@ -42,7 +60,9 @@ export function AnimatedNumber({
       return;
     }
 
-    const start = previousValue.current;
+    const start =
+      previousValue.current;
+
     const end = value;
 
     if (start === end) {
@@ -51,15 +71,19 @@ export function AnimatedNumber({
     }
 
     const duration = 900;
-    const startTime = performance.now();
+    const startTime =
+      performance.now();
 
-    const crossedMilestone = MILESTONES.some(
-      (milestone) =>
-        start < milestone && end >= milestone
-    );
+    const crossedMilestone =
+      MILESTONES.some(
+        (milestone) =>
+          start < milestone &&
+          end >= milestone
+      );
 
     function tick(now) {
-      const elapsed = now - startTime;
+      const elapsed =
+        now - startTime;
 
       const progress = Math.min(
         elapsed / duration,
@@ -67,21 +91,30 @@ export function AnimatedNumber({
       );
 
       const eased =
-        1 - Math.pow(1 - progress, 3);
+        1 -
+        Math.pow(
+          1 - progress,
+          3
+        );
 
       const current = Math.round(
-        start + (end - start) * eased
+        start +
+        (end - start) *
+        eased
       );
 
       setDisplay(current);
 
       if (progress < 1) {
         animationFrame.current =
-          requestAnimationFrame(tick);
+          requestAnimationFrame(
+            tick
+          );
         return;
       }
 
-      previousValue.current = end;
+      previousValue.current =
+        end;
 
       if (crossedMilestone) {
         setShowMilestone(true);
@@ -98,34 +131,54 @@ export function AnimatedNumber({
 
     return () => {
       if (animationFrame.current) {
-        cancelAnimationFrame(animationFrame.current);
+        cancelAnimationFrame(
+          animationFrame.current
+        );
       }
 
       if (milestoneTimeout.current) {
-        clearTimeout(milestoneTimeout.current);
+        clearTimeout(
+          milestoneTimeout.current
+        );
       }
     };
-  }, [value, prefersReduced]);
+  }, [
+    value,
+    prefersReduced,
+  ]);
 
   return (
     <motion.span
       className={className}
       animate={
         showMilestone
-          ? { scale: [1, 1.035, 1] }
-          : { scale: 1 }
+          ? {
+            scale: [1, 1.025, 1],
+          }
+          : {
+            scale: 1,
+          }
       }
       transition={
         showMilestone
           ? {
             duration: 0.275,
-            ease: [0.22, 1, 0.36, 1],
+            ease: [
+              0.22,
+              1,
+              0.36,
+              1,
+            ],
           }
-          : { duration: 0 }
+          : {
+            duration: 0,
+          }
       }
       aria-label={
         value != null
-          ? `${formatNumber(value)} downloads`
+          ? `${formatNumber(
+            value
+          )} downloads`
           : undefined
       }
     >

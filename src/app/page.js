@@ -1,5 +1,6 @@
 import { getNpmStats } from "@/lib/npm/downloads";
 import { Navbar,HeroSection,ProblemSection,ComparisonSection,ProofSection,ConditionalGenerationSection ,ProjectExamplesSection,CapabilitiesSection,ShadcnSection,ValidationSection,ReliabilitySection,WorkflowSection,FinalCtaSection,FooterSection} from "@/sections";
+import { NpmActivitySection } from "@/sections/npm-activity/npm-activity-section";
 
 export const pageMetadata = {
   title: "Build the Next.js project you actually need",
@@ -14,6 +15,7 @@ export default async function Home() {
     <>
       <Navbar npmVersion={version} />
       <HeroSection downloadCount={downloads} npmVersion={version} />
+      <NpmActivitySection/>
       <ProblemSection />
       <ComparisonSection />
       <ProofSection />
