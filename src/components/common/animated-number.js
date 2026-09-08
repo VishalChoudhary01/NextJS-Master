@@ -1,56 +1,110 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-const MILESTONES = [100, 250, 500, 1000, 2500, 5000, 10000];
+const MILESTONES = [
+  100,
+  250,
+  500,
+  1000,
+  2500,
+  5000,
+  10000,
+];
 
-function formatNumber(n) {
-  return n.toLocaleString("en-US");
+function formatNumber(value) {
+  return value.toLocaleString("en-US");
 }
 
-export function AnimatedNumber({ value, className = "" }) {
+export function AnimatedNumber({
+  value,
+  className = "",
+}) {
   const [display, setDisplay] = useState(0);
   const [showMilestone, setShowMilestone] = useState(false);
-  const prevValue = useRef(0);
+
+  const previousValue = useRef(0);
+  const animationFrame = useRef(null);
+  const milestoneTimeout = useRef(null);
+
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    if (value == null || prefersReduced) {
-      setDisplay(value ?? 0);
+    if (value == null) {
+      setDisplay(0);
       return;
     }
 
-    const start = prevValue.current;
+    if (prefersReduced) {
+      setDisplay(value);
+      previousValue.current = value;
+      return;
+    }
+
+    const start = previousValue.current;
     const end = value;
+
+    if (start === end) {
+      setDisplay(end);
+      return;
+    }
+
     const duration = 900;
     const startTime = performance.now();
 
-    // Check if we crossed a milestone
     const crossedMilestone = MILESTONES.some(
-      (m) => start < m && end >= m
+      (milestone) =>
+        start < milestone && end >= milestone
     );
 
     function tick(now) {
       const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(start + (end - start) * eased);
+
+      const progress = Math.min(
+        elapsed / duration,
+        1
+      );
+
+      const eased =
+        1 - Math.pow(1 - progress, 3);
+
+      const current = Math.round(
+        start + (end - start) * eased
+      );
+
       setDisplay(current);
 
       if (progress < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        prevValue.current = end;
-        if (crossedMilestone) {
-          setShowMilestone(true);
-          setTimeout(() => setShowMilestone(false), 300);
-        }
+        animationFrame.current =
+          requestAnimationFrame(tick);
+        return;
+      }
+
+      previousValue.current = end;
+
+      if (crossedMilestone) {
+        setShowMilestone(true);
+
+        milestoneTimeout.current =
+          setTimeout(() => {
+            setShowMilestone(false);
+          }, 300);
       }
     }
 
-    requestAnimationFrame(tick);
+    animationFrame.current =
+      requestAnimationFrame(tick);
+
+    return () => {
+      if (animationFrame.current) {
+        cancelAnimationFrame(animationFrame.current);
+      }
+
+      if (milestoneTimeout.current) {
+        clearTimeout(milestoneTimeout.current);
+      }
+    };
   }, [value, prefersReduced]);
 
   return (
@@ -63,12 +117,21 @@ export function AnimatedNumber({ value, className = "" }) {
       }
       transition={
         showMilestone
-          ? { duration: 0.275, ease: [0.22, 1, 0.36, 1] }
+          ? {
+            duration: 0.275,
+            ease: [0.22, 1, 0.36, 1],
+          }
           : { duration: 0 }
       }
-      aria-label={value != null ? `${formatNumber(value)} downloads` : undefined}
+      aria-label={
+        value != null
+          ? `${formatNumber(value)} downloads`
+          : undefined
+      }
     >
-      {value != null ? formatNumber(display) : "—"}
+      {value != null
+        ? formatNumber(display)
+        : "—"}
     </motion.span>
   );
 }
