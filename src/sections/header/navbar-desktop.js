@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Logo } from "@/components/shared/logo";
+import { SiGithub, SiNpm } from "react-icons/si";
 import { mainNav } from "@/data/navigation";
 
 const githubUrl = "https://github.com/VishalChoudhary01/NextJS-Master";
@@ -54,6 +55,7 @@ export function NavbarDesktop({ activeSection }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-[12px] text-muted transition-colors hover:text-foreground"
         >
+          <SiGithub size={13} aria-hidden="true" />
           GitHub
           <ArrowUpRight size={12} aria-hidden="true" />
         </a>
@@ -63,6 +65,7 @@ export function NavbarDesktop({ activeSection }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-[12px] text-muted transition-colors hover:text-foreground"
         >
+          <SiNpm size={16} aria-hidden="true" />
           npm
           <ArrowUpRight size={12} aria-hidden="true" />
         </a>

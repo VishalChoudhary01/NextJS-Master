@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { SiGithub, SiNpm } from "react-icons/si";
 import { mainNav } from "@/data/navigation";
 
 /* -- Component --------------------------------------------- */
@@ -64,6 +65,29 @@ export function NavbarMobileMenu({
 
             {/* ── Divider ─────────────────────────── */}
             <div className="my-2 h-px bg-border/40" />
+
+            <div className="flex flex-wrap items-center gap-5 px-4 py-3">
+              <a
+                href="https://github.com/VishalChoudhary01/NextJS-Master"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                <SiGithub size={14} aria-hidden="true" />
+                GitHub
+                <ArrowUpRight size={11} aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.npmjs.com/package/nextjs-master-setup"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                <SiNpm size={17} aria-hidden="true" />
+                npm
+                <ArrowUpRight size={11} aria-hidden="true" />
+              </a>
+            </div>
 
             {/* ── CTA ─────────────────────────────── */}
             <motion.div
