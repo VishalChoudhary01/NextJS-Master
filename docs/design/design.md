@@ -1026,7 +1026,7 @@ The hero does not use a background artifact. The headline, short explanation, wo
 
 ### Final CTA artifact
 
-Reuse the hero framework artwork as a restrained background crop in the final CTA. Use a different position/scale and lower contrast rather than creating a second unrelated illustration. Keep the copy and command area visually clear.
+Use the existing framework brand artwork as a restrained background crop in the final CTA. Keep the treatment low contrast and the copy and command area visually clear.
 
 ### Sections that do not need image artifacts
 
@@ -1073,7 +1073,7 @@ Do not reintroduce the current generic hero dot grid or the subtle full-section 
 2. Copy and action content with a one-time staggered reveal.
 3. Terminal window with a separate, restrained entrance and its own opaque surface.
 
-The terminal window gets the strongest surface contrast and the most legible border. Use the approved 6px panel radius. The hero background artwork should never make the terminal look translucent or reduce code contrast.
+The terminal window gets the strongest surface contrast and the most legible border. Use the approved 6px panel radius and keep its near-black surface opaque.
 
 ### Hero entry motion
 
@@ -1294,7 +1294,7 @@ The following table is the implementation checklist for every page section. Icon
 | Section | Layout and visual layers | Background / artifact | Motion and interaction | Icon plan |
 |---|---|---|---|---|
 | Header | One compact horizontal row. Brand lockup left; primary anchors in the middle; theme control and CTA on the right. GitHub and npm are intentionally omitted from the header; their links belong in the footer or relevant product sections. Sticky after scroll with a thin border and stable height. Mobile uses an accessible menu overlay. | Theme surface, subtle bottom border after scroll; no art. | Small opacity/border change on scroll; menu enters/exits with opacity and short vertical movement. Theme glyph cross-fades once. No animated nav underline chasing the pointer. | Filled custom SVG menu/theme glyphs; AnimateIcons arrow on the CTA. No social/package icons in the header. |
-| Hero | Full-width flexible asymmetric layout; generous copy column at left, auto-running DOM terminal at right with viewport-edge bleed. Mobile: copy/actions → full-width terminal. | Theme surface + optional local material photo only behind the far-right 3D scene; existing framework SVG is the static fallback. No photo beneath text or terminal content. | Character-typed NextJS Master command; staged prompt/output replay; sequential follow-up commands; fixed viewport with controlled auto-scroll; clean loop and reduced-motion static transcript. Clearly labelled illustrative replay. | Terminal, Play, ArrowRight. |
+| Hero | Full-width asymmetric layout; confident copy column at left, auto-running DOM terminal at right with viewport-edge bleed. Mobile: copy/actions/workflow rail → full-width terminal. | Theme surface only; no photograph, artwork or WebGL layer in the hero. | One-time staggered reveal of eyebrow, headline, explanation, actions and Configure → Generate → Validate rail; separate restrained terminal entrance; character-typed transcript, fixed viewport, controlled auto-scroll and static reduced-motion state. Clearly labelled illustrative replay. | Terminal, Play, ArrowRight. |
 | npm trust strip | Slim row directly below hero. Version and download signal in one restrained line with dividers, not three oversized statistic cards. | Surface tint, no art. | Numbers may use the existing animated-number component only when real values arrive. Loading state uses text skeletons; unavailable value is omitted or explained. | Download, Package; SiNpm. |
 | Problem | Section heading followed by one readable process diagram showing excess setup work: remove packages, remove unused files, repair configuration, then start. | Page/surface token; simple CSS/SVG connectors only. | Nodes reveal once in order; no looping warning animation. Diagram remains static under reduced motion. | PackageX, Trash2, Wrench, Clock3. |
 | Comparison | Two clear columns: conventional starter cleanup versus choice-first generation. Use aligned step lists, not stacked floating cards. The generator side gets the brass active line, not a giant gold panel. | Secondary surface; no image artifact. | Connector/step states reveal once. Do not imply all other starters behave identically or make unsupported performance claims. | ListChecks, ArrowRight, CheckCircle2. |
@@ -1419,7 +1419,7 @@ In addition to the earlier viewport checklist, explicitly inspect:
 9. **Responsive/accessibility/performance pass:** check themes, keyboard/touch, reduced motion, zoom and all target viewport widths.
 10. **Verification:** run the existing lint and build scripts; manually test all preserved functions and the wizard branches.
 
-Do not start implementation by building the Three.js object. First create the complete static hero and terminal experience. The 3D scene is an enhancement, not a dependency for the page to work.
+Keep the hero complete through DOM content and the terminal alone. Do not add a Three.js object or decorative layer unless a separate, visible product interaction is justified.
 
 ## 24. Design sign-off checklist
 
