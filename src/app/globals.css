@@ -17,6 +17,10 @@
   --brand-primary-foreground: #FFFDFA;
   --brand-decision: #A17A27;
   --brand-decision-foreground: #14130F;
+  --button-solid-background: #765300;
+  --button-solid-foreground: #FFFDFA;
+  --button-solid-hover-background: #654700;
+  --button-solid-spark: #FFFDFA;
   --brand-verified: #386A49;
   --brand-verified-foreground: #FFFFFF;
   --card: #FFFFFF;
@@ -50,6 +54,10 @@
   --brand-primary-foreground: #14130F;
   --brand-decision: #C39A43;
   --brand-decision-foreground: #14130F;
+  --button-solid-background: #EBC45D;
+  --button-solid-foreground: #14130F;
+  --button-solid-hover-background: #F1CE72;
+  --button-solid-spark: #14130F;
   --brand-verified: #9CC6A3;
   --brand-verified-foreground: #14130F;
   --card: #1C1B17;
@@ -176,6 +184,10 @@ samp {
   --brand-primary-foreground: #14130F;
   --brand-decision: #C39A43;
   --brand-decision-foreground: #14130F;
+  --button-solid-background: #EBC45D;
+  --button-solid-foreground: #14130F;
+  --button-solid-hover-background: #F1CE72;
+  --button-solid-spark: #14130F;
   --brand-verified: #9CC6A3;
   --brand-verified-foreground: #14130F;
   background: #14130F;
@@ -325,10 +337,10 @@ samp {
 
 /* Shared landing-page button system */
 .ui-button {
-  --ui-button-background: var(--brand-decision);
-  --ui-button-foreground: var(--brand-decision-foreground);
-  --ui-button-border: var(--brand-decision);
-  --ui-button-spark: rgba(255, 255, 255, 0.94);
+  --ui-button-background: var(--button-solid-background);
+  --ui-button-foreground: var(--button-solid-foreground);
+  --ui-button-border: var(--button-solid-background);
+  --ui-button-spark: var(--button-solid-spark);
 
   position: relative;
   isolation: isolate;
@@ -499,7 +511,7 @@ samp {
   }
 
   .ui-button--solid:not(:disabled):not([aria-disabled="true"]):not(.ui-button--inactive):hover {
-    background: color-mix(in srgb, var(--brand-decision) 91%, white);
+    background: var(--button-solid-hover-background);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.26),
       0 5px 16px color-mix(in srgb, var(--brand-primary) 22%, transparent);

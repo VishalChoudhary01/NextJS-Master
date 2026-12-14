@@ -150,7 +150,8 @@ The terminal storyboard is its own review checkpoint between the hero direction 
 Use one shared `Button` primitive across the landing page instead of recreating CTA styles in individual sections.
 
 - Supported visual variants for the landing page: **solid** and **outline**.
-- Solid uses the theme's brass decision token with a dark foreground in both themes. Confirm contrast rather than switching to a pale text color on brass.
+- Solid uses a genuinely theme-aware contrast pair: light theme uses deep antique brass (#765300) with warm paper text (#FFFDFA); dark theme and dark brand sections use pale brass (#EBC45D) with ink text (#14130F). Hover changes only to a tested nearby tone; it must not wash out the label.
+- The chosen solid pairs are approximately 6.88:1 (light) and 11.14:1 (dark) before hover; the hover pairs are approximately 8.43:1 and 12.22:1. Keep these comfortably above WCAG AA for normal text.
 - Outline uses the current foreground, a quiet theme-aware surface and a restrained brass-tinted border. Hover strengthens the border and adds a subtle accent wash.
 - Support consistent small, medium and large sizes, leading/trailing icons, full-width layout where needed, disabled and loading states, and both link and native button semantics.
 - Keep the established minimal radius (4px); do not use pill buttons.
