@@ -50,13 +50,13 @@ The hero must be designed around the terminal as the main product visual.
 - Avoid a chain of unrelated square bordered panels around every hero element. The terminal itself can have a carefully designed edge, but the overall composition should feel editorial, modern and intentional rather than like a generic dashboard.
 - The terminal can visually extend beyond the normal content gutter on the right at desktop sizes. At smaller widths it becomes full-width below the copy, with no page-level horizontal overflow.
 - Mobile order: heading/copy/actions first, then the terminal. Keep controls intrinsic-width unless a full-width action is genuinely needed.
-- Revisit the headline and supporting copy. The current headline is not approved as final copy; write copy that explains a configurable generator and the value of conditional output without relying on a generic slogan.
+- Approved hero message: “Start with a Next.js stack that fits your project.” Supporting copy explains the project choices, selected dependencies, generated structure and validation without relying on a generic slogan.
 
 ### 0.3 Three.js, WebGL, Motion and iconography
 
-Three.js/WebGL is part of the intended hero/terminal design, not merely an optional decorative background. Prototype a purposeful 3D treatment that reinforces the terminal sequence: selected modules can assemble, activate or resolve as the visitor moves through the actual CLI prompts. The terminal remains the dominant interface and the 3D scene supports it; never let an abstract sculpture obscure the command, options or output.
+The hero is a typography-and-terminal composition; do not place a decorative artifact, image or WebGL scene behind the terminal. The terminal is already the visual proof and must remain unobstructed. Use Motion for a one-time staggered reveal of the eyebrow, headline, explanation, actions and workflow rail, followed by a separate restrained terminal entrance. The terminal’s own typed transcript provides the ongoing motion.
 
-Use Motion for prompt sequencing, selection feedback, terminal output reveal, module assembly and transitions. Avoid constant idle rotation, excessive bloom, fake loading indicators and animation that delays interaction. The scene must pause when off-screen or idle, respect `prefers-reduced-motion`, load progressively and have a useful static SVG/CSS fallback on devices where WebGL is unavailable or disabled. Measure bundle and rendering cost.
+Do not add Three.js/WebGL to the hero just to fill space. Reconsider a 3D element only if it becomes a distinct, visible product interaction that does not sit behind or compete with the terminal. Keep the current hero lightweight, semantic and useful without a canvas.
 
 Use **AnimateIcons from animateicons.in** for purposeful icon interactions. Confirm the current package/API and available icons before implementation. Use it selectively for meaningful actions and states (for example copy/success, play/pause, theme, external link or selection feedback). Do not animate every icon and do not substitute generic Lucide icons where a suitable AnimateIcons interaction is specifically intended.
 
@@ -140,7 +140,7 @@ The revised direction is approved for implementation, with delivery performed on
 - **Before writing terminal implementation code**, prepare and review a scene-by-scene storyboard: initial ready state, command reveal, CLI introduction, each real question, the available choices, which questions are optional or conditional, how selected answers enter the transcript, how the next prompt follows, and the expected-output summary.
 - Map every prompt, option, default, skip rule and output effect to the audited generator source. Record the exact package version and generator commit used for the demo snapshot. Do not invent prompt wording or conditional behavior.
 - Plan the terminal's presentation controls and interaction behavior: keyboard and pointer selection, pause/continue, replay/reset, bounded internal scrolling, stable viewport, mobile behavior and reduced-motion fallback.
-- Plan the Three.js/WebGL scene in the same storyboard. Each meaningful scene must respond to a real terminal choice; the terminal remains dominant. Include lazy loading, offscreen/idle pause, WebGL fallback and performance limits.
+- Plan the hero’s DOM motion as part of the storyboard: stagger the copy once, bring the terminal into place once, then let the accessible terminal transcript run. Do not add an obscured background scene.
 - Use Motion and AnimateIcons only where they serve the terminal's actual interaction. Confirm AnimateIcons package/API before adding it.
 
 The terminal storyboard is its own review checkpoint between the hero direction and terminal coding. Ask for product decisions only where the generator's real behavior leaves a meaningful choice; otherwise use the verified implementation as the source of truth.
@@ -161,15 +161,13 @@ Use one shared `Button` primitive across the landing page instead of recreating 
 
 ### 0.12 Hero asset and layer map
 
-The hero asset plan is now explicit in §4.2 and the §18 section table. Use the hero as one composed scene, not a stack of unrelated images:
+The hero asset plan is intentionally minimal: no decorative artifact, photograph or WebGL canvas sits behind the terminal. The composition uses three elements only:
 
-1. Theme-aware paper/ink section surface.
-2. Optional locally stored Pexels/Unsplash material texture at the far-right edge, behind the Three.js scene only.
-3. Three.js modules representing the selected project architecture, with the existing framework SVG as the static/reduced-motion/WebGL fallback.
-4. Opaque Carbon terminal UI in the foreground; prompts and history stay semantic DOM.
-5. Clean copy and CTAs on the left with no photograph behind them.
+1. Theme-aware paper/Ink section surface.
+2. Clean copy, actions and the compact Configure → Generate → Validate rail on the left.
+3. The opaque Carbon terminal on the right, with all prompts and output in semantic DOM.
 
-The optional photograph is not a requirement to ship. It must be a standard free-license image and its creator/source/license must be documented. The design must look complete without it; the photo is only added if it contributes depth without competing with the terminal. Keep mobile free of stock-photo backgrounds.
+The hero must look complete through typography, spacing and motion alone. Keep it free of background images, abstract objects and hidden detail; the terminal is the visible product proof.
 
 ### 0.13 Auto-running terminal sequence — audited CLI source
 
@@ -421,23 +419,20 @@ Use the no-argument command so the real `Project name` question appears. The rea
 - The terminal is selectable, semantic DOM text, never a raster image or WebGL canvas.
 - Continuously type the actual setup command, replay representative prompt answers and validation output, then type the CLI's follow-up commands. Do not show interactive option cards or input controls in this hero terminal.
 - Keep a fixed-height internal viewport with controlled auto-scroll; manual scrolling pauses auto-follow until the visitor returns to the bottom. Reduced-motion visitors receive a static transcript.
-- Keep its black/Carbon surface opaque enough to protect prompt contrast. The 3D scene and optional image remain behind or around its outer silhouette.
+- Keep its black/Carbon surface opaque enough to protect prompt contrast. No artwork or image sits behind the terminal; its opaque surface is the only visual layer in that column.
 
 **Mobile order**
 1. Eyebrow, headline and supporting copy.
 2. Primary and secondary actions.
 3. Full-width terminal below the copy.
-4. No stock-photo background on mobile; use a light CSS gradient or the existing static SVG fallback instead.
+4. No background art on mobile; keep the copy and terminal on the theme surface.
 
-**Hero visual asset placement — intentional, not decorative filler**
-- L0 / section surface: theme tokens only. Light theme uses the warm paper surface; dark theme uses Ink/Carbon. No full-section photograph.
-- L1 / material atmosphere: at most one locally stored, wide abstract material photograph may sit behind the right-side 3D scene only. Preferred subject is a close-up of dark architectural metal, charcoal brushed material or a restrained brass-lit surface. It must have no people, laptops, code screens, visible text, logos or recognizable product. Crop it to the far-right background so it peeks around the terminal/scene rather than sitting underneath terminal content. Apply a theme-specific dark/light overlay, a soft mask and low contrast. Do not place it behind the headline, supporting copy or terminal text.
-- L2 / 3D scene: a transparent Three.js/WebGL scene occupies the right-side atmospheric region behind the terminal. It represents a fixed sample project architecture as modular structures, not a free-floating brand sculpture. It is atmospheric in the hero and does not react to terminal input. Keep geometry and glow restrained so it never competes with CLI prompts.
-- L2 fallback: reuse `public/brand/artwork/hero-framework.svg` as the static framework fallback, recoloured/opacity-adjusted for the active theme. It stays in the same right-side scene region and never moves behind the left copy.
-- L3 / product interface: the auto-running terminal sits in front of the artwork with its own opaque near-black surface. Commands, prompt answers and output lines remain selectable HTML, with a fixed-height internal scroll viewport and reduced-motion static transcript.
-- L4 / copy and controls: headline, explanation and CTAs stay on the clean section surface to the left, with no image overlay.
+**Hero visual asset placement — no hidden layers**
+- L0 / section surface: theme tokens only. Light theme uses warm paper; dark theme uses Ink/Carbon.
+- L1 / copy and controls: eyebrow, headline, explanation, actions and workflow rail sit directly on the section surface.
+- L2 / product interface: the auto-running terminal occupies the right column with its own opaque near-black surface. Commands and output remain selectable semantic HTML.
 
-The photograph is optional and subordinate. First compose the 3D modules, terminal and SVG fallback. Add a photo only if it visibly improves depth after that composition is tested; never add an image merely to fill empty space.
+Do not place a photograph, SVG, WebGL canvas, texture or glow behind the terminal. If the composition needs more depth, solve it with spacing, alignment, typography and the terminal’s own edge/shadow treatment—not an obscured artifact.
 
 **Free image asset policy**
 - Pexels and Unsplash are acceptable sources for a standard free asset. Verify the individual photo page says it is free under the platform's standard license; exclude Unsplash+ or other paid-only assets.
@@ -447,10 +442,10 @@ The photograph is optional and subordinate. First compose the 3D modules, termin
 - If no genuinely suitable image is found, ship the designed gradient + SVG/WebGL composition without a photo. Do not substitute a generic laptop/developer stock photograph.
 
 **Motion**
-- Copy and terminal enter once with short, non-blocking transitions.
-- The terminal types/reveals its command, then pauses at each visitor decision. A chosen answer is appended to the same transcript.
-- The 3D architecture responds only to actual selected answers; no continuous idle rotation or fake progress.
-- Respect reduced motion, pause when offscreen/idle and preserve the SVG fallback when WebGL is unavailable.
+- Reveal the eyebrow, headline, supporting copy, action row and workflow rail once with a restrained 45–110ms stagger and a 10–14px vertical offset.
+- Bring the terminal in separately with a small opacity/vertical transition; do not parallax or animate its dimensions.
+- Keep the terminal’s typed replay as the primary continuous motion. Do not add a background scene or decorative loop.
+- Under reduced motion, show the copy immediately and use the existing static terminal transcript.
 
 ### 4.3 Product proof / npm trust
 
@@ -1027,14 +1022,7 @@ Use a small number of intentional artifacts, not an image in every section.
 
 ### Hero artifact
 
-- Primary visual: the abstract open-framework brand mark interpreted as a modular 3D assembly.
-- Placement: inside the hero section's right visual region, behind the terminal/configuration window and beside the copy. It must not sit behind the headline or reduce CTA contrast.
-- Desktop crop: object weighted to the upper-right and right edge, with enough negative space around the terminal.
-- Tablet: reduce its scale and opacity; keep it behind the visual column.
-- Mobile: replace the WebGL scene with the static SVG fallback or omit the decorative object if it makes the terminal cramped.
-- It is a background visual for the hero section, not a card thumbnail, avatar or standalone illustration inserted between paragraphs.
-
-Create or retain a vector fallback at public/brand/artwork/hero-framework.svg. If a raster artifact is produced for a richer background treatment, keep it transparent, text-free and theme-neutral; apply it through the hero section background layer or an absolutely positioned decorative wrapper. Do not bake copy, button labels, terminal text or logos into the artifact.
+The hero does not use a background artifact. The headline, short explanation, workflow rail and terminal create the full composition. Do not add the framework SVG or a raster/WebGL layer behind the terminal; remove visual elements that are hidden by the terminal rather than preserving them as decorative scaffolding.
 
 ### Final CTA artifact
 
@@ -1067,27 +1055,23 @@ Do not reintroduce the current generic hero dot grid or the subtle full-section 
 **Desktop, 1280px and wider**
 - Use an asymmetric 12-column composition: approximately 5 columns for copy and 7 for the visual.
 - The copy column contains, in order: eyebrow, headline, supporting paragraph, action row, command block and compact trust metadata where it fits.
-- The visual column contains one modular 3D scene and one terminal preview window. The terminal is the foreground product surface; the scene remains behind/around it.
+- The visual column contains the terminal preview only. Give it enough width for the transcript to read comfortably; do not layer a second scene behind it.
 - Keep the terminal large enough for several prompt lines to be readable. Do not squeeze it into a narrow floating card.
 - The hero should feel composed rather than like two unrelated columns. Align the terminal's vertical center with the main headline/action region.
 
 **Tablet**
-- Keep the two-column composition only while each column remains readable. At narrower tablet widths, place copy first and terminal/art below.
-- Reduce or remove background geometry before reducing terminal text size.
+- Keep the two-column composition only while each column remains readable. At narrower tablet widths, place copy first and the terminal below it.
 
 **Mobile**
 - Stack eyebrow, headline, description, actions, command and terminal in that order.
-- Hide the full WebGL scene and use its static fallback at most; the terminal is more important than the artwork.
+- Keep mobile free of decorative hero artwork; preserve the copy-first, full-width-terminal layout.
 - Allow action buttons and metadata to wrap naturally. Do not stretch small labels to full width.
 
 ### Hero layers
 
 1. Paper/Carbon theme surface.
-2. Very subtle architectural light/shadow treatment; no dot grid.
-3. 3D open-framework object or static SVG fallback.
-4. Theme-aware contrast mask between artwork and content.
-5. Copy and action content.
-6. Terminal window in the foreground.
+2. Copy and action content with a one-time staggered reveal.
+3. Terminal window with a separate, restrained entrance and its own opaque surface.
 
 The terminal window gets the strongest surface contrast and the most legible border. Use the approved 6px panel radius. The hero background artwork should never make the terminal look translucent or reduce code contrast.
 
@@ -1136,29 +1120,13 @@ Use a shared motion vocabulary:
 | Wizard prompt transition | 220–300ms | Opacity plus 4–8px vertical movement. |
 | Output/file-tree update | 220–320ms | AnimatePresence/layout change; no dramatic reflow. |
 | Section reveal | 320–480ms | Opacity plus up to 10–14px. |
-| Hero object assembly | 700–1100ms | Handled by the 3D scene timeline, not DOM text. |
+| Hero entrance | 650–850ms | Staggered opacity + 10–14px movement for copy; terminal enters separately. |
 
 Use a shared easing curve close to cubic-bezier(0.22, 1, 0.36, 1). Keep stagger intervals around 40–70ms. Avoid spring overshoot for technical UI. All motion must respect prefers-reduced-motion.
 
-### Three.js / WebGL — hero brand object only
+### Three.js / WebGL — not part of the hero
 
-**Decision:** use Three.js for the hero's modular 3D brand object if the implementation prototype meets the performance and fallback requirements. Three.js is not currently in the landing repository's dependencies; it is a planned, justified addition, not an existing capability.
-
-- Use one isolated client component and one canvas.
-- Keep Three.js out of the initial critical page bundle through lazy/dynamic loading.
-- Build the geometry from the approved open-framework symbol: separate modular pieces, central negative space, clear silhouette.
-- Materials should be restrained brass/ink, with controlled edge highlights. Do not use mirror-like gold, heavy bloom, neon emissive glow or glass materials.
-- Camera angle: shallow three-quarter perspective with a stable composition. The object should read as a deliberate brand sculpture, not a random rotating cube.
-- Initial assembly: modules begin slightly separated, move into their slots and settle into the framework. A subtle edge-light sweep can occur once after assembly.
-- On wizard selection changes, only the relevant modules change state: selected modules move into place or gain a clear active edge; deselected modules move back to a quiet outline/rest state.
-- A change in project type can alter the module arrangement subtly, but do not rebuild the entire scene or make every selection cause a large animation.
-- Idle state is nearly static. No perpetual 360-degree rotation.
-- Optional pointer response is limited to a few degrees of camera/object parallax on capable desktop devices. Disable it on touch/mobile.
-- Stop rendering when the scene is settled. Pause when outside the viewport or when the tab is not visible. Avoid an always-running animation loop.
-- Use a device-pixel-ratio cap and avoid expensive post-processing.
-- Do not let WebGL be required for content, navigation, theme or terminal operation.
-
-**Fallback:** the same mark must render as a static SVG with the same silhouette and theme colors. Show that SVG immediately while the WebGL chunk loads. If WebGL is unsupported, context creation fails or the scene is disabled by reduced-motion/performance policy, keep the SVG. Do not show an empty canvas.
+Three.js/WebGL is not used in the current hero. The terminal and its content stay in semantic DOM, while Motion handles the copy entrance, terminal entrance and transcript presentation. Do not add a canvas behind the terminal or make hero content depend on a WebGL fallback. Any future 3D work requires a distinct, visible product benefit and a separate design review.
 
 ### Where WebGL must not be used
 
@@ -1356,7 +1324,7 @@ The following table is the implementation checklist for every page section. Icon
 - Use scroll reveals as editorial pacing on selected sections, not as an effect applied to every element. Prioritize the problem diagram, comparison, workflow sequence, capability details, validation pipeline and final CTA.
 - Reveal semantic content once when it enters view. Keep the initial offset restrained (about 10–14px), opacity transitions around 420–650ms, and child stagger around 45–75ms. Do not hide meaningful content behind a long sequence.
 - Use Motion's in-view and scroll-progress primitives instead of React state updates on every scroll event. Keep layout stable; animate opacity and transforms, not dimensions.
-- Reserve parallax for decorative artwork and depth layers: the far-right hero framework scene and the final CTA artwork. Use small travel (roughly 12–24px), never apply parallax to headings, body copy, navigation or the interactive terminal.
+- Reserve parallax for the final CTA artwork only. The hero has no decorative layer; do not move the headline, body copy, workflow rail or terminal on scroll.
 - Keep Lenis smooth scrolling subtle and preserve native anchor, keyboard and touch behavior. Do not hijack scroll input or make content depend on scroll velocity.
 - Under prefers-reduced-motion, render content in its final visible state, remove parallax and stagger, and keep the interface fully usable.
 
@@ -1364,22 +1332,14 @@ The following table is the implementation checklist for every page section. Icon
 
 **Do not add a blocking full-screen splash loader to this landing page.** The page is content-led and can render useful server content immediately. A full-screen logo animation would delay the visitor from seeing the product and would make normal page loading feel slower.
 
-Use a branded loader state only for the hero's optional WebGL scene:
-
-1. The server-rendered hero and a static SVG brand mark render immediately.
-2. The Three.js chunk loads only when the hero visual is near the viewport.
-3. While it loads, the SVG remains visible; never show a blank canvas.
-4. Once ready, the separated modules assemble into the complete framework over roughly 700–1000ms.
-5. A single subtle edge highlight passes over the object and it settles into its idle state.
-6. If loading fails, the static SVG remains and the rest of the hero is fully usable.
+The hero has no separate artwork chunk or branded loader. Render the headline, actions and terminal immediately; Motion only enhances their entrance and never blocks access to the content.
 
 No fake percentage, no spinner over the whole page and no loader that waits for npm stats or the video. Use local loading states where they belong:
 - npm stats: compact text skeleton, then value or unavailable fallback.
 - video: existing poster while media is not loaded.
-- hero scene: static SVG fallback.
 - interactive wizard: show the first prompt immediately; do not hold the terminal behind a global loader.
 
-If reduced motion is enabled, skip the assembly and show the complete static mark. The loader must never prevent keyboard or screen-reader access to the page.
+Under reduced motion, skip the hero entrance and show the complete static terminal transcript. The loader must never prevent keyboard or screen-reader access to the page.
 
 ## 20. Smooth light/dark theme transition
 
@@ -1442,7 +1402,7 @@ In addition to the earlier viewport checklist, explicitly inspect:
 - Video 16:9 ratio and chapter tap targets.
 - CTA-to-footer continuity on narrow devices.
 - Theme toggle with keyboard, touch and reduced motion.
-- WebGL-to-SVG fallback under a disabled WebGL context and reduced-motion setting.
+- Hero entrance timing, mobile reflow and reduced-motion static transcript.
 - Wizard back/next, conditional prompt skip, reset, pause/resume and completion.
 - Focus retention when a wizard prompt changes; focus must not be lost or moved unexpectedly.
 
@@ -1450,15 +1410,14 @@ In addition to the earlier viewport checklist, explicitly inspect:
 
 1. **Audit and lock source data:** confirm the current published CLI version, source commit, wizard prompts, defaults, dependency manifest, architecture writer and validation pipeline. Record the snapshot metadata.
 2. **Foundation and theme:** implement the final Ink & Brass tokens, font loading, radius/spacing rules, root theme initialization and smooth theme transition.
-3. **Header and hero without WebGL:** complete layout, responsive navigation, terminal teaser, command copy and static SVG framework. This gives a complete page even before 3D work.
-4. **Hero WebGL scene:** add Three.js only after the static composition is approved. Implement lazy loading, scene assembly, selection response, visibility pause, reduced-motion behavior and SVG fallback.
-5. **Page story sections:** implement npm trust, problem, comparison and connected workflow in the final order.
-6. **Wizard preview and output:** add the versioned schema, conditional prompts, dependency/file effects, actual selection state, progress groups and interaction controls.
-7. **Capabilities, examples and shadcn:** map these sections to the current generator options and generated architecture.
-8. **Proof and trust:** refine the real video/chapter layout, validation story and reliability section without fabricating run results.
-9. **CTA and footer:** complete the continuous closing block and real external links.
-10. **Responsive/accessibility/performance pass:** check themes, keyboard/touch, reduced motion, zoom, WebGL fallback and all target viewport widths.
-11. **Verification:** run the existing lint and build scripts; manually test all preserved functions and the wizard branches.
+3. **Header and hero:** complete the responsive copy/terminal composition, one-time Motion entrance and reduced-motion static state.
+4. **Page story sections:** implement npm trust, problem, comparison and connected workflow in the final order.
+5. **Wizard preview and output:** add the versioned schema, conditional prompts, dependency/file effects, actual selection state, progress groups and interaction controls.
+6. **Capabilities, examples and shadcn:** map these sections to the current generator options and generated architecture.
+7. **Proof and trust:** refine the real video/chapter layout, validation story and reliability section without fabricating run results.
+8. **CTA and footer:** complete the continuous closing block and real external links.
+9. **Responsive/accessibility/performance pass:** check themes, keyboard/touch, reduced motion, zoom and all target viewport widths.
+10. **Verification:** run the existing lint and build scripts; manually test all preserved functions and the wizard branches.
 
 Do not start implementation by building the Three.js object. First create the complete static hero and terminal experience. The 3D scene is an enhancement, not a dependency for the page to work.
 
@@ -1466,12 +1425,11 @@ Do not start implementation by building the Three.js object. First create the co
 
 - [ ] The intended page order in section 13 is implemented.
 - [ ] Every section has a clear purpose and a deliberate layout.
-- [ ] Only the hero and final CTA use abstract brand background artwork.
+- [ ] The hero stays free of artwork; only the final CTA may use the abstract brand background treatment.
 - [ ] The footer follows directly after the CTA on the same dark surface.
-- [ ] Hero layers keep the copy and terminal readable.
-- [ ] Motion animates semantic DOM content; Three.js only animates the hero brand object.
-- [ ] WebGL is lazy-loaded and has a visible SVG fallback.
-- [ ] The hero scene assembles once and settles; it does not rotate forever.
+- [ ] Hero copy and terminal have distinct, uncluttered visual space.
+- [ ] Motion animates the hero copy once and brings the terminal in separately.
+- [ ] The hero remains complete without artwork, a canvas or a blocking loader.
 - [ ] The terminal wizard follows the actual CLI prompt order and conditional branches.
 - [ ] The dependency and file preview reacts to actual wizard state.
 - [ ] The terminal preview is clearly distinguished from a real CLI run.

@@ -5,37 +5,68 @@ import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { motion } from "motion/react";
 import { Button } from "@/components/common/button";
 
+const contentEase = [0.22, 1, 0.36, 1];
+
+const contentVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: 0.08,
+      staggerChildren: 0.11,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 13 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.62,
+      ease: contentEase,
+    },
+  },
+};
+
 export function HeroContent({ prefersReduced }) {
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.28 }}
-      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+      variants={contentVariants}
+      initial={prefersReduced ? false : "hidden"}
+      animate="visible"
       className="w-full max-w-[650px]"
     >
-      <div className="flex items-center gap-3">
+      <motion.div variants={itemVariants} className="flex items-center gap-3">
         <span className="h-px w-8 shrink-0 bg-brand-primary" />
         <span className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brand-primary sm:text-[11px]">
-          A choose-first Next.js generator
+          Next.js project generator
         </span>
-      </div>
+      </motion.div>
 
-      <h1
+      <motion.h1
         id="hero-heading"
-        className="mt-6 max-w-[650px] text-[clamp(3.25rem,4.8vw,5.25rem)] font-semibold leading-[0.96] tracking-[-0.067em] text-foreground"
+        variants={itemVariants}
+        className="mt-6 max-w-[650px] text-[clamp(3rem,4.55vw,4.9rem)] font-semibold leading-[0.97] tracking-[-0.068em] text-foreground"
       >
-        Start with the Next.js stack your project needs.
-      </h1>
+        Start with a{" "}
+        <span className="text-brand-primary">Next.js stack</span> that fits your
+        project.
+      </motion.h1>
 
-      <p className="mt-6 max-w-[590px] text-[15px] leading-[1.78] text-muted sm:text-[16px]">
-        Choose a project type, language, styling approach and the capabilities
-        you want. NextJS Master assembles the matching dependencies and
-        architecture, then validates the generated project before it reaches
-        your destination.
-      </p>
+      <motion.p
+        variants={itemVariants}
+        className="mt-6 max-w-[550px] text-[15px] leading-[1.78] text-muted sm:text-[16px]"
+      >
+        Choose your project type, language, styling and tools. NextJS Master
+        assembles the matching structure, installs your selected dependencies,
+        and validates the result before handoff.
+      </motion.p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
+      <motion.div
+        variants={itemVariants}
+        className="mt-8 flex flex-wrap items-center gap-3"
+      >
         <Button
           href="#hero-terminal"
           size="md"
@@ -53,7 +84,42 @@ export function HeroContent({ prefersReduced }) {
         >
           Watch a real run
         </Button>
-      </div>
+      </motion.div>
+
+      <motion.div
+        variants={itemVariants}
+        className="mt-9 max-w-[550px] border-t border-border pt-4"
+      >
+        <ol
+          aria-label="Generator workflow"
+          className="grid grid-cols-3 gap-3 sm:gap-5"
+        >
+          <li className="flex flex-col gap-1.5">
+            <span className="font-mono text-[10px] tracking-[0.12em] text-brand-primary">
+              01
+            </span>
+            <span className="text-[12px] font-medium text-foreground">
+              Configure
+            </span>
+          </li>
+          <li className="flex flex-col gap-1.5">
+            <span className="font-mono text-[10px] tracking-[0.12em] text-brand-primary">
+              02
+            </span>
+            <span className="text-[12px] font-medium text-foreground">
+              Generate
+            </span>
+          </li>
+          <li className="flex flex-col gap-1.5">
+            <span className="font-mono text-[10px] tracking-[0.12em] text-brand-primary">
+              03
+            </span>
+            <span className="text-[12px] font-medium text-foreground">
+              Validate
+            </span>
+          </li>
+        </ol>
+      </motion.div>
     </motion.div>
   );
 }
