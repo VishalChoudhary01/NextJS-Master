@@ -194,6 +194,17 @@ samp {
   color: #F2F0E9;
 }
 
+.hero-shell {
+  padding-left: clamp(1.25rem, calc((100vw - 1440px) / 2 + 2rem), 6rem);
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-shell {
+    padding-right: 0;
+  }
+}
+
 .hero-art-layer {
   position: absolute;
   inset: -5% -8% -3% auto;

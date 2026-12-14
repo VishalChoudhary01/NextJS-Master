@@ -141,7 +141,7 @@ export function GeneratorPreview({ prefersReduced }) {
 
   return (
     <div className="relative w-full min-w-0">
-      <div className="hero-terminal">
+      <div id="hero-terminal" className="hero-terminal">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#1C1B17] px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex items-center gap-[5px]" aria-hidden="true">
