@@ -118,17 +118,20 @@ Use this as the starting product story; tune the sequence after reviewing the ac
 1. Header and navigation.
 2. Hero: headline/copy plus the continuous interactive CLI terminal, with terminal extending toward the right edge.
 3. npm trust/activity, using npm brand identity and correctly labelled periods.
-4. **Two approaches**.
-5. **Real configurations** (Landing Page, Website, Dashboard examples grounded in the generator).
-6. **What shapes the output** (explanatory dependency/file architecture view; no duplicate configurator).
-7. Capabilities overview (informational; terminal owns actual selections).
-8. **UI primitives** (the conditional shadcn/ui story).
-9. Real CLI recording (Watch).
-10. **Validated output** and reliability proof.
-11. Final CTA with the real npm command and npm package link.
-12. Footer.
+4. **The work before the work** — a short explanation of manual starter cleanup.
+5. **Two approaches** — conventional setup versus choose-first generation.
+6. **Behind the generator** — three factual phases: define the project, generate in staging, validate and promote.
+7. **Real configurations** (Landing Page, Website, Dashboard examples grounded in the generator).
+8. **What shapes the output** (explanatory dependency/file architecture view; no duplicate configurator).
+9. Capabilities overview (informational; terminal owns actual selections).
+10. Real configurations: Landing Page, Website and Dashboard examples.
+11. **UI primitives** (the conditional shadcn/ui story).
+12. Real CLI recording (Watch).
+13. **Validated output** and reliability proof.
+14. Final CTA with the real npm command and npm package link.
+15. Footer.
 
-A separate numbered workflow/stepper section is not required. Keep workflow copy only when it adds information beyond what the terminal and the real CLI recording already demonstrate.
+Keep the workflow as a compact three-phase explainer only because it documents the generator's staging, installation, validation and promotion behavior. It is not a numbered stepper or a second configuration surface; do not animate completion or imply that the visitor's scroll is running the CLI.
 
 ### 0.10 Phased implementation and terminal design gate
 
@@ -983,17 +986,19 @@ Implement the page in this order:
 1. Header / navigation
 2. Hero: explanatory copy plus the continuous interactive CLI terminal.
 3. npm trust/activity strip.
-4. Two approaches: conventional starter cleanup versus choose-first generation.
-5. Real configurations: Landing Page, Website and Dashboard examples.
-6. What shapes the output: dependency, provider, configuration and file effects.
-7. Capabilities overview (informational; no duplicate configuration controls).
-8. UI primitives: conditional shadcn/ui path and supported components.
-9. Real CLI video proof.
-10. Validated output and reliability.
-11. Final CTA.
-12. Footer
+4. The work before the work: typical starter cleanup to do before feature work.
+5. Two approaches: conventional starter cleanup versus choose-first generation.
+6. Workflow explainer: define the project, generate in staging, validate and promote.
+7. Interactive CLI configuration and generated output.
+8. Capabilities overview (informational; no duplicate configuration controls).
+9. Real configurations: Landing Page, Website and Dashboard examples.
+10. UI primitives: conditional shadcn/ui path and supported components.
+11. Real CLI video proof.
+12. Validated output and reliability.
+13. Final CTA.
+14. Footer
 
-The existing page currently renders some sections in a different order. This sequence follows the clarified product story: understand the choose-first idea, see real project examples, understand what choices change, inspect the UI path, watch a real run, then understand validation. The hero terminal is the only interactive configuration surface; there is no second wizard lower on the page.
+The route keeps the concise manual-setup problem and two-approach comparison near the top, followed by the factual workflow explainer and the interactive CLI preview. The workflow explanation must not duplicate the terminal's controls or imply that its own scroll animation performs generation. Keep the hero terminal as the primary interactive configuration surface.
 
 The npm activity remains close to the hero as a low-height trust strip; it must not become a large dashboard-like statistics section. The real CLI video belongs after the product choices and architecture have been explained. Validation and reliability follow the real video so their claims have context.
 
