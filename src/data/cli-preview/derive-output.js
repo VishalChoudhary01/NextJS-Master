@@ -44,7 +44,7 @@ export function deriveOptionalDependencies(config) {
 
 export function deriveGeneratedFiles(config) {
   const source = config.language === "ts" ? "ts" : "js";
-  const component = config.language === "ts" ? "tsx" : "jsx";
+  const component = config.language === "ts" ? "tsx" : "js";
   const files = [
     "src/app/globals.css",
     `src/config/site.${source}`,

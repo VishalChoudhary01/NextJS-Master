@@ -42,7 +42,7 @@ export function ChapterList({
               onClick={() => onSeek(ch)}
               className={`group flex min-w-[112px] shrink-0 flex-col items-center gap-1.5 rounded-[4px] border border-transparent px-2 py-2.5 text-center transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isActive
-                  ? "bg-brand-primary/[0.08] text-brand-primary shadow-[inset_0_0_0_1px_rgba(37,99,235,0.12),0_1px_3px_rgba(37,99,235,0.08)]"
+                  ? "border-brand-primary/25 bg-brand-primary/[0.08] text-brand-primary"
                   : "text-muted hover:text-foreground hover:bg-surface/50"
               }`}
               aria-label={`Jump video to ${ch.label}`}
@@ -158,7 +158,7 @@ export function ChapterList({
               onClick={() => onSeek(ch)}
               className={`group relative z-10 flex w-full items-center gap-4 rounded-lg py-3.5 pl-3 pr-4 text-left transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isActive
-                  ? "bg-brand-primary/[0.06] shadow-[inset_0_0_0_1px_rgba(37,99,235,0.1)]"
+                  ? "border border-brand-primary/25 bg-brand-primary/[0.06]"
                   : "hover:bg-surface/50 hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
               }`}
               aria-label={`Jump video to ${ch.label}`}

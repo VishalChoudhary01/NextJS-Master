@@ -326,7 +326,10 @@ export function ConditionalGenerationSection() {
     if (!currentStep) return;
 
     if (currentStep.id === "projectName") {
-      const valid = /^[a-z0-9][a-z0-9-_]*$/i.test(config.projectName.trim());
+      const projectName = config.projectName || "";
+      const valid =
+        projectName.trim().length > 0 &&
+        /^[a-z0-9][a-z0-9-_]*$/i.test(projectName);
       if (!valid) {
         setProjectNameError(
           config.projectName.trim()
