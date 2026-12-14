@@ -4,14 +4,14 @@ import {
   HeroSection,
   ProblemSection,
   ComparisonSection,
-  ProofSection,
-  ConditionalGenerationSection,
+  WorkflowSection,
   ProjectExamplesSection,
+  ConditionalGenerationSection,
   CapabilitiesSection,
+  ProofSection,
   ShadcnSection,
   ValidationSection,
   ReliabilitySection,
-  WorkflowSection,
   FinalCtaSection,
   FooterSection,
 } from "@/sections";
@@ -34,9 +34,9 @@ export default async function Home() {
       <ProblemSection />
       <ComparisonSection />
       <WorkflowSection />
+      <ProjectExamplesSection />
       <ConditionalGenerationSection />
       <CapabilitiesSection />
-      <ProjectExamplesSection />
       <ShadcnSection />
       <ProofSection />
       <ValidationSection />

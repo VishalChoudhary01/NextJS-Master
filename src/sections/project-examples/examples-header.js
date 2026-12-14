@@ -2,40 +2,19 @@
 
 import { motion } from "motion/react";
 
-/* ── Motion variants ─────────────────────────────────────── */
-
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } },
 };
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] },
   },
 };
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* ── Component ───────────────────────────────────────────── */
 
 export function ExamplesHeader({ prefersReduced }) {
   return (
@@ -44,43 +23,30 @@ export function ExamplesHeader({ prefersReduced }) {
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      className="mb-9 grid gap-5 sm:mb-11 sm:grid-cols-[minmax(0,1.2fr)_minmax(250px,0.8fr)] sm:items-end sm:gap-10 lg:mb-13 lg:gap-16"
     >
-      {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
+      <div>
+        <motion.p
+          variants={fadeUp}
+          className="mb-4 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted"
+        >
+          <span className="block h-px w-6 bg-brand-primary/70" aria-hidden="true" />
           Real configurations
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+        </motion.p>
+        <motion.h2
+          id="examples-heading"
+          variants={fadeUp}
+          className="max-w-[720px] text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground"
+        >
+          One generator. Three project-shaped foundations.
+        </motion.h2>
+      </div>
 
-      {/* Headline */}
-      <motion.h2
-        id="examples-heading"
-        variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
-      >
-        Different projects.{" "}
-        <span className="text-muted">Different foundations.</span>
-      </motion.h2>
-
-      {/* Copy */}
       <motion.p
         variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+        className="max-w-[440px] text-[13px] leading-[1.8] text-muted sm:justify-self-end sm:text-[14px]"
       >
-        Each project type generates a different architecture. These are
-        examples, not fixed presets.
+        These examples show how project type and selected options change the files the CLI writes. They are representative configurations, not locked templates.
       </motion.p>
     </motion.div>
   );
