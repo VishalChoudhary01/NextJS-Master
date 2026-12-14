@@ -171,66 +171,40 @@ The hero asset plan is now explicit in §4.2 and the §18 section table. Use the
 
 The optional photograph is not a requirement to ship. It must be a standard free-license image and its creator/source/license must be documented. The design must look complete without it; the photo is only added if it contributes depth without competing with the terminal. Keep mobile free of stock-photo backgrounds.
 
-### 0.13 Audited terminal storyboard — source snapshot
+### 0.13 Auto-running terminal sequence — audited CLI source
 
-The hero terminal is a **read-only, illustrative CLI transcript**, based on the prompt order in `VishalChoudhary01/NextJS-Master-Setup`, package **0.4.2**, source commit `57365529bf3887129d814f1a00d63b37e27e2ea8` (audited 15 December 2026). The primary source is `src/wizard/index.js`; output effects are checked against `src/packages/manifest.js`, `src/templates/shadcn.js`, `src/cli/main.js` and `src/validation/pipeline.js`.
+The hero terminal is a continuously auto-running, illustrative replay of the real **NextJS Master Setup** workflow. It uses the audited package source `VishalChoudhary01/NextJS-Master-Setup`, package **0.4.2**, commit `57365529bf3887129d814f1a00d63b37e27e2ea8` (15 December 2026). Its output order is grounded in `src/wizard/index.js`, `src/cli/main.js`, `src/generator/scaffold.js`, `src/generator/install.js`, `src/validation/pipeline.js` and `src/cli/summary.js`.
 
-**Session start**
-- Show the command `npx nextjs-master-setup@latest` as the first terminal line.
-- Use the no-argument command so the real CLI's `Project name` prompt is represented.
-- Keep the first six foundational prompts visible in the compact terminal transcript. Show their values as one coherent example session, not as visitor-selectable controls.
-- Put the remaining wizard prompts behind a native, keyboard-accessible disclosure labelled **Show the rest of the wizard prompts**. The expanded content remains plain terminal lines.
+**Automatic sequence**
+1. Type `npx nextjs-master-setup@latest` character by character.
+2. Replay one representative Landing Page configuration in the actual CLI prompt order: project name, project type, language, package manager, styling, code quality, core capabilities, state/data choices, UI choices, Navbar and Landing sections.
+3. Replay the CLI's scaffold, conditional architecture, selected-package installation and validation phases in source order.
+4. Type the two next-step commands printed by the CLI: `cd my-next-app`, then `npm run dev`.
+5. Show a restrained Next.js development-server ready state, pause, then restart the sequence cleanly.
 
-**Foundational prompts, in source order**
-1. `Project name` — example text value; CLI placeholder is `my-site`.
-2. `What are you building?` — Landing Page, Website, Dashboard.
-3. `Language` — TypeScript, JavaScript.
-4. `Package manager` — npm, pnpm, Yarn, Bun; show the detected package-manager default only when it can be detected truthfully.
-5. `Styling` — Tailwind CSS v4, Global CSS.
-6. `Code quality` — ESLint, Biome, None.
+The sample answers use TypeScript, npm, Tailwind CSS v4, ESLint, React Compiler, Motion, Lenis, theme support, React Icons, tailwind-merge, Navbar, and Hero/Features/CTA. Redux, Zustand, React Query, React Hook Form, Zod, Lucide, shadcn/ui and clsx are not selected. This yields 10 optional packages in the audited dependency manifest for this example: five runtime dependencies and five dev dependencies.
 
-**Core capability prompts, in source order**
-7. `Use React Compiler?` — yes/no, default yes.
-8. `Add Motion?` — yes/no, default yes except Dashboard defaults no.
-9. `Add Lenis smooth scrolling?` — yes/no, default yes except Dashboard defaults no.
-10. `Add dark / light / system theme?` — yes/no, default yes.
+**Authentic CLI phase order**
+- The real wizard gathers its prompt answers before the scaffold step.
+- `src/generator/scaffold.js` logs `Creating the current Next.js scaffold...`.
+- `src/cli/main.js` prints the CLI intro and package/language/styling/capability summary.
+- The CLI generates conditional architecture in its staging directory.
+- `src/generator/install.js` prints the selected dependency plan and runs one package-manager install pass.
+- `src/validation/pipeline.js` validates generated files/imports, runs the Next.js build, runs TypeScript type checking for TypeScript, and runs ESLint or Biome when selected.
+- Only after validation passes does the CLI promote the staged project and print the `cd` and dev-server commands.
 
-**State and data prompts, in source order**
-11. `Add Redux Toolkit?` — yes/no, default no.
-12. `Add Zustand state management?` — yes/no, default no.
-13. `Add TanStack React Query?` — yes/no, default no.
-14. `Add React Hook Form?` — yes/no, default no.
-15. `Add Zod validation?` — yes/no, default no.
+The browser animation is a **demo replay**, not a shell, and never executes npm, creates files, installs packages, builds a project or starts a server. Use the real-run recording elsewhere on the page as proof of actual CLI execution. Keep the visible status/footnote clear enough that the animated replay cannot be mistaken for a live user installation.
 
-**UI prompts and conditions**
-16. `Add React Icons?` — yes/no, default yes.
-17. `Add Lucide Icons?` — yes/no, default no.
-18. Ask `Add shadcn/ui?` only when Tailwind CSS v4 is selected; yes/no, default no.
-19. Ask `Add clsx?` and `Add tailwind-merge?` only when Tailwind CSS v4 is selected and shadcn/ui is not selected. Defaults: clsx no, tailwind-merge yes.
-20. If shadcn/ui is selected, show the multi-select `shadcn/ui components`: Button, Card, Input, Label, Separator, Skeleton. Default selection is Button and Card. The user can select zero or more components. In this branch, do not ask clsx/tailwind-merge because shadcn supplies that dependency chain.
-
-**Project-template prompts**
-21. `Generate a Navbar?` — yes/no, default yes.
-22. For Landing Page only, `Landing sections` multi-select: Hero, Features, Testimonials, Pricing, FAQ, CTA. Defaults: Hero, Features, CTA.
-23. For Website only, `Website pages` multi-select: About, Contact, Projects, Blog. Defaults: About, Contact.
-24. For Dashboard only, `Dashboard features` multi-select: Overview, Users, Settings, Products, Orders. Defaults: Overview, Users, Settings.
-
-Optional yes/no prompts are real CLI prompts; the transcript must include them rather than silently omitting them. Conditional prompts must be included only for the matching sample choices. Multi-select prompts allow an empty selection. Example answers are explicitly illustrative and must never be described as the visitor's saved configuration.
-
-**Terminal presentation**
-- Render the command and prompt/answer pairs as continuous selectable DOM text. Use a compact `? Question › Answer` line treatment with restrained terminal color.
-- Do not render option cards, web-form controls, progress panels, answer buttons or a simulated terminal input in the hero.
-- Keep the initial transcript compact and put the remaining prompt sequence inside the optional disclosure. The separate conditional-generation section may remain the place for an actual interactive wizard.
-- Do not auto-claim that commands ran. Never show fake files-written, install, build, typecheck or lint success. The terminal preview does not execute the CLI; the real-run recording is the evidence of an actual run.
-
-**3D scene response map**
-- The hero 3D scene is atmospheric while the terminal is read-only; do not claim it responds to visitor answers in this hero preview.
-- Project type can define the fixed sample architecture shown by the scene: Landing Page = one focused composition; Website = connected page modules; Dashboard = a denser application grid.
-- Language changes code/file markers only; styling changes the styling layer (Tailwind utility layer versus Global CSS sheet).
-- Optional modules represent capabilities only when they are present in the chosen illustrative sample. Do not suggest the scene is a live dependency visualizer until that interaction exists.
-- The scene is supplementary and non-interactive. It must never intercept terminal pointer/keyboard input.
-- Build the scene from reusable geometries and restrained brass line/edge highlights. No endless rotation or excessive bloom.
-- Pause when the hero is offscreen. Reduced motion, unsupported WebGL and low-power devices use the SVG/CSS fallback.
+**Motion and behavior**
+- Store command text, output lines, output tone and timing in a dedicated command-data module.
+- Animate the shell command character by character, then reveal output lines in sequence.
+- Use `motion/react` already installed in the project; do not add another animation package.
+- Keep previous command and output lines in a fixed-height, internally scrollable viewport. Follow the latest output only while the visitor remains at the bottom; manual scroll-up disables auto-follow until the visitor returns to the bottom.
+- Keep a blinking cursor at the active prompt; use a single sequential async loop with cleaned-up timers so no command/output phases overlap or duplicate.
+- Pause after the final command, clear the previous cycle, and restart smoothly.
+- Reduced-motion users receive a static, readable full transcript with no autoplay or blinking cursor.
+- Keep every terminal character, status, command and output in regular selectable DOM. Do not use canvas or WebGL for text.
+- Keep the terminal window chrome minimal and authentic. No execute buttons, input fields, wizard navigation, option cards, form controls or progress panels.
 ---
 
 ## 1. Purpose and design goals
@@ -445,7 +419,8 @@ Use the no-argument command so the real `Project name` question appears. The rea
 - Give the text column a generous 500–680px working width so the headline and paragraph do not feel compressed.
 - The terminal owns the visual weight, uses the available right-side width and reaches the viewport's right composition edge at desktop.
 - The terminal is selectable, semantic DOM text, never a raster image or WebGL canvas.
-- Show the command and first six prompts by default. Keep the rest of the wizard in an optional native disclosure. Do not show interactive option cards or input controls in this hero terminal.
+- Continuously type the actual setup command, replay representative prompt answers and validation output, then type the CLI's follow-up commands. Do not show interactive option cards or input controls in this hero terminal.
+- Keep a fixed-height internal viewport with controlled auto-scroll; manual scrolling pauses auto-follow until the visitor returns to the bottom. Reduced-motion visitors receive a static transcript.
 - Keep its black/Carbon surface opaque enough to protect prompt contrast. The 3D scene and optional image remain behind or around its outer silhouette.
 
 **Mobile order**
@@ -459,7 +434,7 @@ Use the no-argument command so the real `Project name` question appears. The rea
 - L1 / material atmosphere: at most one locally stored, wide abstract material photograph may sit behind the right-side 3D scene only. Preferred subject is a close-up of dark architectural metal, charcoal brushed material or a restrained brass-lit surface. It must have no people, laptops, code screens, visible text, logos or recognizable product. Crop it to the far-right background so it peeks around the terminal/scene rather than sitting underneath terminal content. Apply a theme-specific dark/light overlay, a soft mask and low contrast. Do not place it behind the headline, supporting copy or terminal text.
 - L2 / 3D scene: a transparent Three.js/WebGL scene occupies the right-side atmospheric region behind the terminal. It represents a fixed sample project architecture as modular structures, not a free-floating brand sculpture. It is atmospheric in the hero and does not react to terminal input. Keep geometry and glow restrained so it never competes with CLI prompts.
 - L2 fallback: reuse `public/brand/artwork/hero-framework.svg` as the static framework fallback, recoloured/opacity-adjusted for the active theme. It stays in the same right-side scene region and never moves behind the left copy.
-- L3 / product interface: the readable terminal transcript sits in front of the artwork with its own opaque near-black surface. Prompt and answer lines are selectable HTML; the extended prompt sequence uses an optional keyboard-accessible disclosure.
+- L3 / product interface: the auto-running terminal sits in front of the artwork with its own opaque near-black surface. Commands, prompt answers and output lines remain selectable HTML, with a fixed-height internal scroll viewport and reduced-motion static transcript.
 - L4 / copy and controls: headline, explanation and CTAs stay on the clean section surface to the left, with no image overlay.
 
 The photograph is optional and subordinate. First compose the 3D modules, terminal and SVG fallback. Add a photo only if it visibly improves depth after that composition is tested; never add an image merely to fill empty space.
@@ -1351,7 +1326,7 @@ The following table is the implementation checklist for every page section. Icon
 | Section | Layout and visual layers | Background / artifact | Motion and interaction | Icon plan |
 |---|---|---|---|---|
 | Header | One compact horizontal row. Brand lockup left; primary anchors in the middle; theme control and CTA on the right. GitHub and npm are intentionally omitted from the header; their links belong in the footer or relevant product sections. Sticky after scroll with a thin border and stable height. Mobile uses an accessible menu overlay. | Theme surface, subtle bottom border after scroll; no art. | Small opacity/border change on scroll; menu enters/exits with opacity and short vertical movement. Theme glyph cross-fades once. No animated nav underline chasing the pointer. | Filled custom SVG menu/theme glyphs; AnimateIcons arrow on the CTA. No social/package icons in the header. |
-| Hero | Full-width flexible asymmetric layout; generous copy column at left, DOM terminal transcript at right with viewport-edge bleed. Mobile: copy/actions → full-width terminal. | Theme surface + optional local material photo only behind the far-right 3D scene; existing framework SVG is the static fallback. No photo beneath text or terminal content. | Command and prompt transcript; extended wizard is an optional disclosure, not a form. No simulated execution or generation success. | Terminal, Play, ArrowRight. |
+| Hero | Full-width flexible asymmetric layout; generous copy column at left, auto-running DOM terminal at right with viewport-edge bleed. Mobile: copy/actions → full-width terminal. | Theme surface + optional local material photo only behind the far-right 3D scene; existing framework SVG is the static fallback. No photo beneath text or terminal content. | Character-typed NextJS Master command; staged prompt/output replay; sequential follow-up commands; fixed viewport with controlled auto-scroll; clean loop and reduced-motion static transcript. Clearly labelled illustrative replay. | Terminal, Play, ArrowRight. |
 | npm trust strip | Slim row directly below hero. Version and download signal in one restrained line with dividers, not three oversized statistic cards. | Surface tint, no art. | Numbers may use the existing animated-number component only when real values arrive. Loading state uses text skeletons; unavailable value is omitted or explained. | Download, Package; SiNpm. |
 | Problem | Section heading followed by one readable process diagram showing excess setup work: remove packages, remove unused files, repair configuration, then start. | Page/surface token; simple CSS/SVG connectors only. | Nodes reveal once in order; no looping warning animation. Diagram remains static under reduced motion. | PackageX, Trash2, Wrench, Clock3. |
 | Comparison | Two clear columns: conventional starter cleanup versus choice-first generation. Use aligned step lists, not stacked floating cards. The generator side gets the brass active line, not a giant gold panel. | Secondary surface; no image artifact. | Connector/step states reveal once. Do not imply all other starters behave identically or make unsupported performance claims. | ListChecks, ArrowRight, CheckCircle2. |

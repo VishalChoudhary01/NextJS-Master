@@ -612,3 +612,84 @@ samp {
 .ui-button:focus-visible .ui-button__particles i:nth-child(3) {
   animation-delay: 130ms;
 }
+
+
+/* Hero: realistic, auto-running CLI terminal */
+.hero-terminal {
+  border-color: #282D33;
+  border-radius: 4px;
+  background: #08090B;
+  color: #E3E6E8;
+  box-shadow: 0 28px 76px -48px rgba(0, 0, 0, 0.86);
+}
+
+.dark .hero-terminal {
+  border-color: #282D33;
+  background: #08090B;
+  box-shadow: 0 28px 84px -48px rgba(0, 0, 0, 0.94);
+}
+
+.cli-terminal__chrome,
+.cli-terminal__footer {
+  background: #101216;
+}
+
+.cli-terminal__chrome {
+  border-bottom: 1px solid #252A30;
+}
+
+.cli-terminal__footer {
+  border-top: 1px solid #252A30;
+}
+
+.cli-terminal__viewport {
+  background: #08090B;
+  overscroll-behavior: contain;
+  scrollbar-color: #424951 #101216;
+  scrollbar-width: thin;
+}
+
+.cli-terminal__viewport::-webkit-scrollbar {
+  width: 7px;
+}
+
+.cli-terminal__viewport::-webkit-scrollbar-track {
+  background: #101216;
+}
+
+.cli-terminal__viewport::-webkit-scrollbar-thumb {
+  border: 2px solid #101216;
+  border-radius: 2px;
+  background: #424951;
+}
+
+.cli-terminal__cursor {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #D8DDE2;
+  animation: cli-terminal-cursor 980ms step-end infinite;
+}
+
+.cli-terminal__status-dot {
+  animation: cli-terminal-status 1.8s ease-in-out infinite;
+}
+
+@keyframes cli-terminal-cursor {
+  0%, 48% { opacity: 1; }
+  49%, 100% { opacity: 0; }
+}
+
+@keyframes cli-terminal-status {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cli-terminal__cursor,
+  .cli-terminal__status-dot {
+    animation: none;
+  }
+}

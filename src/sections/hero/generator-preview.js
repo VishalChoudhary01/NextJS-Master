@@ -1,114 +1,249 @@
 "use client";
 
-const foundationPrompts = [
-  { question: "Project name", answer: "my-next-app" },
-  { question: "What are you building?", answer: "Landing Page" },
-  { question: "Language", answer: "TypeScript" },
-  { question: "Package manager", answer: "npm" },
-  { question: "Styling", answer: "Tailwind CSS v4" },
-  { question: "Code quality", answer: "ESLint" },
-];
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { terminalCommands, terminalStaticLines } from "./terminal-commands";
 
-const optionalPrompts = [
-  { question: "Use React Compiler?", answer: "Yes" },
-  { question: "Add Motion?", answer: "Yes" },
-  { question: "Add Lenis smooth scrolling?", answer: "Yes" },
-  { question: "Add dark / light / system theme?", answer: "Yes" },
-  { question: "Add Redux Toolkit?", answer: "No" },
-  { question: "Add Zustand state management?", answer: "No" },
-  { question: "Add TanStack React Query?", answer: "No" },
-  { question: "Add React Hook Form?", answer: "No" },
-  { question: "Add Zod validation?", answer: "No" },
-  { question: "Add React Icons?", answer: "Yes" },
-  { question: "Add Lucide Icons?", answer: "No" },
-  { question: "Add shadcn/ui?", answer: "No" },
-  { question: "Add clsx?", answer: "No" },
-  { question: "Add tailwind-merge?", answer: "Yes" },
-  { question: "Generate a Navbar?", answer: "Yes" },
-  { question: "Landing sections", answer: "Hero, Features, CTA" },
-];
+const toneClasses = {
+  prompt: "text-[#7CB6CF]",
+  answer: "text-[#E3E6E8]",
+  info: "text-[#80B5C8]",
+  package: "text-[#B7C0C7]",
+  step: "text-[#C3C8CE]",
+  success: "text-[#91BD9C]",
+  strong: "font-semibold text-[#F0F1F2]",
+  muted: "text-[#858B93]",
+};
 
-function PromptLine({ question, answer }) {
+function TerminalLine({ line, reduced = false }) {
+  const className =
+    "whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.75] sm:text-[11px] xl:text-[11.5px] " +
+    (toneClasses[line.tone] || toneClasses.muted);
+
+  if (reduced) return <div className={className}>{line.text}</div>;
+
   return (
-    <div className="grid min-w-0 grid-cols-[10px_minmax(0,1fr)] gap-x-2 font-mono text-[10px] leading-[1.85] sm:text-[11px] xl:text-[12px]">
-      <span aria-hidden="true" className="text-[#D8B65C]">?</span>
-      <p className="min-w-0 break-words">
-        <span className="text-[#B6B1A4]">{question}</span>
-        <span className="mx-2 text-[#77736A]">›</span>
-        <span className="text-[#F2F0E9]">{answer}</span>
-      </p>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 3 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {line.text}
+    </motion.div>
   );
 }
 
 export function GeneratorPreview() {
+  const prefersReducedMotion = useReducedMotion();
+  const [history, setHistory] = useState([]);
+  const [activeCommand, setActiveCommand] = useState(null);
+  const [phase, setPhase] = useState("starting");
+  const viewportRef = useRef(null);
+  const shouldFollowRef = useRef(true);
+  const cycleRef = useRef(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      shouldFollowRef.current = false;
+      setHistory(terminalStaticLines);
+      setActiveCommand(null);
+      setPhase("paused");
+      return undefined;
+    }
+
+    let stopped = false;
+    const timers = new Set();
+
+    const wait = (duration) =>
+      new Promise((resolve) => {
+        const timer = window.setTimeout(() => {
+          timers.delete(timer);
+          resolve();
+        }, duration);
+        timers.add(timer);
+      });
+
+    async function playSequence() {
+      while (!stopped) {
+        const cycle = cycleRef.current + 1;
+        cycleRef.current = cycle;
+        setHistory([]);
+        setActiveCommand(null);
+        setPhase("running");
+
+        await wait(520);
+        if (stopped) return;
+
+        for (let commandIndex = 0; commandIndex < terminalCommands.length; commandIndex += 1) {
+          const entry = terminalCommands[commandIndex];
+          let typed = "";
+
+          setPhase("typing");
+          setActiveCommand({ text: "", commandIndex });
+
+          for (let characterIndex = 0; characterIndex < entry.command.length; characterIndex += 1) {
+            const character = entry.command[characterIndex];
+            const typingDelay =
+              entry.typingSpeed + (character === " " ? 18 : character === "/" ? 12 : 0);
+
+            await wait(typingDelay);
+            if (stopped) return;
+
+            typed += character;
+            setActiveCommand({ text: typed, commandIndex });
+          }
+
+          setHistory((previous) => [
+            ...previous,
+            {
+              id: "cycle-" + cycle + "-command-" + commandIndex,
+              type: "command",
+              text: entry.command,
+            },
+          ]);
+          setActiveCommand(null);
+          setPhase("output");
+
+          for (let lineIndex = 0; lineIndex < entry.output.length; lineIndex += 1) {
+            const outputLine = entry.output[lineIndex];
+            await wait(outputLine.delay ?? 105);
+            if (stopped) return;
+
+            setHistory((previous) => [
+              ...previous,
+              {
+                ...outputLine,
+                id: "cycle-" + cycle + "-output-" + commandIndex + "-" + lineIndex,
+                type: "output",
+              },
+            ]);
+          }
+
+          setPhase("pause");
+          await wait(entry.pauseAfter ?? 460);
+          if (stopped) return;
+        }
+
+        setPhase("complete");
+        await wait(1900);
+      }
+    }
+
+    playSequence();
+
+    return () => {
+      stopped = true;
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+    };
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || !shouldFollowRef.current) return;
+    viewport.scrollTop = viewport.scrollHeight;
+  }, [history, activeCommand]);
+
+  function handleViewportScroll() {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const distanceFromBottom =
+      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+    shouldFollowRef.current = distanceFromBottom < 36;
+  }
+
+  const isReduced = Boolean(prefersReducedMotion);
+  const isStatic = isReduced || phase === "paused";
+
   return (
     <div className="relative w-full min-w-0">
       <div
         id="hero-terminal"
         role="region"
-        aria-label="Example NextJS Master CLI transcript"
-        className="hero-terminal"
+        aria-label="Animated example session of the NextJS Master Setup command-line interface"
+        className="hero-terminal cli-terminal"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#1C1B17] px-4 py-3 sm:px-5">
+        <div className="cli-terminal__chrome flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex shrink-0 items-center gap-[5px]" aria-hidden="true">
-              <i className="size-2 rounded-full bg-[#9E6257]" />
-              <i className="size-2 rounded-full bg-[#B18A43]" />
-              <i className="size-2 rounded-full bg-[#63866A]" />
+              <i className="size-[7px] rounded-full bg-[#A35E56]" />
+              <i className="size-[7px] rounded-full bg-[#A68B50]" />
+              <i className="size-[7px] rounded-full bg-[#638E72]" />
             </span>
-            <span className="truncate font-mono text-[11px] font-medium text-[#F2F0E9] sm:text-[12px]">
-              nextjs-master-setup
+            <span className="truncate font-mono text-[10px] font-medium text-[#D5D8DC] sm:text-[11px]">
+              ~/projects
             </span>
           </div>
-          <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.1em] text-[#B6B1A4]">
-            Example session · v0.4.2
-          </span>
+
+          <div className="flex shrink-0 items-center gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#81878E] sm:text-[9px]">
+            <span
+              aria-hidden="true"
+              className={
+                "size-[6px] rounded-full " +
+                (phase === "complete" || isStatic ? "bg-[#91BD9C]" : "bg-[#91BD9C] cli-terminal__status-dot")
+              }
+            />
+            <span>{isStatic ? "static" : phase === "complete" ? "ready" : "running"}</span>
+          </div>
         </div>
 
-        <div className="bg-[#14130F] px-4 py-5 sm:px-6 sm:py-6">
-          <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] leading-relaxed sm:text-[12px]">
-            <span className="shrink-0 text-[#EBC45D]">$</span>
-            <code className="min-w-0 break-all text-[#F2F0E9]">
-              npx nextjs-master-setup@latest
-            </code>
+        <div
+          ref={viewportRef}
+          onScroll={handleViewportScroll}
+          className="cli-terminal__viewport h-[390px] overflow-y-auto px-4 py-4 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px]"
+          aria-live="off"
+        >
+          <div className="space-y-[2px]">
+            {(isStatic ? terminalStaticLines : history).map((line) => {
+              if (line.type === "command") {
+                return (
+                  <motion.div
+                    key={line.id}
+                    initial={isReduced ? false : { opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.16 }}
+                    className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]"
+                  >
+                    <span className="shrink-0 select-none text-[#A8B0B8]">$</span>
+                    <span className="min-w-0 whitespace-pre-wrap break-all">{line.text}</span>
+                  </motion.div>
+                );
+              }
+              return <TerminalLine key={line.id} line={line} reduced={isReduced} />;
+            })}
+
+            {!isStatic && activeCommand ? (
+              <div className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]">
+                <span className="shrink-0 select-none text-[#A8B0B8]">$</span>
+                <span className="min-w-0 whitespace-pre-wrap break-all">
+                  {activeCommand.text}
+                  <span className="cli-terminal__cursor" aria-hidden="true" />
+                </span>
+              </div>
+            ) : null}
+
+            {!isStatic && !activeCommand && phase !== "complete" ? (
+              <div className="flex items-center gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px]">
+                <span className="text-[#A8B0B8]">$</span>
+                <span className="cli-terminal__cursor" aria-hidden="true" />
+              </div>
+            ) : null}
+
+            {!isStatic && phase === "complete" ? (
+              <div className="font-mono text-[9px] leading-[1.8] text-[#858B93]">
+                Session replay restarting…
+              </div>
+            ) : null}
           </div>
-
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#B6B1A4]">
-              Configuration prompts
-            </span>
-            <span className="font-mono text-[9px] text-[#8F8B82]">
-              Sample: Landing Page
-            </span>
-          </div>
-
-          <div className="mt-4 space-y-1">
-            {foundationPrompts.map((prompt) => (
-              <PromptLine key={prompt.question} {...prompt} />
-            ))}
-          </div>
-
-          <details className="mt-5 border-t border-white/10 pt-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-mono text-[10px] text-[#D8B65C] transition-colors hover:text-[#F2F0E9] sm:text-[11px]">
-              <span>Show the rest of the wizard prompts</span>
-              <span aria-hidden="true" className="text-[16px] leading-none">+</span>
-            </summary>
-
-            <div className="mt-4 space-y-1">
-              {optionalPrompts.map((prompt) => (
-                <PromptLine key={prompt.question} {...prompt} />
-              ))}
-            </div>
-          </details>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#1C1B17] px-4 py-3 sm:px-5">
-          <span className="font-mono text-[9px] leading-relaxed text-[#8F8B82]">
-            Illustrative transcript · no commands run in the browser
+        <div className="cli-terminal__footer flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
+          <span className="font-mono text-[8px] uppercase tracking-[0.11em] text-[#777E86] sm:text-[9px]">
+            NextJS Master Setup
           </span>
-          <span className="font-mono text-[9px] text-[#B6B1A4]">
-            Actual setup runs in your terminal
+          <span className="font-mono text-[8px] text-[#777E86] sm:text-[9px]">
+            Illustrative CLI replay
           </span>
         </div>
       </div>
