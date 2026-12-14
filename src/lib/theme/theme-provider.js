@@ -42,9 +42,12 @@ export function ThemeProvider({
   disableTransitionOnChange = false,
 }) {
   const [theme, setThemeState] = useState(defaultTheme);
-  const [resolvedTheme, setResolvedTheme] = useState(() =>
-    defaultTheme === "system" ? "light" : defaultTheme
-  );
+  const [resolvedTheme, setResolvedTheme] = useState(() => {
+    if (typeof document !== "undefined" && attribute === "class") {
+      return document.documentElement.classList.contains("dark") ? "dark" : "light";
+    }
+    return defaultTheme === "system" ? "light" : defaultTheme;
+  });
 
   const setTheme = useCallback(
     (newTheme) => {

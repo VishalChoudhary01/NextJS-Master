@@ -45,7 +45,7 @@ function MobileWorkflowStep({ step, isLast, prefersReduced }) {
         </div>
       ) : null}
 
-      <div className="wizard-progress-panel relative z-10 flex size-[36px] shrink-0 items-center justify-center text-brand-primary" data-active={inView} data-complete={inView}>
+      <div className="wizard-progress-panel relative z-10 flex size-[36px] shrink-0 items-center justify-center text-brand-primary" data-active="false" data-complete={inView}>
         <AnimateNumberToCheck completed={inView} number={step.number} prefersReduced={prefersReduced} />
       </div>
 
