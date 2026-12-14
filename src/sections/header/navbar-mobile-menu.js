@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiGithub, SiNpm } from "react-icons/si";
 import { mainNav } from "@/data/navigation";
+import { Button } from "@/components/common/button";
 
 /* -- Component --------------------------------------------- */
 
@@ -99,14 +100,16 @@ export function NavbarMobileMenu({
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <a
+              <Button
                 href="#get-started"
                 onClick={closeMobileMenu}
-                className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-decision px-5 py-3 text-[15px] font-semibold text-brand-decision-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-200 active:scale-[0.98] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                size="md"
+                variant="solid"
+                fullWidth
+                trailingIcon={<ArrowRight size={15} />}
               >
                 Get started
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
+              </Button>
             </motion.div>
           </div>
         </motion.nav>

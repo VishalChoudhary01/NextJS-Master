@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { Button } from "@/components/common/button";
 import { Logo } from "@/components/shared/logo";
 import { SiGithub, SiNpm } from "react-icons/si";
 import { mainNav } from "@/data/navigation";
@@ -70,13 +71,15 @@ export function NavbarDesktop({ activeSection }) {
           <ArrowUpRight size={12} aria-hidden="true" />
         </a>
         <ThemeToggle />
-        <a
+        <Button
           href="#get-started"
-          className="ml-1 inline-flex min-h-10 items-center gap-2 rounded-[4px] bg-brand-decision px-4 py-2 text-[12px] font-semibold text-brand-decision-foreground transition-colors hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          size="sm"
+          variant="solid"
+          className="ml-1"
+          trailingIcon={<ArrowRight size={13} />}
         >
           Get started
-          <ArrowRight size={13} aria-hidden="true" />
-        </a>
+        </Button>
       </div>
     </>
   );

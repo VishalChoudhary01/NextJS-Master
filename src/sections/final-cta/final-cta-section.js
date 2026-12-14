@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { installCommand } from "./final-cta.data";
+import { Button } from "@/components/common/button";
 
 export function FinalCtaSection({ npmVersion, downloadCount }) {
   const prefersReduced = useReducedMotion();
@@ -44,15 +45,15 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
               Choose the stack and structure you need. Generate a focused Next.js foundation and start building on your terms.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
+              <Button
                 href="https://www.npmjs.com/package/nextjs-master-setup"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-2 rounded-[4px] bg-[#EBC45D] px-4 py-2 text-[12px] font-semibold text-[#14130F] transition-colors hover:bg-[#F3D47B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14130F]"
+                size="md"
+                variant="solid"
+                trailingIcon={<ExternalLink size={12} />}
               >
                 View npm package
-                <ExternalLink size={12} aria-hidden="true" />
-              </a>
+              </Button>
               <span className="text-[11px] text-[#B6B1A4]">
                 {npmVersion ? "Latest published version v" + npmVersion : "Published on npm"}
               </span>

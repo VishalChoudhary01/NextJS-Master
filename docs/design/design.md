@@ -130,6 +130,19 @@ Use this as the starting product story; tune the sequence after reviewing the ac
 
 A separate numbered workflow/stepper section is not required. Keep workflow copy only when it adds information beyond what the terminal and the real CLI recording already demonstrate.
 
+### 0.11 Shared button system
+
+Use one shared `Button` primitive across the landing page instead of recreating CTA styles in individual sections.
+
+- Supported visual variants for the landing page: **solid** and **outline**.
+- Solid uses the theme's brass decision token with a dark foreground in both themes. Confirm contrast rather than switching to a pale text color on brass.
+- Outline uses the current foreground, a quiet theme-aware surface and a restrained brass-tinted border. Hover strengthens the border and adds a subtle accent wash.
+- Support consistent small, medium and large sizes, leading/trailing icons, full-width layout where needed, disabled and loading states, and both link and native button semantics.
+- Keep the established minimal radius (4px); do not use pill buttons.
+- Hover behavior is a single short light sweep with a few small brass/paper particles, a 1px lift and a slight trailing-icon response. It is event-triggered, not a continuous pulse. Touch and reduced-motion environments must remain calm and fully usable.
+- The same effect must be legible in light and dark themes, including when the button is rendered inside a dark section. Use tokens so local theme scopes work without per-section overrides.
+- Use the shared primitive for primary and secondary actions in the header, hero, section CTAs and footer. Keep utility controls such as icon-only copy buttons separate.
+
 ### 0.10 Phased implementation and terminal design gate
 
 The revised direction is approved for implementation, with delivery performed one component or section at a time.

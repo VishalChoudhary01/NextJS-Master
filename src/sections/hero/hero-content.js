@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Check, Copy, Play } from "lucide-react";
 import { installCommand } from "@/sections/final-cta/final-cta.data";
+import { Button } from "@/components/common/button";
 
 export function HeroContent({ prefersReduced, downloadCount, npmVersion }) {
   const [copied, setCopied] = useState(false);
@@ -53,21 +54,23 @@ export function HeroContent({ prefersReduced, downloadCount, npmVersion }) {
       </p>
 
       <div className="mt-7 flex flex-wrap items-center gap-3">
-        <a
+        <Button
           href="#explore-wizard"
-          className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-brand-primary px-5 py-3 text-[13px] font-semibold text-brand-primary-foreground transition-colors duration-150 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          size="md"
+          variant="solid"
+          trailingIcon={<ArrowRight size={15} />}
         >
           Explore the wizard
-          <ArrowRight size={15} className="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-        </a>
+        </Button>
 
-        <a
+        <Button
           href="#real-run-title"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-surface-raised px-4 py-3 text-[13px] font-medium text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          size="md"
+          variant="outline"
+          leadingIcon={<Play size={13} />}
         >
-          <Play size={13} aria-hidden="true" />
           Watch the real CLI
-        </a>
+        </Button>
       </div>
 
       <div className="mt-7 flex w-full max-w-[480px] items-center gap-3 rounded-[6px] border border-border bg-surface-raised px-3.5 py-3">
