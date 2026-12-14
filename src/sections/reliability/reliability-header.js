@@ -2,76 +2,43 @@
 
 import { motion } from "motion/react";
 
-/* -- Motion ------------------------------------------------ */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* -- Component --------------------------------------------- */
-
 export function ReliabilityHeader({ prefersReduced }) {
   return (
-    <motion.div
-      variants={stagger}
+    <motion.header
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      viewport={{ once: true, amount: 0.25 }}
+      variants={{
+        hidden: { opacity: 0, y: 8 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.44, ease: [0.22, 1, 0.36, 1] },
+        },
+      }}
+      className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(18rem,0.6fr)] lg:items-end lg:gap-12"
     >
-      {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          Built to last
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+      <div>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="h-px w-7 bg-brand-primary" aria-hidden="true" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Failure handling
+          </span>
+        </div>
 
-      {/* Headline — §70 */}
-      <motion.h2
-        id="reliability-heading"
-        variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
-      >
-        Built to leave you with a project, not a broken folder.
-      </motion.h2>
-    </motion.div>
+        <h2
+          id="reliability-heading"
+          className="max-w-2xl text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.04em] text-foreground sm:text-[2.45rem]"
+        >
+          Incomplete output stays out of your project folder.
+        </h2>
+      </div>
+
+      <p className="max-w-lg text-[14px] leading-6 text-muted-foreground sm:text-[15px] lg:pb-1">
+        Generation happens in a temporary staging directory. Your requested
+        destination is only used after validation succeeds, and the CLI has
+        separate recovery behavior for failed runs and failed final moves.
+      </p>
+    </motion.header>
   );
 }

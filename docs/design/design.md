@@ -586,23 +586,32 @@ If the recording changes, update the source timestamps and design content from t
 
 Explain validation accurately and connect it to user trust.
 
-The currently inspected generator flow is broadly:
+The audited generator source is `VishalChoudhary01/NextJS-Master-Setup`, package `0.4.2`, commit `57365529bf3887129d814f1a00d63b37e27e2ea8`. The detailed landing-page claims below are tied to `src/cli/main.js`, `src/generator/staging.js`, `src/generator/package-json.js`, `src/generator/install.js`, `src/validation/integrity.js`, `src/validation/pipeline.js` and `src/core/process.js`.
 
-1. Collect configuration and run preflight checks.
-2. Create a staging project.
-3. Scaffold the Next.js project.
-4. Prepare package configuration and resolve selected package versions.
-5. Write the selected architecture.
-6. Install the project dependencies.
-7. Validate generated files and imports.
-8. Build the generated Next.js application.
-9. Run TypeScript type checking only for TypeScript projects.
-10. Run the selected code-quality path: ESLint or Biome when selected.
-11. Promote the validated staging project to its final destination.
+The inspected execution order is:
 
-Keep conditional steps conditional. Do not imply every project runs TypeScript checks, ESLint and Biome together. Do not describe promotion as complete until validation has actually passed.
+1. Collect the configuration, run preflight checks, and reject a destination that already exists.
+2. Create a temporary staging root under the operating system's temp directory.
+3. Scaffold the Next.js application in staging with the selected language, package manager, styling and React Compiler options.
+4. Remove managed packages/configuration that do not apply; resolve selected package versions and prepare the package manifest.
+5. Write the selected architecture and integrations into staging.
+6. Run one install pass with the selected package manager, then verify that every selected dependency and dev dependency is present.
+7. Run generated-project integrity checks: imported packages must be declared; local `@/` imports must resolve; required selected files must exist; selected disabled-path checks must remain absent; and language, styling, shadcn and React Compiler configuration must match the choices.
+8. Run the generated Next.js production build for every project.
+9. Run `tsc --noEmit` only for TypeScript projects.
+10. Run ESLint only when ESLint was selected. When Biome was selected, apply its fix pass and then run the generated lint script. With code quality set to None, neither linter is run.
+11. Promote the project from staging to the requested destination only after every applicable validation step succeeds.
 
-Use the same connected progress visual rules described above. The technical pipeline is more detailed than the product-level workflow; do not collapse the two into one inaccurate sequence.
+Do not imply that TypeScript, ESLint and Biome all run together. The production build is the always-on validation gate; type checking and code-quality commands depend on the user's configuration. The integrity check does not claim to be a full application test suite.
+
+### Failure and promotion behavior
+
+- Before validation succeeds, generation/install/integrity/build/typecheck/lint failure removes the staging root. The requested project destination is not populated with the unvalidated output.
+- On SIGINT or SIGTERM, the CLI stops its active child process and removes its active staging directory before exiting.
+- If validation has succeeded but the final move fails, the CLI deliberately preserves the fully generated and validated staging project. It reports the staging path and prints a manual move command instead of deleting the valid project.
+- The final move retries transient filesystem failures; cross-device moves use a copy-then-remove fallback. Staging cleanup after a successful promotion is best-effort.
+
+Present these as the generator's implementation behavior, not as live state. Never show all gates as passed, show a percentage, or claim a run was successful unless the displayed result came from a real execution. Keep the technical pipeline distinct from the compact three-phase product-level workflow.
 
 ### 4.12 npm activity
 
@@ -1307,8 +1316,8 @@ The following table is the implementation checklist for every page section. Icon
 | Real configurations | Three selectable examples: Landing Page, Website and Dashboard. A single shared architecture panel shows representative generated paths, matching the chosen language extension, selected pages/sections/features and optional providers. Desktop uses an editorial details/tree split; mobile stacks controls, details and tree. | Page background; semantic DOM file tree, no screenshot or stock image. | Selecting an example updates the details and representative path list with a short restrained transition. No second set of configuration controls; no progress simulation. Reduced motion swaps content without movement. | PanelsTopLeft, Globe2, LayoutDashboard, Folder, FileCode2. |
 | shadcn/ui | Two-part layout: left explains Tailwind CSS v4 eligibility, shared generated files and dependency rules; right is a component inspector for Button, Card, Input, Label, Separator and Skeleton. The inspector is a visual example only, not a second CLI selection surface. | Page background; a single bordered preview panel with fine dividers and no background art. | Switching the inspected primitive changes its rendered example, source path, exports and component-specific packages. Button and Card are the CLI's initial selection when shadcn is enabled; the inspector's active tab does not change that generator selection. Reduced motion removes transitions. | Blocks, Component, FileCode2, FileJson, Package, Check. |
 | CLI proof | One video element leads the composition. At desktop, the 16:9 player takes the flexible main column and an approximately 19rem chapter rail sits beside it. At tablet/mobile, the same chapter navigation moves below the player in a two-column grid (four columns at wider tablet widths). | Carbon/Ink media stage with a near-black player shell; the existing MP4 and its poster are the only visual media. No mock browser chrome, artwork or fabricated terminal overlay. | Keep native video controls and poster-first `preload=none`. Chapter links show their real timestamps and seek within this one recording. Playback time and manual scrubbing update the active chapter. Chapter navigation is not a completion stepper; no past-state checks, progress animation or autoplay on load. Reduced motion removes reveal movement. | Native player controls; no decorative icon set. |
-| Validation | One connected pipeline diagram: generated file/import integrity, build, conditional TypeScript typecheck, and selected lint/format tool. Optional stages must be labelled as conditional. | Secondary surface; DOM/SVG process line, no grid image or background artifact. | Sequence enters in order. A step changes to success only when describing a real captured result; otherwise labels it as the generator's pipeline. | FileCheck2, Hammer, ShieldCheck, CheckCircle2. |
-| Reliability | Compact group of proof points explaining staging, cleanup on failure and promotion only after validation. Do not turn these into a generic three-card feature grid. | Page background; no image. | One-time stagger reveal; no status animation pretending to run a project. | ShieldCheck, GitBranch, PackageCheck, FileCheck2. |
+| Validation | Editorial execution path: staging generation, selected-package install + presence verification, generated-project integrity, production build, conditional quality gates and final promotion. A compact side column explains TypeScript, ESLint, Biome and None conditions. | Secondary surface; restrained rules and small semantic icon markers only. No dashboard cards, image or fake status. | Content reveals once. It describes the audited generator pipeline; no step turns into a green check, no progress is simulated, and promotion is explicitly after all applicable checks. Reduced motion shows the final layout. | FileCode, Boxes, ShieldCheck, AppWindow, ArrowRight. |
+| Reliability | Three editorial rows explain exact failure handling: generation/validation failure removes staging; cancellation stops the active process and removes staging; a final move failure after successful validation preserves the staged project and prints a manual move command. | Page background; open rows, fine separators and typography only. No card grid or image. | Rows reveal once without status badges or success animation. Reduced motion shows the final content. | No icons; use concise labels and explanatory copy. |
 | Final CTA | One focused closing composition: heading/copy left or centered, primary action and canonical command grouped together. The command remains independently copyable. | Carbon section; reuse the hero framework artwork as a faint background crop, behind the content. | Subtle one-time reveal; copy state animates from Copy to Check. No large 3D interaction here. | Copy, Check, ArrowRight, ExternalLink. |
 | Footer | CTA and footer share a continuous dark surface. Footer begins immediately below the CTA with a thin divider, not a large blank gap. Desktop: brand column plus Product, Resources and Community link groups. Tablet: 2-column groups. Mobile: brand first, then compact two-column link groups that wrap naturally, followed by bottom metadata. | Carbon/Ink surface, thin border; no dot-grid, no separate illustration. | Simple hover/focus colour change; back-to-top scroll is smooth and respects reduced motion. | ArrowUpRight, ArrowUp; use SiGithub and SiNpm only where external brand links need marks. |
 
@@ -1323,6 +1332,17 @@ The following table is the implementation checklist for every page section. Icon
 - Chapter navigation is navigation, not task progress. Do not mark earlier chapters as complete, add check marks, fill a connector, or imply that the viewer has completed an operation.
 - At desktop, place the chapters in a compact vertical rail beside the dominant video. At tablet/mobile, place the same chapter navigation below the player in a responsive grid; avoid page-level horizontal scrolling.
 - Keep the chapter rail keyboard accessible with visible focus, descriptive seek labels and a programmatically exposed current chapter. Under reduced motion, show the final layout without entrance movement.
+
+### Validation and reliability behavior contract
+
+- The execution diagram is explanatory documentation of the audited CLI, never a live progress display. Do not animate nodes into success, show check marks, percentages, or a fabricated "ready" result.
+- Show the execution sequence in source order: temporary staging, selected package install and package-presence verification, generated-project integrity, Next.js production build, conditional quality gates, then promotion.
+- Integrity claims must stay within `validateGeneratedFiles`: import package declarations, resolvable local `@/` aliases, JavaScript extension/type-annotation rules, route default component function, required files for selected options, selected disabled-path absence, Tailwind/Global CSS consistency, shadcn configuration and React Compiler configuration.
+- Do not claim a full test suite or general runtime integration test. The generator runs a production build; only the TypeScript and code-quality gates are conditional as described.
+- TypeScript runs `tsc --noEmit` only for TypeScript projects. ESLint runs only when selected. Biome performs its fix pass and then the generated lint script. None means no ESLint or Biome command.
+- Promotion is a separate final operation after all applicable checks succeed. Do not style it as a validation check or as already completed.
+- Explain failure cleanup accurately: pre-validation failure removes staging; cancellation stops the active process and removes staging; final-move failure after validation preserves the valid project and prints a manual move command.
+- Use open editorial rows and thin rules instead of a generic card grid. Keep all reliability statements static; they describe program behavior, not the visitor's current run.
 
 ### Capabilities — output mapping contract
 

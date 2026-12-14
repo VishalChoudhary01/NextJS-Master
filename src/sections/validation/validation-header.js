@@ -2,86 +2,45 @@
 
 import { motion } from "motion/react";
 
-/* ── Motion variants ─────────────────────────────────────── */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* ── Component ───────────────────────────────────────────── */
-
 export function ValidationHeader({ prefersReduced }) {
   return (
-    <motion.div
-      variants={stagger}
+    <motion.header
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      viewport={{ once: true, amount: 0.25 }}
+      variants={{
+        hidden: { opacity: 0, y: 10 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] },
+        },
+      }}
+      className="mb-10 grid gap-5 sm:mb-12 lg:mb-14 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.65fr)] lg:items-end lg:gap-12"
     >
-      {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          Validated output
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+      <div>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="h-px w-7 bg-brand-primary" aria-hidden="true" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Validated output · source audited
+          </span>
+        </div>
 
-      {/* Headline — §67 */}
-      <motion.h2
-        id="validation-heading"
-        variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
-      >
-        Generation isn&apos;t finished when the files exist.
-      </motion.h2>
+        <h2
+          id="validation-heading"
+          className="max-w-2xl text-[2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[2.65rem] lg:text-[3rem]"
+        >
+          Check the project
+          <span className="text-brand-primary"> before it ships.</span>
+        </h2>
+      </div>
 
-      {/* Copy — §67 */}
-      <motion.p
-        variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
-      >
-        A useful generated project needs more than installed dependencies.
-        Its architecture, imports, integrations, and application should
-        agree with the choices that created it.
-      </motion.p>
-    </motion.div>
+      <p className="max-w-lg text-[14px] leading-6 text-muted-foreground sm:text-[15px] lg:pb-1">
+        Installation is only one part of a useful result. The generator checks
+        the files and imports it created, builds the application, then runs
+        only the additional checks that match your selected language and
+        tooling.
+      </p>
+    </motion.header>
   );
 }

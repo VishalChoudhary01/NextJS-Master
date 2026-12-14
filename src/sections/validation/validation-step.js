@@ -1,83 +1,40 @@
 import { motion } from "motion/react";
-import { CheckCircle2 } from "lucide-react";
 
-/* ── Component ───────────────────────────────────────────── */
-
-export function ValidationStep({ step, index, isLast, prefersReduced }) {
+export function ValidationStep({ step, index, prefersReduced }) {
   const Icon = step.icon;
 
   return (
-    <motion.div
+    <motion.article
       custom={index}
+      initial={prefersReduced ? "visible" : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
       variants={{
-        hidden: { opacity: 0, y: 10 },
-        visible: (idx) => ({
+        hidden: { opacity: 0, y: 8 },
+        visible: (position) => ({
           opacity: 1,
           y: 0,
           transition: {
-            duration: 0.4,
+            duration: 0.42,
+            delay: prefersReduced ? 0 : position * 0.055,
             ease: [0.22, 1, 0.36, 1],
-            delay: 0.15 + idx * 0.07,
           },
         }),
       }}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
-      className="flex"
+      className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-border/70 py-5 first:pt-4 last:border-b-0 sm:grid-cols-[2.75rem_minmax(0,1fr)] sm:gap-4"
     >
-      {/* Timeline column — hidden on mobile */}
-      <div className="hidden sm:flex sm:flex-col sm:items-center">
-        {/* Icon node: pending=neutral, last=teal verified */}
-        <div
-          className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 ${
-            isLast
-              ? "bg-brand-verified text-white"
-              : "bg-surface-raised text-muted dark:bg-surface-raised/80 dark:text-muted/70"
-          }`}
-        >
-          <Icon size={16} strokeWidth={1.8} />
-        </div>
-        {/* Connector */}
-        {!isLast && (
-          <div className="w-px flex-1 bg-border/50 dark:bg-border/40" style={{ minHeight: "20px" }} />
-        )}
-      </div>
+      <span className="mt-0.5 flex size-9 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground sm:size-10">
+        <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+      </span>
 
-      {/* Content */}
-      <div className={`flex-1 sm:ml-5 ${isLast ? "" : "pb-4"}`}>
-        <div className="flex items-center gap-3">
-          {/* Mobile icon */}
-          <div
-            className={`flex sm:hidden size-8 shrink-0 items-center justify-center rounded-lg ${
-              isLast
-                ? "bg-brand-verified text-white"
-                : "bg-surface-raised text-muted dark:bg-surface-raised/80 dark:text-muted/70"
-            }`}
-          >
-            <Icon size={14} strokeWidth={1.8} />
-          </div>
-          <div>
-            <p className={`text-[14px] sm:text-[15px] ${
-              isLast
-                ? "font-semibold text-brand-verified"
-                : "font-medium text-foreground/80 dark:text-foreground/70"
-            }`}>
-              {step.label}
-            </p>
-            <p className="text-[12px] text-muted/60 sm:text-[13px]">
-              {step.note}
-            </p>
-          </div>
-          {isLast && (
-            <CheckCircle2
-              size={16}
-              className="ml-auto text-brand-verified"
-              aria-hidden="true"
-            />
-          )}
-        </div>
+      <div className="min-w-0">
+        <h3 className="text-[14px] font-semibold leading-5 text-foreground sm:text-[15px]">
+          {step.label}
+        </h3>
+        <p className="mt-1.5 max-w-2xl text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
+          {step.note}
+        </p>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
