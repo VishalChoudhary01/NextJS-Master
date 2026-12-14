@@ -26,7 +26,7 @@ import {
   deriveProjectOutput,
 } from "@/data/cli-preview/derive-output";
 
-function Field({ field, config, onChange }) {
+function Field({ field, config, onChange, error }) {
   const value = config[field.id];
 
   if (field.type === "text") {
@@ -41,8 +41,13 @@ function Field({ field, config, onChange }) {
           onChange={(event) => onChange(field.id, event.target.value)}
           placeholder={field.placeholder}
           spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "project-name-error" : undefined}
           className="mt-3 h-10 w-full rounded-[4px] border border-white/15 bg-white/[0.035] px-3 font-mono text-[12px] text-[#F2F0E9] outline-none transition-colors placeholder:text-[#8F897C] focus:border-[#EBC45D] focus:ring-2 focus:ring-[#EBC45D]/15"
         />
+        {error ? <span id="project-name-error" className="mt-2 block text-[10px] text-[#E7A394]" role="alert">{error}</span> : null}
       </label>
     );
   }
@@ -258,12 +263,13 @@ export function ConditionalGenerationSection() {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [completedGroups, setCompletedGroups] = useState([]);
   const [copied, setCopied] = useState(false);
+  const [projectNameError, setProjectNameError] = useState("");
 
   const visibleSteps = useMemo(
     () =>
       wizardGroups.flatMap((group) =>
         group.fields
-          .filter((field) => field.id !== "projectName" && isFieldVisible(field, config))
+          .filter((field) => isFieldVisible(field, config))
           .map((field) => ({ ...field, groupId: group.id, groupLabel: group.label })),
       ),
     [config],
@@ -290,6 +296,7 @@ export function ConditionalGenerationSection() {
   }, [activeStepIndex, visibleSteps.length]);
 
   function changeValue(key, value) {
+    if (key === "projectName") setProjectNameError("");
     setConfig((previous) => {
       const next = { ...previous, [key]: value };
 
@@ -317,9 +324,23 @@ export function ConditionalGenerationSection() {
 
   function completeCurrentGroup() {
     if (!currentStep) return;
+
+    if (currentStep.id === "projectName") {
+      const valid = /^[a-z0-9][a-z0-9-_]*$/i.test(config.projectName.trim());
+      if (!valid) {
+        setProjectNameError(
+          config.projectName.trim()
+            ? "Use letters, numbers, hyphens or underscores. Start with a letter or number."
+            : "Project name is required.",
+        );
+        return;
+      }
+    }
+
+    setProjectNameError("");
     const group = wizardGroups.find((item) => item.id === currentStep.groupId);
     const isLastQuestionInGroup = group.fields
-      .filter((field) => field.id !== "projectName" && isFieldVisible(field, config))
+      .filter((field) => isFieldVisible(field, config))
       .every((field) => {
         const fieldIndex = visibleSteps.findIndex((step) => step.id === field.id);
         return fieldIndex <= safeStepIndex;
@@ -407,7 +428,7 @@ export function ConditionalGenerationSection() {
                 <span className="shrink-0">npx nextjs-master-setup@latest</span>
                 <span className="min-w-0 overflow-x-auto whitespace-nowrap text-[#F2F0E9]">{config.projectName || "my-project"}</span>
               </div>
-              <p className="mt-2 text-[9px] text-[#8F897C]">The project name is passed as the command argument, so the CLI skips its name prompt.</p>
+              <p className="mt-2 text-[9px] text-[#8F897C]">The name is passed as a command argument, so the CLI skips its separate name prompt.</p>
 
               <div className="mt-5 flex items-center justify-between gap-3 border-y border-white/10 py-3">
                 <div>
@@ -437,7 +458,12 @@ export function ConditionalGenerationSection() {
                       </div>
                     </div>
                     <div className="mt-5">
-                      <Field field={currentStep} config={config} onChange={changeValue} />
+                      <Field
+                        field={currentStep}
+                        config={config}
+                        onChange={changeValue}
+                        error={currentStep.id === "projectName" ? projectNameError : ""}
+                      />
                     </div>
                   </motion.div>
                 ) : (
