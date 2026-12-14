@@ -93,7 +93,7 @@ export function GeneratorPreview({ prefersReduced }) {
 
           <div className="mt-5 border-t border-white/10 pt-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[10px] uppercase tracking-[0.1em] text-[#B6B1A4]">Selected structure</span>
+              <span className="text-[10px] uppercase tracking-[0.1em] text-[#B6B1A4]">Selected TypeScript structure</span>
               <span className="font-sans text-[10px] text-[#B6B1A4]">{selected.label}</span>
             </div>
             <AnimatePresence mode="wait" initial={false}>

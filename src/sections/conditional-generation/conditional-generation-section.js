@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -203,7 +203,7 @@ function OutputPanel({ output, command, config }) {
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div>
           <p className="text-[12px] font-semibold text-foreground">Generated structure</p>
-          <p className="mt-0.5 text-[10px] text-muted">Changes with every selection</p>
+          <p className="mt-0.5 text-[10px] text-muted">Key files and dependencies for this selection</p>
         </div>
         <span className="rounded-[3px] border border-brand-primary/30 bg-brand-primary/8 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-brand-primary">Preview</span>
       </div>
@@ -233,7 +233,7 @@ function OutputPanel({ output, command, config }) {
 
       <div className="px-4 py-3">
         <p className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
-          <FolderTree size={12} aria-hidden="true" /> Files
+          <FolderTree size={12} aria-hidden="true" /> Key generated files
         </p>
         <div className="space-y-1.5">
           {files.map((file) => (
@@ -244,6 +244,7 @@ function OutputPanel({ output, command, config }) {
           ))}
           {remaining > 0 ? <p className="pt-1 text-[10px] text-muted">and {remaining} more generated files</p> : null}
         </div>
+        <p className="mt-2 text-[9px] leading-relaxed text-muted">This is a focused architecture preview; routine scaffold boilerplate is not expanded here.</p>
       </div>
 
       <div className="border-t border-border bg-surface px-4 py-3">
@@ -275,7 +276,7 @@ export function ConditionalGenerationSection() {
     [config],
   );
 
-  const safeStepIndex = activeStepIndex;
+  const safeStepIndex = Math.min(activeStepIndex, visibleSteps.length);
   const currentStep = visibleSteps[safeStepIndex];
   const activeGroupIndex = currentStep
     ? Math.max(0, wizardGroups.findIndex((group) => group.id === currentStep.groupId))
@@ -288,12 +289,6 @@ export function ConditionalGenerationSection() {
   const output = useMemo(() => deriveProjectOutput(config), [config]);
   const command = useMemo(() => buildInstallCommand(config), [config]);
   const isComplete = safeStepIndex >= visibleSteps.length;
-
-  useEffect(() => {
-    if (activeStepIndex > visibleSteps.length) {
-      setActiveStepIndex(visibleSteps.length);
-    }
-  }, [activeStepIndex, visibleSteps.length]);
 
   function changeValue(key, value) {
     if (key === "projectName") setProjectNameError("");

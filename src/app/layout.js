@@ -73,6 +73,16 @@ export const metadata = {
   },
   icons: {
     icon: [
+      {
+        url: "/brand/icons/favicon-light.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/brand/icons/favicon.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: dark)",
+      },
       { url: "/images/logo/favicon.ico", sizes: "any" },
       { url: "/images/logo/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/images/logo/favicon-32.png", sizes: "32x32", type: "image/png" },

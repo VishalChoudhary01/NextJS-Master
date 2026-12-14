@@ -4,13 +4,25 @@
   "description": "Generate a focused Next.js project from the stack and capabilities you choose. Define the project before you generate it.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0d0f12",
-  "theme_color": "#2563eb",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
   "orientation": "any",
   "scope": "/",
   "lang": "en",
   "categories": ["developer tools", "utilities", "productivity"],
   "icons": [
+    {
+      "src": "/brand/icons/app-icon-light.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icons/app-icon-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/icons?size=72",
       "sizes": "72x72",
