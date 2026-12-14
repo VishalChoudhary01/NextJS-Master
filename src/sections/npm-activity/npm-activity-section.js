@@ -1,83 +1,112 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Package, Download } from "lucide-react";
+import { SiNpm } from "react-icons/si";
+import { ExternalLink } from "lucide-react";
 import { Container } from "@/components/common/container";
 
-export function NpmActivitySection() {
+const numberFormat = new Intl.NumberFormat("en-US");
+const compactNumberFormat = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+export function NpmActivitySection({ npmVersion = null, downloadCount = null }) {
   const prefersReducedMotion = useReducedMotion();
-  const [periods, setPeriods] = useState({ lastDay: null, lastWeek: null, lastMonth: null });
-  const [status, setStatus] = useState("loading");
+  const hasDownloads =
+    typeof downloadCount === "number" &&
+    Number.isFinite(downloadCount) &&
+    downloadCount >= 0;
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadStats() {
-      try {
-        const response = await fetch("/api/npm-stats", { method: "GET", cache: "no-store" });
-        if (!response.ok) throw new Error("npm stats unavailable");
-        const data = await response.json();
-        if (cancelled) return;
-        const next = data?.downloadPeriods;
-        if (!next) throw new Error("npm download periods unavailable");
-
-        setPeriods({
-          lastDay: typeof next.lastDay?.downloads === "number" ? next.lastDay.downloads : null,
-          lastWeek: typeof next.lastWeek?.downloads === "number" ? next.lastWeek.downloads : null,
-          lastMonth: typeof next.lastMonth?.downloads === "number" ? next.lastMonth.downloads : null,
-        });
-        setStatus("ready");
-      } catch {
-        if (!cancelled) setStatus("unavailable");
-      }
-    }
-
-    loadStats();
-    return () => { cancelled = true; };
-  }, []);
-
-  const stats = [
-    { key: "lastDay", label: "Last 24 hours" },
-    { key: "lastWeek", label: "Last 7 days" },
-    { key: "lastMonth", label: "Last 30 days" },
-  ].filter((item) => periods[item.key] !== null);
+  const fullDownloadCount = hasDownloads
+    ? numberFormat.format(downloadCount)
+    : null;
+  const compactDownloadCount = hasDownloads
+    ? compactNumberFormat.format(downloadCount)
+    : null;
 
   return (
-    <section aria-label="npm package activity" className="border-y border-border/70 bg-surface py-4 sm:py-5">
+    <section
+      aria-label="npm package and download activity"
+      className="border-y border-border/70 bg-surface py-4 sm:py-[18px]"
+    >
       <Container>
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 5 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.3 }}
-          className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="flex items-center gap-2 text-[11px] font-medium text-foreground">
-            <Package size={14} className="text-brand-primary" aria-hidden="true" />
-            <span>nextjs-master-setup</span>
-            <span className="text-muted">·</span>
-            <span className="text-muted">npm activity</span>
-          </div>
-          {stats.length ? (
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {stats.map((stat) => (
-                <div key={stat.key} className="flex items-baseline gap-2">
-                  <span className="font-mono text-[12px] font-medium tabular-nums text-foreground">
-                    {new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(periods[stat.key])}
+          <div className="flex min-w-0 items-center gap-3">
+            <SiNpm
+              size={38}
+              className="shrink-0 text-[#CB3837]"
+              aria-hidden="true"
+            />
+
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="truncate text-[12px] font-semibold tracking-[-0.015em] text-foreground">
+                  nextjs-master-setup
+                </span>
+                {npmVersion ? (
+                  <span className="font-mono text-[10px] tabular-nums text-muted">
+                    v{npmVersion}
                   </span>
-                  <span className="text-[10px] text-muted">{stat.label}</span>
-                </div>
-              ))}
-              <a href="https://www.npmjs.com/package/nextjs-master-setup" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[10px] font-medium text-brand-primary hover:underline">
-                Package <Download size={11} aria-hidden="true" />
-              </a>
+                ) : null}
+              </div>
+              <p className="mt-0.5 text-[10px] leading-none text-muted">
+                Published on npm
+              </p>
             </div>
-          ) : (
-            <p className="text-[10px] text-muted" role="status">
-              {status === "loading" ? "Loading npm activity…" : "Live npm activity is temporarily unavailable."}
-            </p>
-          )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-5">
+            <div
+              className="flex items-baseline gap-2"
+              aria-label={
+                hasDownloads
+                  ? fullDownloadCount + " downloads in the last 7 days"
+                  : "Download activity is temporarily unavailable"
+              }
+            >
+              {hasDownloads ? (
+                <>
+                  <span
+                    className="font-mono text-[13px] font-semibold tabular-nums tracking-[-0.025em] text-foreground"
+                    title={fullDownloadCount + " downloads"}
+                    aria-hidden="true"
+                  >
+                    {compactDownloadCount}
+                  </span>
+                  <span className="text-[10px] text-muted">
+                    downloads · last 7 days
+                  </span>
+                </>
+              ) : (
+                <span className="text-[10px] text-muted" role="status">
+                  Live download data temporarily unavailable
+                </span>
+              )}
+            </div>
+
+            <span
+              aria-hidden="true"
+              className="hidden h-5 w-px bg-border sm:block"
+            />
+
+            <a
+              href="https://www.npmjs.com/package/nextjs-master-setup"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View nextjs-master-setup on npm (opens in a new tab)"
+              className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-brand-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            >
+              View package
+              <ExternalLink size={11} aria-hidden="true" />
+            </a>
+          </div>
         </motion.div>
       </Container>
     </section>

@@ -30,7 +30,7 @@ export default async function Home() {
     <>
       <Navbar npmVersion={version} />
       <HeroSection downloadCount={downloads} npmVersion={version} />
-      <NpmActivitySection />
+      <NpmActivitySection npmVersion={version} downloadCount={downloads} />
       <ProblemSection />
       <ComparisonSection />
       <WorkflowSection />
