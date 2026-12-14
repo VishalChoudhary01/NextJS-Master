@@ -102,9 +102,9 @@ export function NavbarMobileMenu({
               <a
                 href="#get-started"
                 onClick={closeMobileMenu}
-                className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-primary px-5 py-3 text-[15px] font-semibold text-brand-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-200 active:scale-[0.98] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-decision px-5 py-3 text-[15px] font-semibold text-brand-decision-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-200 active:scale-[0.98] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                Create a project
+                Get started
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
             </motion.div>

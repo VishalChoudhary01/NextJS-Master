@@ -71,10 +71,10 @@ export function NavbarDesktop({ activeSection }) {
         </a>
         <ThemeToggle />
         <a
-          href="#explore-wizard"
-          className="ml-1 inline-flex min-h-10 items-center gap-2 rounded-[4px] bg-brand-primary px-4 py-2 text-[12px] font-semibold text-brand-primary-foreground transition-colors hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          href="#get-started"
+          className="ml-1 inline-flex min-h-10 items-center gap-2 rounded-[4px] bg-brand-decision px-4 py-2 text-[12px] font-semibold text-brand-decision-foreground transition-colors hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          Explore setup
+          Get started
           <ArrowRight size={13} aria-hidden="true" />
         </a>
       </div>

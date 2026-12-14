@@ -1,6 +1,6 @@
 # NextJS Master — Landing Page Design Specification
 
-**Status:** Design revision required — clarified requirements recorded in §0; no further application-code implementation until design review approval  
+**Status:** Implementation in progress — phased, section-by-section build starting with the header  
 **Repository:** `VishalChoudhary01/NextJS-Master`  
 **Branch:** `feature/abstract-brass-brand-identity`  
 **Document:** `docs/design/design.md`  
@@ -13,7 +13,7 @@ This document is the source of truth for the landing-page redesign and its imple
 
 ## 0. Revision authority — 15 December 2026
 
-**This section supersedes any conflicting hero, container, terminal, wizard, workflow, stepper, or interactive-preview direction later in this document.** The following is the clarified design intent from the product owner. Do not implement another visual pass until this revision has been reviewed and approved.
+**This section supersedes any conflicting hero, container, terminal, wizard, workflow, stepper, or interactive-preview direction later in this document.** The product owner has approved this direction for phased implementation. Implement one component or section at a time, verify it, then move to the next.
 
 ### 0.1 The product experience is a real-looking CLI terminal
 
@@ -130,18 +130,20 @@ Use this as the starting product story; tune the sequence after reviewing the ac
 
 A separate numbered workflow/stepper section is not required. Keep workflow copy only when it adds information beyond what the terminal and the real CLI recording already demonstrate.
 
-### 0.10 Design review gate before implementation resumes
+### 0.10 Phased implementation and terminal design gate
 
-Before changing application code:
+The revised direction is approved for implementation, with delivery performed one component or section at a time.
 
-- Update this document and review it as the single landing-page design source of truth.
-- Agree the hero copy/composition and terminal interaction storyboard first.
-- Specify the terminal's initial state, auto-revealed command, prompt/option interaction, answer history, conditional branch behavior, generated summary, pause/replay/reset and reduced-motion fallback.
-- Map every terminal question and resulting output to the exact current generator schema; record its package version and generator commit.
-- Define how the 3D scene responds to terminal selections and how it behaves on mobile, reduced motion and WebGL failure.
-- Confirm the required named sections and the order/content each one must preserve.
-- Only after this review gate is approved should implementation resume. The next implementation work must begin by revising the existing hero/terminal and removing the duplicate form-style wizard—not by polishing more cards or adding another stepper.
+- Start with the header. Complete its layout, destinations, responsive menu, theme states, focus states and accessible interactions before moving down the page.
+- Keep each implementation pass scoped to its named component or section. Verify the pass before beginning the next one; do not let a later section's work leak into the current pass.
+- Rework the hero after the header. The hero must replace the current form-like preview with the single continuous terminal experience described in §0.1–0.3.
+- **Before writing terminal implementation code**, prepare and review a scene-by-scene storyboard: initial ready state, command reveal, CLI introduction, each real question, the available choices, which questions are optional or conditional, how selected answers enter the transcript, how the next prompt follows, and the expected-output summary.
+- Map every prompt, option, default, skip rule and output effect to the audited generator source. Record the exact package version and generator commit used for the demo snapshot. Do not invent prompt wording or conditional behavior.
+- Plan the terminal's presentation controls and interaction behavior: keyboard and pointer selection, pause/continue, replay/reset, bounded internal scrolling, stable viewport, mobile behavior and reduced-motion fallback.
+- Plan the Three.js/WebGL scene in the same storyboard. Each meaningful scene must respond to a real terminal choice; the terminal remains dominant. Include lazy loading, offscreen/idle pause, WebGL fallback and performance limits.
+- Use Motion and AnimateIcons only where they serve the terminal's actual interaction. Confirm AnimateIcons package/API before adding it.
 
+The terminal storyboard is its own review checkpoint between the hero direction and terminal coding. Ask for product decisions only where the generator's real behavior leaves a meaningful choice; otherwise use the verified implementation as the source of truth.
 ---
 
 ## 1. Purpose and design goals

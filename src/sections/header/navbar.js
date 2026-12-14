@@ -105,7 +105,7 @@ export function Navbar({ npmVersion = null }) {
             : "border-border/50 bg-background/85 backdrop-blur-sm")
         }
       >
-        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center px-5 sm:px-6 lg:px-8">
+        <div className="flex h-[68px] w-full items-center px-5 sm:px-7 lg:px-10 xl:px-14 2xl:px-16">
           <NavbarDesktop activeSection={activeSection} />
 
           <div className="ml-auto flex items-center justify-end gap-1 lg:hidden">
