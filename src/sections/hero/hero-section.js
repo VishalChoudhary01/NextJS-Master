@@ -1,46 +1,49 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { Container } from "@/components/common/container";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { HeroContent } from "./hero-content";
 import { GeneratorPreview } from "./generator-preview";
 import { HeroFrameworkArt } from "@/components/shared/hero-framework-art";
 
-export function HeroSection({ downloadCount = null, npmVersion = null }) {
+export function HeroSection() {
+  const sectionRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const sceneY = useTransform(scrollYProgress, [0, 1], [12, -16]);
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-72px)] items-center overflow-hidden bg-background py-14 sm:py-16 lg:py-20"
+      className="relative isolate flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-background py-10 sm:py-12 lg:py-14"
     >
-      <div aria-hidden="true" className="hero-art-layer">
-        <HeroFrameworkArt prefersReduced={prefersReducedMotion} />
-      </div>
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-background/0 via-background/15 to-background lg:block"
-      />
+        className="pointer-events-none absolute -right-12 top-[8%] z-0 hidden aspect-square w-[min(30vw,420px)] opacity-[0.13] lg:block"
+        style={{ y: prefersReducedMotion ? 0 : sceneY }}
+      >
+        <HeroFrameworkArt prefersReduced={prefersReducedMotion} />
+      </motion.div>
 
-      <Container className="relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-12">
-          <HeroContent
-            prefersReduced={prefersReducedMotion}
-            downloadCount={downloadCount}
-            npmVersion={npmVersion}
-          />
-
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 lg:col-span-7"
-          >
-            <GeneratorPreview prefersReduced={prefersReducedMotion} />
-          </motion.div>
+      <div className="hero-shell relative z-10 flex w-full flex-col gap-10 lg:flex-row lg:items-center lg:gap-10 xl:gap-14">
+        <div className="w-full shrink-0 lg:w-[31%] lg:max-w-[440px] xl:w-[30%]">
+          <HeroContent prefersReduced={prefersReducedMotion} />
         </div>
-      </Container>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.58, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="relative min-w-0 flex-1"
+        >
+          <GeneratorPreview prefersReduced={prefersReducedMotion} />
+        </motion.div>
+      </div>
     </section>
   );
 }

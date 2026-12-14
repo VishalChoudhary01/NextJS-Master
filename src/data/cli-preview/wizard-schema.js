@@ -1,17 +1,13 @@
 export const generatorSnapshot = {
   packageVersion: "0.4.2",
   sourceRepository: "VishalChoudhary01/NextJS-Master-Setup",
-  sourceBranch: "main",
+  sourceCommit: "57365529bf3887129d814f1a00d63b37e27e2ea8",
   auditedOn: "2026-12-14",
 };
 
+// This browser walkthrough mirrors the published CLI prompt order.
+// Fields with no default in the CLI intentionally start unselected here.
 export const wizardDefaults = {
-  projectName: "my-project",
-  projectType: "landing",
-  language: "ts",
-  packageManager: "npm",
-  styling: "tailwind",
-  codeQuality: "eslint",
   useReactCompiler: true,
   useMotion: true,
   useLenis: true,
@@ -24,39 +20,51 @@ export const wizardDefaults = {
   useReactIcons: true,
   useLucide: false,
   useShadcn: false,
-  shadcnComponents: ["button", "card"],
   useClsx: false,
   useTailwindMerge: true,
   generateNavbar: true,
+  shadcnComponents: ["button", "card"],
   sections: ["hero", "features", "cta"],
   pages: ["about", "contact"],
   dashboardFeatures: ["overview", "users", "settings"],
 };
 
+const toggle = (id, label, description, defaultValue) => ({
+  id,
+  label,
+  description,
+  type: "toggle",
+  defaultValue,
+});
+
+const multi = (id, label, options, initialValues = []) => ({
+  id,
+  label,
+  type: "multi",
+  options: options.map(([value, optionLabel]) => ({ value, label: optionLabel })),
+  initialValues,
+});
+
 export const wizardGroups = [
   {
     id: "project",
     label: "Project",
-    eyebrow: "01 / FOUNDATION",
-    title: "Define the project",
-    description: "Choose the application shape and the base tools used to scaffold it.",
     fields: [
       {
         id: "projectName",
-        label: "Project directory",
-        description: "This is supplied as the command argument, so the CLI name prompt is skipped.",
+        label: "Project name",
+        description: "Name the directory for your new Next.js project.",
         type: "text",
-        placeholder: "my-project",
+        placeholder: "my-site",
       },
       {
         id: "projectType",
         label: "What are you building?",
-        description: "The project type determines which structure choices are available.",
         type: "select",
         options: [
-          { value: "landing", label: "Landing Page", detail: "Single-page marketing site" },
-          { value: "website", label: "Website", detail: "Multi-page public site" },
-          { value: "dashboard", label: "Dashboard", detail: "Application shell + domain features" },
+          { value: "landing", label: "Landing Page", hint: "Single-page marketing site" },
+          { value: "website", label: "Website", hint: "Multi-page public site" },
+          { value: "dashboard", label: "Dashboard", hint: "Application shell + domain features" },
         ],
       },
       {
@@ -64,19 +72,20 @@ export const wizardGroups = [
         label: "Language",
         type: "select",
         options: [
-          { value: "ts", label: "TypeScript" },
-          { value: "js", label: "JavaScript" },
+          { value: "ts", label: "TypeScript", hint: "Typed application source" },
+          { value: "js", label: "JavaScript", hint: "Standard JavaScript source" },
         ],
       },
       {
         id: "packageManager",
         label: "Package manager",
+        description: "The CLI detects the local default and lets you choose another.",
         type: "select",
         options: [
-          { value: "npm", label: "npm" },
-          { value: "pnpm", label: "pnpm" },
-          { value: "yarn", label: "Yarn" },
-          { value: "bun", label: "Bun" },
+          { value: "npm", label: "npm", hint: "Default Node package manager" },
+          { value: "pnpm", label: "pnpm", hint: "Fast, space-efficient installs" },
+          { value: "yarn", label: "Yarn", hint: "Classic Yarn workflow" },
+          { value: "bun", label: "Bun", hint: "Bun runtime + package manager" },
         ],
       },
       {
@@ -84,8 +93,8 @@ export const wizardGroups = [
         label: "Styling",
         type: "select",
         options: [
-          { value: "tailwind", label: "Tailwind CSS v4" },
-          { value: "global-css", label: "Global CSS" },
+          { value: "tailwind", label: "Tailwind CSS v4", hint: "Utility-first styling" },
+          { value: "global-css", label: "Global CSS", hint: "Semantic classes and variables" },
         ],
       },
       {
@@ -93,9 +102,9 @@ export const wizardGroups = [
         label: "Code quality",
         type: "select",
         options: [
-          { value: "eslint", label: "ESLint" },
-          { value: "biome", label: "Biome" },
-          { value: "none", label: "None" },
+          { value: "eslint", label: "ESLint", hint: "Next.js-compatible linting" },
+          { value: "biome", label: "Biome", hint: "Linting and formatting" },
+          { value: "none", label: "None", hint: "No project lint tool" },
         ],
       },
     ],
@@ -103,126 +112,103 @@ export const wizardGroups = [
   {
     id: "foundation",
     label: "Foundation",
-    eyebrow: "02 / EXPERIENCE",
-    title: "Choose the foundation",
-    description: "Optional runtime and experience tools are included only when selected.",
     fields: [
-      { id: "useReactCompiler", label: "React Compiler", description: "Add the React Compiler configuration and plugin.", type: "toggle" },
-      { id: "useMotion", label: "Motion", description: "Add Motion primitives and reusable animation files.", type: "toggle" },
-      { id: "useLenis", label: "Lenis smooth scrolling", description: "Add the Lenis provider and configuration.", type: "toggle" },
-      { id: "useTheme", label: "Light / dark / system theme", description: "Add next-themes and a reusable theme toggle.", type: "toggle" },
+      toggle("useReactCompiler", "Use React Compiler?", "Add the React Compiler configuration and plugin.", true),
+      toggle("useMotion", "Add Motion?", "Add Motion primitives and reusable animation files.", true),
+      toggle("useLenis", "Add Lenis smooth scrolling?", "Add the Lenis provider and configuration.", true),
+      toggle("useTheme", "Add dark / light / system theme?", "Add theme support and a reusable theme toggle.", true),
     ],
   },
   {
     id: "state",
     label: "State & Data",
-    eyebrow: "03 / APPLICATION",
-    title: "Select state and forms",
-    description: "Choose state, server-data and form tools independently.",
     fields: [
-      { id: "useRedux", label: "Redux Toolkit", description: "Global application state with Redux Toolkit and React Redux.", type: "toggle" },
-      { id: "useZustand", label: "Zustand", description: "Lightweight client state store.", type: "toggle" },
-      { id: "useReactQuery", label: "TanStack React Query", description: "Server-state cache and query provider.", type: "toggle" },
-      { id: "useHookForm", label: "React Hook Form", description: "Form state and field handling.", type: "toggle" },
-      { id: "useZod", label: "Zod", description: "Schema validation; the resolver is added when React Hook Form is also selected.", type: "toggle" },
+      toggle("useRedux", "Add Redux Toolkit?", "Global application state with Redux Toolkit and React Redux.", false),
+      toggle("useZustand", "Add Zustand state management?", "Lightweight client state store.", false),
+      toggle("useReactQuery", "Add TanStack React Query?", "Server-state cache and query provider.", false),
+      toggle("useHookForm", "Add React Hook Form?", "Form state and field handling.", false),
+      toggle("useZod", "Add Zod validation?", "Schema validation; the resolver is added when React Hook Form is also selected.", false),
     ],
   },
   {
     id: "ui",
     label: "UI",
-    eyebrow: "04 / INTERFACE",
-    title: "Choose UI utilities",
-    description: "Icon libraries and component primitives stay optional.",
     fields: [
-      { id: "useReactIcons", label: "React Icons", description: "Include the React Icons package.", type: "toggle" },
-      { id: "useLucide", label: "Lucide Icons", description: "Include Lucide React.", type: "toggle" },
-      { id: "useShadcn", label: "shadcn/ui", description: "Available only with Tailwind CSS v4.", type: "toggle", when: { field: "styling", equals: "tailwind" } },
+      toggle("useReactIcons", "Add React Icons?", "Include the React Icons package.", true),
+      toggle("useLucide", "Add Lucide Icons?", "Include Lucide React.", false),
       {
-        id: "shadcnComponents",
-        label: "shadcn/ui components",
-        description: "Choose which primitives the generator should add.",
-        type: "multi",
-        when: { field: "useShadcn", equals: true },
-        options: [
-          { value: "button", label: "Button" },
-          { value: "card", label: "Card" },
-          { value: "input", label: "Input" },
-          { value: "label", label: "Label" },
-          { value: "separator", label: "Separator" },
-          { value: "skeleton", label: "Skeleton" },
-        ],
+        ...toggle("useShadcn", "Add shadcn/ui?", "Available only with Tailwind CSS v4.", false),
+        when: (config) => config.styling === "tailwind",
       },
       {
-        id: "useClsx",
-        label: "clsx",
-        description: "Conditional class utility; skipped when shadcn/ui is selected.",
-        type: "toggle",
-        when: { field: "styling", equals: "tailwind", and: { field: "useShadcn", equals: false } },
+        ...toggle("useClsx", "Add clsx?", "Conditional class utility.", false),
+        when: (config) => config.styling === "tailwind" && !config.useShadcn,
       },
       {
-        id: "useTailwindMerge",
-        label: "tailwind-merge",
-        description: "Merge conflicting Tailwind class names; skipped when shadcn/ui is selected.",
-        type: "toggle",
-        when: { field: "styling", equals: "tailwind", and: { field: "useShadcn", equals: false } },
+        ...toggle("useTailwindMerge", "Add tailwind-merge?", "Merge conflicting Tailwind class names.", true),
+        when: (config) => config.styling === "tailwind" && !config.useShadcn,
+      },
+      {
+        ...multi("shadcnComponents", "shadcn/ui components", [
+          ["button", "Button"],
+          ["card", "Card"],
+          ["input", "Input"],
+          ["label", "Label"],
+          ["separator", "Separator"],
+          ["skeleton", "Skeleton"],
+        ], ["button", "card"]),
+        when: (config) => config.useShadcn === true,
       },
     ],
   },
   {
     id: "structure",
     label: "Structure",
-    eyebrow: "05 / PROJECT SHAPE",
-    title: "Choose the generated structure",
-    description: "Only the selected sections, pages or dashboard features are created.",
     fields: [
-      { id: "generateNavbar", label: "Generate a Navbar?", description: "Add a shared navigation component.", type: "toggle" },
+      toggle("generateNavbar", "Generate a Navbar?", "Add a shared navigation component.", true),
       {
-        id: "sections",
-        label: "Landing sections",
-        type: "multi",
-        when: { field: "projectType", equals: "landing" },
-        options: [
-          { value: "hero", label: "Hero" },
-          { value: "features", label: "Features" },
-          { value: "testimonials", label: "Testimonials" },
-          { value: "pricing", label: "Pricing" },
-          { value: "faq", label: "FAQ" },
-          { value: "cta", label: "CTA" },
-        ],
+        ...multi("sections", "Landing sections", [
+          ["hero", "Hero"],
+          ["features", "Features"],
+          ["testimonials", "Testimonials"],
+          ["pricing", "Pricing"],
+          ["faq", "FAQ"],
+          ["cta", "CTA"],
+        ], ["hero", "features", "cta"]),
+        when: (config) => config.projectType === "landing",
       },
       {
-        id: "pages",
-        label: "Website pages",
-        type: "multi",
-        when: { field: "projectType", equals: "website" },
-        options: [
-          { value: "about", label: "About" },
-          { value: "contact", label: "Contact" },
-          { value: "projects", label: "Projects" },
-          { value: "blog", label: "Blog" },
-        ],
+        ...multi("pages", "Website pages", [
+          ["about", "About"],
+          ["contact", "Contact"],
+          ["projects", "Projects"],
+          ["blog", "Blog"],
+        ], ["about", "contact"]),
+        when: (config) => config.projectType === "website",
       },
       {
-        id: "dashboardFeatures",
-        label: "Dashboard features",
-        type: "multi",
-        when: { field: "projectType", equals: "dashboard" },
-        options: [
-          { value: "overview", label: "Overview" },
-          { value: "users", label: "Users" },
-          { value: "settings", label: "Settings" },
-          { value: "products", label: "Products" },
-          { value: "orders", label: "Orders" },
-        ],
+        ...multi("dashboardFeatures", "Dashboard features", [
+          ["overview", "Overview"],
+          ["users", "Users"],
+          ["settings", "Settings"],
+          ["products", "Products"],
+          ["orders", "Orders"],
+        ], ["overview", "users", "settings"]),
+        when: (config) => config.projectType === "dashboard",
       },
     ],
   },
 ];
 
 export function isFieldVisible(field, config) {
-  if (!field.when) return true;
-  const { field: dependency, equals, and } = field.when;
-  const matches = config[dependency] === equals;
-  if (!matches) return false;
-  return and ? config[and.field] === and.equals : true;
+  return typeof field.when === "function" ? field.when(config) : true;
+}
+
+export function getWizardFieldDefault(field, config) {
+  if (field.id === "useMotion" || field.id === "useLenis") {
+    return config.projectType === "dashboard" ? false : field.defaultValue;
+  }
+  if (field.type === "toggle") return field.defaultValue;
+  if (field.type === "multi") return field.initialValues || [];
+  return undefined;
 }
