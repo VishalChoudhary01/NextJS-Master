@@ -1,91 +1,50 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView } from "motion/react";
+import { Check } from "lucide-react";
 import { workflow } from "./workflow.data";
 
-/* -- Motion ------------------------------------------------ */
+function WorkflowItem({ step, isLast, prefersReduced }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.65 });
+  const Icon = step.icon;
 
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
+  return (
+    <div ref={ref} className="relative flex min-w-0 flex-col items-center text-center">
+      {!isLast ? (
+        <div className="absolute left-[calc(50%+19px)] right-[-50%] top-[18px] hidden h-px bg-border xl:block" aria-hidden="true">
+          <motion.span
+            className="block h-full origin-left bg-brand-primary"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: inView ? 1 : 0 }}
+            transition={{ duration: prefersReduced ? 0 : 0.38, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </div>
+      ) : null}
 
-const stepIn = {
-  hidden: { opacity: 0, y: 8 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
-      delay: 0.15 + i * 0.06,
-    },
-  }),
-};
+      <div className="wizard-progress-panel relative z-10 flex size-[38px] items-center justify-center rounded-[4px] text-brand-primary" data-active={inView} data-complete={inView}>
+        {inView ? (
+          <motion.span initial={prefersReduced ? false : { opacity: 0, scale: 0.75 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: prefersReduced ? 0 : 0.18 }}>
+            <Check size={15} aria-hidden="true" />
+          </motion.span>
+        ) : (
+          <span className="font-mono text-[10px] font-semibold tabular-nums">{step.number}</span>
+        )}
+      </div>
 
-/* -- Component --------------------------------------------- */
+      <h3 className="mt-3 max-w-[150px] text-[12px] font-semibold leading-snug text-foreground">{step.label}</h3>
+      <p className="mt-1 max-w-[160px] text-[10px] leading-relaxed text-muted">{step.detail}</p>
+    </div>
+  );
+}
 
 export function WorkflowDesktop({ prefersReduced }) {
   return (
-    <motion.div
-      variants={stagger}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      className="mx-auto hidden max-w-xl sm:block"
-    >
-      <div className="flex flex-col">
-        {workflow.map((step, i) => {
-          const Icon = step.icon;
-          const isLast = i === workflow.length - 1;
-          return (
-            <motion.div
-              key={step.label}
-              custom={i}
-              variants={stepIn}
-              initial={prefersReduced ? "visible" : "hidden"}
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
-              className="flex items-start gap-4"
-            >
-              {/* Timeline */}
-              <div className="flex flex-col items-center">
-                <div
-                  className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${
-                    step.type === "intent"
-                      ? "bg-brand-primary/15 text-brand-primary"
-                      : step.type === "choice"
-                        ? "bg-brand-decision/10 text-brand-decision"
-                        : step.type === "action"
-                          ? "bg-brand-verified/10 text-brand-verified"
-                          : "bg-brand-verified text-white"
-                  }`}
-                >
-                  <Icon size={14} strokeWidth={1.8} />
-                </div>
-                {!isLast && (
-                  <div className="w-px flex-1 bg-border/40" style={{ minHeight: "16px" }} />
-                )}
-              </div>
-
-              {/* Content */}
-              <div className={`flex-1 ${isLast ? "" : "pb-4"}`}>
-                <span
-                  className={`text-[15px] ${
-                    step.type === "intent"
-                      ? "font-semibold text-foreground italic"
-                      : step.type === "result"
-                        ? "font-semibold text-foreground"
-                        : "font-medium text-muted"
-                  }`}
-                >
-                  {step.label}
-                </span>
-              </div>
-            </motion.div>
-          );
-        })}
-      </div>
-    </motion.div>
+    <div className="hidden xl:grid xl:grid-cols-7 xl:gap-3">
+      {workflow.map((step, index) => (
+        <WorkflowItem key={step.id} step={step} isLast={index === workflow.length - 1} prefersReduced={prefersReduced} />
+      ))}
+    </div>
   );
 }

@@ -31,6 +31,7 @@ export function deriveOptionalDependencies(config) {
     }
   }
 
+  if (config.codeQuality === "eslint") dependencies.push();
   if (config.codeQuality === "eslint") devDependencies.push("eslint", "eslint-config-next");
   if (config.codeQuality === "biome") devDependencies.push("@biomejs/biome");
   if (config.styling === "tailwind") devDependencies.push("tailwindcss", "@tailwindcss/postcss");
@@ -91,6 +92,9 @@ export function deriveGeneratedFiles(config) {
   }
 
   if (config.useRedux) {
+    const features = config.projectType === "dashboard" && config.dashboardFeatures.length
+      ? config.dashboardFeatures
+      : ["ui"];
     files.push(
       `src/store/store.${source}`,
       `src/store/root-reducer.${source}`,
@@ -98,11 +102,21 @@ export function deriveGeneratedFiles(config) {
       `src/store/provider.${component}`,
       `src/store/index.${source}`,
       `src/store/slices/index.${source}`,
-      `src/features/auth/auth.slice.${source}`,
-      `src/features/auth/index.${source}`,
-      `src/features/user/user.slice.${source}`,
-      `src/features/user/index.${source}`,
+      ...features.flatMap((feature) => [
+        `src/features/${feature}/${feature}.slice.${source}`,
+        `src/features/${feature}/index.${source}`,
+      ]),
     );
+  }
+
+  if (config.useShadcn) {
+    files.push("components.json", `src/lib/utils.${source}`);
+    config.shadcnComponents.forEach((item) => files.push(`src/components/ui/${item}.${component}`));
+    if (config.shadcnComponents.length) files.push(`src/components/ui/index.${source}`);
+  }
+
+  if (config.useTheme || config.useRedux || config.useReactQuery || config.useLenis) {
+    files.push(`src/app/providers.${component}`);
   }
 
   if (config.projectType === "landing") {
@@ -118,6 +132,9 @@ export function deriveGeneratedFiles(config) {
     config.dashboardFeatures.forEach((feature) => files.push(`src/app/(dashboard)/${feature}/page.${component}`));
   }
 
+  if (config.codeQuality === "eslint") files.push("eslint.config.mjs");
+  if (config.codeQuality === "biome") files.push("biome.json");
+
   return unique(files).sort();
 }
 
@@ -129,12 +146,5 @@ export function deriveProjectOutput(config) {
 }
 
 export function buildInstallCommand(config) {
-  const command = config.packageManager === "npm"
-    ? "npx"
-    : config.packageManager === "pnpm"
-      ? "pnpm dlx"
-      : config.packageManager === "yarn"
-        ? "yarn dlx"
-        : "bunx";
-  return `${command} nextjs-master-setup@latest ${config.projectName || "my-project"}`;
+  return `npx nextjs-master-setup@latest ${config.projectName || "my-project"}`;
 }
