@@ -95,13 +95,13 @@ export function Button({
         className={buttonClassName}
         target={target}
         rel={target === "_blank" ? rel || "noopener noreferrer" : rel}
-        aria-disabled={inactive || undefined}
-        aria-busy={loading || undefined}
-        tabIndex={inactive ? -1 : rest.tabIndex}
         onClick={handleLinkClick}
         data-variant={safeVariant}
         data-size={safeSize}
         {...rest}
+        aria-disabled={inactive || undefined}
+        aria-busy={loading || undefined}
+        tabIndex={inactive ? -1 : rest.tabIndex}
       >
         {content}
       </Link>
