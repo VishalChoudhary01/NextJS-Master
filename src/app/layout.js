@@ -96,11 +96,17 @@ export const metadata = {
   other: {
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "theme-color": "#FAF8F3",
   },
   applicationName: siteConfig.name,
   referrer: "origin-when-cross-origin",
   category: "developer tools",
+};
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#14130F" },
+  ],
 };
 
 export default function RootLayout({ children }) {

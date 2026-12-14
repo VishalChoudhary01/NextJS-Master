@@ -227,7 +227,7 @@ function OutputPanel({ output, command, config }) {
           <p className="text-[11px] text-muted">No optional packages selected.</p>
         )}
         <p className="mt-2 text-[10px] text-muted">
-          {output.dependencies.length} runtime · {output.devDependencies.length} development
+          {output.dependencies.length} runtime additions · {output.devDependencies.length} development additions
         </p>
       </div>
 
