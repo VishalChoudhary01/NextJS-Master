@@ -44,7 +44,7 @@ export function CapabilitiesHeader({ prefersReduced }) {
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      className="mb-9 text-center sm:mb-10 lg:mb-12"
     >
       {/* Eyebrow */}
       <motion.div
@@ -70,16 +70,15 @@ export function CapabilitiesHeader({ prefersReduced }) {
         variants={fadeUp}
         className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
       >
-        Every choice shapes the foundation.
+        Each choice maps to a real output.
       </motion.h2>
 
       {/* Supporting — §61 */}
       <motion.p
         variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+        className="mx-auto mt-4 max-w-[600px] text-[13px] leading-relaxed text-muted sm:text-[14px]"
       >
-        Choose the tools your project needs. The generated foundation adapts
-        around those decisions.
+        Packages, providers, configuration and source files all follow the options you select in the CLI.
       </motion.p>
     </motion.div>
   );
