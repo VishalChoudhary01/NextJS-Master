@@ -2,11 +2,9 @@
 
 import { motion } from "motion/react";
 
-/* -- Motion ------------------------------------------------ */
-
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } },
 };
 
 const fadeUp = {
@@ -14,28 +12,9 @@ const fadeUp = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
   },
 };
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* -- Component --------------------------------------------- */
 
 export function WorkflowHeader({ prefersReduced }) {
   return (
@@ -44,42 +23,32 @@ export function WorkflowHeader({ prefersReduced }) {
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      className="mb-10 grid gap-5 sm:mb-12 sm:grid-cols-[minmax(0,1.2fr)_minmax(250px,0.8fr)] sm:items-end sm:gap-10 lg:mb-14 lg:gap-16"
     >
-      {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          In practice
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+      <div>
+        <motion.div variants={fadeUp} className="mb-4 flex items-center gap-3">
+          <span className="block h-px w-6 bg-brand-primary/70" aria-hidden="true" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+            Behind the generator
+          </span>
+        </motion.div>
 
-      {/* Headline — §72 */}
-      <motion.h2
-        id="workflow-heading"
-        variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
-      >
-        From idea to foundation.
-      </motion.h2>
+        <motion.h2
+          id="workflow-heading"
+          variants={fadeUp}
+          className="max-w-[720px] text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground"
+        >
+          Your choices become a verified foundation.
+        </motion.h2>
+      </div>
 
-      {/* Copy — §72 */}
       <motion.p
         variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+        className="max-w-[440px] text-[13px] leading-[1.8] text-muted sm:justify-self-end sm:text-[14px]"
       >
-        A realistic project intention becoming a working foundation. This is
-        what using the generator actually feels like.
+        The CLI collects your requirements, builds the selected architecture
+        in a staging project, then checks the result before moving it into your
+        destination.
       </motion.p>
     </motion.div>
   );

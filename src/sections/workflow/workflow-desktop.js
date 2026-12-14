@@ -1,66 +1,64 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "motion/react";
-import { Check } from "lucide-react";
+import { motion } from "motion/react";
 import { workflow } from "./workflow.data";
 
-function AnimateNumberToCheck({ completed, number, prefersReduced }) {
-  return (
-    <span className="relative inline-flex size-4 items-center justify-center">
-      <motion.span
-        initial={false}
-        animate={completed ? { opacity: 0, scale: 0.75 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: prefersReduced ? 0 : 0.16 }}
-        className="absolute font-mono text-[10px] font-semibold"
-      >
-        {number}
-      </motion.span>
-      <motion.span
-        initial={false}
-        animate={completed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
-        transition={{ duration: prefersReduced ? 0 : 0.18, delay: completed ? 0.08 : 0 }}
-        className="absolute"
-      >
-        <Check size={15} aria-hidden="true" />
-      </motion.span>
-    </span>
-  );
-}
-
-function WorkflowItem({ step, isLast, prefersReduced }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.65 });
-
-  return (
-    <div ref={ref} className="relative flex min-w-0 flex-col items-center text-center">
-      {!isLast ? (
-        <div className="absolute left-[calc(50%+19px)] right-[-50%] top-[18px] hidden h-px bg-border xl:block" aria-hidden="true">
-          <motion.span
-            className="block h-full origin-left bg-brand-primary"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: inView ? 1 : 0 }}
-            transition={{ duration: prefersReduced ? 0 : 0.38, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </div>
-      ) : null}
-
-      <div className="wizard-progress-panel relative z-10 flex size-[38px] items-center justify-center rounded-[4px] text-brand-primary" data-active="false" data-complete={inView}>
-        <AnimateNumberToCheck completed={inView} number={step.number} prefersReduced={prefersReduced} />
-      </div>
-
-      <h3 className="mt-3 max-w-[150px] text-[12px] font-semibold leading-snug text-foreground">{step.label}</h3>
-      <p className="mt-1 max-w-[160px] text-[10px] leading-relaxed text-muted">{step.detail}</p>
-    </div>
-  );
-}
+const itemVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export function WorkflowDesktop({ prefersReduced }) {
   return (
-    <div className="hidden xl:grid xl:grid-cols-7 xl:gap-3">
-      {workflow.map((step, index) => (
-        <WorkflowItem key={step.id} step={step} isLast={index === workflow.length - 1} prefersReduced={prefersReduced} />
-      ))}
-    </div>
+    <motion.div
+      initial={prefersReduced ? "visible" : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.18 }}
+      className="hidden lg:grid lg:grid-cols-3"
+    >
+      {workflow.map((stage, index) => {
+        const Icon = stage.icon;
+
+        return (
+          <motion.article
+            key={stage.id}
+            variants={itemVariants}
+            className={
+              "min-w-0 border-t border-border pt-5 lg:pt-6 " +
+              (index > 0 ? "lg:border-l lg:pl-8 xl:pl-12 " : "lg:pr-8 xl:pr-12 ") +
+              (index === 1 ? "lg:pr-8 xl:pr-12 " : index === 2 ? "lg:pr-0 " : "")
+            }
+          >
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted/65">
+                {stage.number} / {stage.category}
+              </span>
+              <span
+                className={
+                  "flex size-9 items-center justify-center rounded-[4px] border " +
+                  (index === 2
+                    ? "border-brand-primary/40 bg-brand-primary/[0.07] text-brand-primary"
+                    : "border-border bg-surface-raised text-muted")
+                }
+                aria-hidden="true"
+              >
+                <Icon size={17} strokeWidth={1.8} />
+              </span>
+            </div>
+
+            <h3 className="text-[16px] font-semibold tracking-[-0.025em] text-foreground xl:text-[18px]">
+              {stage.label}
+            </h3>
+            <p className="mt-3 max-w-[390px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
+              {stage.detail}
+            </p>
+          </motion.article>
+        );
+      })}
+    </motion.div>
   );
 }

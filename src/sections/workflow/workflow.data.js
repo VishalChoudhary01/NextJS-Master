@@ -1,24 +1,35 @@
 import {
-  PanelsTopLeft,
-  Code2,
-  SlidersHorizontal,
+  ClipboardList,
   FolderTree,
-  Layers,
   ShieldCheck,
-  Rocket,
 } from "lucide-react";
 
 export const workflow = [
-  { id: "project", number: "01", icon: PanelsTopLeft, label: "Choose a project", detail: "Landing page, website or dashboard." },
-  { id: "foundation", number: "02", icon: Code2, label: "Set the foundation", detail: "Language, package manager, styling and quality." },
-  { id: "capabilities", number: "03", icon: SlidersHorizontal, label: "Select capabilities", detail: "Add only the tools your project needs." },
-  { id: "structure", number: "04", icon: FolderTree, label: "Shape the structure", detail: "Choose sections, pages or dashboard features." },
-  { id: "generate", number: "05", icon: Layers, label: "Generate", detail: "Write the selected architecture in staging." },
-  { id: "validate", number: "06", icon: ShieldCheck, label: "Validate", detail: "Check generated files, imports and build." },
-  { id: "start", number: "07", icon: Rocket, label: "Start building", detail: "Use the validated project locally." },
+  {
+    id: "define",
+    number: "01",
+    category: "INPUT",
+    icon: ClipboardList,
+    label: "Define the project",
+    detail:
+      "Choose the project type, language, package manager, styling, code-quality path and capabilities before generation begins.",
+  },
+  {
+    id: "generate",
+    number: "02",
+    category: "GENERATION",
+    icon: FolderTree,
+    label: "Generate in staging",
+    detail:
+      "The CLI prepares a clean Next.js scaffold, writes only the selected architecture, then installs the matching dependencies in a staging folder.",
+  },
+  {
+    id: "validate",
+    number: "03",
+    category: "VERIFICATION",
+    icon: ShieldCheck,
+    label: "Validate and promote",
+    detail:
+      "It checks generated files and imports, runs the build and selected optional checks, then moves the project to its destination only after validation succeeds.",
+  },
 ];
-
-export const mobileGroups = workflow.map((step) => ({
-  label: step.number,
-  steps: [step],
-}));
