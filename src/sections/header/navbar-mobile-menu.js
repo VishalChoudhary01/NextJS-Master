@@ -46,7 +46,7 @@ export function NavbarMobileMenu({
                     <a
                       href={item.href}
                       onClick={closeMobileMenu}
-                      className={`flex items-center rounded-lg px-4 py-3 text-[15px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                      className={`flex items-center rounded-[4px] px-4 py-3 text-[15px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                         isActive
                           ? "bg-brand-primary/8 font-medium text-foreground"
                           : "font-normal text-muted hover:bg-surface hover:text-foreground"
@@ -78,7 +78,7 @@ export function NavbarMobileMenu({
               <a
                 href="#get-started"
                 onClick={closeMobileMenu}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-3 text-[15px] font-semibold text-brand-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-200 active:scale-[0.98] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-primary px-5 py-3 text-[15px] font-semibold text-brand-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-200 active:scale-[0.98] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Create a project
                 <ArrowRight size={15} aria-hidden="true" />

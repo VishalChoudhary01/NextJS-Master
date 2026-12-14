@@ -22,6 +22,11 @@ export const categories = [
         output: "Global stylesheet",
       },
       {
+        name: "React Compiler",
+        detail: "Enable the React Compiler through the Next.js configuration and compiler Babel plugin.",
+        output: "babel-plugin-react-compiler (development dependency)",
+      },
+      {
         name: "ESLint or Biome",
         detail: "Choose the project's quality tool, or select None to omit a linting tool.",
         output: "eslint · eslint-config-next or @biomejs/biome",

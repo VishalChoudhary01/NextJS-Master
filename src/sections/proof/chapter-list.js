@@ -79,16 +79,16 @@ export function ChapterList({
               onClick={() => onSeek(ch)}
               className={`group relative flex items-center gap-3 px-3 py-3 text-left transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isActive
-                  ? "bg-brand-primary/[0.06] rounded-lg"
-                  : "hover:bg-surface/40 rounded-lg"
+                  ? "bg-brand-primary/[0.06] rounded-[4px]"
+                  : "hover:bg-surface/40 rounded-[4px]"
               }`}
               aria-label={`Jump video to ${ch.label}`}
             >
               {/* Number box — fixed width, no shifting */}
               <span
-                className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold tabular-nums transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`inline-flex size-8 shrink-0 items-center justify-center rounded-[4px] text-[10px] font-bold tabular-nums transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isActive
-                    ? "border border-brand-primary/30 bg-brand-primary/10 text-brand-primary shadow-[0_0_10px_rgba(37,99,235,0.12)]"
+                    ? "border border-brand-primary/30 bg-brand-primary/10 text-brand-primary shadow-none"
                     : isPast
                       ? "border border-brand-verified/25 bg-brand-verified/[0.06] text-brand-verified"
                       : "border border-border/60 bg-surface-raised text-foreground/60 group-hover:border-border group-hover:text-foreground/80"
@@ -156,7 +156,7 @@ export function ChapterList({
             <button
               type="button"
               onClick={() => onSeek(ch)}
-              className={`group relative z-10 flex w-full items-center gap-4 rounded-lg py-3.5 pl-3 pr-4 text-left transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`group relative z-10 flex w-full items-center gap-4 rounded-[4px] py-3.5 pl-3 pr-4 text-left transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isActive
                   ? "border border-brand-primary/25 bg-brand-primary/[0.06]"
                   : "hover:bg-surface/50 hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
@@ -165,9 +165,9 @@ export function ChapterList({
             >
               {/* Number box — premium glow on active */}
               <span
-                className={`relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold tabular-nums transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-[4px] text-[11px] font-bold tabular-nums transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isActive
-                    ? "border border-brand-primary/30 bg-background text-brand-primary shadow-[0_0_12px_rgba(37,99,235,0.15),inset_0_1px_0_rgba(255,255,255,0.05)]"
+                    ? "border border-brand-primary/30 bg-background text-brand-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
                     : isPast
                       ? "border border-brand-verified/25 bg-background text-brand-verified shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
                       : "border border-border/70 bg-background text-foreground/60 group-hover:border-border group-hover:text-foreground/80 group-hover:shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
@@ -208,7 +208,7 @@ export function ChapterList({
               {isActive && (
                 <span className="relative flex size-2.5 shrink-0 items-center justify-center">
                   <span className="absolute size-2.5 animate-ping rounded-full bg-brand-primary/30" aria-hidden="true" />
-                  <span className="relative size-1.5 rounded-full bg-brand-primary shadow-[0_0_6px_rgba(37,99,235,0.5)]" />
+                  <span className="relative size-1.5 rounded-full bg-brand-primary shadow-none" />
                 </span>
               )}
 
