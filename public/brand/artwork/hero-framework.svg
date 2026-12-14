@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="100" y1="40" x2="540" y2="550" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EBC45D"/>
+      <stop offset=".52" stop-color="#A17A27"/>
+      <stop offset="1" stop-color="#765300"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="180" y1="100" x2="470" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EBC45D" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#A17A27" stop-opacity=".16"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#brass)" stroke-width="1.5">
+    <path d="M320 52 492 151 492 350 320 449 148 350 148 151 320 52Z" opacity=".34"/>
+    <path d="M320 104 447 177 447 324 320 397 193 324 193 177 320 104Z" opacity=".25"/>
+    <path d="M320 52V104M492 151 447 177M492 350 447 324M320 449V397M148 350 193 324M148 151 193 177" opacity=".32"/>
+    <path d="M320 104 320 397M193 177 447 324M447 177 193 324" opacity=".12"/>
+  </g>
+  <g fill="url(#brass)">
+    <path d="m320 52 172 99-45 26-127-73V52Z" opacity=".8"/>
+    <path d="M492 151v199l-45-26V177l45-26Z" opacity=".68"/>
+    <path d="m492 350-172 99v-52l127-73 45 26Z" opacity=".58"/>
+    <path d="m320 449-172-99 45-26 127 73v52Z" opacity=".74"/>
+    <path d="M148 350V151l45 26v147l-45 26Z" opacity=".58"/>
+    <path d="m148 151 172-99v52l-127 73-45-26Z" opacity=".72"/>
+  </g>
+  <g stroke="url(#edge)" stroke-width="2">
+    <path d="M320 52 492 151V350L320 449 148 350V151L320 52Z"/>
+    <path d="M320 104 447 177V324L320 397 193 324V177L320 104Z" opacity=".7"/>
+    <path d="M320 52V104M492 151 447 177M492 350 447 324M320 449V397M148 350 193 324M148 151 193 177"/>
+  </g>
+  <circle cx="320" cy="250" r="68" stroke="#EBC45D" stroke-opacity=".26"/>
+  <circle cx="320" cy="250" r="94" stroke="#A17A27" stroke-opacity=".15"/>
+</svg>

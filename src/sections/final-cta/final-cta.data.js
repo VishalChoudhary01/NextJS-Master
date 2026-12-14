@@ -1,6 +1,4 @@
-/* -- Data -------------------------------------------------- */
-
-export const installCommand = "npx nextjs-master-setup@latest my-project";
+export const installCommand = "npx nextjs-master-setup@latest";
 
 export const links = [
   {

@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTheme } from "@/lib/theme/theme-provider";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/lib/theme/theme-provider";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time mount flag to avoid a hydration mismatch.
     setMounted(true);
   }, []);
 
@@ -17,8 +18,8 @@ export function ThemeToggle() {
     return (
       <button
         type="button"
-        aria-label="Toggle theme"
-        className="inline-flex size-9 items-center justify-center rounded"
+        aria-label="Theme preference"
+        className="inline-flex size-9 items-center justify-center rounded-[4px] border border-transparent"
         disabled
       />
     );
@@ -26,35 +27,42 @@ export function ThemeToggle() {
 
   const isDark = resolvedTheme === "dark";
 
-  const toggleTheme = () => {
-    const html = document.documentElement;
-    const body = document.body;
-    // Add transition class before toggling
-    html.classList.add("theme-transitioning");
-    // Quick fade out
-    body.style.opacity = "0.85";
-    body.style.transition = "opacity 150ms ease-out";
+  function toggleTheme() {
+    const root = document.documentElement;
+
+    if (!prefersReducedMotion) {
+      root.classList.add("theme-transitioning");
+    }
+
     setTheme(isDark ? "light" : "dark");
-    // Fade back in after theme applies
-    setTimeout(() => {
-      body.style.opacity = "1";
-    }, 100);
-    // Remove transition class after full animation
-    setTimeout(() => {
-      html.classList.remove("theme-transitioning");
-      body.style.transition = "";
-      body.style.opacity = "";
-    }, 350);
-  };
+
+    if (!prefersReducedMotion) {
+      window.setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+      }, 320);
+    }
+  }
 
   return (
     <button
       type="button"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={toggleTheme}
-      className="inline-flex size-9 items-center justify-center rounded text-muted transition-colors duration-200 hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={isDark}
+      className="inline-flex size-9 items-center justify-center rounded-[4px] border border-transparent text-muted transition-colors duration-150 hover:border-border hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      {isDark ? <Sun size={16} /> : <Moon size={16} />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={isDark ? "sun" : "moon"}
+          initial={prefersReducedMotion ? false : { opacity: 0, rotate: -20, scale: 0.88 }}
+          animate={{ opacity: 1, rotate: 0, scale: 1 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, rotate: 20, scale: 0.88 }}
+          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-flex"
+        >
+          {isDark ? <Sun size={17} strokeWidth={1.8} /> : <Moon size={17} strokeWidth={1.8} />}
+        </motion.span>
+      </AnimatePresence>
     </button>
   );
 }

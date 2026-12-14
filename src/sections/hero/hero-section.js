@@ -1,59 +1,42 @@
 "use client";
 
-import { useReducedMotion, motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/common/container";
-import { DotGrid } from "@/components/patterns/dot-grid";
 import { HeroContent } from "./hero-content";
 import { GeneratorPreview } from "./generator-preview";
 
-/* ── Motion variants ─────────────────────────────────────── */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
-};
-
-/* ── Main hero ───────────────────────────────────────────── */
-
-/**
- * §37: downloadCount is fetched server-side in page.js via getNpmDownloads()
- * and passed as a prop. No client-side fetch needed.
- */
 export function HeroSection({ downloadCount = null, npmVersion = null }) {
-  const prefersReduced = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100vh-72px)]  flex-col justify-center overflow-hidden py-12 sm:py-16 lg:py-17"
+      className="relative isolate flex min-h-[calc(100svh-72px)] items-center overflow-hidden bg-background py-14 sm:py-16 lg:py-20"
     >
-      {/* Dot-grid background */}
-      <DotGrid />
+      <div aria-hidden="true" className="hero-art-layer" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-background/0 via-background/15 to-background lg:block"
+      />
 
       <Container className="relative z-10">
-        <motion.div
-          variants={stagger}
-          initial={prefersReduced ? "visible" : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12"
-        >
-          {/* ═══════════════════════════════════════════════
-              LEFT — Copy + Actions
-             ═══════════════════════════════════════════════ */}
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-12">
           <HeroContent
-            prefersReduced={prefersReduced}
+            prefersReduced={prefersReducedMotion}
             downloadCount={downloadCount}
             npmVersion={npmVersion}
           />
 
-          {/* ═══════════════════════════════════════════════
-              RIGHT — Terminal / Configurator Preview
-             ═══════════════════════════════════════════════ */}
-          <div className="lg:col-span-5">
-            <GeneratorPreview prefersReduced={prefersReduced} />
-          </div>
-        </motion.div>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 lg:col-span-7"
+          >
+            <GeneratorPreview prefersReduced={prefersReducedMotion} />
+          </motion.div>
+        </div>
       </Container>
     </section>
   );

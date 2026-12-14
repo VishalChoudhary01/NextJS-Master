@@ -1,76 +1,78 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Logo } from "@/components/shared/logo";
 import { mainNav } from "@/data/navigation";
 
-/* -- Component --------------------------------------------- */
+const githubUrl = "https://github.com/VishalChoudhary01/NextJS-Master";
+const npmUrl = "https://www.npmjs.com/package/nextjs-master-setup";
 
-export function NavbarDesktop({ npmVersion, activeSection }) {
+export function NavbarDesktop({ activeSection }) {
   return (
     <>
-      {/* ── Brand ─────────────────────────────────── */}
       <Link
         href="/"
-        className="mr-8 flex w-max shrink-0 flex-row items-center whitespace-nowrap"
+        className="mr-7 flex w-max shrink-0 items-center whitespace-nowrap"
+        aria-label="NextJS Master home"
       >
-        <Logo size="default" showGlow={false} />
+        <Logo size="default" />
       </Link>
 
-      {/* ── Primary nav links ─────────────────────── */}
-      <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+      <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
         {mainNav.map((item) => {
           const isActive = activeSection === item.href.replace("#", "");
           return (
             <a
               key={item.href}
               href={item.href}
-              className={`relative px-3 py-2 text-[13px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:rounded ${
-                isActive
-                  ? "font-medium text-foreground"
-                  : "font-normal text-muted hover:text-foreground"
-              }`}
+              aria-current={isActive ? "location" : undefined}
+              className={
+                "relative rounded-[3px] px-3 py-2 text-[12px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary " +
+                (isActive ? "font-semibold text-foreground" : "text-muted hover:text-foreground")
+              }
             >
               {item.label}
-              {/* Active: subtle Cobalt underline */}
               <span
-                className={`absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-brand-primary transition-all duration-200 ${
-                  isActive ? "opacity-100" : "opacity-0"
-                }`}
+                className={
+                  "absolute bottom-0 left-3 right-3 h-px origin-left bg-brand-primary transition-transform duration-200 " +
+                  (isActive ? "scale-x-100" : "scale-x-0")
+                }
               />
             </a>
           );
         })}
       </nav>
 
-      {/* ── Spacer ────────────────────────────────── */}
-      <div className="hidden flex-1 md:block" />
+      <div className="hidden flex-1 lg:block" />
 
-      {/* ── Right section: resources + theme + CTA ── */}
-      <div className="hidden items-center gap-1 md:flex">
-        {/* Version badge */}
-        {npmVersion && (
-          <span className="px-3 py-2 text-[13px] font-medium tabular-nums text-muted">
-            v{npmVersion}
-          </span>
-        )}
-
-        {/* Theme toggle */}
-        <ThemeToggle />
-
-        {/* ── Primary CTA ─────────────────────────── */}
+      <div className="hidden items-center gap-3 lg:flex">
         <a
-          href="#get-started"
-          className="ml-2 inline-flex h-11 items-center gap-2 rounded-[7px] bg-brand-primary px-5 text-[13px] font-semibold text-brand-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-200 hover:shadow-[0_2px_8px_rgba(37,99,235,0.18)] active:scale-[0.98] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_2px_8px_rgba(96,165,250,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-[12px] text-muted transition-colors hover:text-foreground"
         >
-          Create a project
-          <ArrowRight
-            size={14}
-            className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
+          GitHub
+          <ArrowUpRight size={12} aria-hidden="true" />
+        </a>
+        <a
+          href={npmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-[12px] text-muted transition-colors hover:text-foreground"
+        >
+          npm
+          <ArrowUpRight size={12} aria-hidden="true" />
+        </a>
+        <ThemeToggle />
+        <a
+          href="#explore-wizard"
+          className="ml-1 inline-flex min-h-10 items-center gap-2 rounded-[4px] bg-brand-primary px-4 py-2 text-[12px] font-semibold text-brand-primary-foreground transition-colors hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          Explore setup
+          <ArrowRight size={13} aria-hidden="true" />
         </a>
       </div>
     </>
