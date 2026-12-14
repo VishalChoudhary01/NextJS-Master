@@ -1,5 +1,4 @@
 import "./globals.css";
-import Script from "next/script";
 import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import { ServiceWorkerRegister } from "@/components/shared/sw-register";
@@ -18,9 +17,6 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   display: "swap",
 });
-
-const themeBootstrap =
-  "(function(){try{var saved=localStorage.getItem('theme');var dark=saved==='dark'||(saved!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(dark?'dark':'light');root.style.colorScheme=dark?'dark':'light';}catch(error){}})();";
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -113,11 +109,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={instrumentSans.variable + " " + ibmPlexMono.variable}>
-        <Script
-          id="theme-bootstrap"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: themeBootstrap }}
-        />
         <JsonLd />
         <Providers>
           <ServiceWorkerRegister />

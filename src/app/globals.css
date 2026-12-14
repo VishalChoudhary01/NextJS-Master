@@ -300,11 +300,30 @@ samp {
   border-color: color-mix(in srgb, var(--brand-primary) 45%, var(--border));
 }
 
-.theme-transitioning,
-.theme-transitioning * {
-  transition-property: color, background-color, border-color, outline-color, box-shadow, fill, stroke !important;
-  transition-duration: 260ms !important;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+/*
+ * Animate theme-aware surfaces and semantic content only. Motion transforms,
+ * terminal typing and ordinary component micro-interactions remain independent.
+ */
+html.theme-transitioning body,
+html.theme-transitioning main > header,
+html.theme-transitioning main > section,
+html.theme-transitioning main > footer,
+html.theme-transitioning main :is(h1, h2, h3, h4, h5, h6, p, a, button, label, span, svg),
+html.theme-transitioning main [data-theme-transition],
+html.theme-transitioning main [class*="bg-background"],
+html.theme-transitioning main [class*="bg-surface"],
+html.theme-transitioning main [class*="bg-card"],
+html.theme-transitioning main [class*="bg-secondary"],
+html.theme-transitioning main [class*="text-foreground"],
+html.theme-transitioning main [class*="text-muted"],
+html.theme-transitioning main [class*="text-brand-primary"],
+html.theme-transitioning main [class*="border-border"],
+html.theme-transitioning main .ui-button,
+html.theme-transitioning main .wizard-option,
+html.theme-transitioning main .wizard-progress-panel {
+  transition-property: background-color, color, border-color, outline-color, box-shadow, fill, stroke;
+  transition-duration: 260ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (max-width: 767px) {
@@ -332,11 +351,6 @@ samp {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .theme-transitioning,
-  .theme-transitioning * {
     transition-duration: 0.01ms !important;
   }
 

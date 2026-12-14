@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeProvider } from "@/lib/theme/theme-provider";
+import { ThemeProvider } from "next-themes";
 import { StoreProvider } from "@/store/provider";
 import { LenisProvider } from "@/lib/lenis";
 
@@ -10,7 +10,8 @@ export function Providers({ children }) {
       attribute="class"
       defaultTheme="system"
       enableSystem
-      disableTransitionOnChange={false}
+      enableColorScheme
+      storageKey="theme"
     >
       <StoreProvider>
         <LenisProvider>{children}</LenisProvider>

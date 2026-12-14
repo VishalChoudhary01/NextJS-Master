@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useTheme } from "@/lib/theme/theme-provider";
+import { useTheme } from "next-themes";
 
 function SolidThemeGlyph({ isDark }) {
   if (isDark) {
@@ -32,25 +32,80 @@ export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const transitionRef = useRef(null);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-  if (!mounted) {
+  useEffect(
+    () => () => {
+      const active = transitionRef.current;
+      if (active?.timer) window.clearTimeout(active.timer);
+      if (active?.onEnd && document.body) {
+        document.body.removeEventListener("transitionend", active.onEnd);
+      }
+      document.documentElement.classList.remove("theme-transitioning");
+    },
+    []
+  );
+
+  if (!mounted || !resolvedTheme) {
     return (
-      <button type="button" aria-label="Theme preference" disabled className="inline-flex size-9 items-center justify-center rounded-[3px]" />
+      <button
+        type="button"
+        aria-label="Theme preference"
+        disabled
+        className="inline-flex size-9 items-center justify-center rounded-[3px]"
+      />
     );
   }
 
   const isDark = resolvedTheme === "dark";
 
   function toggleTheme() {
+    const nextTheme = isDark ? "light" : "dark";
     const root = document.documentElement;
-    if (!prefersReducedMotion) root.classList.add("theme-transitioning");
-    setTheme(isDark ? "light" : "dark");
+    const body = document.body;
+    const previous = transitionRef.current;
 
-    if (!prefersReducedMotion) {
-      window.setTimeout(() => root.classList.remove("theme-transitioning"), 320);
+    if (previous?.timer) window.clearTimeout(previous.timer);
+    if (previous?.onEnd) body.removeEventListener("transitionend", previous.onEnd);
+
+    if (prefersReducedMotion) {
+      root.classList.remove("theme-transitioning");
+      transitionRef.current = null;
+      setTheme(nextTheme);
+      return;
     }
+
+    root.classList.add("theme-transitioning");
+
+    const finishTransition = () => {
+      if (transitionRef.current?.finish !== finishTransition) return;
+      const active = transitionRef.current;
+      if (active.timer) window.clearTimeout(active.timer);
+      body.removeEventListener("transitionend", active.onEnd);
+      root.classList.remove("theme-transitioning");
+      transitionRef.current = null;
+    };
+
+    const handleTransitionEnd = (event) => {
+      if (event.target === body && event.propertyName === "background-color") {
+        finishTransition();
+      }
+    };
+
+    body.addEventListener("transitionend", handleTransitionEnd);
+    const timer = window.setTimeout(finishTransition, 380);
+
+    transitionRef.current = {
+      timer,
+      onEnd: handleTransitionEnd,
+      finish: finishTransition,
+    };
+
+    setTheme(nextTheme);
   }
 
   return (

@@ -1341,29 +1341,28 @@ No fake percentage, no spinner over the whole page and no loader that waits for 
 
 Under reduced motion, skip the hero entrance and show the complete static terminal transcript. The loader must never prevent keyboard or screen-reader access to the page.
 
-## 20. Smooth light/dark theme transition
+## 20. Implemented light/dark theme transition
 
-The current code has a theme-transition implementation that needs refinement before the redesign:
-- Providers currently passes disableTransitionOnChange to the custom ThemeProvider.
-- ThemeToggle currently fades the entire body with inline opacity and timeouts.
-- The global stylesheet applies transitions to a very broad list of nested elements.
+Theme management uses `next-themes@0.4.6`, with the existing `class` attribute contract and CSS tokens preserved.
 
-Replace this with a deliberate token-based transition:
+**Provider and first paint**
+- Use `ThemeProvider` with `attribute="class"`, `defaultTheme="system"`, `enableSystem`, `enableColorScheme` and `storageKey="theme"`.
+- Let the provider's early injected script resolve local storage/system preference before the page paints. Do not run a second custom theme bootstrap script or re-apply the stored theme in a post-mount effect.
+- Do not set `disableTransitionOnChange`; user-triggered changes use the scoped transition system below.
+- Keep `suppressHydrationWarning` on `html` and keep theme-dependent controls mounted-gated to avoid hydration mismatch.
 
-1. Keep the existing light/dark/system preference and localStorage behavior.
-2. Apply the resolved theme class and color-scheme to the root element.
-3. Add the transition class immediately before a user-initiated theme change.
-4. Transition only theme-dependent properties: background-color, color, border-color, outline-color and subtle shadow changes.
-5. Use approximately 220–300ms with the shared easing curve.
-6. Remove the transition class after the transition completes, with a bounded fallback in case no transition event fires.
-7. Do not fade the entire body, hide the page, change layout dimensions or transition transforms on every element.
-8. Keep WebGL material colours and SVG currentColor/theme tokens synchronized with the active theme; do not remount the entire scene just to recolour it.
-9. Animate the Sun/Moon glyph with a small opacity/rotation crossfade, not a large spin.
-10. Under prefers-reduced-motion, make the colour change immediate.
+**User-triggered transition**
+1. Add `theme-transitioning` to the root immediately before calling `setTheme`; the provider updates the root class and browser `color-scheme` synchronously.
+2. Transition only theme-aware page surfaces, direct section roots, semantic text/icon elements, token-backed background/border utilities, buttons and selected wizard states.
+3. Transition only `background-color`, `color`, `border-color`, `outline-color`, `box-shadow`, `fill` and `stroke`, using 260ms and the shared easing curve.
+4. Remove the class when the body's background-color transition ends, with a bounded 380ms fallback. Cancel stale listeners/timers when the user switches rapidly.
+5. Keep the theme glyph crossfade separate from the page palette change. Do not animate layout, whole-page opacity, transforms or terminal contents.
 
-Update the provider configuration so it does not inject a global no-transition rule during the designed transition. Keep hydration stable: initialize the root theme before the first visible paint so a stored dark preference does not flash the light palette. The theme control must retain its accessible name (for example, “Switch to dark mode” / “Switch to light mode”).
-
-Audit both themes for every section, terminal state, video surround, SVG artwork, borders, selected wizard options and footer. Brass must remain a restrained accent and meet contrast requirements; never assume pale brass on paper or antique brass on Carbon is readable without testing.
+**Accessibility and verification**
+- With `prefers-reduced-motion: reduce`, switch immediately and skip the decorative icon transition.
+- Preserve keyboard interaction, accessible switch labels, cross-tab synchronization and System preference behavior.
+- Check first paint with saved Light/Dark/System settings, rapid repeated switches, both palette directions and browser-native controls.
+- Keep the terminal's near-black surface intentional in both themes; it should not flash or inherit the page palette. Brass remains a restrained accent with tested text contrast.
 
 ## 21. Footer composition in detail
 
