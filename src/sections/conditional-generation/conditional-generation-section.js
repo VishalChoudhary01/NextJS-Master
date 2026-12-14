@@ -250,14 +250,6 @@ function OutputPanel({ output, config, command }) {
   );
 }
 
-const wizardGroups = [
-  { id: "project", label: "Project" },
-  { id: "foundation", label: "Foundation" },
-  { id: "state", label: "State & Data" },
-  { id: "ui", label: "UI" },
-  { id: "structure", label: "Structure" },
-];
-
 export function ConditionalGenerationSection() {
   const prefersReducedMotion = useReducedMotion();
   const [config, setConfig] = useState(wizardDefaults);
@@ -272,6 +264,14 @@ export function ConditionalGenerationSection() {
   function changeValue(key, value) {
     setConfig((previous) => {
       const next = { ...previous, [key]: value };
+      if (key === "styling" && value === "global-css") {
+        next.useShadcn = false;
+        next.useClsx = false;
+        next.useTailwindMerge = false;
+      }
+      if (key === "styling" && value === "tailwind" && previous.styling === "global-css") {
+        next.useTailwindMerge = true;
+      }
       if (key === "projectType") {
         const touched = previous.__touched || {};
         if (!touched.useMotion) next.useMotion = value !== "dashboard";
