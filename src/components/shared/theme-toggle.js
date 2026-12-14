@@ -33,10 +33,15 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const transitionRef = useRef(null);
+  const appliedThemeRef = useRef(resolvedTheme);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (resolvedTheme) appliedThemeRef.current = resolvedTheme;
+  }, [resolvedTheme]);
 
   useEffect(
     () => () => {
@@ -64,7 +69,9 @@ export function ThemeToggle() {
   const isDark = resolvedTheme === "dark";
 
   function toggleTheme() {
-    const nextTheme = isDark ? "light" : "dark";
+    const currentTheme = appliedThemeRef.current || resolvedTheme;
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    appliedThemeRef.current = nextTheme;
     const root = document.documentElement;
     const body = document.body;
     const previous = transitionRef.current;
