@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { NavbarDesktop } from "./navbar-desktop";
@@ -127,7 +126,17 @@ export function Navbar({ npmVersion = null }) {
                   exit={prefersReducedMotion ? undefined : { opacity: 0, rotate: 12, scale: 0.9 }}
                   transition={{ duration: 0.14 }}
                 >
-                  {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+                  {mobileOpen ? (
+                    <svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19">
+                      <path d="M4.1 3.2a1.05 1.05 0 0 1 1.48 0L10 7.62l4.42-4.42a1.05 1.05 0 1 1 1.48 1.48L11.48 9.1l4.42 4.42a1.05 1.05 0 1 1-1.48 1.48L10 10.58l-4.42 4.42a1.05 1.05 0 1 1-1.48-1.48L8.52 9.1 4.1 4.68a1.05 1.05 0 0 1 0-1.48Z" fill="currentColor" />
+                    </svg>
+                  ) : (
+                    <svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19">
+                      <rect x="2.25" y="4" width="15.5" height="2.2" rx="1.1" fill="currentColor" />
+                      <rect x="2.25" y="8.9" width="11.5" height="2.2" rx="1.1" fill="currentColor" />
+                      <rect x="2.25" y="13.8" width="15.5" height="2.2" rx="1.1" fill="currentColor" />
+                    </svg>
+                  )}
                 </motion.span>
               </AnimatePresence>
             </button>

@@ -1356,7 +1356,7 @@ The following table is the implementation checklist for every page section. Icon
 
 | Section | Layout and visual layers | Background / artifact | Motion and interaction | Icon plan |
 |---|---|---|---|---|
-| Header | One compact horizontal row. Brand lockup left; primary anchors in the middle; GitHub/npm/docs, theme and CTA on the right. Sticky after scroll with a thin border and stable height. Mobile uses an accessible menu overlay. | Theme surface, subtle bottom border after scroll; no art. | Small opacity/border change on scroll; menu enters/exits with opacity and short vertical movement. Theme icon cross-fades/rotates once. No animated nav underline chasing the pointer. | Menu, X, Sun, Moon, BookOpen, ArrowUpRight; SiGithub and SiNpm for brand marks. |
+| Header | One compact horizontal row. Brand lockup left; primary anchors in the middle; GitHub/npm brand links, theme control and CTA on the right. Sticky after scroll with a thin border and stable height. Mobile uses an accessible menu overlay. | Theme surface, subtle bottom border after scroll; no art. | Small opacity/border change on scroll; menu enters/exits with opacity and short vertical movement. Theme glyph cross-fades once. No animated nav underline chasing the pointer. | Filled custom SVG menu/theme glyphs; SiGithub and SiNpm brand marks; AnimateIcons arrow on the CTA. |
 | Hero | Full-width flexible asymmetric layout; copy at left, continuous DOM terminal at right with viewport-edge bleed. Mobile: copy/actions → full-width terminal. | Theme surface + optional local material photo only behind the far-right 3D scene; scene responds to terminal choices; existing framework SVG is the static fallback. No photo beneath text or terminal content. | Command reveal, user-paced conditional CLI prompts, answer history; selected project type/capabilities assemble or remove matching 3D modules. No idle spin or simulated generation success. | Terminal, Copy, Check, Play, ArrowRight. |
 | npm trust strip | Slim row directly below hero. Version and download signal in one restrained line with dividers, not three oversized statistic cards. | Surface tint, no art. | Numbers may use the existing animated-number component only when real values arrive. Loading state uses text skeletons; unavailable value is omitted or explained. | Download, Package; SiNpm. |
 | Problem | Section heading followed by one readable process diagram showing excess setup work: remove packages, remove unused files, repair configuration, then start. | Page/surface token; simple CSS/SVG connectors only. | Nodes reveal once in order; no looping warning animation. Diagram remains static under reduced motion. | PackageX, Trash2, Wrench, Clock3. |
@@ -1374,13 +1374,22 @@ The following table is the implementation checklist for every page section. Icon
 
 ### Icon system rules
 
-- Use lucide-react for interface and concept icons; it is already installed.
-- Use react-icons/si only for actual brand marks such as GitHub and npm. Do not approximate a company logo with a generic Lucide icon.
-- Do not add another icon package solely for animated icons. Use Motion for small transitions of the chosen icons.
-- Default icon size: 16px inline, 18px in controls/navigation, 20px in section/category markers. Keep stroke weight consistent around 1.75–2.
-- Use icons alongside labels. Icon-only buttons require an accessible name and visible focus state.
-- Do not place an icon on every card or every bullet. Use one icon per meaningful category/state, not decoration.
-- Check the selected icon exports against the installed package before coding; if a named icon is unavailable in the installed version, use the closest existing Lucide icon rather than adding a new library.
+- Use lucide-react for static interface and concept icons where its restrained shape is the right fit.
+- Use @animateicons/react selectively for meaningful micro-interactions. Prefer its bold Huge set when a stronger mark is appropriate; confirm each named export against the installed package before use.
+- Use filled custom SVG geometry for compact controls that should read as solid shapes, especially the theme switch and mobile menu. Do not use thin outline glyphs for these controls.
+- Use react-icons/si only for actual brand marks such as GitHub and npm. Do not approximate a company logo with a generic icon. The npm mark uses its recognizable red brand colour.
+- AnimateIcons should communicate interaction, not decorate every icon. Keep animations short, hover/focus-triggered and reduced-motion aware; never animate every bullet or card.
+- Default icon size: 16px inline, 18px in controls/navigation, 20px in section/category markers. Keep weight and alignment consistent.
+- Icon-only controls and external links require a meaningful accessible name, tooltip/title and visible keyboard focus. These names support accessibility; do not add visible duplicate labels just to explain a brand mark.
+
+### Scroll-reveal and parallax rules
+
+- Use scroll reveals as editorial pacing on selected sections, not as an effect applied to every element. Prioritize the problem diagram, comparison, workflow sequence, capability details, validation pipeline and final CTA.
+- Reveal semantic content once when it enters view. Keep the initial offset restrained (about 10–14px), opacity transitions around 420–650ms, and child stagger around 45–75ms. Do not hide meaningful content behind a long sequence.
+- Use Motion's in-view and scroll-progress primitives instead of React state updates on every scroll event. Keep layout stable; animate opacity and transforms, not dimensions.
+- Reserve parallax for decorative artwork and depth layers: the far-right hero framework scene and the final CTA artwork. Use small travel (roughly 12–24px), never apply parallax to headings, body copy, navigation or the interactive terminal.
+- Keep Lenis smooth scrolling subtle and preserve native anchor, keyboard and touch behavior. Do not hijack scroll input or make content depend on scroll velocity.
+- Under prefers-reduced-motion, render content in its final visible state, remove parallax and stagger, and keep the interface fully usable.
 
 ## 19. Loader and first-paint behavior
 

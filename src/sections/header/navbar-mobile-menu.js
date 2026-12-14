@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { SiGithub, SiNpm } from "react-icons/si";
 import { mainNav } from "@/data/navigation";
 import { Button } from "@/components/common/button";
@@ -67,26 +67,26 @@ export function NavbarMobileMenu({
             {/* ── Divider ─────────────────────────── */}
             <div className="my-2 h-px bg-border/40" />
 
-            <div className="flex flex-wrap items-center gap-5 px-4 py-3">
+            <div className="flex items-center gap-1 px-4 py-2">
               <a
                 href="https://github.com/VishalChoudhary01/NextJS-Master"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                aria-label="NextJS Master GitHub repository"
+                title="GitHub repository"
+                className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
-                <SiGithub size={14} aria-hidden="true" />
-                GitHub
-                <ArrowUpRight size={11} aria-hidden="true" />
+                <SiGithub size={18} aria-hidden="true" />
               </a>
               <a
                 href="https://www.npmjs.com/package/nextjs-master-setup"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                aria-label="nextjs-master-setup on npm"
+                title="View package on npm"
+                className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
-                <SiNpm size={17} aria-hidden="true" />
-                npm
-                <ArrowUpRight size={11} aria-hidden="true" />
+                <SiNpm size={24} color="#CB3837" aria-hidden="true" />
               </a>
             </div>
 
@@ -106,7 +106,7 @@ export function NavbarMobileMenu({
                 size="md"
                 variant="solid"
                 fullWidth
-                trailingIcon={<ArrowRight size={15} />}
+                trailingIcon={<ArrowRight02Icon size={15} duration={0.48} />}
               >
                 Get started
               </Button>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/common/button";
 import { Logo } from "@/components/shared/logo";
@@ -54,21 +54,21 @@ export function NavbarDesktop({ activeSection }) {
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[12px] text-muted transition-colors hover:text-foreground"
+          aria-label="NextJS Master GitHub repository"
+          title="GitHub repository"
+          className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors duration-150 hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
         >
-          <SiGithub size={13} aria-hidden="true" />
-          GitHub
-          <ArrowUpRight size={12} aria-hidden="true" />
+          <SiGithub size={18} aria-hidden="true" />
         </a>
         <a
           href={npmUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[12px] text-muted transition-colors hover:text-foreground"
+          aria-label="nextjs-master-setup on npm"
+          title="View package on npm"
+          className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors duration-150 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
         >
-          <SiNpm size={16} aria-hidden="true" />
-          npm
-          <ArrowUpRight size={12} aria-hidden="true" />
+          <SiNpm size={24} color="#CB3837" aria-hidden="true" />
         </a>
         <ThemeToggle />
         <Button
@@ -76,7 +76,7 @@ export function NavbarDesktop({ activeSection }) {
           size="sm"
           variant="solid"
           className="ml-1"
-          trailingIcon={<ArrowRight size={13} />}
+          trailingIcon={<ArrowRight02Icon size={14} duration={0.48} />}
         >
           Get started
         </Button>
