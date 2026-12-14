@@ -32,7 +32,7 @@ export function ChapterList({
   /* ── Tablet: horizontal strip — §48N ──────────────── */
   if (variant === "horizontal-strip") {
     return (
-      <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-8 lg:grid-cols-5">
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {cliChapters.map((ch) => {
           const isActive = ch.id === activeId;
           return (
@@ -40,7 +40,7 @@ export function ChapterList({
               key={ch.id}
               type="button"
               onClick={() => onSeek(ch)}
-              className={`group flex flex-col items-center gap-1.5 rounded-lg py-2.5 text-center transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`group flex min-w-[112px] shrink-0 flex-col items-center gap-1.5 rounded-[4px] border border-transparent px-2 py-2.5 text-center transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isActive
                   ? "bg-brand-primary/[0.08] text-brand-primary shadow-[inset_0_0_0_1px_rgba(37,99,235,0.12),0_1px_3px_rgba(37,99,235,0.08)]"
                   : "text-muted hover:text-foreground hover:bg-surface/50"

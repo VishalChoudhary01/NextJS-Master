@@ -31,7 +31,6 @@ export function deriveOptionalDependencies(config) {
     }
   }
 
-  if (config.codeQuality === "eslint") dependencies.push();
   if (config.codeQuality === "eslint") devDependencies.push("eslint", "eslint-config-next");
   if (config.codeQuality === "biome") devDependencies.push("@biomejs/biome");
   if (config.styling === "tailwind") devDependencies.push("tailwindcss", "@tailwindcss/postcss");

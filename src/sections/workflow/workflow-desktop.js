@@ -5,10 +5,32 @@ import { motion, useInView } from "motion/react";
 import { Check } from "lucide-react";
 import { workflow } from "./workflow.data";
 
+function AnimateNumberToCheck({ completed, number, prefersReduced }) {
+  return (
+    <span className="relative inline-flex size-4 items-center justify-center">
+      <motion.span
+        initial={false}
+        animate={completed ? { opacity: 0, scale: 0.75 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: prefersReduced ? 0 : 0.16 }}
+        className="absolute font-mono text-[10px] font-semibold"
+      >
+        {number}
+      </motion.span>
+      <motion.span
+        initial={false}
+        animate={completed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
+        transition={{ duration: prefersReduced ? 0 : 0.18, delay: completed ? 0.08 : 0 }}
+        className="absolute"
+      >
+        <Check size={15} aria-hidden="true" />
+      </motion.span>
+    </span>
+  );
+}
+
 function WorkflowItem({ step, isLast, prefersReduced }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.65 });
-  const Icon = step.icon;
 
   return (
     <div ref={ref} className="relative flex min-w-0 flex-col items-center text-center">
@@ -24,13 +46,7 @@ function WorkflowItem({ step, isLast, prefersReduced }) {
       ) : null}
 
       <div className="wizard-progress-panel relative z-10 flex size-[38px] items-center justify-center rounded-[4px] text-brand-primary" data-active={inView} data-complete={inView}>
-        {inView ? (
-          <motion.span initial={prefersReduced ? false : { opacity: 0, scale: 0.75 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: prefersReduced ? 0 : 0.18 }}>
-            <Check size={15} aria-hidden="true" />
-          </motion.span>
-        ) : (
-          <span className="font-mono text-[10px] font-semibold tabular-nums">{step.number}</span>
-        )}
+        <AnimateNumberToCheck completed={inView} number={step.number} prefersReduced={prefersReduced} />
       </div>
 
       <h3 className="mt-3 max-w-[150px] text-[12px] font-semibold leading-snug text-foreground">{step.label}</h3>

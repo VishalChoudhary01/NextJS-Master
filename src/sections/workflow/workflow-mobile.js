@@ -5,10 +5,32 @@ import { motion, useInView } from "motion/react";
 import { Check } from "lucide-react";
 import { workflow } from "./workflow.data";
 
+function AnimateNumberToCheck({ completed, number, prefersReduced }) {
+  return (
+    <span className="relative inline-flex size-4 items-center justify-center">
+      <motion.span
+        initial={false}
+        animate={completed ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: prefersReduced ? 0 : 0.14 }}
+        className="absolute font-mono text-[10px] font-semibold"
+      >
+        {number}
+      </motion.span>
+      <motion.span
+        initial={false}
+        animate={completed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+        transition={{ duration: prefersReduced ? 0 : 0.16, delay: completed ? 0.08 : 0 }}
+        className="absolute"
+      >
+        <Check size={14} aria-hidden="true" />
+      </motion.span>
+    </span>
+  );
+}
+
 function MobileWorkflowStep({ step, isLast, prefersReduced }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const Icon = step.icon;
 
   return (
     <div ref={ref} className="relative flex items-start gap-4 pb-6 last:pb-0">
@@ -24,13 +46,7 @@ function MobileWorkflowStep({ step, isLast, prefersReduced }) {
       ) : null}
 
       <div className="wizard-progress-panel relative z-10 flex size-[36px] shrink-0 items-center justify-center text-brand-primary" data-active={inView} data-complete={inView}>
-        {inView ? (
-          <motion.span initial={prefersReduced ? false : { opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: prefersReduced ? 0 : 0.16 }}>
-            <Check size={14} aria-hidden="true" />
-          </motion.span>
-        ) : (
-          <span className="font-mono text-[10px] font-semibold">{step.number}</span>
-        )}
+        <AnimateNumberToCheck completed={inView} number={step.number} prefersReduced={prefersReduced} />
       </div>
 
       <div className="min-w-0 pt-0.5">

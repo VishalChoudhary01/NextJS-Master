@@ -164,7 +164,7 @@ export function ProofSection() {
             <ChapterList
               activeId={activeChapterId}
               onSeek={handleSeek}
-              variant="compact-vertical"
+              variant="horizontal-strip"
             />
           </motion.div>
 

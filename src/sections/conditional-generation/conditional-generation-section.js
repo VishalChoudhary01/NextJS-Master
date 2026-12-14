@@ -269,9 +269,11 @@ export function ConditionalGenerationSection() {
     [config],
   );
 
-  const safeStepIndex = Math.min(activeStepIndex, Math.max(visibleSteps.length - 1, 0));
+  const safeStepIndex = activeStepIndex;
   const currentStep = visibleSteps[safeStepIndex];
-  const activeGroupIndex = Math.max(0, wizardGroups.findIndex((group) => group.id === currentStep?.groupId));
+  const activeGroupIndex = currentStep
+    ? Math.max(0, wizardGroups.findIndex((group) => group.id === currentStep.groupId))
+    : wizardGroups.length;
   const groupSteps = visibleSteps.filter((step) => step.groupId === currentStep?.groupId);
   const groupStepIndex = groupSteps.findIndex((step) => step.id === currentStep?.id) + 1;
   const completed = wizardGroups
@@ -282,8 +284,8 @@ export function ConditionalGenerationSection() {
   const isComplete = safeStepIndex >= visibleSteps.length;
 
   useEffect(() => {
-    if (activeStepIndex >= visibleSteps.length) {
-      setActiveStepIndex(Math.max(0, visibleSteps.length - 1));
+    if (activeStepIndex > visibleSteps.length) {
+      setActiveStepIndex(visibleSteps.length);
     }
   }, [activeStepIndex, visibleSteps.length]);
 

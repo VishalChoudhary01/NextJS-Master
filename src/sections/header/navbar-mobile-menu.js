@@ -24,7 +24,7 @@ export function NavbarMobileMenu({
           animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-0 right-0 top-full z-50 border-b border-border/40 bg-background shadow-lg md:hidden"
+          className="absolute left-0 right-0 top-full z-50 border-b border-border/40 bg-background shadow-lg lg:hidden"
         >
           <div className="space-y-1 px-4 pb-6 pt-4">
             {/* ── Primary links ────────────────────── */}
