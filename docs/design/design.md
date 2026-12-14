@@ -1160,7 +1160,8 @@ This is the key interactive product demonstration. It must look like a terminal-
 
 **Explore / Preview**
 - A real React interface driven by a versioned snapshot of the CLI wizard.
-- Visitors can select answers, move backwards/forwards, pause or resume the preview, and see output consequences.
+- Visitors can select answers, move backwards and forwards, and see the dependency and file output respond to each choice.
+- The preview advances only when the visitor confirms a step; it has no autoplay or pause state.
 - It is not a shell and it does not execute npm or create files on the visitor's computer.
 
 **Watch / Recorded CLI**
@@ -1207,6 +1208,8 @@ Project-structure options and current defaults:
 - Website: About, Contact, Projects, Blog. Initial selection: About, Contact.
 - Dashboard: Overview, Users, Settings, Products, Orders. Initial selection: Overview, Users, Settings.
 
+The landing-page preview starts with a sample project-name argument, `my-project`, which visitors can edit. That value is shown in the command and passed positionally, so it is not a second CLI prompt. When no name is supplied to the actual CLI, its project-name prompt appears as described above.
+
 The wizard also supports non-interactive --yes and language flags --js / --ts. The preview does not need to advertise CLI flags as wizard questions, but it must not contradict their behavior.
 
 These are generator-specific facts, not permanent design copy. The generator source and versioned demo snapshot must be checked again at implementation time.
@@ -1217,14 +1220,14 @@ These are generator-specific facts, not permanent design copy. The generator sou
 - Use a two-panel layout inside the interactive wizard section.
 - Left panel: terminal transcript and current prompt, around 55–60% of the content width.
 - Right panel: live consequence preview, around 40–45%, showing selected dependencies and a conditional file tree.
-- Above the two panels: compact step rail with groups such as Project, Foundation, Capabilities, UI and Structure. Generation/validation is a separate post-choice phase.
+- Above the two panels: a compact five-group rail for Project, Foundation, State & Data, UI and Structure. Generation/validation is a separate post-choice phase.
 - Keep the whole section within the shared content width; do not create a full-viewport command-line wall.
 
 **Mobile**
 - Stack terminal first, output preview second.
 - Keep prompt options and answer controls full-width only where required for touch interaction; small status labels remain content-sized.
 - Long commands and long file paths scroll within their own code region rather than causing page-level overflow.
-- The step rail becomes a readable vertical stepper or a horizontal scroll row with clear active position.
+- Keep the five step groups visible in a compact responsive row; do not force a wide, horizontally scrolling rail on small screens. The active group and completed groups remain distinguishable.
 
 ### Terminal visual hierarchy
 
@@ -1238,33 +1241,23 @@ These are generator-specific facts, not permanent design copy. The generator sou
 
 Use IBM Plex Mono for commands, questions, options, paths and technical output. Explanatory headings outside the terminal use Instrument Sans. Keep terminal line height comfortable and text contrast high in both themes.
 
-### State machine and animation choreography
+### Step-by-step interaction and motion
 
-The preview should be data-driven, not a fixed sequence of hand-authored terminal fragments. Model each question with an ID, prompt text, input kind, options, default, group, condition and source mapping.
+The preview is data-driven, not a fixed sequence of hand-authored terminal fragments. Each question uses a stable field ID, input kind, options, default, group and conditional visibility from the versioned schema.
 
-Recommended state sequence:
-
-1. idle: show command and a visible Start/Replay action.
-2. command: reveal the command line once.
-3. prompt: show the active question and valid choices.
-4. answer: highlight the visitor's selected answer and add it to the transcript.
-5. advance: transition to the next eligible prompt.
-6. summary: show the collected configuration.
-7. output: update dependency list and generated file tree from the selected values.
-8. paused: retain the exact current state; resume without restarting.
-9. complete: stop at the summary/output state. Do not loop endlessly.
+- The preview opens directly on the project-name argument field and first CLI choice; no separate start screen is needed.
+- Changing a selection updates the derived package and file preview immediately.
+- Confirm validates the project name when applicable, records completion for the current group and advances to the next visible field.
+- Previous and the progress rail allow visitors to revisit the current or earlier groups. Editing an earlier answer clears later completion markers so the rail never claims stale progress.
+- Conditional fields are removed from the step sequence when their parent choice no longer applies.
+- Completion keeps the final output visible and explains that the command must be run locally. Reset restores the sample configuration.
+- There is no autoplay, playback cursor or paused state in this manual configuration experience. The separate CLI recording remains the real execution proof.
 
 Motion choreography:
-- Command appears with a short left-to-right reveal; do not type every character in a way that delays the content.
-- Question text fades in with a small vertical movement.
-- Options appear with a short stagger; selected answer receives an animated left marker/check.
-- On confirmation, keep the answer in the transcript and move the current prompt forward.
-- Use AnimatePresence with a stable question ID for the current prompt; do not remount the entire terminal on every answer.
-- Use layout animation for the output dependency list and file tree so additions/removals are visible without a full panel flash.
-- The cursor may blink subtly while waiting for input; disable the blink under reduced motion.
-- Auto-play runs one complete preview sequence when the user starts it or when the hero teaser first enters view. It pauses at completion. The visitor can replay it. Do not run an infinite auto-loop.
-- Pause auto-advance while a visitor is interacting with options or keyboard focus is inside the wizard.
-- Do not hijack page scrolling to control terminal playback.
+- The current field enters with a short opacity and vertical transition keyed by its stable field ID.
+- Runtime packages, development tools and representative file paths use restrained layout/opacity transitions as selections add or remove output.
+- The active progress marker uses a quiet border pulse; disable that CSS animation and all transition movement under reduced motion.
+- Preserve the command and confirmed-answer context when the current field changes. Do not remount the entire terminal or move keyboard focus unexpectedly.
 
 ### Real progress behavior
 
@@ -1274,14 +1267,14 @@ The step rail represents completed wizard groups, not a fabricated percentage:
 - Conditional questions that do not apply are skipped; they must not block completion.
 - The connector line fills only as the next group becomes active/completed.
 - A completed numbered panel transitions to a check mark without changing its dimensions.
-- Future groups remain neutral.
+- Future groups remain neutral. The five group markers fit within the shared content width at mobile sizes without page-level horizontal overflow.
 - The generation and validation status appears only in the separate real-run recording or as a clearly labelled illustrative post-wizard preview.
 
 ### Output panel behavior
 
 The right-side output must be derived from the selected choices and the generator's source behavior:
-- Dependency names come from the dependency manifest.
-- File paths come from the architecture/template generation logic.
+- Runtime dependencies and development tools are shown as separate groups with counts derived from the selected configuration.
+- File paths come from the architecture/template generation logic and the sample tree shows representative paths only.
 - Conditional questions must affect the output: for example, shadcn appears only on the Tailwind path; selecting shadcn hides the separate clsx/tailwind-merge questions because shadcn owns those dependencies.
 - TypeScript versus JavaScript changes file extensions in the preview.
 - Landing Page, Website and Dashboard show their own selected sections/pages/features.
@@ -1292,11 +1285,8 @@ The right-side output must be derived from the selected choices and the generato
 ### Data-source contract
 
 Keep a versioned landing-site snapshot under src/data/cli-preview/, with:
-- wizard-schema.js: the prompt order, option IDs, defaults and conditional rules.
-- dependency-effects.js: selected capability to package dependency mapping.
-- file-effects.js: selected capability/template to output path mapping.
-- default-scenario.js: a curated walkthrough used by the hero teaser.
-- metadata.js: generator package version, source repository commit and last audit date.
+- wizard-schema.js: the prompt order, option IDs, defaults, conditions and generator snapshot metadata.
+- derive-output.js: selected configuration to runtime packages, development tools, generated file paths and local command mapping.
 
 The generator repository remains authoritative. The landing site's snapshot must name the generator version/source commit it represents. Update it whenever the CLI wizard, manifest or architecture changes. Do not import arbitrary files across repositories at runtime and do not quietly let the website's preview drift away from the actual CLI.
 

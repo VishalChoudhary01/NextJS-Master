@@ -8,7 +8,7 @@ import {
   Check,
   ChevronRight,
   Copy,
-  Folder,
+  FileCode2,
   FolderTree,
   Package,
   RotateCcw,
@@ -32,20 +32,17 @@ function Field({ field, config, onChange, error }) {
   if (field.type === "text") {
     return (
       <label className="block">
-        <span className="block text-[12px] font-medium text-[#F2F0E9]">{field.label}</span>
-        {field.description ? (
-          <span className="mt-1 block text-[10px] leading-relaxed text-[#B6B1A4]">{field.description}</span>
-        ) : null}
+        <span className="sr-only">{field.label}</span>
         <input
-          value={value}
+          value={value ?? ""}
           onChange={(event) => onChange(field.id, event.target.value)}
           placeholder={field.placeholder}
           spellCheck={false}
           autoCapitalize="none"
           autoCorrect="off"
           aria-invalid={Boolean(error)}
-          aria-describedby={error ? "project-name-error" : undefined}
-          className="mt-3 h-10 w-full rounded-[4px] border border-white/15 bg-white/[0.035] px-3 font-mono text-[12px] text-[#F2F0E9] outline-none transition-colors placeholder:text-[#8F897C] focus:border-[#EBC45D] focus:ring-2 focus:ring-[#EBC45D]/15"
+          aria-describedby={error ? "project-name-error" : field.description ? "wizard-current-description" : undefined}
+          className="h-10 w-full rounded-[4px] border border-white/15 bg-white/[0.035] px-3 font-mono text-[12px] text-[#F2F0E9] outline-none transition-colors placeholder:text-[#8F897C] focus:border-[#EBC45D] focus:ring-2 focus:ring-[#EBC45D]/15"
         />
         {error ? <span id="project-name-error" className="mt-2 block text-[10px] text-[#E7A394]" role="alert">{error}</span> : null}
       </label>
@@ -54,34 +51,27 @@ function Field({ field, config, onChange, error }) {
 
   if (field.type === "toggle") {
     return (
-      <div>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-[13px] font-medium text-[#F2F0E9]">{field.label}</p>
-            {field.description ? (
-              <p className="mt-1 max-w-[460px] text-[11px] leading-relaxed text-[#B6B1A4]">{field.description}</p>
-            ) : null}
-          </div>
-          <div className="flex shrink-0 items-center gap-1 rounded-[4px] border border-white/15 bg-white/[0.035] p-0.5">
-            {[true, false].map((choice) => (
-              <button
-                key={String(choice)}
-                type="button"
-                aria-pressed={value === choice}
-                onClick={() => onChange(field.id, choice)}
-                className={
-                  "min-w-12 rounded-[3px] px-3 py-1.5 text-[11px] font-medium transition-colors " +
-                  (value === choice
-                    ? "bg-[#EBC45D] text-[#14130F]"
-                    : "text-[#B6B1A4] hover:text-[#F2F0E9]")
-                }
-              >
-                {choice ? "Yes" : "No"}
-              </button>
-            ))}
-          </div>
+      <fieldset className="min-w-0" aria-describedby={field.description ? "wizard-current-description" : undefined}>
+        <legend className="sr-only">{field.label}</legend>
+        <div role="group" aria-label={field.label} className="flex items-center gap-1 rounded-[4px] border border-white/15 bg-white/[0.035] p-0.5">
+          {[true, false].map((choice) => (
+            <button
+              key={String(choice)}
+              type="button"
+              aria-pressed={value === choice}
+              onClick={() => onChange(field.id, choice)}
+              className={
+                "min-w-12 rounded-[3px] px-3 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] " +
+                (value === choice
+                  ? "bg-[#EBC45D] text-[#14130F]"
+                  : "text-[#B6B1A4] hover:text-[#F2F0E9]")
+              }
+            >
+              {choice ? "Yes" : "No"}
+            </button>
+          ))}
         </div>
-      </div>
+      </fieldset>
     );
   }
 
@@ -90,12 +80,15 @@ function Field({ field, config, onChange, error }) {
     const selected = Array.isArray(value) ? value : [];
 
     return (
-      <fieldset>
-        <legend className="text-[13px] font-medium text-[#F2F0E9]">{field.label}</legend>
-        {field.description ? (
-          <p className="mt-1 text-[10px] leading-relaxed text-[#B6B1A4]">{field.description}</p>
-        ) : null}
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+      <fieldset className="min-w-0" aria-describedby={field.description ? "wizard-current-description" : undefined}>
+        <legend className="sr-only">{field.label}</legend>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <span className="text-[10px] text-[#8F897C]">{multi ? "Select all that apply" : "Choose one option"}</span>
+          {multi ? (
+            <span className="shrink-0 font-mono text-[9px] tabular-nums text-[#EBC45D]">{selected.length} selected</span>
+          ) : null}
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {field.options.map((option) => {
             const active = multi
               ? selected.includes(option.value)
@@ -119,14 +112,23 @@ function Field({ field, config, onChange, error }) {
                   );
                 }}
                 className={
-                  "flex min-h-10 items-center justify-between gap-3 rounded-[4px] border px-3 py-2 text-left text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] " +
+                  "flex min-h-12 items-center justify-between gap-3 rounded-[4px] border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] " +
                   (active
                     ? "border-[#EBC45D]/65 bg-[#EBC45D]/10 text-[#F2F0E9]"
                     : "border-white/10 bg-white/[0.025] text-[#B6B1A4] hover:border-white/25 hover:text-[#F2F0E9]")
                 }
               >
-                <span>{option.label}</span>
-                {active ? <Check size={13} className="shrink-0 text-[#EBC45D]" aria-hidden="true" /> : null}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-medium">{option.label}</span>
+                  {option.hint ? (
+                    <span className="mt-0.5 block text-[10px] leading-relaxed text-[#8F897C]">{option.hint}</span>
+                  ) : null}
+                </span>
+                {active ? (
+                  <Check size={14} className="shrink-0 text-[#EBC45D]" aria-hidden="true" />
+                ) : (
+                  <span className="size-3.5 shrink-0 rounded-full border border-white/20" aria-hidden="true" />
+                )}
               </button>
             );
           })}
@@ -151,119 +153,178 @@ function FieldValue({ field, value }) {
 
 function ProgressRail({ activeGroupIndex, completed, onSelect }) {
   return (
-    <div className="-mx-1 overflow-x-auto px-1 pb-2">
-      <div className="relative flex min-w-[610px] items-start">
-        <div className="absolute left-[9%] right-[9%] top-[17px] h-px bg-border" aria-hidden="true">
+    <nav aria-label="Configuration groups" className="px-1">
+      <div className="relative">
+        <div className="absolute left-[10%] right-[10%] top-[15px] h-px bg-border" aria-hidden="true">
           <motion.div
             className="h-full origin-left bg-brand-primary"
             animate={{ scaleX: completed.length / wizardGroups.length }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
-        {wizardGroups.map((group, index) => {
-          const isComplete = completed.includes(group.id);
-          const isActive = activeGroupIndex === index;
-          const isAvailable = index <= activeGroupIndex || isComplete;
+        <ol className="relative grid grid-cols-5 gap-1">
+          {wizardGroups.map((group, index) => {
+            const isComplete = completed.includes(group.id);
+            const isActive = activeGroupIndex === index;
+            const isAvailable = index <= activeGroupIndex || isComplete;
 
-          return (
-            <div key={group.id} className="relative z-10 flex flex-1 justify-center">
-              <button
-                type="button"
-                disabled={!isAvailable}
-                onClick={() => onSelect(index)}
-                aria-current={isActive ? "step" : undefined}
-                className="group flex min-w-0 flex-col items-center gap-2 px-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed"
-              >
-                <span
-                  className="wizard-progress-panel flex size-[35px] items-center justify-center text-[11px] font-semibold tabular-nums transition-colors"
-                  data-active={isActive}
-                  data-complete={isComplete}
+            return (
+              <li key={group.id} className="min-w-0">
+                <button
+                  type="button"
+                  disabled={!isAvailable}
+                  onClick={() => onSelect(index)}
+                  aria-current={isActive ? "step" : undefined}
+                  aria-label={`${group.label}${isComplete ? ", completed" : isActive ? ", current group" : ""}`}
+                  className="group flex w-full min-w-0 flex-col items-center gap-1.5 px-0.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed"
                 >
-                  {isComplete ? <Check size={15} aria-hidden="true" /> : String(index + 1).padStart(2, "0")}
-                </span>
-                <span className={"whitespace-nowrap text-[10px] font-medium " + (isActive ? "text-foreground" : isComplete ? "text-brand-primary" : "text-muted")}>
-                  {group.label}
-                </span>
-              </button>
-            </div>
-          );
-        })}
+                  <span
+                    className="wizard-progress-panel flex size-[31px] items-center justify-center text-[10px] font-semibold tabular-nums transition-colors sm:size-[35px] sm:text-[11px]"
+                    data-active={isActive}
+                    data-complete={isComplete}
+                  >
+                    {isComplete ? <Check size={14} aria-hidden="true" /> : String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={"max-w-full break-words text-[9px] leading-tight sm:text-[10px] " + (isActive ? "font-semibold text-foreground" : isComplete ? "font-medium text-brand-primary" : "font-medium text-muted")}>
+                    {group.label}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </div>
+    </nav>
+  );
+}
+
+function DependencyList({ label, items, prefersReducedMotion }) {
+  const visibleItems = items.slice(0, 8);
+  const remaining = Math.max(0, items.length - visibleItems.length);
+
+  return (
+    <div className="min-w-0">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">{label}</p>
+        <span className="font-mono text-[9px] tabular-nums text-muted">{items.length}</span>
+      </div>
+      {items.length ? (
+        <div className="flex flex-wrap gap-1.5">
+          <AnimatePresence initial={false}>
+            {visibleItems.map((dependency) => (
+              <motion.span
+                key={dependency}
+                layout
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -3 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="max-w-full rounded-[3px] border border-border bg-background px-2 py-1 font-mono text-[9px] text-foreground"
+              >
+                {dependency}
+              </motion.span>
+            ))}
+          </AnimatePresence>
+          {remaining > 0 ? (
+            <span className="px-1 py-1 font-mono text-[9px] text-muted">+{remaining} more</span>
+          ) : null}
+        </div>
+      ) : (
+        <p className="text-[10px] text-muted">None selected.</p>
+      )}
     </div>
   );
 }
 
-function OutputPanel({ output, command, config }) {
-  const files = output.files.slice(0, 13);
+function OutputPanel({ output, command, config, prefersReducedMotion }) {
+  const files = output.files.slice(0, 10);
   const remaining = Math.max(0, output.files.length - files.length);
-  const dependencies = [...output.dependencies, ...output.devDependencies];
 
   return (
     <aside className="overflow-hidden rounded-[6px] border border-border bg-surface-raised" aria-label="Generated structure preview">
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div>
           <p className="text-[12px] font-semibold text-foreground">Generated structure</p>
-          <p className="mt-0.5 text-[10px] text-muted">Key files and dependencies for this selection</p>
+          <p className="mt-0.5 text-[10px] text-muted">Derived from the current selections</p>
         </div>
-        <span className="rounded-[3px] border border-brand-primary/30 bg-brand-primary/8 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-brand-primary">Preview</span>
+        <span className="rounded-[3px] border border-brand-primary/30 bg-brand-primary/8 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-brand-primary">Live preview</span>
       </div>
 
-      <div className="border-b border-border px-4 py-3">
-        <p className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
-          <Package size={12} aria-hidden="true" /> Dependencies
+      <div className="grid grid-cols-3 divide-x divide-border border-b border-border">
+        <div className="px-3 py-2.5 sm:px-4">
+          <p className="font-mono text-[16px] font-semibold tabular-nums text-foreground">{output.files.length}</p>
+          <p className="mt-0.5 text-[9px] uppercase tracking-[0.08em] text-muted">Files</p>
+        </div>
+        <div className="px-3 py-2.5 sm:px-4">
+          <p className="font-mono text-[16px] font-semibold tabular-nums text-foreground">{output.dependencies.length}</p>
+          <p className="mt-0.5 text-[9px] uppercase tracking-[0.08em] text-muted">Runtime</p>
+        </div>
+        <div className="px-3 py-2.5 sm:px-4">
+          <p className="font-mono text-[16px] font-semibold tabular-nums text-foreground">{output.devDependencies.length}</p>
+          <p className="mt-0.5 text-[9px] uppercase tracking-[0.08em] text-muted">Tooling</p>
+        </div>
+      </div>
+
+      <div className="space-y-4 border-b border-border px-4 py-3">
+        <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
+          <Package size={12} aria-hidden="true" /> Packages
         </p>
-        {dependencies.length ? (
-          <div className="flex flex-wrap gap-1.5">
-            {dependencies.slice(0, 14).map((dependency) => (
-              <span key={dependency} className="max-w-full rounded-[3px] border border-border bg-background px-2 py-1 font-mono text-[9px] text-foreground">
-                {dependency}
-              </span>
-            ))}
-            {dependencies.length > 14 ? (
-              <span className="px-1 py-1 font-mono text-[9px] text-muted">+{dependencies.length - 14} more</span>
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-[11px] text-muted">No optional packages selected.</p>
-        )}
-        <p className="mt-2 text-[10px] text-muted">
-          {output.dependencies.length} runtime additions · {output.devDependencies.length} development additions
-        </p>
+        <DependencyList label="Runtime dependencies" items={output.dependencies} prefersReducedMotion={prefersReducedMotion} />
+        <DependencyList label="Development tools" items={output.devDependencies} prefersReducedMotion={prefersReducedMotion} />
       </div>
 
       <div className="px-4 py-3">
-        <p className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
-          <FolderTree size={12} aria-hidden="true" /> Key generated files
-        </p>
-        <div className="space-y-1.5">
-          {files.map((file) => (
-            <div key={file} className="flex min-w-0 items-center gap-2 font-mono text-[9px] leading-relaxed text-muted">
-              <Folder size={11} className="shrink-0 text-brand-primary/70" aria-hidden="true" />
-              <span className="min-w-0 overflow-x-auto whitespace-nowrap">{file}</span>
-            </div>
-          ))}
-          {remaining > 0 ? <p className="pt-1 text-[10px] text-muted">and {remaining} more generated files</p> : null}
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
+            <FolderTree size={12} aria-hidden="true" /> Key generated files
+          </p>
+          <span className="font-mono text-[9px] tabular-nums text-muted">{output.files.length} total</span>
         </div>
-        <p className="mt-2 text-[9px] leading-relaxed text-muted">This is a focused architecture preview; routine scaffold boilerplate is not expanded here.</p>
+        <div className="space-y-1.5">
+          <AnimatePresence initial={false}>
+            {files.map((file) => (
+              <motion.div
+                key={file}
+                layout
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -2 }}
+                transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="flex min-w-0 items-center gap-2 font-mono text-[9px] leading-relaxed text-muted"
+              >
+                <FileCode2 size={11} className="shrink-0 text-brand-primary/70" aria-hidden="true" />
+                <span className="min-w-0 overflow-x-auto whitespace-nowrap">{file}</span>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+          {remaining > 0 ? <p className="pt-1 text-[10px] text-muted">and {remaining} more paths</p> : null}
+        </div>
+        <p className="mt-2 text-[9px] leading-relaxed text-muted">Representative paths only; routine scaffold files are not expanded here.</p>
       </div>
 
       <div className="border-t border-border bg-surface px-4 py-3">
         <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">Local command</p>
         <code className="mt-1.5 block overflow-x-auto whitespace-nowrap font-mono text-[10px] text-foreground">{command}</code>
         <p className="mt-2 text-[10px] leading-relaxed text-muted">
-          {config.packageManager} is selected for installing the generated app. This browser preview does not run the command.
+          {config.packageManager
+            ? `${config.packageManager} is selected for installing the generated app.`
+            : "Choose a package manager in the Project group."} This browser preview does not run the command.
         </p>
       </div>
     </aside>
   );
 }
 
+function createInitialConfig() {
+  return { ...wizardDefaults, projectName: "my-project" };
+}
+
 export function ConditionalGenerationSection() {
   const prefersReducedMotion = useReducedMotion();
-  const [config, setConfig] = useState(wizardDefaults);
+  const [config, setConfig] = useState(createInitialConfig);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [completedGroups, setCompletedGroups] = useState([]);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("idle");
   const [projectNameError, setProjectNameError] = useState("");
 
   const visibleSteps = useMemo(
@@ -291,7 +352,10 @@ export function ConditionalGenerationSection() {
   const isComplete = safeStepIndex >= visibleSteps.length;
 
   function changeValue(key, value) {
-    if (key === "projectName") setProjectNameError("");
+    if (key === "projectName") {
+      setProjectNameError("");
+      setCopyStatus("idle");
+    }
     setConfig((previous) => {
       const next = { ...previous, [key]: value };
 
@@ -366,19 +430,25 @@ export function ConditionalGenerationSection() {
   }
 
   function resetPreview() {
-    setConfig(wizardDefaults);
+    setConfig(createInitialConfig());
     setActiveStepIndex(0);
     setCompletedGroups([]);
-    setCopied(false);
+    setProjectNameError("");
+    setCopyStatus("idle");
   }
 
   async function copyCommand() {
+    if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+      setCopyStatus("failed");
+      return;
+    }
+
     try {
       await navigator.clipboard.writeText(command);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setCopyStatus("copied");
+      window.setTimeout(() => setCopyStatus("idle"), 1800);
     } catch {
-      setCopied(false);
+      setCopyStatus("failed");
     }
   }
 
@@ -432,7 +502,7 @@ export function ConditionalGenerationSection() {
                 <div>
                   <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-[#EBC45D]">{currentStep?.groupLabel || "Complete"}</p>
                   <p className="mt-1 text-[10px] text-[#B6B1A4]">
-                    {currentStep ? `Question ${safeStepIndex + 1} of ${visibleSteps.length} · ${groupStepIndex} in this group` : "Configuration preview complete"}
+                    {currentStep ? `Step ${safeStepIndex + 1} of ${visibleSteps.length} · ${groupStepIndex} in this group` : "Configuration preview complete"}
                   </p>
                 </div>
                 <span className="font-mono text-[10px] tabular-nums text-[#B6B1A4]">{String(Math.min(safeStepIndex + (isComplete ? 0 : 1), visibleSteps.length)).padStart(2, "0")} / {String(visibleSteps.length).padStart(2, "0")}</span>
@@ -451,8 +521,8 @@ export function ConditionalGenerationSection() {
                     <div className="flex items-start gap-3">
                       <span className="mt-0.5 font-mono text-[12px] text-[#EBC45D]">?</span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[13px] font-semibold text-[#F2F0E9]">{currentStep.label}</p>
-                        {currentStep.description ? <p className="mt-1 text-[10px] leading-relaxed text-[#B6B1A4]">{currentStep.description}</p> : null}
+                        <p id="wizard-current-question" aria-live="polite" className="text-[13px] font-semibold text-[#F2F0E9]">{currentStep.label}</p>
+                        {currentStep.description ? <p id="wizard-current-description" className="mt-1 text-[10px] leading-relaxed text-[#B6B1A4]">{currentStep.description}</p> : null}
                       </div>
                     </div>
                     <div className="mt-5">
@@ -532,8 +602,10 @@ export function ConditionalGenerationSection() {
               onClick={copyCommand}
               className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-border bg-background px-4 text-[12px] font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
-              {copied ? <Check size={14} className="text-brand-verified" /> : <Copy size={14} />}
-              {copied ? "Command copied" : "Copy this command"}
+              {copyStatus === "copied" ? <Check size={14} className="text-brand-verified" /> : <Copy size={14} />}
+              <span aria-live="polite">
+                {copyStatus === "copied" ? "Command copied" : copyStatus === "failed" ? "Copy failed — select the command above" : "Copy this command"}
+              </span>
             </button>
             <p className="text-center text-[10px] leading-relaxed text-muted">
               See the actual CLI process in the <a href="#real-run-title" className="inline-flex items-center gap-1 font-medium text-brand-primary hover:underline">real recording <ChevronRight size={11} aria-hidden="true" /></a>.

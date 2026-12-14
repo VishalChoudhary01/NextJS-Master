@@ -711,7 +711,8 @@ html.theme-transitioning main .wizard-progress-panel {
 
 @media (prefers-reduced-motion: reduce) {
   .cli-terminal__cursor,
-  .cli-terminal__status-dot {
+  .cli-terminal__status-dot,
+  .wizard-progress-panel[data-active="true"] {
     animation: none;
   }
 }

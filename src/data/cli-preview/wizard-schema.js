@@ -53,7 +53,7 @@ export const wizardGroups = [
       {
         id: "projectName",
         label: "Project name",
-        description: "Name the directory for your new Next.js project.",
+        description: "This value is passed as the project-name argument, so the CLI skips its separate name prompt.",
         type: "text",
         placeholder: "my-site",
       },
