@@ -59,7 +59,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
             </div>
             {typeof downloadCount === "number" ? (
               <p className="mt-3 text-[10px] text-[#8F897C]">
-                {new Intl.NumberFormat("en-US").format(downloadCount)} downloads reported by npm
+                {new Intl.NumberFormat("en-US").format(downloadCount)} last-week downloads reported by npm
               </p>
             ) : null}
           </div>

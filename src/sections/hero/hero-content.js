@@ -97,7 +97,7 @@ export function HeroContent({ prefersReduced, downloadCount, npmVersion }) {
           <span className="font-mono text-[10px] tabular-nums">v{npmVersion}</span>
         ) : null}
         {formattedDownloads ? (
-          <span className="font-mono text-[10px] tabular-nums">{formattedDownloads} downloads</span>
+          <span className="font-mono text-[10px] tabular-nums">{formattedDownloads} downloads last week</span>
         ) : null}
       </div>
     </motion.div>
