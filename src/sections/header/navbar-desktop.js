@@ -5,11 +5,7 @@ import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/common/button";
 import { Logo } from "@/components/shared/logo";
-import { SiGithub, SiNpm } from "react-icons/si";
 import { mainNav } from "@/data/navigation";
-
-const githubUrl = "https://github.com/VishalChoudhary01/NextJS-Master";
-const npmUrl = "https://www.npmjs.com/package/nextjs-master-setup";
 
 export function NavbarDesktop({ activeSection }) {
   return (
@@ -50,26 +46,6 @@ export function NavbarDesktop({ activeSection }) {
       <div className="hidden flex-1 lg:block" />
 
       <div className="hidden items-center gap-3 lg:flex">
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="NextJS Master GitHub repository"
-          title="GitHub repository"
-          className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors duration-150 hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-        >
-          <SiGithub size={18} aria-hidden="true" />
-        </a>
-        <a
-          href={npmUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="nextjs-master-setup on npm"
-          title="View package on npm"
-          className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors duration-150 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-        >
-          <SiNpm size={24} color="#CB3837" aria-hidden="true" />
-        </a>
         <ThemeToggle />
         <Button
           href="#get-started"

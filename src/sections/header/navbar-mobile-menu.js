@@ -2,7 +2,6 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight02Icon } from "@animateicons/react/huge";
-import { SiGithub, SiNpm } from "react-icons/si";
 import { mainNav } from "@/data/navigation";
 import { Button } from "@/components/common/button";
 
@@ -66,29 +65,6 @@ export function NavbarMobileMenu({
 
             {/* ── Divider ─────────────────────────── */}
             <div className="my-2 h-px bg-border/40" />
-
-            <div className="flex items-center gap-1 px-4 py-2">
-              <a
-                href="https://github.com/VishalChoudhary01/NextJS-Master"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="NextJS Master GitHub repository"
-                title="GitHub repository"
-                className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-              >
-                <SiGithub size={18} aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.npmjs.com/package/nextjs-master-setup"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="nextjs-master-setup on npm"
-                title="View package on npm"
-                className="inline-flex size-9 items-center justify-center rounded-[3px] text-muted transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-              >
-                <SiNpm size={24} color="#CB3837" aria-hidden="true" />
-              </a>
-            </div>
 
             {/* ── CTA ─────────────────────────────── */}
             <motion.div
