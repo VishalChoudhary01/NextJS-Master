@@ -64,6 +64,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-5">
             <div
+              role="group"
               className="flex items-baseline gap-2"
               aria-label={
                 hasDownloads
