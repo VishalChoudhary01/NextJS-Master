@@ -1,6 +1,6 @@
 # NextJS Master — Landing Page Design Specification
 
-**Status:** Implementation baseline  
+**Status:** Design revision required — clarified requirements recorded in §0; no further application-code implementation until design review approval  
 **Repository:** `VishalChoudhary01/NextJS-Master`  
 **Branch:** `feature/abstract-brass-brand-identity`  
 **Document:** `docs/design/design.md`  
@@ -8,6 +8,139 @@
 **CLI package:** `nextjs-master-setup`
 
 This document is the source of truth for the landing-page redesign and its implementation. It extends the visual direction in [brand-identity.md](./brand-identity.md). The Figma exploration is not a dependency for implementation; build from this specification and refine the result in the running application.
+
+---
+
+## 0. Revision authority — 15 December 2026
+
+**This section supersedes any conflicting hero, container, terminal, wizard, workflow, stepper, or interactive-preview direction later in this document.** The following is the clarified design intent from the product owner. Do not implement another visual pass until this revision has been reviewed and approved.
+
+### 0.1 The product experience is a real-looking CLI terminal
+
+The central demonstration is a **single continuous terminal session**, not a web form, selection-card interface, or terminal-themed collection of settings panels.
+
+The terminal should look like a convincing command-line environment: deep black/near-black terminal surface, clear monospace output, shell prompt, command, question prompts, selectable CLI options, current selection marker, previous answers, generated output and command feedback. It should read as a CLI first—not a generic dark card with a terminal icon.
+
+The intended sequence:
+
+1. The terminal opens in a calm ready state.
+2. The install command is typed/revealed and appears to run within the terminal presentation.
+3. The CLI introduction and first wizard question appear in sequence.
+4. Options are presented using terminal conventions (for example, a current-line marker, selection indicator and keyboard-like navigation), not as standalone web cards.
+5. The visitor chooses an option within the terminal. The choice is written into the terminal history and the next prompt follows.
+6. Optional and conditional questions appear only when the generator's real logic requires them. Irrelevant questions are skipped.
+7. The same terminal session continues through the selected configuration and shows an honest summary of the choices and expected generated architecture.
+8. The session can be replayed/reset and paused where automatic playback is provided. Visitors can make choices; the experience must not become an uncontrollable animation.
+
+The terminal history should remain visible in a fixed, considered viewport. New output may scroll the terminal content internally, but must not resize the whole hero, move surrounding sections, or cause the page to jump. Scroll-follow must not fight manual scrolling.
+
+**Truthfulness:** this is a browser-side CLI demonstration that follows the real generator's prompts and conditional behavior. It does not execute npm on the visitor's machine. It must never claim that packages were installed, a project was written to disk, validation passed or a build completed unless that event was genuinely produced by an actual execution. The existing CLI video remains the evidence of a real run.
+
+Use the generator repository as the source of truth for prompts, ordering, defaults, optional questions, dependencies, generated files, validation sequence and package version. Pin the browser demo data to the audited package version and generator commit. If the generator changes, update the snapshot deliberately rather than improvising new prompts in the landing app.
+
+### 0.2 Hero: content and terminal composition
+
+The hero must be designed around the terminal as the main product visual.
+
+- Explanatory content occupies the left side; the continuous terminal occupies the right side and is allowed to **bleed to / align flush with the right edge of the page composition**.
+- Do not constrain the hero to a conventional 7/5 grid or force the terminal into a small, centered card.
+- Do not treat `max-w-7xl`, the existing 1280px `Container`, or another arbitrary maximum width as a global rule. Use responsive page gutters and let the content/terminal composition use available width. A maximum width is allowed only when it solves a demonstrated readability or alignment problem; it must not shrink the terminal or leave arbitrary empty space.
+- The text column must have enough width for a confident headline and natural copy wrapping. Do not make the copy narrow merely to preserve a template-like column ratio.
+- Keep terminal typography legible and the prompt/output hierarchy clear. Use less aggressive font weights; do not make every heading or label bold.
+- Avoid a chain of unrelated square bordered panels around every hero element. The terminal itself can have a carefully designed edge, but the overall composition should feel editorial, modern and intentional rather than like a generic dashboard.
+- The terminal can visually extend beyond the normal content gutter on the right at desktop sizes. At smaller widths it becomes full-width below the copy, with no page-level horizontal overflow.
+- Mobile order: heading/copy/actions first, then the terminal. Keep controls intrinsic-width unless a full-width action is genuinely needed.
+- Revisit the headline and supporting copy. The current headline is not approved as final copy; write copy that explains a configurable generator and the value of conditional output without relying on a generic slogan.
+
+### 0.3 Three.js, WebGL, Motion and iconography
+
+Three.js/WebGL is part of the intended hero/terminal design, not merely an optional decorative background. Prototype a purposeful 3D treatment that reinforces the terminal sequence: selected modules can assemble, activate or resolve as the visitor moves through the actual CLI prompts. The terminal remains the dominant interface and the 3D scene supports it; never let an abstract sculpture obscure the command, options or output.
+
+Use Motion for prompt sequencing, selection feedback, terminal output reveal, module assembly and transitions. Avoid constant idle rotation, excessive bloom, fake loading indicators and animation that delays interaction. The scene must pause when off-screen or idle, respect `prefers-reduced-motion`, load progressively and have a useful static SVG/CSS fallback on devices where WebGL is unavailable or disabled. Measure bundle and rendering cost.
+
+Use **AnimateIcons from animateicons.in** for purposeful icon interactions. Confirm the current package/API and available icons before implementation. Use it selectively for meaningful actions and states (for example copy/success, play/pause, theme, external link or selection feedback). Do not animate every icon and do not substitute generic Lucide icons where a suitable AnimateIcons interaction is specifically intended.
+
+### 0.4 One interactive configuration surface — inside the terminal
+
+The visitor's configuration choices belong in the hero terminal. There must not be a second, separate wizard or a repeated group of option cards lower on the page.
+
+- The hero terminal owns the interactive choices and the continuous prompt/answer/output sequence.
+- Remove the separate **Explore / Interactive configuration** form-style section as a second selection surface. Its useful content should be folded into the terminal flow or presented as non-interactive explanation elsewhere.
+- **What shapes the output** is an explanatory section, not another competing configurator. Explain how project type, styling, language and selected capabilities affect the generated structure. Use stable diagrams/examples or a concise before/after output comparison; do not create a second set of controls that duplicates terminal choices.
+- If any explanatory section has a selected/expanded detail state, keep its layout geometry stable. Reserve the content area or transition within a fixed/min-height region so text changes do not shift following content. Do not use large fixed heights that create empty space; use a stable grid and content-aware reserved region.
+- Do not repeat the same project-type, styling and capability controls across the hero, capabilities, and output-explanation sections. One place owns configuration: the terminal.
+
+### 0.5 No decorative progress steppers
+
+Do not use progress rails, connected numbered cards or number-to-check steppers as a recurring section pattern.
+
+A progress indicator is allowed only when it communicates real progress in a genuine multi-step operation. It must not be added to workflow, capability, template or validation sections merely to make the page appear interactive. The terminal sequence can communicate progression through its shell prompt, completed command history and current question; it does not need an unrelated stepper placed beside it.
+
+Use simple editorial grouping, meaningful hierarchy and actual product evidence instead of repeating numbered process UI.
+
+### 0.6 Required product story and sections
+
+The redesign must preserve and clearly present these named product sections. They were underrepresented or lost in the previous implementation and are required:
+
+1. **Two approaches** — the conventional starter-project approach compared with NextJS Master's choose-first, condition-driven generation approach. Preserve the useful problem/comparison content, but present it as one clear product story rather than two redundant sections.
+2. **Real configurations** — show real Landing Page, Website and Dashboard configurations and meaningful examples of the corresponding selected sections/pages/features. Examples must be grounded in current generator support. This is product proof, not another independent wizard.
+3. **What shapes the output** — explain how each meaningful choice changes dependencies, providers, configuration and files. Keep this explanatory and visually stable; do not duplicate the terminal's interactive controls or cause layout jumps.
+4. **UI primitives** — retain the shadcn/ui story and supported primitives (Button, Card, Input, Label, Separator, Skeleton), with its real Tailwind CSS v4 condition and selected-component dependency implications.
+5. **Validated output** — retain the real staging, generated-file/import checks, conditional TypeScript checks, selected lint path and build-validation story. Make it clear what the generator genuinely checks; never depict a simulated success as a real build.
+
+Also preserve the existing real CLI video and chapter navigation, npm information, capabilities overview, relevant workflow explanation, final CTA and footer. Content can be reorganized to form a coherent story, but must not be silently removed to make the new hero fit.
+
+### 0.7 npm identity and theme contrast
+
+Whenever the npm package is referenced as a product/resource destination, use its recognizable npm brand mark (from the existing React Icons dependency or a verified brand asset) next to the label. Do not use a generic package icon in place of the npm identity. Keep package destinations and package name correct.
+
+Every theme-sensitive control must be checked in both themes:
+- Brass/yellow button background uses dark, readable text.
+- Dark button background uses light, readable text.
+- Light surfaces use dark foregrounds; dark surfaces use light foregrounds.
+- Theme icon/control state must match the active theme at first render and after switching.
+- Verify contrast for text, borders, selected states, disabled states, focus rings and icon-only controls. Do not assume brand accent contrast passes automatically.
+
+### 0.8 Layout, content flow and responsive rules
+
+- Avoid unnecessary max-width constraints and arbitrary whitespace. The previous 1280px container must not dictate every section.
+- Use page-level responsive gutters; allow sections and media to use wider or asymmetric layouts when their content warrants it.
+- Avoid narrow copy columns, unnecessary font weight, repetitive squared cards and excessive borders.
+- Allow content to wrap naturally. Small tags, options, labels and controls should not stretch just to fill a row.
+- Any changing selection/description must not cause the next section to jump. Keep a stable content region and animate changes inside it.
+- Use full-bleed or right-edge media only where it supports the intended composition; maintain safe gutters and legibility on mobile/tablet.
+- Section spacing should come from the relationship between the content, not from a fixed repeated template.
+
+### 0.9 Corrected high-level page order
+
+Use this as the starting product story; tune the sequence after reviewing the actual content in each section:
+
+1. Header and navigation.
+2. Hero: headline/copy plus the continuous interactive CLI terminal, with terminal extending toward the right edge.
+3. npm trust/activity, using npm brand identity and correctly labelled periods.
+4. **Two approaches**.
+5. **Real configurations** (Landing Page, Website, Dashboard examples grounded in the generator).
+6. **What shapes the output** (explanatory dependency/file architecture view; no duplicate configurator).
+7. Capabilities overview (informational; terminal owns actual selections).
+8. **UI primitives** (the conditional shadcn/ui story).
+9. Real CLI recording (Watch).
+10. **Validated output** and reliability proof.
+11. Final CTA with the real npm command and npm package link.
+12. Footer.
+
+A separate numbered workflow/stepper section is not required. Keep workflow copy only when it adds information beyond what the terminal and the real CLI recording already demonstrate.
+
+### 0.10 Design review gate before implementation resumes
+
+Before changing application code:
+
+- Update this document and review it as the single landing-page design source of truth.
+- Agree the hero copy/composition and terminal interaction storyboard first.
+- Specify the terminal's initial state, auto-revealed command, prompt/option interaction, answer history, conditional branch behavior, generated summary, pause/replay/reset and reduced-motion fallback.
+- Map every terminal question and resulting output to the exact current generator schema; record its package version and generator commit.
+- Define how the 3D scene responds to terminal selections and how it behaves on mobile, reduced motion and WebGL failure.
+- Confirm the required named sections and the order/content each one must preserve.
+- Only after this review gate is approved should implementation resume. The next implementation work must begin by revising the existing hero/terminal and removing the duplicate form-style wizard—not by polishing more cards or adding another stepper.
 
 ---
 
@@ -156,7 +289,7 @@ Spacing is content-led, not an artificial empty-space system.
 - Desktop section separation: usually 64–88px.
 - Mobile section separation: usually 40–56px.
 
-Use the shared `Container` with its 1280px maximum width and responsive horizontal padding as the starting layout constraint. Adjust only when a section has a clear reason to do so. Avoid fixed-height text areas and excessive blank space between related content.
+Use responsive page gutters and content-led widths. Do not treat a 1280px maximum width as a global constraint; sections and the hero terminal may use wider or asymmetric layouts where the content requires it. Avoid fixed-height text areas and excessive blank space between related content.
 
 ### Surfaces and decoration
 
@@ -219,11 +352,10 @@ Keep anchor targets stable and meaningful: `#hero-heading`, `#workflow-heading`,
 Use one shared command constant for the hero and final CTA. Do not invent a different package name or use an outdated command.
 
 **Desktop composition**
-- Asymmetric two-column layout, approximately 7/5 across a 12-column grid.
-- Copy and actions on the left.
-- Generator/configuration preview on the right.
-- Keep the heading readable and the copy to a controlled line length.
-- Any brand artwork sits behind or beside the preview, never over the headline or CTAs.
+- Editorial asymmetric layout: content on the left and one continuous interactive CLI terminal on the right.
+- Let the terminal use available width and bleed/align flush to the right page edge when the composition allows it; do not force a 7/5 grid or narrow terminal card.
+- Give the copy enough width to read naturally. Avoid arbitrary max-width constraints and unnecessary blank space.
+- Any WebGL artwork supports the terminal interaction and never obscures commands, prompts, options or output.
 
 **Mobile order**
 1. Eyebrow and headline.
@@ -252,9 +384,9 @@ Bring the problem and comparison content into one coherent section:
 
 Use a simple side-by-side or before/after flow with one strong visual distinction. Avoid a crowded diagram or a large collection of decorative cards. The message is the difference in approach, not a claim that other tools are inherently broken.
 
-### 4.5 Workflow and connected progress
+### 4.5 Workflow explanation (no decorative stepper)
 
-Show the user journey as a connected sequence, not isolated numbered cards.
+Explain the user journey only where it adds useful information beyond the terminal demo and real CLI recording. Do not automatically turn it into a connected sequence of numbered cards or a progress rail.
 
 The product-level sequence is:
 
@@ -424,19 +556,16 @@ The terminal/configuration preview is a key product surface. Keep three experien
 
 Use the existing `CliVideo` player and real chapter timestamps. It is a video, not a browser-executed shell.
 
-### Explore — interactive preview
+### Interactive terminal — Explore the CLI flow
 
-This is a front-end preview of the configuration choices. Label it clearly, for example **Interactive configuration preview** or **Explore the choices**.
+This is the **hero terminal itself**, not a separate section or form. It is a browser-side demonstration of the CLI's actual wizard flow.
 
-It may let visitors choose a project type, language, styling and capabilities, then show the corresponding dependency/file summary. It must:
-
-- Use the current generator's actual wizard options and conditional rules.
-- Be driven by structured data, not duplicated hard-coded UI fragments.
-- Show how selected and unselected choices affect the resulting architecture.
-- Keep project type, language, styling and code-quality options consistent with the wizard.
-- Reflect conditional shadcn and template questions correctly.
-- Be labelled as a preview; it is not a live terminal session.
-- Never report that a package was installed, a project was generated or a build passed in the visitor's browser.
+- Use terminal-native prompts, choices, selected-line markers, typed command/output and a persistent answer history.
+- Let the command and output reveal in a paced sequence; the visitor must be able to pause, make a choice, continue, revisit where practical and replay/reset.
+- After a selection, write the answer into the same terminal transcript and advance to the next applicable prompt.
+- Conditional questions must follow the current generator logic. No repeated web-form cards or second wizard lower down the page.
+- The terminal's generated-architecture summary must be grounded in the same schema and clearly labelled as expected output/preview.
+- Never report a package install, real file write, validation result or build success unless it came from a real execution.
 
 ### Create — run locally
 
