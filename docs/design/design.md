@@ -606,8 +606,8 @@ Do not imply that TypeScript, ESLint and Biome all run together. The production 
 
 ### Failure and promotion behavior
 
-- Before validation succeeds, generation/install/integrity/build/typecheck/lint failure removes the staging root. The requested project destination is not populated with the unvalidated output.
-- On SIGINT or SIGTERM, the CLI stops its active child process and removes its active staging directory before exiting.
+- Before validation succeeds, generation/install/integrity/build/typecheck/lint failure triggers best-effort cleanup of the staging root. The requested project destination is not populated with unvalidated output.
+- On SIGINT or SIGTERM, the CLI attempts to stop its active child process and best-effort removes its staging directory before exiting.
 - If validation has succeeded but the final move fails, the CLI deliberately preserves the fully generated and validated staging project. It reports the staging path and prints a manual move command instead of deleting the valid project.
 - The final move retries transient filesystem failures; cross-device moves use a copy-then-remove fallback. Staging cleanup after a successful promotion is best-effort.
 
@@ -1341,7 +1341,7 @@ The following table is the implementation checklist for every page section. Icon
 - Do not claim a full test suite or general runtime integration test. The generator runs a production build; only the TypeScript and code-quality gates are conditional as described.
 - TypeScript runs `tsc --noEmit` only for TypeScript projects. ESLint runs only when selected. Biome performs its fix pass and then the generated lint script. None means no ESLint or Biome command.
 - Promotion is a separate final operation after all applicable checks succeed. Do not style it as a validation check or as already completed.
-- Explain failure cleanup accurately: pre-validation failure removes staging; cancellation stops the active process and removes staging; final-move failure after validation preserves the valid project and prints a manual move command.
+- Explain failure cleanup accurately: pre-validation failure and cancellation trigger best-effort staging cleanup; cancellation also attempts to stop the active process; final-move failure after validation preserves the valid project and prints a manual move command.
 - Use open editorial rows and thin rules instead of a generic card grid. Keep all reliability statements static; they describe program behavior, not the visitor's current run.
 
 ### Capabilities — output mapping contract
