@@ -1,225 +1,77 @@
-"use client";
-
-import { useReducedMotion, motion } from "motion/react";
 import { cliChapters } from "@/data/media";
-import { ArrowRight } from "lucide-react";
 
-/* ── Motion variant — §25 ────────────────────────────────── */
+function formatChapterTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
 
-/* §25: chapters — 60–80ms stagger */
-const chapterIn = {
-  hidden: { opacity: 0, y: 8 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
-      delay: 0.15 + i * 0.07,
-    },
-  }),
-};
+  return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+}
 
-/* ── Component ───────────────────────────────────────────── */
+export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
+  const isResponsive = variant === "responsive";
 
-export function ChapterList({
-  activeId,
-  onSeek,
-  variant = "desktop",
-}) {
-  const prefersReduced = useReducedMotion();
-
-  /* ── Tablet: horizontal strip — §48N ──────────────── */
-  if (variant === "horizontal-strip") {
-    return (
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {cliChapters.map((ch) => {
-          const isActive = ch.id === activeId;
-          return (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => onSeek(ch)}
-              className={`group flex min-w-[112px] shrink-0 flex-col items-center gap-1.5 rounded-[4px] border border-transparent px-2 py-2.5 text-center transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isActive
-                  ? "border-brand-primary/25 bg-brand-primary/[0.08] text-brand-primary"
-                  : "text-muted hover:text-foreground hover:bg-surface/50"
-              }`}
-              aria-label={`Jump video to ${ch.label}`}
-            >
-              <span
-                className={`text-[11px] font-bold tabular-nums ${
-                  isActive ? "text-brand-primary" : "text-muted/40"
-                }`}
-              >
-                {ch.num}
-              </span>
-              <span className="text-[11px] font-medium leading-tight">
-                {ch.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
-  /* ── Mobile: compact vertical — §48O, §48P ────────── */
-  if (variant === "compact-vertical") {
-    return (
-      <div className="flex flex-col">
-        {cliChapters.map((ch, i) => {
-          const isActive = ch.id === activeId;
-          const activeIdx = cliChapters.findIndex((c) => c.id === activeId);
-          const isPast = activeIdx > i;
-          return (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => onSeek(ch)}
-              className={`group relative flex items-center gap-3 px-3 py-3 text-left transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isActive
-                  ? "bg-brand-primary/[0.06] rounded-[4px]"
-                  : "hover:bg-surface/40 rounded-[4px]"
-              }`}
-              aria-label={`Jump video to ${ch.label}`}
-            >
-              {/* Number box — fixed width, no shifting */}
-              <span
-                className={`inline-flex size-8 shrink-0 items-center justify-center rounded-[4px] text-[10px] font-bold tabular-nums transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isActive
-                    ? "border border-brand-primary/30 bg-brand-primary/10 text-brand-primary shadow-none"
-                    : isPast
-                      ? "border border-brand-verified/25 bg-brand-verified/[0.06] text-brand-verified"
-                      : "border border-border/60 bg-surface-raised text-foreground/60 group-hover:border-border group-hover:text-foreground/80"
-                }`}
-              >
-                {ch.num}
-              </span>
-              {/* Label + indicator */}
-              <span className="flex flex-1 items-center gap-2 min-w-0">
-                <span
-                  className={`text-[14px] truncate transition-all duration-100 ${
-                    isActive ? "font-semibold text-foreground" : isPast ? "font-medium text-foreground/75" : "font-medium text-foreground/65 group-hover:text-foreground"
-                  }`}
-                >
-                  {ch.label}
-                </span>
-                {isActive && (
-                  <span className="relative flex size-2 shrink-0 items-center justify-center">
-                    <span className="absolute size-2 animate-ping rounded-full bg-brand-primary/25" aria-hidden="true" />
-                    <span className="relative size-1 rounded-full bg-brand-primary" />
-                  </span>
-                )}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
-  /* ── Desktop: chapter list with connectors — §48E, §48F, §48M ── */
   return (
-    <ul className="flex flex-col gap-0" role="list">
-      {cliChapters.map((ch, i) => {
-        const isActive = ch.id === activeId;
-        const activeIdx = cliChapters.findIndex((c) => c.id === activeId);
-        const isPast = activeIdx > i;
+    <nav aria-label="CLI recording chapters">
+      <ol
+        className={
+          isResponsive
+            ? "grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1 lg:gap-1"
+            : "flex flex-col gap-1"
+        }
+      >
+        {cliChapters.map((chapter) => {
+          const isActive = chapter.id === activeId;
 
-        return (
-          <motion.li
-            key={ch.id}
-            custom={i}
-            variants={chapterIn}
-            initial={prefersReduced ? "visible" : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            className="relative"
-          >
-            {/* Connector line — §48F: 1px, completed=future=border */}
-            {i < cliChapters.length - 1 && (
-              <div
-                className="absolute left-[30px] top-[36px] z-0 h-[calc(100%-12px)] w-px"
-                aria-hidden="true"
-              >
-                <div
-                  className={`h-full w-full transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isPast
-                      ? "bg-gradient-to-b from-brand-primary/50 to-brand-primary/25"
-                      : "bg-border/40"
-                  }`}
-                />
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => onSeek(ch)}
-              className={`group relative z-10 flex w-full items-center gap-4 rounded-[4px] py-3.5 pl-3 pr-4 text-left transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isActive
-                  ? "border border-brand-primary/25 bg-brand-primary/[0.06]"
-                  : "hover:bg-surface/50 hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
-              }`}
-              aria-label={`Jump video to ${ch.label}`}
-            >
-              {/* Number box — premium glow on active */}
-              <span
-                className={`relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-[4px] text-[11px] font-bold tabular-nums transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          return (
+            <li key={chapter.id} className="min-w-0">
+              <button
+                type="button"
+                onClick={() => onSeek(chapter)}
+                aria-current={isActive ? "true" : undefined}
+                aria-label={`Seek to ${formatChapterTime(chapter.time)} — ${chapter.label}`}
+                className={[
+                  "group relative flex min-h-[72px] w-full flex-col items-start justify-center gap-2 overflow-hidden border px-3 py-3 text-left transition-[background-color,border-color,color] duration-160 ease-out",
+                  "rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EBC45D]",
+                  "lg:min-h-[48px] lg:flex-row lg:items-center lg:gap-3 lg:px-3 lg:py-2.5",
                   isActive
-                    ? "border border-brand-primary/30 bg-background text-brand-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
-                    : isPast
-                      ? "border border-brand-verified/25 bg-background text-brand-verified shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
-                      : "border border-border/70 bg-background text-foreground/60 group-hover:border-border group-hover:text-foreground/80 group-hover:shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
-                }`}
+                    ? "border-[#6B5932] bg-[#1D1B15] text-[#F2F0E9]"
+                    : "border-[#39372D] bg-transparent text-[#B6B1A4] hover:border-[#514B3C] hover:bg-[#191811]",
+                ].join(" ")}
               >
-                {ch.num}
-              </span>
-
-              {/* Label + hover arrow — §48M */}
-              <span className="flex flex-1 items-center gap-2">
-                <span
-                  className={`text-[15px] transition-all duration-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive
-                      ? "font-semibold text-foreground"
-                      : isPast
-                        ? "font-medium text-foreground/75"
-                        : "text-foreground/70 group-hover:text-foreground group-hover:font-medium"
-                  }`}
-                >
-                  {ch.label}
-                </span>
-
-                {/* Hover arrow — §48M */}
-                {!prefersReduced && (
-                  <ArrowRight
-                    size={13}
-                    className={`shrink-0 transition-all duration-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isActive
-                        ? "translate-x-0 text-brand-primary opacity-100"
-                        : "-translate-x-1 text-brand-primary opacity-0 group-hover:translate-x-0 group-hover:opacity-80"
-                    }`}
+                {isActive && (
+                  <span
+                    className="absolute inset-y-2 left-0 w-[2px] bg-[#EBC45D]"
                     aria-hidden="true"
                   />
                 )}
-              </span>
 
-              {/* Active indicator — pulsing dot */}
-              {isActive && (
-                <span className="relative flex size-2.5 shrink-0 items-center justify-center">
-                  <span className="absolute size-2.5 animate-ping rounded-full bg-brand-primary/30" aria-hidden="true" />
-                  <span className="relative size-1.5 rounded-full bg-brand-primary shadow-none" />
+                <span className="flex w-full items-center justify-between gap-2 lg:w-[3.4rem] lg:shrink-0 lg:justify-start">
+                  <span
+                    className={[
+                      "font-mono text-[10px] tabular-nums",
+                      isActive ? "text-[#EBC45D]" : "text-[#777163]",
+                    ].join(" ")}
+                  >
+                    {chapter.num}
+                  </span>
+                  <span className="font-mono text-[10px] tabular-nums text-[#8F897A]">
+                    {formatChapterTime(chapter.time)}
+                  </span>
                 </span>
-              )}
 
-              {/* Past indicator — subtle check */}
-              {isPast && !isActive && (
-                <span className="size-2 shrink-0 rounded-full border border-brand-verified/40 bg-brand-verified/20" aria-hidden="true" />
-              )}
-            </button>
-          </motion.li>
-        );
-      })}
-    </ul>
+                <span
+                  className={[
+                    "min-w-0 text-[12px] leading-[1.35] lg:flex-1",
+                    isActive ? "font-medium text-[#F2F0E9]" : "text-[#B6B1A4] group-hover:text-[#F2F0E9]",
+                  ].join(" ")}
+                >
+                  {chapter.label}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

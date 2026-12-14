@@ -2,85 +2,44 @@
 
 import { motion } from "motion/react";
 
-/* ── Motion variants — §25 ───────────────────────────────── */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 8 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* ── Component ───────────────────────────────────────────── */
-
 export function ProofHeader({ prefersReduced }) {
   return (
-    <motion.div
-      variants={stagger}
+    <motion.header
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      viewport={{ once: true, amount: 0.25 }}
+      variants={{
+        hidden: { opacity: 0, y: 10 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
+        },
+      }}
+      className="mb-9 flex flex-col gap-5 sm:mb-10 lg:mb-9 lg:flex-row lg:items-end lg:justify-between"
     >
-      {/* Eyebrow — §48A: "SEE IT RUN" */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          See it run
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+      <div className="min-w-0">
+        <div className="mb-4 flex items-center gap-3">
+          <span className="h-px w-7 bg-[#C39A43]" aria-hidden="true" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6A85E]">
+            The real CLI run
+          </span>
+        </div>
 
-      {/* Headline — §48A */}
-      <motion.h2
-        id="real-run-title"
-        variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
-      >
-        From one command to a working foundation.
-      </motion.h2>
+        <h2
+          id="real-run-title"
+          className="max-w-2xl text-[2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[2.65rem] lg:text-[3rem]"
+        >
+          See the generator
+          <span className="text-[#EBC45D]"> at work.</span>
+        </h2>
+      </div>
 
-      {/* Copy — §48A */}
-      <motion.p
-        variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
-      >
-        Run the generator, make your choices, and watch the project take
-        shape from the terminal.
-      </motion.p>
-    </motion.div>
+      <p className="max-w-md text-[14px] leading-6 text-[#B6B1A4] sm:text-[15px] lg:pb-1">
+        One continuous recording, from the first project prompt through
+        installation, generation and the resulting app architecture. Choose a
+        chapter to jump straight to that moment.
+      </p>
+    </motion.header>
   );
 }
