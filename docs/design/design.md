@@ -70,13 +70,13 @@ The visitor's configuration choices belong in the hero terminal. There must not 
 - If any explanatory section has a selected/expanded detail state, keep its layout geometry stable. Reserve the content area or transition within a fixed/min-height region so text changes do not shift following content. Do not use large fixed heights that create empty space; use a stable grid and content-aware reserved region.
 - Do not repeat the same project-type, styling and capability controls across the hero, capabilities, and output-explanation sections. One place owns configuration: the terminal.
 
-### 0.5 No decorative progress steppers
+### 0.5 Progress is evidence, not decoration
 
-Do not use progress rails, connected numbered cards or number-to-check steppers as a recurring section pattern.
+Do not use number-to-check steppers or repeated progress-card patterns as a visual motif.
 
-A progress indicator is allowed only when it communicates real progress in a genuine multi-step operation. It must not be added to workflow, capability, template or validation sections merely to make the page appear interactive. The terminal sequence can communicate progression through its shell prompt, completed command history and current question; it does not need an unrelated stepper placed beside it.
+**Approved editorial exception — “The work before the work”:** its four manual-setup steps may share one thin connector with a restrained brass trace. The trace follows the visitor's scroll position through this section; it is a reading cue that guides the eye across the sequence, **not** a claim that the website is performing or completing setup tasks. It must not show percentages, completed checks, a live status, or looping particles. Under reduced motion, leave the connector as a neutral static rule and show every step immediately.
 
-Use simple editorial grouping, meaningful hierarchy and actual product evidence instead of repeating numbered process UI.
+For any genuine operation, progress must still be derived from real operation state. Do not add decorative progress UI to capabilities, templates or validation. The terminal communicates its own real prompt sequence through shell history and the current question.
 
 ### 0.6 Required product story and sections
 
@@ -1030,27 +1030,30 @@ Use a small number of intentional artifacts, not an image in every section.
 
 The hero does not use a background artifact. The headline, short explanation, workflow rail and terminal create the full composition. Do not add the framework SVG or a raster/WebGL layer behind the terminal; remove visual elements that are hidden by the terminal rather than preserving them as decorative scaffolding.
 
-### Final CTA artifact
+### Final CTA artwork
 
-Use the existing framework brand artwork as a restrained background crop in the final CTA. Keep the treatment low contrast and the copy and command area visually clear.
+Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` (viewBox 640 × 600) **only** in the final CTA. Although the filename contains “hero”, it is not a hero asset and must never be placed behind the hero terminal.
 
-### Sections that do not need image artifacts
+- Render it as the CTA's L1 decorative background layer, right-aligned and vertically centered (Y = 50%), at `width: min(58%, 700px)` on desktop.
+- Keep the existing contain crop, low-opacity brass treatment (about 0.12 desktop / 0.07 mobile) and a left-to-right mask that protects the heading and command.
+- Keep all CTA text and the command at L3 above the artwork. The artwork is pointer-inert and aria-hidden.
+- Apply the only decorative image parallax on the page here: as the CTA crosses the viewport, map section scroll progress from 0 → 1 to Y = +28px → -28px on desktop (Y = +14px → -14px on mobile). No scale, rotation, cursor response or looping motion. Reduced motion fixes Y at 0.
 
-| Section | Background treatment |
-|---|---|
-| Header | Theme surface, subtle bottom border after scroll; no image. |
-| npm trust strip | Surface tint and thin separators; no image. |
-| Problem | Typography and a simple CSS/SVG process diagram; no raster art. |
-| Comparison | Two clear process columns and connector rules; no raster art. |
-| Workflow | Connected SVG/CSS timeline; no raster art. |
-| Interactive wizard | Real DOM terminal and output tree; no background image behind terminal text. |
-| Capabilities | Category icons and dependency/output details; no image. |
-| Project examples | Functional file-tree/application previews; not stock screenshots. |
-| shadcn/ui | Actual component examples or accurately rendered component primitives; no image. |
-| CLI proof | The existing real video and poster are the content, not decoration. |
-| Validation | Connected process diagram built from DOM/SVG; no background grid or raster image. |
-| Reliability | Typography and concise trust points; no image. |
-| Footer | Plain Carbon/Ink surface and separator; no dot grid or large artwork. |
+### Asset ownership and section placement
+
+| Section | Exact asset | Placement and purpose | Scroll treatment |
+|---|---|---|---|
+| Hero | None | Typography, controls and the opaque terminal are the visual proof. | No image and no parallax. |
+| npm activity | None | Brand wordmark is a real icon/brand mark, not a background image. | No parallax. |
+| The work before the work | None | DOM process sequence with AnimateIcons glyphs; the brass connector is CSS/Motion, not an image. | Scroll-linked connector only; no background art. |
+| Comparison / workflow | None | Semantic comparison and CSS/SVG connectors. | No parallax. |
+| Configuration / capabilities / project examples / shadcn | None | Real terminal output, dependency/file-tree views and component examples. Do not use generic laptop, code-editor or dashboard stock imagery. | No parallax. |
+| CLI proof | `/video/nextjs-master-setup.mp4`; poster `/images/webp/thumbnail/nextjs-master-setup - Trim - frame at 0m1s.webp` (declared in `src/data/media.js`). | The video and its poster are the actual product evidence inside the video player, not a decorative section background. | No parallax; retain poster-first loading and native video controls. |
+| Validation / reliability | None | Use actual DOM/SVG process diagrams and concise proof copy. | No parallax. |
+| Final CTA | `public/brand/artwork/hero-framework.svg` (640 × 600) | Single decorative image; right side, Y center at 50%, contain, max 700px wide, behind the CTA content with the existing contrast mask. | Y = +28px → 0 → -28px across CTA scroll progress; mobile ±14px; reduced motion = 0. |
+| Footer | None | Continuous Carbon/Ink surface and separator; do not repeat the CTA artwork. | No parallax. |
+
+Do not add stock photography or invent new artwork to fill whitespace. If a future section genuinely needs a visual, first identify the exact content it explains, then add the optimized, self-hosted asset and its source/license record to this table before implementation.
 
 Do not reintroduce the current generic hero dot grid or the subtle full-section grids used by the current conditional-generation and validation sections. Prefer whitespace, border rules and actual diagrams over decorative patterns.
 
@@ -1302,7 +1305,7 @@ The following table is the implementation checklist for every page section. Icon
 | Header | One compact horizontal row. Brand lockup left; primary anchors in the middle; theme control and CTA on the right. GitHub and npm are intentionally omitted from the header; their links belong in the footer or relevant product sections. Sticky after scroll with a thin border and stable height. Mobile uses an accessible menu overlay. | Theme surface, subtle bottom border after scroll; no art. | Small opacity/border change on scroll; menu enters/exits with opacity and short vertical movement. Theme glyph cross-fades once. No animated nav underline chasing the pointer. | Filled custom SVG menu/theme glyphs; AnimateIcons arrow on the CTA. No social/package icons in the header. |
 | Hero | Full-width asymmetric layout; confident copy column at left, auto-running DOM terminal at right with viewport-edge bleed. Mobile: copy/actions/workflow rail → full-width terminal. | Theme surface only; no photograph, artwork or WebGL layer in the hero. | One-time staggered reveal of eyebrow, headline, explanation, actions and Configure → Generate → Validate rail; separate restrained terminal entrance; character-typed transcript, fixed viewport, controlled auto-scroll and static reduced-motion state. Clearly labelled illustrative replay. | Terminal, Play, ArrowRight. |
 | npm trust strip | One slim row directly below the hero: actual npm wordmark, package name/current version, one last-seven-days download count and package link. Keep it to one calm line on desktop and wrap naturally on mobile. | Surface tint, thin top/bottom rules; no card or image. | Use the server-fetched `getNpmStats` props; no duplicate client request. Reveal once with a restrained opacity/5px entrance. Display a compact live count and preserve the full count for assistive technology. Omit unavailable version/count rather than inventing data. | SiNpm wordmark, ExternalLink. |
-| Problem | Left-aligned heading and one connected four-step process: remove unused packages, delete starter files, adjust configuration, then start building. Desktop runs horizontally; mobile becomes a readable vertical sequence. No cards. | Page background; thin CSS connector lines and restrained icon blocks only. | One-time staggered reveal. No auto-cycling statuses, fake progress or looping particles; static when reduced motion is preferred. | PackageX, Trash2, Wrench, Rocket. |
+| Problem — “The work before the work” | Left-aligned heading and one connected four-step manual-setup sequence: remove unused packages, delete starter files, adjust configuration, then start building. Desktop runs horizontally; mobile becomes a readable vertical sequence. No cards. | Page background; 1px CSS connector track and restrained 44px icon tiles. No raster/art layer. | One-time staggered reveal plus a brass connector trace driven by this list's viewport scroll progress. The trace is an editorial reading cue, never task status; no percentages, checks or looping particles. AnimateIcons play on hover. Reduced motion leaves the connector neutral and the icons static. | `@animateicons/react/lucide`: `PackageXIcon`, `Trash2Icon`, `WrenchIcon`, `RocketIcon`. |
 | Comparison | Two clear columns: conventional starter cleanup versus choice-first generation. Use aligned step lists, not stacked floating cards. The generator side gets the brass active line, not a giant gold panel. | Secondary surface; no image artifact. | Connector/step states reveal once. Do not imply all other starters behave identically or make unsupported performance claims. | ListChecks, ArrowRight, CheckCircle2. |
 | Workflow | Desktop connected horizontal timeline with consistent numbered step panels; tablet may wrap into two rows; mobile becomes a vertical connected line. Steps: project, foundation, capabilities, structure, generate, validate; “start building” is the outcome. | Plain surface plus the timeline's own SVG/CSS line; no background art. | Connector fills from actual represented state; number morphs to check on completion; active panel receives a restrained animated brass border. In the static marketing section, reveal the sequence as the visitor scrolls—do not pretend a live generation is happening. | PanelsTopLeft, Code2, SlidersHorizontal, FolderTree, Layers, ShieldCheck, Rocket. |
 | Interactive wizard / conditional generation | Full terminal panel on the left and generated dependency/file preview on the right. Compact group progress rail above. Mobile stacks terminal then output. | Neutral section surface; terminal has its own opaque Carbon/Ink panel. No image behind terminal copy. | Full state machine in section 17. Options are actionable; selected choices update dependency and file output. The Motion Yes/No example remains a concise comparison within this experience, not a decorative toggle. | Terminal, CircleHelp, ChevronRight, Check, FolderTree, FileCode2, Package. |
@@ -1318,7 +1321,7 @@ The following table is the implementation checklist for every page section. Icon
 ### Icon system rules
 
 - Use lucide-react for static interface and concept icons where its restrained shape is the right fit.
-- Use @animateicons/react selectively for meaningful micro-interactions. Prefer its bold Huge set when a stronger mark is appropriate; confirm each named export against the installed package before use.
+- Use `@animateicons/react/lucide` or `@animateicons/react/huge` selectively for meaningful icon interactions. Confirm named exports against the installed package before use; do not replace every static icon or animate every bullet. The Problem section uses the verified `PackageXIcon`, `Trash2Icon`, `WrenchIcon` and `RocketIcon` exports from version 0.13.1.
 - Use filled custom SVG geometry for compact controls that should read as solid shapes, especially the theme switch and mobile menu. Do not use thin outline glyphs for these controls.
 - Use react-icons/si only for actual brand marks such as GitHub and npm. Do not approximate a company logo with a generic icon. The npm mark uses its recognizable red brand colour.
 - AnimateIcons should communicate interaction, not decorate every icon. Keep animations short, hover/focus-triggered and reduced-motion aware; never animate every bullet or card.
@@ -1327,12 +1330,13 @@ The following table is the implementation checklist for every page section. Icon
 
 ### Scroll-reveal and parallax rules
 
-- Use scroll reveals as editorial pacing on selected sections, not as an effect applied to every element. Prioritize the problem diagram, comparison, workflow sequence, capability details, validation pipeline and final CTA.
+- Use scroll reveals as editorial pacing on selected sections, not as an effect applied to every element. Prioritize the Problem diagram, comparison, workflow sequence, capability details, validation pipeline and final CTA.
 - Reveal semantic content once when it enters view. Keep the initial offset restrained (about 10–14px), opacity transitions around 420–650ms, and child stagger around 45–75ms. Do not hide meaningful content behind a long sequence.
-- Use Motion's in-view and scroll-progress primitives instead of React state updates on every scroll event. Keep layout stable; animate opacity and transforms, not dimensions.
-- Reserve parallax for the final CTA artwork only. The hero has no decorative layer; do not move the headline, body copy, workflow rail or terminal on scroll.
+- Use Motion's `useScroll`, `useTransform` and `useSpring` primitives instead of React state updates on every scroll event. Keep layout stable; animate opacity and transforms, not dimensions.
+- The Problem connector trace follows only its own list viewport progress (offsets `["start 0.82", "end 0.42"]`), from 0 to 100%. It is a scroll-reading cue, not simulated task completion, and does not alter labels or node state.
+- Reserve decorative image parallax for the final CTA SVG only. Bind the CTA section's scroll progress to vertical translation: desktop +28px at progress 0, 0px at 0.5, and -28px at 1; mobile uses ±14px. Keep scale and rotation fixed. The hero has no decorative layer; do not move its headline, body copy, actions, workflow rail or terminal.
 - Keep Lenis smooth scrolling subtle and preserve native anchor, keyboard and touch behavior. Do not hijack scroll input or make content depend on scroll velocity.
-- Under prefers-reduced-motion, render content in its final visible state, remove parallax and stagger, and keep the interface fully usable.
+- Under `prefers-reduced-motion`, render content in its final visible state, keep the Problem connector on its neutral track, set CTA artwork translation to 0, and keep the interface fully usable.
 
 ## 19. Loader and first-paint behavior
 
@@ -1438,10 +1442,10 @@ Keep the hero complete through DOM content and the terminal alone. Do not add a 
 - [ ] The terminal wizard follows the actual CLI prompt order and conditional branches.
 - [ ] The dependency and file preview reacts to actual wizard state.
 - [ ] The terminal preview is clearly distinguished from a real CLI run.
-- [ ] Progress connectors fill only when the represented steps complete.
+- [ ] The Problem-section brass trace follows viewport scroll only and is never presented as task completion; genuine operation progress is tied to real state.
 - [ ] The loader never blocks the page or hides useful content.
 - [ ] Theme changes are smooth, scoped and reduced-motion aware.
 - [ ] All icons are mapped to a real interface purpose and come from existing icon packages.
 - [ ] Light/dark contrast, mobile wrapping, keyboard focus and no-overflow behavior pass.
 - [ ] Existing npm stats, video, metadata, SEO, PWA and service-worker features are preserved.
-- [ ] No application code or CLI behavior has been changed as part of this design-document update.
+- [ ] The landing-page section and its design specification are updated together; the CLI generator behavior remains untouched.
