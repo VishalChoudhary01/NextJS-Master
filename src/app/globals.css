@@ -199,7 +199,7 @@ samp {
   padding-right: 1.25rem;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .hero-shell {
     padding-right: 0;
   }

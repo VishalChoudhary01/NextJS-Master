@@ -12,10 +12,10 @@ export function HeroContent({ prefersReduced }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.28 }}
       transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full lg:max-w-[430px]"
+      className="w-full max-w-[650px]"
     >
       <div className="flex items-center gap-3">
-        <span className="h-px w-7 shrink-0 bg-brand-primary" />
+        <span className="h-px w-8 shrink-0 bg-brand-primary" />
         <span className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brand-primary sm:text-[11px]">
           A choose-first Next.js generator
         </span>
@@ -23,15 +23,16 @@ export function HeroContent({ prefersReduced }) {
 
       <h1
         id="hero-heading"
-        className="mt-6 max-w-[470px] text-[clamp(2.75rem,4.6vw,4.5rem)] font-semibold leading-[0.99] tracking-[-0.065em] text-foreground"
+        className="mt-6 max-w-[650px] text-[clamp(3.25rem,4.8vw,5.25rem)] font-semibold leading-[0.96] tracking-[-0.067em] text-foreground"
       >
-        A Next.js foundation shaped by your choices.
+        Start with the Next.js stack your project needs.
       </h1>
 
-      <p className="mt-6 max-w-[430px] text-[15px] leading-[1.78] text-muted sm:text-[16px]">
-        Choose your project type, language, styling and optional capabilities.
-        NextJS Master builds the matching dependencies and architecture, then
-        validates the project before promoting it to your destination folder.
+      <p className="mt-6 max-w-[590px] text-[15px] leading-[1.78] text-muted sm:text-[16px]">
+        Choose a project type, language, styling approach and the capabilities
+        you want. NextJS Master assembles the matching dependencies and
+        architecture, then validates the generated project before it reaches
+        your destination.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
