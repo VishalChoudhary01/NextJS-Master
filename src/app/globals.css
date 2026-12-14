@@ -188,7 +188,6 @@ samp {
   z-index: 0;
   width: min(66%, 760px);
   pointer-events: none;
-  background-image: url("/brand/artwork/hero-framework.svg");
   background-position: center right;
   background-repeat: no-repeat;
   background-size: contain;
