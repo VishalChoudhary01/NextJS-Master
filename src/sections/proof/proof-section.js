@@ -53,7 +53,7 @@ export function ProofSection() {
   return (
     <section
       aria-labelledby="real-run-title"
-      className="relative scroll-mt-20 overflow-hidden bg-background py-12 sm:py-16 md:py-20 lg:py-24"
+      className="brand-dark-section relative scroll-mt-20 overflow-hidden bg-background py-14 sm:py-16 lg:py-20"
     >
       <Container>
         <ProofHeader prefersReduced={prefersReduced} />
