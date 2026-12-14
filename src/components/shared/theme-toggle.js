@@ -74,12 +74,18 @@ export function ThemeToggle() {
 
     if (prefersReducedMotion) {
       root.classList.remove("theme-transitioning");
+      root.classList.remove("light", "dark");
+      root.classList.add(nextTheme);
+      root.style.colorScheme = nextTheme;
       transitionRef.current = null;
       setTheme(nextTheme);
       return;
     }
 
     root.classList.add("theme-transitioning");
+    root.classList.remove("light", "dark");
+    root.classList.add(nextTheme);
+    root.style.colorScheme = nextTheme;
 
     const finishTransition = () => {
       if (transitionRef.current?.finish !== finishTransition) return;

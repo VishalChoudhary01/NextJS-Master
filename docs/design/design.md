@@ -1352,7 +1352,7 @@ Theme management uses `next-themes@0.4.6`, with the existing `class` attribute c
 - Keep `suppressHydrationWarning` on `html` and keep theme-dependent controls mounted-gated to avoid hydration mismatch.
 
 **User-triggered transition**
-1. Add `theme-transitioning` to the root immediately before calling `setTheme`; the provider updates the root class and browser `color-scheme` synchronously.
+1. Add `theme-transitioning`, then update the root class and browser `color-scheme` in the same click task before calling `setTheme`. This removes the provider-effect scheduling gap; next-themes still owns persistence, system preference and cross-tab state.
 2. Transition only theme-aware page surfaces, direct section roots, semantic text/icon elements, token-backed background/border utilities, buttons and selected wizard states.
 3. Transition only `background-color`, `color`, `border-color`, `outline-color`, `box-shadow`, `fill` and `stroke`, using 260ms and the shared easing curve.
 4. Remove the class when the body's background-color transition ends, with a bounded 380ms fallback. Cancel stale listeners/timers when the user switches rapidly.
