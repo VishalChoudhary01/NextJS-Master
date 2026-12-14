@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   getWizardFieldDefault,
   isFieldVisible,
   wizardGroups,
-  wizardDefaults,
   generatorSnapshot,
 } from "@/data/cli-preview/wizard-schema";
 
@@ -43,7 +42,7 @@ export function GeneratorPreview({ prefersReduced }) {
   const [config, setConfig] = useState({});
   const [answered, setAnswered] = useState({});
   const [multiDraft, setMultiDraft] = useState({});
-  const [textDraft, setTextDraft] = useState("");
+  const [textDrafts, setTextDrafts] = useState({});
 
   const visibleFields = useMemo(
     () =>
@@ -60,21 +59,6 @@ export function GeneratorPreview({ prefersReduced }) {
   const currentGroupIndex = currentField
     ? wizardGroups.findIndex((group) => group.id === currentField.groupId)
     : wizardGroups.length;
-
-  useEffect(() => {
-    if (currentField?.type === "text") {
-      setTextDraft(config[currentField.id] || "");
-    }
-    if (currentField?.type === "multi") {
-      setMultiDraft((previous) => ({
-        ...previous,
-        [currentField.id]:
-          previous[currentField.id] ??
-          config[currentField.id] ??
-          getWizardFieldDefault(currentField, config),
-      }));
-    }
-  }, [currentField?.id]);
 
   const groupProgress = wizardGroups.map((group, index) => {
     const applicableFields = group.fields.filter((field) => isFieldVisible(field, config));
@@ -111,21 +95,24 @@ export function GeneratorPreview({ prefersReduced }) {
     setConfig({});
     setAnswered({});
     setMultiDraft({});
-    setTextDraft("");
+    setTextDrafts({});
   }
 
   function continueText() {
-    const value = textDraft.trim();
+    const value = (textDrafts[currentField.id] ?? config[currentField.id] ?? "").trim();
     if (!value) return;
     recordAnswer(currentField, value);
   }
 
   function continueMulti() {
-    recordAnswer(currentField, multiDraft[currentField.id] || []);
+    recordAnswer(
+      currentField,
+      multiDraft[currentField.id] ?? config[currentField.id] ?? getWizardFieldDefault(currentField, config) ?? []
+    );
   }
 
   function toggleMulti(value) {
-    const selected = multiDraft[currentField.id] || getWizardFieldDefault(currentField, config) || [];
+    const selected = multiDraft[currentField.id] ?? config[currentField.id] ?? getWizardFieldDefault(currentField, config) ?? [];
     const next = selected.includes(value)
       ? selected.filter((item) => item !== value)
       : [...selected, value];
@@ -258,8 +245,13 @@ export function GeneratorPreview({ prefersReduced }) {
                   <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <input
                       autoFocus={false}
-                      value={textDraft}
-                      onChange={(event) => setTextDraft(event.target.value)}
+                      value={textDrafts[currentField.id] ?? config[currentField.id] ?? ""}
+                      onChange={(event) =>
+                        setTextDrafts((previous) => ({
+                          ...previous,
+                          [currentField.id]: event.target.value,
+                        }))
+                      }
                       onKeyDown={(event) => {
                         if (event.key === "Enter") continueText();
                       }}
@@ -270,7 +262,7 @@ export function GeneratorPreview({ prefersReduced }) {
                     <button
                       type="button"
                       onClick={continueText}
-                      disabled={!textDraft.trim()}
+                      disabled={!(textDrafts[currentField.id] ?? config[currentField.id] ?? "").trim()}
                       className="inline-flex h-9 items-center justify-center border border-[#EBC45D]/60 px-4 font-mono text-[10px] font-semibold text-[#EBC45D] transition-colors hover:bg-[#EBC45D] hover:text-[#14130F] disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       Continue <span className="ml-2" aria-hidden="true">→</span>
