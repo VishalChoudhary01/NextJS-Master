@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { FileCode2, Folder } from "lucide-react";
+import { generatorSnapshot } from "./project-examples.data";
 
 function buildTreeRows(paths) {
   const root = { name: "src", kind: "folder", children: [] };
@@ -24,13 +25,14 @@ function buildTreeRows(paths) {
   }
 
   const rows = [];
-  function flatten(node, level) {
-    rows.push({ name: node.name, kind: node.kind, level });
+  function flatten(node, level, parentPath = "") {
+    const path = parentPath ? `${parentPath}/${node.name}` : node.name;
+    rows.push({ path, name: node.name, kind: node.kind, level });
     const children = [...node.children].sort((a, b) => {
       if (a.kind !== b.kind) return a.kind === "folder" ? -1 : 1;
       return a.name.localeCompare(b.name);
     });
-    for (const child of children) flatten(child, level + 1);
+    for (const child of children) flatten(child, level + 1, path);
   }
   flatten(root, 0);
   return rows;
@@ -57,7 +59,7 @@ export function FolderPreview({ example, prefersReduced }) {
           </p>
         </div>
         <span className="font-mono text-[9px] tabular-nums text-muted/70">
-          nextjs-master-setup · v0.4.2
+          nextjs-master-setup · v{generatorSnapshot.packageVersion}
         </span>
       </div>
 
@@ -65,7 +67,7 @@ export function FolderPreview({ example, prefersReduced }) {
         <ul className="space-y-1.5" aria-label={"Selected generated paths for " + example.label}>
           {rows.map((item, index) => (
             <motion.li
-              key={item.name + "-" + item.level}
+              key={item.path}
               initial={prefersReduced ? false : { opacity: 0, x: -4 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.22, delay: prefersReduced ? 0 : index * 0.012 }}

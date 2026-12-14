@@ -113,23 +113,22 @@ Every theme-sensitive control must be checked in both themes:
 
 ### 0.9 Corrected high-level page order
 
-Use this as the starting product story; tune the sequence after reviewing the actual content in each section:
+Use this as the product story and keep the rendered page in the same order:
 
 1. Header and navigation.
 2. Hero: headline/copy plus the continuous interactive CLI terminal, with terminal extending toward the right edge.
 3. npm trust/activity, using npm brand identity and correctly labelled periods.
-4. **The work before the work** — a short explanation of manual starter cleanup.
+4. **The work before the work** — explain the manual setup that commonly precedes feature work.
 5. **Two approaches** — conventional setup versus choose-first generation.
 6. **Behind the generator** — three factual phases: define the project, generate in staging, validate and promote.
-7. **Real configurations** (Landing Page, Website, Dashboard examples grounded in the generator).
-8. **What shapes the output** (explanatory dependency/file architecture view; no duplicate configurator).
-9. Capabilities overview (informational; terminal owns actual selections).
-10. Real configurations: Landing Page, Website and Dashboard examples.
-11. **UI primitives** (the conditional shadcn/ui story).
-12. Real CLI recording (Watch).
-13. **Validated output** and reliability proof.
-14. Final CTA with the real npm command and npm package link.
-15. Footer.
+7. **Real configurations** — Landing Page, Website and Dashboard examples grounded in the generator.
+8. Interactive CLI configuration and generated output (the only configuration surface).
+9. Capabilities / what shapes the output — explain dependency, provider, configuration and file effects without duplicating terminal controls.
+10. **UI primitives** (the conditional shadcn/ui story).
+11. Real CLI recording (Watch).
+12. **Validated output** and reliability proof.
+13. Final CTA with the real npm command and npm package link.
+14. Footer.
 
 Keep the workflow as a compact three-phase explainer only because it documents the generator's staging, installation, validation and promotion behavior. It is not a numbered stepper or a second configuration surface; do not animate completion or imply that the visitor's scroll is running the CLI.
 
@@ -989,9 +988,9 @@ Implement the page in this order:
 4. The work before the work: typical starter cleanup to do before feature work.
 5. Two approaches: conventional starter cleanup versus choose-first generation.
 6. Workflow explainer: define the project, generate in staging, validate and promote.
-7. Interactive CLI configuration and generated output.
-8. Capabilities overview (informational; no duplicate configuration controls).
-9. Real configurations: Landing Page, Website and Dashboard examples.
+7. Real configurations: Landing Page, Website and Dashboard examples.
+8. Interactive CLI configuration and generated output.
+9. Capabilities / what shapes the output (informational; no duplicate configuration controls).
 10. UI primitives: conditional shadcn/ui path and supported components.
 11. Real CLI video proof.
 12. Validated output and reliability.
