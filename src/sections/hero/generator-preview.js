@@ -164,7 +164,7 @@ export function GeneratorPreview() {
         aria-label="Animated example session of the NextJS Master Setup command-line interface"
         className="hero-terminal cli-terminal"
       >
-        <div className="cli-terminal__chrome flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
+        <div className="cli-terminal__chrome flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex shrink-0 items-center gap-[5px]" aria-hidden="true">
               <i className="size-[7px] rounded-full bg-[#A35E56]" />
@@ -191,7 +191,7 @@ export function GeneratorPreview() {
         <div
           ref={viewportRef}
           onScroll={handleViewportScroll}
-          className="cli-terminal__viewport h-[390px] overflow-y-auto px-4 py-4 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px]"
+          className="cli-terminal__viewport h-[390px] overflow-y-auto px-4 py-4.5 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px]"
           aria-live="off"
         >
           <div className="space-y-[2px]">

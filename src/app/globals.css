@@ -614,38 +614,46 @@ samp {
 }
 
 
-/* Hero: realistic, auto-running CLI terminal */
+/* Hero terminal: warm Ink surface, close to black */
 .hero-terminal {
-  border-color: #282D33;
-  border-radius: 4px;
-  background: #08090B;
-  color: #E3E6E8;
-  box-shadow: 0 28px 76px -48px rgba(0, 0, 0, 0.86);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #39372D;
+  border-radius: 6px;
+  background: #10100E;
+  color: #E6E4DD;
+  box-shadow:
+    0 30px 76px -46px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.045) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.012);
 }
 
 .dark .hero-terminal {
-  border-color: #282D33;
-  background: #08090B;
-  box-shadow: 0 28px 84px -48px rgba(0, 0, 0, 0.94);
+  border-color: #39372D;
+  background: #10100E;
+  box-shadow:
+    0 34px 88px -48px rgba(0, 0, 0, 0.96),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.012);
 }
 
 .cli-terminal__chrome,
 .cli-terminal__footer {
-  background: #101216;
+  background: #191811;
 }
 
 .cli-terminal__chrome {
-  border-bottom: 1px solid #252A30;
+  border-bottom: 1px solid #302E25;
 }
 
 .cli-terminal__footer {
-  border-top: 1px solid #252A30;
+  border-top: 1px solid #302E25;
 }
 
 .cli-terminal__viewport {
-  background: #08090B;
+  background: #10100E;
   overscroll-behavior: contain;
-  scrollbar-color: #424951 #101216;
+  scrollbar-color: #514C3D #191811;
   scrollbar-width: thin;
 }
 
@@ -654,13 +662,13 @@ samp {
 }
 
 .cli-terminal__viewport::-webkit-scrollbar-track {
-  background: #101216;
+  background: #191811;
 }
 
 .cli-terminal__viewport::-webkit-scrollbar-thumb {
-  border: 2px solid #101216;
-  border-radius: 2px;
-  background: #424951;
+  border: 2px solid #191811;
+  border-radius: 4px;
+  background: #514C3D;
 }
 
 .cli-terminal__cursor {
@@ -669,7 +677,7 @@ samp {
   height: 12px;
   margin-left: 2px;
   vertical-align: -2px;
-  background: #D8DDE2;
+  background: #E2D9BF;
   animation: cli-terminal-cursor 980ms step-end infinite;
 }
 

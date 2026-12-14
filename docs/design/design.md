@@ -173,7 +173,7 @@ The optional photograph is not a requirement to ship. It must be a standard free
 
 ### 0.13 Auto-running terminal sequence — audited CLI source
 
-The hero terminal is a continuously auto-running, illustrative replay of the real **NextJS Master Setup** workflow. It uses the audited package source `VishalChoudhary01/NextJS-Master-Setup`, package **0.4.2**, commit `57365529bf3887129d814f1a00d63b37e27e2ea8` (15 December 2026). Its output order is grounded in `src/wizard/index.js`, `src/cli/main.js`, `src/generator/scaffold.js`, `src/generator/install.js`, `src/validation/pipeline.js` and `src/cli/summary.js`.
+The hero terminal is a continuously auto-running, illustrative replay of the real **NextJS Master Setup** workflow. Its shell uses a warm Ink surface (`#10100E`) close to black, with a slightly lighter Ink title/footer rail, a restrained warm border and a soft layered shadow. It uses the audited package source `VishalChoudhary01/NextJS-Master-Setup`, package **0.4.2**, commit `57365529bf3887129d814f1a00d63b37e27e2ea8` (15 December 2026). Its output order is grounded in `src/wizard/index.js`, `src/cli/main.js`, `src/generator/scaffold.js`, `src/generator/install.js`, `src/validation/pipeline.js` and `src/cli/summary.js`.
 
 **Automatic sequence**
 1. Type `npx nextjs-master-setup@latest` character by character.
@@ -203,7 +203,7 @@ The browser animation is a **demo replay**, not a shell, and never executes npm,
 - Keep a blinking cursor at the active prompt; use a single sequential async loop with cleaned-up timers so no command/output phases overlap or duplicate.
 - Pause after the final command, clear the previous cycle, and restart smoothly.
 - Reduced-motion users receive a static, readable full transcript with no autoplay or blinking cursor.
-- Keep every terminal character, status, command and output in regular selectable DOM. Do not use canvas or WebGL for text.
+- Keep every terminal character, status, command and output in regular selectable DOM. Do not use canvas or WebGL for text. The window uses a 6px radius, deep near-black Ink fill, warm low-contrast separators and a layered soft shadow; avoid a pure #000 slab, bright gold outlines or glow.
 - Keep the terminal window chrome minimal and authentic. No execute buttons, input fields, wizard navigation, option cards, form controls or progress panels.
 ---
 
