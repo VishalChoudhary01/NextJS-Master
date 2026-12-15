@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { SunMoon } from "lucide-react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/lib/theme/theme-provider";
 
 function SolidThemeGlyph({ isDark }) {
   if (isDark) {

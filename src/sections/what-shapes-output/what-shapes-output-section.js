@@ -200,12 +200,11 @@ function CapabilityProgressSegment({ index, total, scrollProgress, prefersReduce
   );
 }
 
-function CapabilityCategory({ category, index, activeIndex, story, chapterRef }) {
+function CapabilityCategory({ category, index, activeIndex, story }) {
   const isActive = index === activeIndex;
 
   return (
     <article
-      ref={chapterRef}
       data-capability-chapter={category.id}
       data-active={isActive ? "true" : "false"}
       className="capability-library__category"
@@ -286,9 +285,6 @@ export function WhatShapesOutputSection() {
   const prefersReduced = useReducedMotion();
   const [activeCapability, setActiveCapability] = useState("build");
   const capabilityStackRef = useRef(null);
-  const capabilityChapterRefs = useRef(
-    categories.map(() => ({ current: null })),
-  );
   const { scrollYProgress: capabilityProgress } = useScroll({
     target: capabilityStackRef,
     offset: ["start start", "end end"],
@@ -541,7 +537,6 @@ export function WhatShapesOutputSection() {
                     index={index}
                     activeIndex={activeIndex}
                     story={capabilityVisuals[category.id]}
-                    chapterRef={capabilityChapterRefs.current[index]}
                   />
                 ))}
               </div>

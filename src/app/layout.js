@@ -1,5 +1,7 @@
 import "./globals.css";
 import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
+import Script from "next/script";
+import { ThemeProvider } from "@/lib/theme/theme-provider";
 import { Providers } from "./providers";
 import { ServiceWorkerRegister } from "@/components/shared/sw-register";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -17,6 +19,23 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   display: "swap",
 });
+
+const themeBootstrap = `(() => {
+  let theme = "system";
+  try {
+    theme = localStorage.getItem("theme") || theme;
+  } catch (error) {
+    console.error("Unable to read the saved theme preference.", error);
+  }
+  const resolvedTheme =
+    theme === "system"
+      ? matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+      : theme;
+  const root = document.documentElement;
+  root.classList.remove("light", "dark");
+  root.classList.add(resolvedTheme);
+  root.style.colorScheme = resolvedTheme;
+})();`;
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -110,10 +129,21 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body className={instrumentSans.variable + " " + ibmPlexMono.variable}>
         <JsonLd />
-        <Providers>
-          <ServiceWorkerRegister />
-          <main id="main-content">{children}</main>
-        </Providers>
+        <Script id="theme-bootstrap" strategy="beforeInteractive">
+          {themeBootstrap}
+        </Script>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          enableColorScheme
+          storageKey="theme"
+        >
+          <Providers>
+            <ServiceWorkerRegister />
+            <main id="main-content">{children}</main>
+          </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

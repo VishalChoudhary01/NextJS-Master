@@ -30,8 +30,6 @@ function WorkflowPhaseIcon({ Icon, title, active, prefersReduced }) {
     } else {
       icon.stopAnimation?.();
     }
-
-    return () => icon.stopAnimation?.();
   }, [shouldAnimate]);
 
   return (
@@ -125,13 +123,16 @@ export function WorkflowProgress({ prefersReduced }) {
   // This is a labelled explanatory sequence, not a live generation status.
   useEffect(() => {
     if (prefersReduced) {
-      setActiveIndex(-1);
-      return;
+      const timer = setTimeout(() => setActiveIndex(-1), 0);
+      return () => clearTimeout(timer);
     }
 
     if (isInView && activeIndex === -1) {
-      setActiveIndex(0);
+      const timer = setTimeout(() => setActiveIndex(0), 0);
+      return () => clearTimeout(timer);
     }
+
+    return undefined;
   }, [activeIndex, isInView, prefersReduced]);
 
   useEffect(() => {

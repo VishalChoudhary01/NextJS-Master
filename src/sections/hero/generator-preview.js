@@ -46,10 +46,12 @@ export function GeneratorPreview() {
   useEffect(() => {
     if (prefersReducedMotion) {
       shouldFollowRef.current = false;
-      setHistory(terminalStaticLines);
-      setActiveCommand(null);
-      setPhase("paused");
-      return undefined;
+      const timer = window.setTimeout(() => {
+        setHistory(terminalStaticLines);
+        setActiveCommand(null);
+        setPhase("paused");
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
 
     let stopped = false;

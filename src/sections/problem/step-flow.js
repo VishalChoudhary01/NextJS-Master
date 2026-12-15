@@ -76,8 +76,6 @@ function CleanupStepIcon({ Icon, title, active, prefersReduced }) {
     } else {
       icon.stopAnimation?.();
     }
-
-    return () => icon.stopAnimation?.();
   }, [shouldAnimate]);
 
   return (
@@ -116,15 +114,15 @@ export function StepFlow({ prefersReduced }) {
       progress.set(0);
       activeIndexRef.current = -1;
       previousProgressRef.current = 0;
-      setActiveIndex(-1);
-      return undefined;
+      const frame = requestAnimationFrame(() => setActiveIndex(-1));
+      return () => cancelAnimationFrame(frame);
     }
 
     if (!isInView) return undefined;
 
     activeIndexRef.current = 0;
     previousProgressRef.current = 0;
-    setActiveIndex(0);
+    const frame = requestAnimationFrame(() => setActiveIndex(0));
 
     const playback = animate(progress, [0, 1], {
       duration: 10.4,
@@ -133,7 +131,10 @@ export function StepFlow({ prefersReduced }) {
       repeatType: "loop",
     });
 
-    return () => playback.stop();
+    return () => {
+      cancelAnimationFrame(frame);
+      playback.stop();
+    };
   }, [isInView, prefersReduced, progress]);
 
   // Update React only when the active step changes, never on every animation frame.

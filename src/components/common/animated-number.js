@@ -49,15 +49,19 @@ export function AnimatedNumber({
 
   useEffect(() => {
     if (value == null) {
-      setDisplay(0);
-      previousValue.current = 0;
-      return;
+      const frame = requestAnimationFrame(() => {
+        setDisplay(0);
+        previousValue.current = 0;
+      });
+      return () => cancelAnimationFrame(frame);
     }
 
     if (prefersReduced) {
-      setDisplay(value);
-      previousValue.current = value;
-      return;
+      const frame = requestAnimationFrame(() => {
+        setDisplay(value);
+        previousValue.current = value;
+      });
+      return () => cancelAnimationFrame(frame);
     }
 
     const start =
@@ -66,8 +70,8 @@ export function AnimatedNumber({
     const end = value;
 
     if (start === end) {
-      setDisplay(end);
-      return;
+      const frame = requestAnimationFrame(() => setDisplay(end));
+      return () => cancelAnimationFrame(frame);
     }
 
     const duration = 900;
