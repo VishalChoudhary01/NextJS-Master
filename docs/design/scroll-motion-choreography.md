@@ -773,3 +773,26 @@ The right-hand capability column is now a sticky image reference, not a sticky c
 3. Progress markers are spread down the left rail rather than clustered at its top.
 4. Tablet/mobile preserve vertical progress but do not force a narrow center column beside a sticky image.
 5. No image sits behind copy or causes copy contrast to vary by theme.
+
+
+## Capability scene: pinned image under scrolling panels — 15 December 2026
+
+This is the final layout model for the capability story. Do not implement a separate right image column.
+
+- The section is a two-column grid: left vertical progress rail and right reading scene.
+- The right reading scene is a single CSS grid cell shared by two children: a sticky background image stage at z-index 0 and a normal-flow list of chapter panels at z-index 1.
+- The sticky image fills the right-side reading area. Five image layers are preloaded and crossfade on the shared active chapter index; add only a subtle scale settle. The image stays pinned within the reading scene's containing block.
+- Each chapter panel scrolls through that same area over the image. It is a restrained frosted panel using a theme-aware surface mix and backdrop blur. Keep the surface opaque enough that all text/output values remain clear. Since cards no longer overlap, the only visible layer beneath the glass is the photograph.
+- Chapter items remain in normal document flow with meaningful spacing; never use sticky positioning, negative offsets or z-index stacking on chapter cards.
+- The active chapter observer reads all chapter article positions around the viewport's central reading line. Its state controls the active left marker and background image together.
+- Tablet: use the same background-under-panel composition with a shorter sticky stage, a labelled vertical rail and comfortable content width.
+- Mobile: keep the rail as a slim vertical marker column next to content, retain the shared image as a short sticky background and increase card surface opacity for legibility.
+- Short viewports release sticky backgrounds and the left rail. Reduced motion uses the correct static chapter image without animated transitions.
+
+**Pass conditions**
+1. One pinned image background sits behind the right content panels.
+2. Only the content panel moves; the background remains in place until the section ends.
+3. Image changes follow the same active chapter as the vertical progress state and crossfade smoothly.
+4. No duplicate image thumbnails or separate image column.
+5. No overlapping chapter text or low-contrast output rows.
+6. Responsive behavior preserves vertical progress and the background-under-panel concept.

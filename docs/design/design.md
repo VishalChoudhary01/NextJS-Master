@@ -1748,3 +1748,26 @@ The capability story no longer uses sticky stacked content cards. The five chapt
 4. Tablet keeps a vertical labelled rail, normal content flow and compact per-chapter image thumbnails.
 5. Mobile keeps a vertical marker rail beside content and places images within each chapter; there is no horizontal tracker.
 6. The shared visual stage releases at the capability section boundary and in short viewports.
+
+
+## Capability image-behind-panel correction — 15 December 2026
+
+The capability section uses one right-side image background behind the scrolling chapter panels. The image is not a separate side column.
+
+- Desktop: use two columns only — a full-height vertical progress rail on the left and one right-side reading scene.
+- Inside the reading scene, the background image stage and normal-flow chapter list share the exact same grid area. The stage is sticky at the section's header-safe top offset; chapter panels scroll over it in normal document flow.
+- The active chapter controls the shared image stage. Crossfade between the five chapter photographs with a calm opacity transition and subtle scale settle. Keep the stage pinned until the capability scene ends.
+- Every chapter's content panel is the foreground layer over the image. Use a theme-aware frosted surface with enough opacity and blur to keep headings, descriptions, choices and package outputs fully readable. No previous chapter content is underneath; only the single shared image stage is visible through the panel.
+- Do not place a separate image column beside the content and do not duplicate images inside the chapter panels. The image is the background of the right reading scene.
+- The left rail remains transparent and vertical. Its five step markers and labels are evenly distributed using the available viewport height; the independent connector segments fill the gaps.
+- Tablet retains the two-column left-rail/right-scene composition. Reduce the pinned stage height and keep chapter panels comfortably opaque.
+- Mobile retains a narrow vertical marker rail beside the content. The same shared image layer stays behind the normal-flow panels with a shorter sticky height and stronger surface opacity. Do not convert the rail to horizontal.
+- Short desktop viewports release sticky behavior to avoid collisions with the header.
+
+**Acceptance checks**
+1. Exactly two columns are present: vertical progress and the right reading scene.
+2. The right image visibly sits behind the current chapter panel and remains pinned as chapter content scrolls.
+3. The image crossfades when the active chapter changes; no separate image column or duplicate chapter thumbnails remain.
+4. Chapter panels scroll normally, never stack over previous chapter text, and preserve readable content in both themes.
+5. The left stepper fills the available vertical space and stays aligned with the chapter sequence.
+6. Tablet and mobile retain the same image-behind-panel concept with their responsive rail and stage sizing.

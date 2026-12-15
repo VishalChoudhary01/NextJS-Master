@@ -195,15 +195,6 @@ function CapabilityCategory({ category, index, activeIndex, story, chapterRef })
               {category.summary}
             </p>
           </div>
-          <figure className="capability-library__chapter-visual-inline" aria-hidden="true">
-            <img
-              src={story.image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              style={{ objectPosition: story.imagePosition }}
-            />
-          </figure>
         </header>
         <ul className="capability-library__items mt-5">
           {category.items.map((item, itemIndex) => (
@@ -215,52 +206,42 @@ function CapabilityCategory({ category, index, activeIndex, story, chapterRef })
   );
 }
 
-function CapabilityVisualStage({ story, activeIndex, prefersReduced }) {
+function CapabilityBackground({ activeIndex, prefersReduced }) {
   return (
-    <aside className="capability-library__visual-column" aria-label="Active capability visual">
-      <div className="capability-library__visual-sticky">
-        <figure className="capability-library__visual-frame">
-          {categories.map((category, index) => {
-            const visual = capabilityVisuals[category.id];
-            const active = index === activeIndex;
-            return (
-              <motion.img
-                key={category.id}
-                src={visual.image}
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                decoding="async"
-                style={{ objectPosition: visual.imagePosition }}
-                initial={false}
-                animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 1.035 }}
-                transition={{
-                  duration: prefersReduced ? 0 : 0.68,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              />
-            );
-          })}
-          <span className="capability-library__visual-index" aria-hidden="true">
-            {String(activeIndex + 1).padStart(2, "0")} / {String(categories.length).padStart(2, "0")}
-          </span>
-        </figure>
-        <div className="capability-library__visual-caption" aria-live="polite">
-          <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-brand-primary">
-            Chapter {String(activeIndex + 1).padStart(2, "0")} / {categories[activeIndex]?.label}
-          </p>
-          <motion.p
-            key={story.caption}
-            initial={prefersReduced ? false : { opacity: 0, y: 7 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2 text-[11px] leading-[1.7] text-muted"
-          >
-            {story.caption}
-          </motion.p>
-        </div>
+    <div className="capability-library__background-sticky" aria-hidden="true">
+      <div className="capability-library__background-frame">
+        {categories.map((category, index) => {
+          const visual = capabilityVisuals[category.id];
+          const active = index === activeIndex;
+
+          return (
+            <motion.img
+              key={category.id}
+              src={visual.image}
+              alt=""
+              loading="eager"
+              decoding="async"
+              style={{
+                objectPosition: visual.imagePosition,
+                zIndex: active ? 2 : 1,
+              }}
+              initial={false}
+              animate={{
+                opacity: active ? 1 : 0,
+                scale: active ? 1 : 1.045,
+              }}
+              transition={{
+                opacity: { duration: prefersReduced ? 0 : 0.82, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: prefersReduced ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] },
+              }}
+            />
+          );
+        })}
+        <span className="capability-library__background-index">
+          {String(activeIndex + 1).padStart(2, "0")} / {String(categories.length).padStart(2, "0")}
+        </span>
       </div>
-    </aside>
+    </div>
   );
 }
 
@@ -284,31 +265,40 @@ export function WhatShapesOutputSection() {
     const content = capabilityStackRef.current;
     if (!content) return undefined;
 
-    const chapters = content.querySelectorAll("[data-capability-chapter]");
+    const chapters = Array.from(
+      content.querySelectorAll("[data-capability-chapter]"),
+    );
     if (!chapters.length) return undefined;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => {
-            const aCenter = a.boundingClientRect.top + a.boundingClientRect.height / 2;
-            const bCenter = b.boundingClientRect.top + b.boundingClientRect.height / 2;
-            const readingLine = window.innerHeight * 0.48;
-            return Math.abs(aCenter - readingLine) - Math.abs(bCenter - readingLine);
-          })[0];
+    const updateActiveChapter = () => {
+      const readingLine = window.innerHeight * 0.48;
+      const current = chapters
+        .map((chapter) => {
+          const rect = chapter.getBoundingClientRect();
+          return {
+            id: chapter.dataset.capabilityChapter,
+            center: rect.top + rect.height / 2,
+            visible: rect.bottom > readingLine * 0.55 && rect.top < readingLine * 1.45,
+          };
+        })
+        .filter((chapter) => chapter.visible)
+        .sort((a, b) => Math.abs(a.center - readingLine) - Math.abs(b.center - readingLine))[0];
 
-        const chapterId = current?.target?.dataset?.capabilityChapter;
-        if (chapterId) setActiveCapability(chapterId);
-      },
+      if (current?.id) setActiveCapability(current.id);
+    };
+
+    const observer = new IntersectionObserver(
+      updateActiveChapter,
       {
         root: null,
-        rootMargin: "-38% 0px -42% 0px",
+        rootMargin: "-28% 0px -32% 0px",
         threshold: [0, 0.08, 0.2, 0.4],
       },
     );
 
     chapters.forEach((chapter) => observer.observe(chapter));
+    updateActiveChapter();
+
     return () => observer.disconnect();
   }, []);
 
@@ -481,7 +471,11 @@ export function WhatShapesOutputSection() {
                 <ol className="capability-library__progress-list">
                   {categories.map((category, index) => (
                     <Fragment key={category.id}>
-                      <CapabilityProgressStep category={category} index={index} activeIndex={activeIndex} />
+                      <CapabilityProgressStep
+                        category={category}
+                        index={index}
+                        activeIndex={activeIndex}
+                      />
                       {index < categories.length - 1 && (
                         <CapabilityProgressSegment
                           index={index}
@@ -496,24 +490,24 @@ export function WhatShapesOutputSection() {
               </div>
             </aside>
 
-            <div className="capability-library__chapters" ref={capabilityStackRef}>
-              {categories.map((category, index) => (
-                <CapabilityCategory
-                  key={category.id}
-                  category={category}
-                  index={index}
-                  activeIndex={activeIndex}
-                  story={capabilityVisuals[category.id]}
-                  chapterRef={capabilityChapterRefs.current[index]}
-                />
-              ))}
+            <div className="capability-library__reading-column">
+              <CapabilityBackground
+                activeIndex={activeIndex}
+                prefersReduced={prefersReduced}
+              />
+              <div className="capability-library__chapters" ref={capabilityStackRef}>
+                {categories.map((category, index) => (
+                  <CapabilityCategory
+                    key={category.id}
+                    category={category}
+                    index={index}
+                    activeIndex={activeIndex}
+                    story={capabilityVisuals[category.id]}
+                    chapterRef={capabilityChapterRefs.current[index]}
+                  />
+                ))}
+              </div>
             </div>
-
-            <CapabilityVisualStage
-              story={capabilityVisuals[categories[activeIndex]?.id] || capabilityVisuals.build}
-              activeIndex={activeIndex}
-              prefersReduced={prefersReduced}
-            />
           </div>
 
           <footer className="capability-library__footer">
