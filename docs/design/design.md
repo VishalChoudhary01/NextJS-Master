@@ -542,39 +542,46 @@ Explain what each capability changes. Do not imply every option is enabled simul
 
 **Purpose:** show three genuinely different project shapes through source-backed output evidence, without creating another configurator or making the visitor read three repeated specification cards.
 
+**Section copy**
+
+- Eyebrow: **REAL CONFIGURATIONS**
+- Heading: **One generator. Three project-shaped foundations.**
+- Supporting sentence: “Versioned examples of the files and options written for three common project shapes.”
+- Do not add a second paragraph in a separate right-hand column.
+
 **Content hierarchy**
 
-- Keep the existing heading, **“One generator. Three project-shaped foundations.”**
-- Reduce the introduction to one sentence: “Versioned snapshots of the files and options the CLI writes for three common project shapes.”
-- Make **Landing Page** the primary example. Keep its existing headline and a concise explanation that selected marketing sections are written separately and imported into the root page.
-- Present only the three useful configuration facts in one compact metadata line: **TypeScript · Tailwind CSS v4 · ESLint**. Do not repeat “Structure” as metadata; the file tree already demonstrates it.
-- Preserve the selected options without turning them into a large chip cloud. Group the factual content as **Sections:** Hero, Features, CTA; then **Also selected:** Navbar, Motion, Lenis, Theme, React Icons, React Compiler and tailwind-merge.
-- Show the Landing Page's actual representative paths in one readable file-tree preview. Label it as a representative snapshot, not a live run or a promise that every project receives every listed file.
-- Keep **Website** and **Dashboard** as two supporting summaries. Each gets its project type, one short factual sentence, one inline language/styling/quality line, its selected pages or features, and a small number of representative paths. Do not repeat a paragraph, three-cell metadata grid and a separate option list for both.
+- Make **Landing Page** the primary example. Keep its existing headline: “Build each selected section as its own component.”
+- Use one concise explanatory sentence: “Hero, Features and CTA are generated as separate sections and composed from the app page.”
+- Present the three useful configuration facts on one line: **TypeScript · Tailwind CSS v4 · ESLint**. Do not repeat “Structure” as metadata; the file tree demonstrates it.
+- Preserve selected options without a large chip cloud. Group the content as **Sections:** Hero, Features, CTA; then **Also selected:** Navbar, Motion, Lenis, Theme, React Icons, React Compiler and tailwind-merge.
+- Show a curated, readable file-tree excerpt of **nine existing paths** from the Landing Page example. Include the app entry/layout/providers, shared Navbar, Motion and Lenis integrations, and the three selected section entry points. Build this excerpt only by selecting paths already present in `examples[0].paths`; do not add placeholder files or change the full source data.
+- Label the preview **Representative generated paths** and identify the snapshot version using the existing `generatorSnapshot.packageVersion`. Do not call it a live run.
+- Keep **Website** and **Dashboard** as two supporting summaries. Each gets its project type, one factual sentence, a compact inline language/styling/quality line, its selected pages or features, and no more than three representative paths drawn from its own `paths` array. Do not repeat long paragraphs, three-cell metadata grids or separate option-chip lists.
 
 **Layout and layering**
 
 - Use a quiet, full-width, theme-aware section surface. No diagonal rules, repeating line field, radial grid, topographic overlay, stock photo or replacement decorative artwork.
 - Place the heading and one-sentence introduction above a single centered **output workspace**.
 - The workspace is one restrained, theme-aware raised surface with a fine border and 4px radius. Do not turn every content group into another bordered card.
-- Desktop: use one asymmetrical two-column workspace. The compact Landing Page configuration summary occupies the narrower left side; the actual file-tree preview occupies the wider right side. Separate the two with spacing and one quiet divider rather than nested cards.
-- Place Website and Dashboard together in a shallow supporting band at the bottom of the same workspace. A single divider separates that band from the primary example; a quiet vertical divider separates the two summaries.
-- The file tree is the only branching visual. Its real hierarchy, indentation and folder/file distinction provide the structure that the removed background pattern was trying to suggest.
-- Use theme tokens for the section and workspace surfaces, borders, foreground and muted labels. Keep the preview content on a stable opaque surface; do not use frosted glass, translucent copy overlays or background imagery here.
+- Desktop: use one asymmetrical two-column workspace. The concise Landing Page summary occupies the narrower left side; the actual file-tree excerpt occupies the wider right side. Separate them with spacing and one quiet divider rather than nested cards.
+- Place Website and Dashboard together in a shallow supporting band at the bottom of the same workspace. A single divider separates this band from the primary example; a quiet vertical divider separates the two summaries.
+- The curated file tree is the only branching visual. Its actual hierarchy, indentation and folder/file distinction provide the structure that the removed background pattern was trying to suggest.
+- Use theme tokens for section and workspace surfaces, borders, foreground and muted labels. Keep preview content on a stable opaque surface; do not use frosted glass, translucent copy overlays or background imagery here.
 - Keep all content within the existing responsive page gutters. Do not force fixed heights or nested scrolling to make the workspace appear shorter.
 
 **Responsive behavior**
 
-- Desktop: retain the summary/tree split and the two-column supporting band.
+- Desktop: retain the summary/tree split and two-column supporting band.
 - Tablet: stack the Landing Page summary above the file tree; keep Website and Dashboard side by side only while both summaries have comfortable width.
 - Mobile: stack summary, file tree, Website and Dashboard in that reading order. Use compact metadata lines and natural text wrapping; no horizontal scrolling, sticky elements or nested scroll areas.
 
 **Truthfulness and scope**
 
-- Use only the current `examples` and `generatorSnapshot` data. Keep the package version and project-specific selections accurate.
+- Use only the current `examples` and `generatorSnapshot` data. Keep package version, project-specific selections and file paths accurate.
 - Keep this section static and explanatory. No tabs, selector buttons, carousel, filters, wizard, editable configuration, fake generation state or new project types.
-- Do not invent file counts, performance claims, project features or success states. If a supporting file path is shown, it must exist in that example's data.
-- During implementation, remove the `project-examples-art` element and its desktop/mobile CSS rules rather than replacing them with a different decorative pattern. Prefer Tailwind utilities for the section layout and surface treatment.
+- The curated preview must be a subset of the example data; never imply that it lists the full output. Supporting paths must exist in their corresponding example's data.
+- During implementation, remove the `project-examples-art` element and its desktop/mobile CSS rules rather than replacing them with a different decorative pattern. Use Tailwind utilities for section layout and surface treatment; do not add section-specific rules to `globals.css`.
 
 ### 4.9 shadcn/ui / UI primitives specimen
 
