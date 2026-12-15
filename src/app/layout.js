@@ -95,7 +95,6 @@ export const metadata = {
         media: "(prefers-color-scheme: dark)",
       },
     ],
-    shortcut: "/brand/icons/favicon-light.svg?v=3",
     apple: [
       {
         url: "/icons?size=180&theme=light&v=3",
