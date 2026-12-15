@@ -72,11 +72,12 @@ The visitor's configuration choices belong in the hero terminal. There must not 
 
 ### 0.5 Progress is evidence, not decoration
 
-Do not use number-to-check steppers or repeated progress-card patterns as a visual motif.
+Do not repeat the same stepper motif across the page. Progress visuals have two deliberately different roles:
 
-**Approved editorial exception — “The work before the work”:** its four manual-setup steps may share one thin connector with a restrained brass trace. The trace follows the visitor's scroll position through this section; it is a reading cue that guides the eye across the sequence, **not** a claim that the website is performing or completing setup tasks. It must not show percentages, completed checks, a live status, or looping particles. Under reduced motion, leave the connector as a neutral static rule and show every step immediately.
+- **“The work before the work”** keeps its four manual-setup steps and a thin brass trace tied to the visitor's scroll position. It is a reading cue, not task status; it has no percentages, checkmarks or completed states.
+- **“Behind the generator”** uses one auto-playing, three-phase sequence to explain the generator's real order: define the project, generate in staging, then validate and promote. It is explicitly labelled as an illustrative overview, not a live CLI run. Its connector fills in sequence, the active square marker gets a rotating brass edge, and completed numbers transition to checkmarks. It runs once when the section enters view and stops at the final state; it never loops.
 
-For any genuine operation, progress must still be derived from real operation state. Do not add decorative progress UI to capabilities, templates or validation. The terminal communicates its own real prompt sequence through shell history and the current question.
+Under reduced motion, both sections retain their full information with neutral connectors and static markers. For actual operations, progress and success must always come from real operation state. The terminal and real CLI recording remain the sources of product-execution evidence.
 
 ### 0.6 Required product story and sections
 
@@ -470,33 +471,27 @@ Use one connected CSS process diagram with restrained line connectors and simple
 
 **Comparison section:** retain the side-by-side manual setup versus NextJS Master explanation. Make the product distinction clear: define requirements first, generate only the selected dependencies and architecture, validate, then begin. Avoid duplicating the cleanup diagram or implying that every conventional starter behaves identically.
 
-### 4.5 Workflow explanation (no decorative stepper)
+### 4.5 Workflow explanation — illustrative three-phase progression
 
-Explain the user journey only where it adds useful information beyond the terminal demo and real CLI recording. Do not automatically turn it into a connected sequence of numbered cards or a progress rail.
+Keep the generator's process explanation compact and distinct from the interactive terminal. The section has three factual phases:
 
-The product-level sequence is:
-
-1. Choose the project type.
-2. Choose language, package manager, styling and code quality.
-3. Select capabilities.
-4. Choose application structure.
-5. Generate the selected architecture.
-6. Validate the output.
-7. Start building.
+1. **Define the project.** Collect the project type, language, package manager, styling, code-quality path and capabilities.
+2. **Generate in staging.** Scaffold the selected Next.js architecture, write the selected files and install the matching dependencies in a temporary staging project.
+3. **Validate and promote.** Check generated files/imports, run the build and applicable optional checks, then promote only after the required checks pass.
 
 #### Required progress visual behavior
 
-- Every step has a numbered step panel.
-- A visible connector line links adjacent steps.
-- Connector progress fills as the corresponding step completes.
-- On completion, the step number transitions into a check mark.
-- The active step receives a restrained animated brass border.
-- Future steps remain neutral.
-- Completed, active and future states must be visually distinguishable in both themes.
-- The number-to-check transition must not change panel dimensions or shift nearby content.
-- On mobile, preserve the connected sequence in a readable vertical flow or a deliberate horizontal scroll; do not shrink labels until they become illegible.
+- Use one connected three-phase rail, not three unrelated cards.
+- The sequence auto-plays once when it enters the viewport. It must not restart or loop as the visitor scrolls.
+- The connector fills toward each newly active phase.
+- The active square number marker receives a restrained rotating brass border segment.
+- As a phase completes in this **illustrative explainer only**, its number transitions to a checkmark without changing marker dimensions.
+- Animate the phase icon only while its phase is active; keep future and completed icons calm.
+- Completed, active and future states must remain distinguishable in both themes.
+- Mobile changes the connector to a vertical rail and keeps every label readable.
+- Add the visible qualifier “Illustrative sequence — not a live CLI run.” Do not use percentages, terminal-success language or a fabricated build result.
 
-**Truthfulness rule:** progress must represent actual state in a real run, a captured recording or an explicitly labelled preview. Do not animate a progress line to 100% just to create activity.
+**Truthfulness rule:** this animation explains the order of the generator's phases. It is not a progress report about work happening on the visitor's device. Actual generation/validation outcomes are shown only by a real run or a clearly labelled recorded example.
 
 ### 4.6 Conditional generation demonstration
 
@@ -1058,17 +1053,18 @@ Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` 
 |---|---|---|---|
 | Hero | None | Typography, controls and the opaque terminal are the visual proof. | No image and no parallax. |
 | npm activity | None | Brand wordmark is a real icon/brand mark, not a background image. | No parallax. |
-| The work before the work | None | DOM process sequence with AnimateIcons glyphs; the brass connector is CSS/Motion, not an image. | Scroll-linked connector only; no background art. |
-| Comparison / workflow | None | Semantic comparison and CSS/SVG connectors. | No parallax. |
+| The work before the work | `public/brand/artwork/setup-planes.svg` (project-owned vector pattern) | Low-opacity layered-plan geometry sits behind the right side of the four-step sequence; it never obscures the copy or connector. | The artwork drifts vertically by a restrained ±24px with section scroll; the connector trace remains independently tied to the list's scroll progress. |
+| Comparison | None | Semantic comparison with a quiet divider and row rules; no stock-photo panel. | Reveal once on entry; no parallax. |
+| Behind the generator | `public/brand/artwork/workflow-layers.svg` (project-owned vector pattern) | Abstract stacked architecture planes sit behind the right side of the three-phase explainer. | Scroll-linked vertical parallax ±32px; a separately triggered, one-time illustrative progress sequence. |
 | Configuration / capabilities / project examples / shadcn | None | Real terminal output, dependency/file-tree views and component examples. Do not use generic laptop, code-editor or dashboard stock imagery. | No parallax. |
 | CLI proof | `/video/nextjs-master-setup.mp4`; poster `/images/webp/thumbnail/nextjs-master-setup - Trim - frame at 0m1s.webp` (declared in `src/data/media.js`). | The video and its poster are the actual product evidence inside the video player, not a decorative section background. | No parallax; retain poster-first loading and native video controls. |
 | Validation / reliability | None | Use actual DOM/SVG process diagrams and concise proof copy. | No parallax. |
 | Final CTA | `public/brand/artwork/hero-framework.svg` (640 × 600) | Single decorative image; right side, Y center at 50%, contain, max 700px wide, behind the CTA content with the existing contrast mask. | Y = +28px → 0 → -28px across CTA scroll progress; mobile ±14px; reduced motion = 0. |
 | Footer | None | Continuous Carbon/Ink surface and separator; do not repeat the CTA artwork. | No parallax. |
 
-Do not add stock photography or invent new artwork to fill whitespace. If a future section genuinely needs a visual, first identify the exact content it explains, then add the optimized, self-hosted asset and its source/license record to this table before implementation.
+Use imagery only when it explains or strengthens a specific part of the product story. Prefer a section-specific, self-hosted image or a project-owned vector pattern over generic developer/laptop stock photography. Keep source page, creator, license, retrieval date and any required attribution in `docs/design/asset-manifest.md` before shipping a third-party image. Never hotlink a stock image in production.
 
-Do not reintroduce the current generic hero dot grid or the subtle full-section grids used by the current conditional-generation and validation sections. Prefer whitespace, border rules and actual diagrams over decorative patterns.
+Do not reintroduce the generic hero dot grid or the subtle full-section grids used by the conditional-generation and validation sections. Prefer whitespace, purposeful architectural linework and actual diagrams over decorative wallpaper.
 
 ## 15. Hero composition, layers and interaction
 
@@ -1308,9 +1304,9 @@ The following table is the implementation checklist for every page section. Icon
 | Header | One compact horizontal row. Brand lockup left; primary anchors in the middle; theme control and CTA on the right. GitHub and npm are intentionally omitted from the header; their links belong in the footer or relevant product sections. Sticky after scroll with a thin border and stable height. Mobile uses an accessible menu overlay. | Theme surface, subtle bottom border after scroll; no art. | Small opacity/border change on scroll; menu enters/exits with opacity and short vertical movement. Theme glyph cross-fades once. No animated nav underline chasing the pointer. | Filled custom SVG menu/theme glyphs; AnimateIcons arrow on the CTA. No social/package icons in the header. |
 | Hero | Full-width asymmetric layout; confident copy column at left, auto-running DOM terminal at right with viewport-edge bleed. Mobile: copy/actions/workflow rail → full-width terminal. | Theme surface only; no photograph, artwork or WebGL layer in the hero. | One-time staggered reveal of eyebrow, headline, explanation, actions and Configure → Generate → Validate rail; separate restrained terminal entrance; character-typed transcript, fixed viewport, controlled auto-scroll and static reduced-motion state. Clearly labelled illustrative replay. | Terminal, Play, ArrowRight. |
 | npm trust strip | One slim row directly below the hero: actual npm wordmark, package name/current version, one last-seven-days download count and package link. Keep it to one calm line on desktop and wrap naturally on mobile. | Surface tint, thin top/bottom rules; no card or image. | Use the server-fetched `getNpmStats` props; no duplicate client request. Reveal once with a restrained opacity/5px entrance. Display a compact live count and preserve the full count for assistive technology. Omit unavailable version/count rather than inventing data. | SiNpm wordmark, ExternalLink. |
-| Problem — “The work before the work” | Left-aligned heading and one connected four-step manual-setup sequence: remove unused packages, delete starter files, adjust configuration, then start building. Desktop runs horizontally; mobile becomes a readable vertical sequence. No cards. | Page background; 1px CSS connector track and restrained 44px icon tiles. No raster/art layer. | One-time staggered reveal plus a brass connector trace driven by this list's viewport scroll progress. The trace is an editorial reading cue, never task status; no percentages, checks or looping particles. AnimateIcons play on hover. Reduced motion leaves the connector neutral and the icons static. | `@animateicons/react/lucide`: `PackageXIcon`, `Trash2Icon`, `WrenchIcon`, `RocketIcon`. |
+| Problem — “The work before the work” | Left-aligned heading and one connected four-step manual-setup sequence: remove unused packages, delete starter files, adjust configuration, then start building. Desktop runs horizontally; mobile becomes a readable vertical sequence. No cards. | Page background plus the local `setup-planes.svg` pattern masked behind the sequence; 1px CSS connector and restrained 44px icon tiles. | One-time staggered reveal, a brass connector trace tied to this list's viewport scroll, and a slow ±24px background-art parallax. The trace remains an editorial reading cue, never task status. AnimateIcons play on hover. Reduced motion leaves the connector neutral and the icons static. | `@animateicons/react/lucide`: `PackageXIcon`, `Trash2Icon`, `WrenchIcon`, `RocketIcon`. |
 | Comparison — “Two approaches” | An editorial two-column comparison with matched six-row explanations: Typical manual setup versus With NextJS Master. Desktop uses a quiet vertical divider; mobile stacks the two columns with consistent spacing. No rounded cards, large gold panel, numbered stepper or image. | Secondary surface; column top rules, thin row separators and a restrained brass rule on the choice-first column. | Header and columns reveal once on entry; rows stagger briefly within each column. No scroll-progress line, live status, fake completion or unsupported time-saving claims. Static final state for reduced motion. | Small CSS dots only; no icon repetition. |
-| Workflow — “Behind the generator” | Three editorial phases: Define the project; Generate in staging; Validate and promote. Desktop uses three open columns with thin top rules and quiet dividers; mobile stacks the same content. No timeline, progress rail, numbered completion nodes, cards or image. | Page background; typography, small icon tiles and separator rules only. No raster art. | The header and three phases reveal once with a restrained stagger. No progress fill, number-to-check morph, active state or simulated execution. Static final state for reduced motion. | ClipboardList, FolderTree, ShieldCheck. |
+| Workflow — “Behind the generator” | Three connected editorial phases: Define the project; Generate in staging; Validate and promote. Desktop uses three open columns; mobile stacks them into a vertical sequence. No repeated card shells. | Page background plus the local `workflow-layers.svg` pattern masked behind the right side; one thin connector and square number/icon markers. | The rail auto-plays once on entry as an explicitly labelled explainer: connector fill, active rotating brass edge, number-to-check transition and AnimateIcons on the active phase only. It stops at completion and never loops. Artwork moves ±32px with section scroll; reduced motion uses static numbers and a neutral connector. | `@animateicons/react/lucide`: `ClipboardListIcon`, `FolderTreeIcon`, `ShieldCheckIcon`; Lucide Check for completed state. |
 | Interactive wizard / conditional generation | Full terminal panel on the left and generated dependency/file preview on the right. Compact group progress rail above. Mobile stacks terminal then output. | Neutral section surface; terminal has its own opaque Carbon/Ink panel. No image behind terminal copy. | Full state machine in section 17. Options are actionable; selected choices update dependency and file output. The Motion Yes/No example remains a concise comparison within this experience, not a decorative toggle. | Terminal, CircleHelp, ChevronRight, Check, FolderTree, FileCode2, Package. |
 | Capabilities | Category navigation with one explanatory output-mapping panel. Categories cover foundation, state/data, experience, forms and UI. Each row explains its package, source, provider or configuration effect; do not use selected checkmarks or imply mutually exclusive options are enabled together. Desktop uses a compact left category rail; mobile uses a horizontally scrollable category row and one full-width detail panel. | Page background; subtle surface panel and fine separators only. No image artifact. | Category changes use a restrained fade and layout transition; no progress or simulated execution. Final visible state under reduced motion. | Code2, Database, Sparkles, ClipboardList, PanelsTopLeft, ArrowUpRight. |
 | Real configurations | Three selectable examples: Landing Page, Website and Dashboard. A single shared architecture panel shows representative generated paths, matching the chosen language extension, selected pages/sections/features and optional providers. Desktop uses an editorial details/tree split; mobile stacks controls, details and tree. | Page background; semantic DOM file tree, no screenshot or stock image. | Selecting an example updates the details and representative path list with a short restrained transition. No second set of configuration controls; no progress simulation. Reduced motion swaps content without movement. | PanelsTopLeft, Globe2, LayoutDashboard, Folder, FileCode2. |
@@ -1426,9 +1422,11 @@ Do not imply the site is executing any of these actions while the visitor scroll
 - Reveal semantic content once when it enters view. Keep the initial offset restrained (about 10–14px), opacity transitions around 420–650ms, and child stagger around 45–75ms. Do not hide meaningful content behind a long sequence.
 - Use Motion's `useScroll`, `useTransform` and `useSpring` primitives instead of React state updates on every scroll event. Keep layout stable; animate opacity and transforms, not dimensions.
 - The Problem connector trace follows only its own list viewport progress (offsets `["start 0.82", "end 0.42"]`), from 0 to 100%. It is a scroll-reading cue, not simulated task completion, and does not alter labels or node state.
-- Reserve decorative image parallax for the final CTA SVG only. Bind the CTA section's scroll progress to vertical translation: desktop +28px at progress 0, 0px at 0.5, and -28px at 1; mobile uses ±14px. Keep scale and rotation fixed. The hero has no decorative layer; do not move its headline, body copy, actions, workflow rail or terminal.
+- The Problem artwork uses section scroll progress for a separate ±24px vertical drift; do not make the four manual-setup steps appear completed.
+- The Behind-the-generator artwork uses section scroll progress for a ±32px vertical drift. Its three-phase connector and marker states run as a one-time, explicitly labelled illustrative sequence when the rail enters view; the sequence does not depend on the decorative artwork's parallax.
+- The CTA artwork keeps its existing section-scroll translation: desktop +28px at progress 0, 0px at 0.5, and -28px at 1; mobile uses ±14px. Keep scale and rotation fixed. The hero has no decorative layer; do not move its headline, body copy, actions, workflow rail or terminal.
 - Keep Lenis smooth scrolling subtle and preserve native anchor, keyboard and touch behavior. Do not hijack scroll input or make content depend on scroll velocity.
-- Under `prefers-reduced-motion`, render content in its final visible state, keep the Problem connector on its neutral track, set CTA artwork translation to 0, and keep the interface fully usable.
+- Under `prefers-reduced-motion`, render content immediately, keep the Problem connector on its neutral track, show static workflow markers without the auto-play/check transitions, set all decorative artwork translations to 0, and keep the interface fully usable.
 
 ## 19. Loader and first-paint behavior
 

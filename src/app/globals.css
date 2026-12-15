@@ -730,3 +730,197 @@ html.theme-transitioning main .wizard-progress-panel {
     animation: none;
   }
 }
+
+
+/* Section-specific architectural layers — restrained and scroll-driven. */
+.problem-art-layer {
+  position: absolute;
+  z-index: 0;
+  top: -8%;
+  right: -10%;
+  width: min(72%, 900px);
+  height: 118%;
+  pointer-events: none;
+  background-image: url("/brand/artwork/setup-planes.svg");
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: contain;
+  opacity: 0.16;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
+}
+
+.dark .problem-art-layer {
+  opacity: 0.12;
+  mix-blend-mode: screen;
+}
+
+.workflow-art-layer {
+  position: absolute;
+  z-index: 0;
+  top: -16%;
+  right: -9%;
+  width: min(62%, 860px);
+  aspect-ratio: 1 / 0.9;
+  pointer-events: none;
+  background-image: url("/brand/artwork/workflow-layers.svg");
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: contain;
+  opacity: 0.19;
+  mask-image: radial-gradient(ellipse at 62% 48%, #000 0%, #000 34%, transparent 78%);
+}
+
+.dark .workflow-art-layer {
+  opacity: 0.13;
+  mix-blend-mode: screen;
+}
+
+/* The three-phase sequence is explanatory; it is not a real-run status UI. */
+.workflow-progress-rail {
+  isolation: isolate;
+}
+
+.workflow-progress-track {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.workflow-progress-track--mobile {
+  top: 22px;
+  bottom: 22px;
+  left: 21px;
+  width: 1px;
+}
+
+.workflow-progress-track--desktop {
+  display: none;
+}
+
+.workflow-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-primary);
+  transform-origin: top left;
+}
+
+.workflow-progress-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--muted);
+  box-shadow: 0 1px 0 rgba(20, 19, 15, 0.025);
+}
+
+.workflow-progress-marker::before {
+  position: absolute;
+  z-index: 0;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 276deg,
+    var(--brand-primary) 316deg 348deg,
+    transparent 360deg
+  );
+  content: "";
+  opacity: 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.workflow-progress-marker[data-active="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 48%, var(--border));
+  color: var(--brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 7%, transparent);
+}
+
+.workflow-progress-marker[data-active="true"]::before {
+  opacity: 1;
+  animation: workflow-border-rotate 1.35s linear infinite;
+}
+
+.workflow-progress-marker[data-complete="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 44%, var(--border));
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-raised));
+  color: var(--brand-primary);
+}
+
+.workflow-progress-marker__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes workflow-border-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .workflow-progress-track--mobile {
+    display: none;
+  }
+
+  .workflow-progress-track--desktop {
+    top: 21px;
+    right: 16.6667%;
+    left: 16.6667%;
+    display: block;
+    height: 1px;
+  }
+
+  .workflow-progress-track--desktop .workflow-progress-fill {
+    transform-origin: left center;
+  }
+
+  .workflow-progress-item {
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .problem-art-layer {
+    top: 2%;
+    right: -42%;
+    width: 118%;
+    height: 100%;
+    opacity: 0.08;
+  }
+
+  .workflow-art-layer {
+    top: 16%;
+    right: -42%;
+    width: 112%;
+    opacity: 0.1;
+  }
+
+  .dark .problem-art-layer,
+  .dark .workflow-art-layer {
+    opacity: 0.07;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-progress-marker[data-active="true"]::before {
+    animation: none;
+  }
+}

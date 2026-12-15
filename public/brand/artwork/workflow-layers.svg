@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" fill="none">
+  <defs>
+    <linearGradient id="workflow-face" x1="210" y1="110" x2="690" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B99A5B" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#B99A5B" stop-opacity=".015"/>
+    </linearGradient>
+    <linearGradient id="workflow-stroke" x1="172" y1="150" x2="714" y2="598" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B58B3B" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#B58B3B" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(86 70)">
+    <path d="m98 170 316-112 294 112-316 112L98 170Z" fill="url(#workflow-face)" stroke="url(#workflow-stroke)" stroke-width="1.5"/>
+    <path d="m98 170 294 112v194L98 364V170Z" fill="#A17A27" fill-opacity=".035" stroke="#A17A27" stroke-opacity=".36" stroke-width="1.2"/>
+    <path d="m392 282 316-112v194L392 476V282Z" fill="#A17A27" fill-opacity=".055" stroke="#A17A27" stroke-opacity=".48" stroke-width="1.2"/>
+    <path d="m156 145 258 92 260-92m-520 142 238 91 260-91m-260-50v194m142-244v194" stroke="#A17A27" stroke-opacity=".24" stroke-width="1"/>
+    <path d="m224 365 316-112 144 55-316 112-144-55Z" stroke="#A17A27" stroke-opacity=".48" stroke-width="1.2"/>
+    <path d="m224 365v94l144 55v-94m316-167v94l-316 112" stroke="#A17A27" stroke-opacity=".34" stroke-width="1.2"/>
+    <path d="m36 534 222-79m420-160 102-36M55 104l112-40m550 520 94-34" stroke="#A17A27" stroke-opacity=".34" stroke-width="1.2" stroke-dasharray="3 8"/>
+    <circle cx="98" cy="170" r="4" fill="#A17A27" fill-opacity=".72"/>
+    <circle cx="708" cy="170" r="4" fill="#A17A27" fill-opacity=".58"/>
+    <circle cx="392" cy="476" r="4" fill="#A17A27" fill-opacity=".58"/>
+    <circle cx="540" cy="507" r="3" fill="#A17A27" fill-opacity=".4"/>
+    <path d="M38 602h174m18 0h34m278-530h84m18 0h52" stroke="#A17A27" stroke-opacity=".24" stroke-width="1"/>
+  </g>
+</svg>
