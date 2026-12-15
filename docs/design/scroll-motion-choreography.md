@@ -88,7 +88,8 @@ When `prefers-reduced-motion: reduce` is enabled:
 
 The landing page has four kinds of section behavior:
 
-- **Still editorial scenes:** npm trust strip, Real configurations, UI primitives, CLI recording and footer. Their value comes from typography, evidence and composition—not generic entrance effects.
+- **Still editorial scenes:** npm trust strip, Real configurations, CLI recording and footer. Their value comes from typography, evidence and composition—not generic entrance effects.
+- **Designed specimen scene:** UI primitives uses a full-width theme-aware texture and six distinct, bounded component previews. It has one composed entrance and short specimen-specific motion; it does not become a continuous dashboard animation.
 - **Auto-running scene:** The work before the work runs its own four-step loop after first entry. Scroll position never controls its progress or active stage.
 - **Scroll-aware scenes:** Behind the generator, What shapes the output and Validated output use viewport entry to update a sticky narrative or reveal a factual diagram. They do not use a scroll scrub for the manual setup sequence.
 - **Contextual visual scenes:** The work before the work and Two approaches use relevant photography; hero uses coordinate geometry, Real configurations uses file-tree paths, UI primitives uses drafting marks, CLI proof uses a terminal coordinate field and validation uses blueprint routing. Every layer stays tied to the section's subject.
@@ -104,7 +105,7 @@ The landing page has four kinds of section behavior:
 | 06 | Behind the generator | Sticky phase rail tracks three narrative blocks as they enter the reading zone | One-time icon playback and marker/check transition | **Yes, desktop only** | Existing SVG layer: 8–10px |
 | 07 | Real configurations | Primary file-tree visual reveals in a controlled sequence | File-tree branch/path pattern fills the surrounding negative space; two supporting summaries stagger once | No | No |
 | 08 | What shapes the output | Inputs → Resolve → Write pinned trace, followed by five capability story chapters with a pinned category spine | Active story follows down/up scroll; compact output rows remain stable | Yes, desktop only; two bounded scenes | No |
-| 09 | UI primitives | One-time reveal of the configuration rail and specimen workspace | Six actual DOM previews stagger in reading order; perimeter drafting marks stay static | No | No |
+| 09 | UI primitives | The full-width textured section and six-piece bento enter as one composition | 55–70ms tile stagger; Button press/settle, Card layer assembly, Input focus-border preview, Label/control pairing, Separator center-outward draw, Skeleton two-pass shimmer while visible | No | No |
 | 10 | Real CLI recording | Video/player enters as one static media unit | Terminal coordinate field supports the real recording; chapter highlight follows actual video time | No | No |
 | 11 | Validated output and reliability | Diagram connector draws once; factual pipeline nodes remain static | Blueprint routing paths frame the process; recovery rows reveal in reading order | No | No |
 | 12 | Final CTA | CTA copy is revealed once | CTA artwork moves behind content | No | Yes, current ±28px desktop / ±14px mobile may be retained, then tune to ±18px / ±10px if it feels too strong |
@@ -364,17 +365,25 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 - The right-hand photo meaning matches its chapter, remains behind a frosted plane and transitions smoothly with active state.
 - No photo is used behind the left progress rail; no text depends on image contrast.
 - Both themes remain readable and the page has no horizontal overflow.
-### 4.9 UI primitives — composed specimen sheet
+### 4.9 UI primitives — full-width animated bento specimen sheet
 
-**Purpose:** communicate the supported primitives and their visual quality without looking like a dashboard or interactive playground.
+**Purpose:** make the six supported shadcn primitives feel tangible and crafted while keeping the section explanatory rather than turning it into a second setup wizard.
 
-- Keep the six DOM specimens in a deliberate editorial composition.
-- Group the specimens by visual role (action, container, form primitives, divider/loading), not by an equal-card grid.
-- Reveal the specimen region as one composition; then use a 55–70ms stagger for its small groups, not every DOM child.
-- Keep all specimen controls inert/read-only as currently documented. Do not animate the input caret, focus ring or button state to imply user interaction.
-- No parallax, sticky inspector or tab interaction.
+- The section-level texture is full-bleed from viewport edge to viewport edge. It is a static, product-owned architectural-paper SVG/CSS layer behind the centered content container; it does not move with scroll.
+- The six previews use one asymmetrical bento composition, not six equal cards and not a two-column configuration rail. Keep the Card specimen as the anchor tile, then arrange Button, Input, Separator, Label and Skeleton in the supporting cells.
+- Reveal the section as one composition with a 55–70ms tile stagger. Keep each specimen's animation inside its own preview bounds.
+- Button: one subtle press-and-release settle on entry; its affordance may nudge on hover/focus. Never simulate a save or completed action.
+- Card: assemble its actual header/content/footer layers with a short stagger. Do not simulate a data request.
+- Input: show a single focus-border treatment once, without auto-typing or forcing keyboard focus.
+- Label: reveal the semantic label and its associated field as a pair; do not use a floating-label effect that is not part of the supported primitive.
+- Separator: draw the divider from its centre toward both ends once.
+- Skeleton: sweep one restrained highlight across the placeholder surfaces twice while the specimen is in view, then stop. Do not leave a repeated shimmer running off-screen.
+- Keep the technical truth in a slim eligibility line and compact footer: Tailwind CSS v4 only, optional selection, Button + Card initially selected, shared files/dependencies and conditional Button/Separator packages.
+- No tab inspector, sticky panel, parallax, scroll-scrub, fake success state or continuous card loops.
 
-**Pass conditions:** each primitive remains identifiable at mobile width; sample text is not clipped; layout is still useful without animation; there is no horizontal scroll.
+**Reduced motion:** show every specimen fully formed; remove all entrance and component animations; render Skeleton as a static placeholder. Content must not wait for Motion or hydration.
+
+**Pass conditions:** the background texture spans the full viewport while copy and previews remain aligned to the page container; desktop bento hierarchy is deliberate; tablet resolves to two columns; mobile stacks in reading order; every primitive remains recognizable without animation; no clipping or horizontal overflow; both themes preserve contrast.
 
 ### 4.10 Real CLI recording — respect the media
 
