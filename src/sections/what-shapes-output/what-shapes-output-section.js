@@ -212,7 +212,7 @@ function CapabilityProgressStep({
   return (
     <li
       className={
-        "flex min-w-0 shrink-0 items-center gap-3 transition-colors duration-200 " +
+        "flex min-w-0 shrink-0 items-center gap-3 transition-colors duration-200 motion-reduce:transition-none " +
         (isActive ? "text-foreground" : "text-muted")
       }
       aria-current={isActive ? "step" : undefined}
