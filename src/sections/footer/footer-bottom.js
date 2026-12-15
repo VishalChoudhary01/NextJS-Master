@@ -29,7 +29,7 @@ function ScrollToTop({ show, prefersReduced }) {
   );
 }
 
-export function FooterBottom({ prefersReduced }) {
+export function FooterBottom({ prefersReduced, variants }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -44,10 +44,7 @@ export function FooterBottom({ prefersReduced }) {
 
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: prefersReduced ? 0 : 0.3, delay: 0.04 }}
+      variants={variants}
       className="flex flex-col items-start justify-between gap-4 text-[10px] text-[#8F897C] sm:flex-row sm:items-center"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
