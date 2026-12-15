@@ -754,7 +754,9 @@ The final CTA may use a short, meaningful command/copy interaction, but it must 
 
 ### 4.14 Footer
 
-Keep the footer useful and compact. Organize links into product, resources and community groups, retain the MIT/license information and the existing relevant repository/npm links. Avoid an unnecessary email form or oversized brand artwork.
+Keep the existing shared `Logo` component as the only brand mark; the logo identity will be updated separately. Do not redraw it, turn the footer illustration into a logo, or treat the illustration as a candidate symbol.
+
+Give the footer a distinct closing composition using one wide, asymmetrical architectural structure study. It is decorative environmental artwork—not a badge, monogram, emblem or lockup. Keep the existing Product, Resources and Community destinations, MIT/license information and back-to-top control. Do not add an email form, social links, stock image, grid wallpaper or repeated CTA artwork.
 
 ---
 
@@ -1313,7 +1315,7 @@ This is the implementation map for the entire page. It supersedes older one-sect
 | 10. Real CLI recording | The real Watch experience: one 16:9 video, native controls and source-backed chapter navigation. | The existing MP4 and poster are the only media. Diffuse Antique Brass and warm-graphite radial light plus a soft Carbon vignette sit behind the video column; no image asset, mock terminal overlay, frame or parallax. | No autoplay. Poster-first, `preload="none"`; chapter seeks and active chapter follow real video time. The background fades in once and remains static. | Desktop: large player with chapter rail beside it. Tablet/mobile: player first, compact chapter navigation below. Maintain full 16:9 content and generous tap targets. |
 | 11. Validated output and reliability | Four grouped execution moments; a distinct conditional-gates explanation; three precise recovery scenarios; and one final promotion rule. Preserve preflight/destination protection, staging, generation/resolution, install/dependency verification, integrity checks, production build and conditional TypeScript/ESLint/Biome behavior. | Full-bleed, product-owned, seamless micro-speckle paper-grain SVG plus one very soft, off-centre brass-tinted radial light falloff. No photo, topographic art, diagram, diagonal/vertical/horizontal lines, geometric planes or grid. The workspace remains opaque. Use Tailwind CSS v4 utilities in JSX; no section-specific `globals.css` selectors. | Reveal the workspace once with short staggered rows. Texture and light remain static; icons and process states remain static; no progress connector, fake success, percentage, spinner, shimmer or live-run indication. Recovery is factual editorial content. | Desktop: four execution columns across the workspace; conditional gates and recovery split into two columns beneath. Tablet: 2×2 execution layout; gates/recovery stack if narrow. Mobile: one ordered process list, then gates, recovery and promotion rule; texture remains low-contrast and no hover-only detail or nested scrolling. |
 | 12. Final CTA | Closing action with editorial message, canonical install command, real clipboard interaction, npm link and grounded stats. The command is presented in one convincing shell panel, without fabricated execution output. | Reuse `hero-framework.svg` geometry as six inline Motion SVG faces with circular traces, behind the right-side shell panel. No new image download. | One-time framework assembly, falling/settling glyph reveal, spring-smoothed ±14px background parallax and a success-only clipboard transfer timeline. Reduced motion shows the complete command and static artwork. | Desktop: message/stats left and dominant command panel right. Tablet/mobile: message first, shell panel beneath; command alone can scroll horizontally and the page never overflows. |
-| 13. Footer | Continue the CTA's Carbon/Ink surface. Brand column plus Product, Resources and Community link groups, then license/copyright/back-to-top. | No image, no repeated CTA artwork, no grid wallpaper. One thin divider only. | Quiet link/focus states and back-to-top behavior. No scroll parallax. | Desktop: brand plus three link columns. Tablet: brand first, links in two columns. Mobile: brand first, two-column links, then metadata and back-to-top. |
+| 13. Footer | Continue the CTA's Carbon/Ink surface. Keep the existing shared logo component in the brand column, the Product/Resources/Community navigation and the final license/copyright/back-to-top row. | One wide, footer-only architectural structure study in a dedicated open area. It is asymmetric, landscape-oriented and purely decorative; it must not resemble or replace the logo. No photo, repeated CTA framework, grid wallpaper or background artwork behind link text. | One coordinated viewport-triggered close: architecture linework draws, brand and navigation groups settle in a stagger, a fine divider extends, and metadata arrives last. Motion stops after the entrance; no parallax or looping. | Desktop: brand, three link groups and artwork in three aligned zones. Tablet: brand + artwork on the first row, navigation beneath. Mobile: brand, shallow full-width artwork, two-column links and a wrapping metadata row. |
 
 ### 18.1 Asset download and licensing gate
 
@@ -1363,6 +1365,18 @@ The Pexels source pages above were checked during this planning pass. They ident
 - Keep the npm action pointed at `https://www.npmjs.com/package/nextjs-master-setup`. Display only the version and last-seven-days download value passed from the existing server-side npm data layer; omit either value when unavailable.
 - Present that information as one compact clickable package lockup using the official `SiNpm` brand mark from the already-installed `react-icons/si` package in npm red (`#CB3837`), followed by `nextjs-master-setup`, the optional version and the optional last-seven-days download count. The entire lockup opens the real npm package page. Do not draw a substitute npm logo, add a new asset/dependency, fetch stats again or create a second statistics card.
 - Preserve the existing one-line npm destination and the exact npm statistics data source. Do not introduce guessed docs, community, GitHub or support links.
+
+#### Footer — architectural close
+
+- Keep the existing `Logo` component untouched in this footer implementation. A future logo redesign must be supplied as a separate brand decision; this artwork is not a logo proposal.
+- Create a wide, asymmetric architectural structure study as inline SVG in `src/sections/footer/footer-architecture-art.js`. Build it from offset platform planes, open structural edges, a few vertical supports, fine construction traces and small anchor nodes. It should read as a cropped architectural cutaway / physical study, not as a centered symbol.
+- Do not use a closed hexagon, symmetrical badge, monogram, letterform, central medallion, icon lockup or any geometry intended to become a standalone brand mark. Do not reuse the Final CTA's six-face framework.
+- Keep the artwork in its own layout column: 3 zones on desktop (brand / navigation / artwork), brand + artwork on the first tablet row with navigation beneath, and a shallow full-width decorative scene between brand and navigation on mobile.
+- Keep the existing footer URLs and labels from `footer-data.js`. Do not invent documentation, community, social or support destinations.
+- Animate the linework once with Motion path-length drawing. Low-opacity structural planes settle underneath; no continuous motion, parallax, pointer tracking, scroll-scrub, glow pulse or particle loop.
+- Coordinate one parent viewport reveal: brand first, navigation headings and links in nested short staggers, architectural linework as the visual beat, divider draw, then footer metadata. No child should independently replay when it enters view.
+- Use Tailwind CSS v4 utilities for all static layout and styling and Motion for the reveal. No footer selectors in `globals.css`, CSS Modules, custom keyframes or new dependencies.
+- Under reduced motion, show the complete artwork and all footer content immediately. Preserve the focus state and the existing back-to-top behavior.
 
 #### CTA background and framework pattern
 
@@ -1556,29 +1570,44 @@ The current theme switch has a visible flicker/transition defect and is **not si
 
 Do not mark the theme system as complete until this whole-page verification passes.
 
-## 21. Footer composition in detail
+## 21. Footer composition and closing motion
 
-The CTA and footer form one closing block, not two unrelated end-of-page cards.
+The CTA and footer form one continuous Carbon/Ink closing surface, but the footer has its own composition and one short entrance sequence. It is not a second CTA and not another logo treatment.
 
 **Desktop**
-- CTA sits in the same max-width container as the rest of the page.
-- The footer begins beneath it on the same Carbon background.
-- A thin border separates the CTA content region from footer navigation.
-- Footer top row uses a four-column grid: brand/one-line product description gets the wider first column; Product, Resources and Community each get a narrower link column.
-- Footer columns align at their top edge. The brand mark is not oversized.
-- Footer bottom row contains copyright, MIT license, relevant package/version or repository links, and a back-to-top control.
+- Keep one wide content container and three aligned zones: existing brand block at left, three navigation groups in the middle, decorative architectural study at right.
+- Use a flexible grid with a readable minimum width for the brand and navigation. The art owns its own column and never sits behind link text.
+- Keep the artwork landscape-oriented and weighted toward the right edge. Use offset structural planes and open edges to create depth; leave generous negative space around the logo and navigation.
+- The footer begins immediately below the CTA on the same Carbon surface. Preserve the fine separator at the boundary.
+- Draw a second, low-contrast horizontal divider beneath the upper footer composition; it should lead the eye into the final metadata row.
+- Footer bottom row contains the existing copyright, MIT License information and back-to-top control.
 
 **Tablet**
-- Brand can span the first row; link groups use a 2-column grid below or beside it depending on available width.
-- Keep link columns aligned and avoid a single extremely wide row of links.
+- First row: brand left, artwork right.
+- Second row: Product, Resources and Community in three readable columns when width allows; otherwise allow the final group to wrap without compressing links.
+- Keep the artwork clear of the first row's text and keep navigation links in normal document flow.
 
 **Mobile**
-- Brand block first.
-- Product and Resources may sit in one row, Community below if needed; do not force tiny columns.
+- Brand block first, using the existing Logo component without changing its identity.
+- A short, wide crop of the architectural artwork follows; it is a decorative scene, not an emblem and not a button.
+- Navigation uses two columns, with Community flowing naturally to the next row.
 - Bottom metadata wraps naturally. Back-to-top remains a small labelled/icon control.
 - No newsletter form, unrelated social feed, giant logo or large decorative gap.
 
-Use the existing footer data module as the source for actual link URLs and labels. Do not invent documentation or social URLs.
+**Reveal sequence**
+1. The footer starts once when its main scene enters the viewport; page scrolling never scrubs the reveal.
+2. The existing brand block enters with a small opacity/vertical settle.
+3. Navigation group headings appear, then their links reveal in a short nested stagger.
+4. The architectural planes fade into place while the open structural edges draw with Motion path-length animation.
+5. The low-contrast divider extends horizontally; copyright/license and back-to-top finish the scene.
+6. All elements remain still after completion. No looping, parallax, scroll-linked artwork movement or repeated per-link reveal.
+
+**Brand / artwork boundary**
+- The Logo component remains the only mark. Its future redesign is outside this footer task.
+- `FooterArchitectureArt` is a separate, non-brand, footer-only illustration. Never reuse it as a favicon, app icon, wordmark lockup or standalone symbol.
+- Keep the illustration asymmetrical and wide, with no enclosing silhouette, central medallion, repeated six-face structure or monogram-like geometry.
+
+Use the existing footer data module as the source for every link URL and label. Preserve destinations; do not invent documentation, social or support URLs. All static presentation uses Tailwind CSS v4 utilities; all reveal and SVG drawing use the existing Motion package. No new CSS selectors, keyframes or dependencies are permitted. Reduced-motion users see the complete settled composition immediately.
 
 ## 22. Responsive and interaction verification for the revised page
 
@@ -1659,7 +1688,7 @@ The page-wide motion plan has been reworked because the earlier implementation u
 - Pexels image choices, exact direct CDN URLs, crop purpose and delivery fallback.
 - Source-file mapping, phased implementation order, QA checklist and definition of done.
 
-This section supersedes any conflicting *motion behavior* in §§7, 16 and 18–24. It does not supersede the audited CLI behavior, the approved page order, the brand tokens or product-accuracy constraints. Do not interpret this revision as permission to add animation to every section. The npm trust strip, Real configurations, CLI recording and footer remain intentionally quiet. UI primitives follows its separate, bounded bento-specimen motion plan in the latest section revision below.
+This section supersedes any conflicting *motion behavior* in §§7, 16 and 18–24. It does not supersede the audited CLI behavior, the approved page order, the brand tokens or product-accuracy constraints. Do not interpret this revision as permission to add animation to every section. The npm trust strip, Real configurations and CLI recording remain intentionally quiet. The footer is the one bounded closing scene: one viewport-triggered architecture/content reveal, then stillness. UI primitives follows its separate, bounded bento-specimen motion plan in the latest section revision below.
 
 
 
