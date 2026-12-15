@@ -1488,7 +1488,7 @@ The page-wide motion plan has been reworked because the earlier implementation u
 - Pexels image choices, exact direct CDN URLs, crop purpose and delivery fallback.
 - Source-file mapping, phased implementation order, QA checklist and definition of done.
 
-This section supersedes any conflicting *motion behavior* in §§7, 16 and 18–24. It does not supersede the audited CLI behavior, the approved page order, the brand tokens or product-accuracy constraints. Do not interpret this revision as permission to add animation to every section. The npm trust strip, Real configurations, UI primitives, CLI recording and footer are intentionally quiet.
+This section supersedes any conflicting *motion behavior* in §§7, 16 and 18–24. It does not supersede the audited CLI behavior, the approved page order, the brand tokens or product-accuracy constraints. Do not interpret this revision as permission to add animation to every section. The npm trust strip, Real configurations, CLI recording and footer remain intentionally quiet. UI primitives follows its separate, bounded bento-specimen motion plan in the latest section revision below.
 
 
 
