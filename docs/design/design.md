@@ -670,9 +670,9 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 
 - Remove the full-section blueprint artwork and the topographic contour SVG from this section. Remove every diagonal, vertical and repeating horizontal line, including any linework used as background decoration. Do not add routes, arrows, nodes, grids, contour lines, coordinate marks, photographs or a second diagram behind the content.
 - Give the section a **quiet tactile paper-grain background** so it does not become a blank flat block:
-  - Create one original, product-owned, seamless SVG tile at `public/brand/artwork/validation-paper-grain.svg`.
+  - The section now uses one original, product-owned, seamless SVG tile at `public/brand/artwork/validation-paper-grain.svg`.
   - The tile is made only from irregularly spaced, very small, low-contrast paper/fiber speckles with varied size and opacity. The distribution must feel naturally random, not a dot matrix. No strokes, dashes, directional scratches, paths, lines, grids, geometric planes, contour rings or recognizable objects.
-  - Use a large tile (approximately 480×480 viewBox) so repetition is not obvious at desktop or mobile widths. Keep the marks sparse enough that the texture is noticed only in the open background, not read as content.
+  - The committed tile uses a 480×480 viewBox so repetition is subdued at desktop and mobile widths. Marks remain sparse enough to be noticed only in open background, not read as content.
   - Final effective texture contrast should be about 5–7% on Paper and 3–5% on Carbon/Ink. Use a warmer neutral graphite tone for light mode and a restrained pale warm-grey tone for dark mode; brass is not used as a repeated texture mark.
 - Add one **broad diffuse light falloff** behind the workspace as a separate Tailwind background utility layer. Keep it off-centre toward the right side of the section and use a very restrained Antique Brass tint on Paper (about 4–6% at its strongest point) and Pale Brass on Carbon/Ink (about 2–4%). It must fade smoothly with no visible ellipse edge, radial rings or hard boundary. This is ambient tonal depth, not a visible spotlight or glow object.
 - Layer order: theme-aware Paper/Carbon base; static full-bleed grain; one static diffuse light falloff; then the content container and opaque validation workspace. Texture and light layers are absolute, pointer-inert and `aria-hidden`; all meaningful information remains in semantic content.
@@ -682,7 +682,7 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 - Put the **Promote only after validation** statement in one full-width footer band, visually connected to the workspace but clearly separated from the failure states.
 - Use one outer surface with subtle internal dividers. Do not create an individual bordered card for every step or recovery item; do not use a dashboard/card grid.
 - Keep the workspace surfaces fully opaque and theme-aware so the texture remains behind, never beneath, body copy. No frosted glass or translucent copy overlays. Use the brand's existing 4px corner treatment and quiet brass only for small labels and the promotion rule.
-- Implement the texture URL, radial background utility, positioning, opacity, responsive adjustment, spacing, borders and surface styling with Tailwind CSS v4 utilities in JSX. Do not add section-specific selectors to `globals.css`. The SVG itself is a background asset, not custom CSS.
+- The texture URL, repeat size, opacity, radial background utility, positioning, responsive behavior, spacing, borders and surface styling are implemented with Tailwind CSS v4 utilities in JSX. No section-specific selectors are added to `globals.css`; the SVG remains a standalone background asset.
 
 **Responsive behavior**
 
@@ -697,6 +697,12 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 - Reveal the conditional-gate rows and recovery rows once in reading order. Movement stays within 4–6px with short opacity transitions.
 - Keep all icons static. No animated checkmarks, spinner, shimmer, percentage counter, progress fill, terminal typing, fake build output, automatic “passed” state or scroll-scrub.
 - Reduced motion renders every item immediately with no stagger or movement.
+
+**Implementation status — 15 December 2026**
+
+- The seamless micro-speckle asset is committed at `public/brand/artwork/validation-paper-grain.svg`; it contains only irregular, low-contrast circles and no directional or geometric marks.
+- `validation-section.js` applies the static grain and diffuse radial falloff through Tailwind utilities. `globals.css` no longer contains the validation blueprint artwork rules.
+- `validation-pipeline.js` now presents the four audited execution moments, the always-on production build, conditional checks, the three recovery outcomes and the separate promotion rule inside one opaque workspace.
 
 **Truthfulness and implementation constraints**
 
