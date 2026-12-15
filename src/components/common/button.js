@@ -28,7 +28,7 @@ function ButtonIcon({ children, placement }) {
   );
 }
 
-function ButtonContent({ children, leadingIcon, trailingIcon, loading, reduced, variant }) {
+function ButtonContent({ children, leadingIcon, trailingIcon, loading, variant }) {
   return (
     <>
       <motion.span
@@ -163,7 +163,6 @@ export function Button({
       leadingIcon={leadingIcon}
       trailingIcon={trailingIcon}
       loading={loading}
-      reduced={prefersReducedMotion}
       variant={safeVariant}
     >
       {children}
