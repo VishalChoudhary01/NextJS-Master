@@ -35,9 +35,19 @@ export function ProofSection() {
   return (
     <section
       aria-labelledby="real-run-title"
-      className="proof-terminal-scene brand-dark-section relative isolate scroll-mt-20 overflow-hidden bg-background py-16 sm:py-20 lg:py-24"
+      className="brand-dark-section relative isolate scroll-mt-20 overflow-hidden bg-background py-16 sm:py-20 lg:py-24"
     >
-      <div aria-hidden="true" className="proof-terminal-art" />
+      <motion.div
+        aria-hidden="true"
+        initial={prefersReduced ? false : { opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{
+          duration: 0.75,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_34%,rgba(195,154,67,0.105),transparent_62%),radial-gradient(ellipse_at_58%_88%,rgba(120,115,100,0.075),transparent_44%),radial-gradient(ellipse_at_50%_48%,transparent_40%,rgba(0,0,0,0.26)_100%)] bg-no-repeat md:bg-[radial-gradient(ellipse_at_43%_40%,rgba(195,154,67,0.12),transparent_58%),radial-gradient(ellipse_at_54%_91%,rgba(120,115,100,0.08),transparent_42%),radial-gradient(ellipse_at_50%_48%,transparent_40%,rgba(0,0,0,0.26)_100%)] lg:bg-[radial-gradient(ellipse_at_34%_46%,rgba(195,154,67,0.14),transparent_54%),radial-gradient(ellipse_at_52%_92%,rgba(120,115,100,0.085),transparent_42%),radial-gradient(ellipse_at_50%_48%,transparent_42%,rgba(0,0,0,0.28)_100%)]"
+      />
       <Container className="relative z-10">
         <ProofHeader prefersReduced={prefersReduced} />
 
