@@ -1536,31 +1536,32 @@ Under reduced motion, skip the hero entrance and show the complete static termin
 
 ## 20. Theme first paint and circular view transition — implemented 16 December 2026
 
-The theme switch uses a synchronous palette update with a browser-native View Transition reveal. The new theme becomes active as part of the update callback; the circular clip-path is only a visual handoff between the old and new snapshots. The animation must never delay the actual theme state.
+The theme switch uses a synchronous palette update with a browser-native View Transition reveal. The new theme becomes active in the update callback; a Web Animations API clip-path then expands the incoming page snapshot from the theme-toggle position. Keep the current instant theme behavior. Do not add a delayed palette update or a whole-page color tween.
 
 ### Single source of truth and first paint
 
 - The custom `ThemeProvider` in `src/lib/theme/theme-provider.js` owns the saved preference, system preference, cross-tab synchronization, root theme attribute and native `color-scheme`.
 - Keep `public/theme-bootstrap.js` as the single early first-paint script. It reads the saved `theme` preference or system color preference and applies the root `light` / `dark` class and `color-scheme` before the page paints.
-- `setTheme` persists the selected value and synchronously applies the resolved root class and `color-scheme` before notifying React subscribers. Do not wait for a passive effect to apply a user-initiated theme change.
-- Use `useLayoutEffect` to reconcile provider state with the root after cross-tab storage changes or operating-system preference changes. It must not introduce a second visible palette transition.
-- `ThemeToggle` owns only the interaction and the reveal origin. It must call provider `setTheme`; it must not independently mutate root classes or native `color-scheme`.
-- The control remains visible before hydration with a neutral glyph. After the resolved preference is available, the icon changes directly; it must not wait for an exit animation before showing the new icon.
+- `setTheme` persists the selected value and synchronously applies the resolved root class and `color-scheme` before notifying React subscribers.
+- Use `useLayoutEffect` to reconcile provider state with the root after cross-tab storage changes or operating-system preference changes.
+- `ThemeToggle` owns only the interaction and reveal origin. It calls provider `setTheme`; it must not independently mutate root classes or native `color-scheme`.
 
 ### Circular reveal interaction
 
-- On activation, read the toggle's viewport centre from its bounding rectangle and pass those coordinates to the root as `--theme-reveal-x` and `--theme-reveal-y`.
-- When supported and motion is allowed, wrap the provider update in `document.startViewTransition(() => setTheme(...))`. The provider synchronously applies the new class inside that callback.
-- Keep the outgoing snapshot still. Reveal only the incoming root snapshot with a circular `clip-path` expanding from the toggle centre to `160vmax` over approximately 480ms, using `cubic-bezier(0.16, 1, 0.3, 1)`.
-- Override the browser's default root crossfade so the page does not double-fade beneath the circular reveal. Remove the coordinate custom properties after the active transition finishes.
-- Rapid repeated activation must use the latest requested theme, never apply a stale callback's destination, and leave the toggle responsive.
-- When View Transitions are unsupported or the update fails, apply the theme immediately with no delayed fallback fade.
-- Under reduced motion, skip the View Transition entirely and apply the new theme immediately.
+- On activation, read the toggle's viewport centre from its bounding rectangle and calculate the distance to the farthest viewport corner. Use that distance plus a small safety margin as the ending circle radius; do not use a fixed radius that could leave a corner uncovered on wide/tall screens.
+- When supported and motion is allowed, wrap the provider update in `document.startViewTransition(() => setTheme(...))`. The provider synchronously applies the new class and color scheme inside that callback.
+- Wait for `transition.ready` so the browser has created the snapshot pseudo-element tree. Then call `document.documentElement.animate(..., { pseudoElement: "::view-transition-new(root)" })` to animate the incoming snapshot from `circle(0px at x y)` to the calculated full-viewport radius.
+- The new snapshot is the incoming theme layer: dark expands over light, and light expands over dark. The outgoing snapshot remains still underneath until fully covered. There must be no small padded circle flash or simultaneous crossfade.
+- Set `::view-transition-image-pair(root)` to `isolation: auto`. Set both old and new snapshot pseudo-elements to `animation: none`, `mix-blend-mode: normal` and `display: block` to disable the default crossfade. Do not put the reveal in a competing CSS keyframe.
+- Use approximately 560ms with `cubic-bezier(0.16, 1, 0.3, 1)`. Calculate the radius per click from the toggle position and current viewport.
+- Rapid repeated activation must use the latest requested theme, never apply a stale callback destination, and leave the control responsive.
+- When View Transitions or the Web Animations API pseudo-element option is unavailable, apply the theme immediately with no delayed fallback fade.
+- Under reduced motion, skip the View Transition and apply the theme immediately.
 
 ### Styling and motion boundaries
 
-- Do not transition every color-bearing element across `main`. Remove `.theme-transitioning` and all global 280ms palette transitions; they caused nested text/icon jitter and made the new theme appear late.
-- Keep the new reveal limited to native `::view-transition-*` pseudo-elements. This small global rule and its clip-path keyframes are necessary because those browser-generated pseudo-elements cannot be targeted by Tailwind utilities or Motion components.
+- Do not transition every color-bearing element across `main`. The old `.theme-transitioning` mechanism remains removed.
+- The only global transition styling is the minimum native `::view-transition-*` pseudo-element treatment required to keep the snapshots opaque and prevent their default crossfade. The circular clip itself is started from `transition.ready` in the toggle component.
 - All actual application surfaces and colors continue to use the existing theme tokens and Tailwind CSS v4 utilities. Keep the existing Carbon/Ink terminal, CTA and footer surfaces intentionally stable.
 - Native inputs, selects, browser controls and scrollbars follow the synchronously updated `color-scheme`.
 - The theme glyph uses a short independent Motion settle and never blocks the root theme change.
@@ -1568,16 +1569,18 @@ The theme switch uses a synchronous palette update with a browser-native View Tr
 ### Verification
 
 - [ ] Saved Light, Dark and System preferences resolve before first paint on a hard reload.
-- [ ] Light → Dark and Dark → Light reveal from the actual theme-toggle centre.
-- [ ] Theme class, text/surface tokens and native `color-scheme` update in the same View Transition callback.
+- [ ] Light → Dark reveals an expanding dark snapshot from the actual toggle position.
+- [ ] Dark → Light reveals an expanding light snapshot from the actual toggle position.
+- [ ] The new circle reaches every viewport corner at common and ultrawide aspect ratios.
+- [ ] The outgoing snapshot stays opaque underneath; there is no default crossfade, padded flash or blank frame.
 - [ ] Rapid repeated clicks always settle on the latest requested theme.
-- [ ] Browsers without `document.startViewTransition` switch immediately without an error.
+- [ ] Browsers without View Transition/pseudo-element animation support switch immediately without an error.
 - [ ] Reduced-motion mode skips the reveal and updates immediately.
 - [ ] Cross-tab storage and OS preference updates reconcile before paint.
-- [ ] The fixed Carbon/Ink sections, terminal, video and footer do not flash or change palette.
-- [ ] No hydration-dependent blank control, global color tween, nested icon flicker or horizontal/layout shift appears.
+- [ ] Fixed Carbon/Ink sections and terminal surfaces do not flash.
+- [ ] No hydration-dependent blank control, global color tween, nested icon flicker or layout shift appears.
 
-The source implementation is `src/lib/theme/theme-provider.js`, `src/components/shared/theme-toggle.js`, `src/app/globals.css` and `public/theme-bootstrap.js`.
+Source implementation: `src/lib/theme/theme-provider.js`, `src/components/shared/theme-toggle.js`, `src/app/globals.css` and `public/theme-bootstrap.js`.
 
 ## 21. Footer composition and closing motion
 
