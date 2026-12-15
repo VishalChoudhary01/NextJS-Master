@@ -63,6 +63,17 @@ export function CommandBlock() {
       return;
     }
 
+    const payloadElement = scope.current?.querySelector("[data-copy-payload]");
+    const copyTargetElement = scope.current?.querySelector("[data-copy-target]");
+    const payloadRect = payloadElement?.getBoundingClientRect();
+    const targetRect = copyTargetElement?.getBoundingClientRect();
+    const targetX = payloadRect && targetRect
+      ? targetRect.left + targetRect.width / 2 - (payloadRect.left + payloadRect.width / 2)
+      : 220;
+    const targetY = payloadRect && targetRect
+      ? targetRect.top + targetRect.height / 2 - (payloadRect.top + payloadRect.height / 2)
+      : 0;
+
     setCopyState("animating");
 
     try {
@@ -77,8 +88,8 @@ export function CommandBlock() {
           ".cta-copy-payload",
           {
             opacity: [0, 1, 1, 0],
-            x: ["0%", "20%", "46%", "74%"],
-            y: [0, -11, -17, 0],
+            x: [0, targetX * 0.34, targetX * 0.76, targetX],
+            y: [0, targetY - 12, targetY - 7, targetY],
             scale: [1, 0.9, 0.62, 0.24],
           },
           { duration: 0.94, ease: springEase },
@@ -187,7 +198,7 @@ export function CommandBlock() {
                         }}
                     className="inline-block"
                   >
-                    {character === " " ? "\u00a0" : character}
+                    {character}
                   </motion.span>
                 ))}
                 <motion.span
@@ -207,6 +218,7 @@ export function CommandBlock() {
           <motion.span
             aria-hidden="true"
             initial={{ opacity: 0, x: 0, y: 0, scale: 1 }}
+            data-copy-payload
             className="cta-copy-payload pointer-events-none absolute left-[12%] top-[27px] z-20 max-w-[72%] overflow-hidden rounded-[2px] border border-[#EBC45D]/35 bg-[#2B2517]/95 px-2 py-1 font-mono text-[10px] text-[#F2D98E] shadow-[0_8px_25px_rgba(0,0,0,0.4)] sm:left-[13%] sm:text-[11px]"
           >
             {installCommand}
@@ -219,6 +231,7 @@ export function CommandBlock() {
             whileHover={!prefersReduced && !busy ? { scale: 1.06, color: "#EBC45D" } : undefined}
             whileTap={!prefersReduced && !busy ? { scale: 0.9 } : undefined}
             aria-label={copyState === "copied" ? "Command copied" : "Copy install command"}
+            data-copy-target
             className="relative z-30 inline-flex size-9 shrink-0 items-center justify-center rounded-[3px] border border-[#49453B] bg-[#1C1B17] text-[#B6B1A4] shadow-[0_4px_14px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] disabled:cursor-wait"
           >
             <Copy
