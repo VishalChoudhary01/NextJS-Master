@@ -1542,8 +1542,8 @@ The exact interaction, sticky-safety constraints and QA pass conditions are in [
 The capability index is now a separate full-width reading composition below the pinned architecture trace and the concrete consequence band.
 
 - The consequence examples form their own compact full-width band rather than sharing a narrow row with the capability list.
-- The catalogue uses an original dependency-architecture pattern: thin module/grid lines, restrained connector routes and small registration nodes. Light mode uses warm graphite lines and balanced brass nodes; dark mode uses muted graphite lines and subdued brass.
-- The artwork sits around the perimeter and central gutter. A near-opaque raised surface (97–98% surface mix), light backdrop blur, quiet border and 4px radius protect every title, description and output string.
+- The catalogue uses one broad, diagonally cut solid plane behind the reading surface, with a soft theme-aware brass gradient wash. The diagonal is a filled architectural plane, not a thin line; there are no crossing routes, repeating grid, node dots or registration marks.
+- Light mode uses a warm raised-paper plane over the ivory surface; dark mode uses a quiet graphite plane over ink. A near-opaque raised reading surface (97–98% surface mix), light backdrop blur, quiet border and 4px radius protect every title, description and output string.
 - The group columns are explicitly balanced: Build (5) + State & data (3) on the left; Experience (3) + Forms (2) + UI (4) on the right. All 17 options remain visible in document order, with no tabs or hidden rows.
 - Every row retains the source data's capability name, full detail, effect label and exact output mapping. The output metadata is visually separated from the explanatory copy.
 - Reveal the consequence band once and each category once on viewport entry. Keep the pinned interaction limited to Inputs → Resolve → Write; the capability library itself is not sticky, parallax-driven or scroll-scrubbed.
