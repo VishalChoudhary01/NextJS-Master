@@ -16,6 +16,7 @@ const introEase = [0.22, 1, 0.36, 1];
 const BrandIntroContext = createContext(null);
 
 function BrandIntroLoader({
+  introComplete,
   onIntroComplete,
   prefersReducedMotion,
 }) {
@@ -69,7 +70,7 @@ function BrandIntroLoader({
     }
   }, [beginLogoTransfer, phase]);
 
-  if (prefersReducedMotion) return null;
+  if (prefersReducedMotion || introComplete) return null;
 
   return (
     <div
@@ -188,6 +189,7 @@ export function BrandIntroProvider({ children }) {
   return (
     <BrandIntroContext.Provider value={contextValue}>
       <BrandIntroLoader
+        introComplete={introComplete}
         onIntroComplete={completeIntro}
         prefersReducedMotion={prefersReducedMotion}
       />

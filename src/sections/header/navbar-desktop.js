@@ -11,7 +11,7 @@ import { mainNav } from "@/data/navigation";
 
 export function NavbarDesktop({ activeSection }) {
   const prefersReducedMotion = useReducedMotion();
-  const { introComplete, logoTransferred } = useBrandIntro();
+  const { logoTransferred } = useBrandIntro();
 
   return (
     <div className="relative flex h-full w-full items-center">
