@@ -515,16 +515,34 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 - No motion suggests a live build or a guaranteed cleanup.
 - The entire section is readable in light/dark themes and at desktop, tablet and mobile widths.
 
-### 4.12 Final CTA — one calm depth moment
+### 4.12 Final CTA — kinetic command scene
 
-- Keep CTA and footer on the continuous Carbon/Ink surface.
-- Copy reveals once. The install command remains a static selectable command with an actual copy action.
-- Retain the existing `hero-framework.svg` behind the right side only. Keep movement vertical and background-only.
-- Current values are slightly high for the new overall motion budget. Target ±18px desktop and ±10px mobile; adjust after checking at 1440px and 390px.
-- Do not animate command text, create a faux terminal or add another stock photograph.
-- Footer begins below one fine divider and remains still.
+**Purpose:** make the final action feel tangible: visitors see the exact install command assemble, then see a clear, physically legible copy transfer.
 
-**Pass conditions:** artwork never reduces command contrast; the copy action announces success/failure; reduced motion fixes artwork at 0px; CTA/footer continue as one visual surface.
+- Keep CTA and footer on one continuous Carbon/Ink surface. The footer begins below one fine divider and stays still.
+- Use an asymmetric desktop split: editorial message and npm context at left; one substantial shell-command panel at right. Stack in that order on tablet/mobile.
+- The background uses a Motion SVG interpretation of the existing six-piece `hero-framework.svg` geometry. On first viewport entry, the separated segments draw/settle into their framework positions; two restrained circular paths then resolve around the central aperture. Stagger the six pieces in small groups rather than making a mechanical six-step count-up.
+- Keep the pattern low-opacity and background-only. It runs once, then holds still. A subtle vertical section parallax may remain on the artwork only (target roughly ±14–18px desktop and ±6–8px mobile). Do not add an infinite spin, orbiting particles, looping glow, pointer tracking or a second photo.
+- Do not use Three.js/WebGL. This is a flat vector motif; Motion SVG path drawing and HTML transforms are enough. Avoid adding a 3D dependency or managing a WebGL context for an effect that has no real depth requirement.
+- The command panel is a real shell-preview composition, not an IDE mockup: restrained terminal chrome, a `bash` label, prompt gutter, the canonical `npx nextjs-master-setup@latest` command, caret and dedicated copy control. Never fabricate command output, installation progress or a successful run.
+- On first entry, reveal the window chrome and prompt first. Then animate semantic command tokens; glyphs enter from slightly above the baseline, sharpen and settle with a subtle spring. Stagger tightly within tokens and pause slightly between tokens. This is a falling/settling glyph assembly, not a conventional horizontal typewriter.
+- The caret follows the insertion point, then rests at the final position and stops blinking after a brief finish cue. The command remains fully readable and selectable after the animation.
+- Provide a small accessible replay control in the window chrome. The automatic reveal plays once per page visit; replay restarts only the command reveal and never represents an actual install.
+- The copy action is a separate, real interaction. Call the browser clipboard API from the user gesture. Only after it resolves successfully should the Motion timeline:
+  1. Press the control in slightly.
+  2. Sweep a warm selection highlight across the command.
+  3. Lift a translucent duplicate of the command, compress it into a short payload strip and send it along a curved SVG path to the copy control.
+  4. Draw the clipboard outline and its inner document lines, then resolve to the copied confirmation.
+  5. Hold the copied state briefly and return to ready.
+- The original command never moves, disappears or becomes unselectable during copy. The travelling strip is a visual duplicate only. Keep success/failure copy feedback in one polite live region and prevent overlapping copy timelines from repeated activation.
+- If clipboard access fails, skip the success timeline and show the manual-selection fallback. Do not display a checkmark or “Copied” state on failure.
+- Use Motion's scoped timeline/animation controls and allow cleanup on unmount. Use inline SVG paths for the framework draw and copy-transfer trace; use Tailwind CSS v4 utilities in JSX for section and panel presentation. Remove the old CTA-only `.cta-art-layer` and `.cta-art-layer-mobile` rules from `globals.css` when implemented.
+- Reduced motion shows the final complete command and static framework immediately. The actual copy action remains available; after the clipboard result, switch the text state without the transfer animation.
+- Mobile keeps the command viewport internally scrollable, the copy control fixed at the row edge and the transfer animation within the panel. The page itself must not overflow horizontally. Do not use sticky positioning at short viewport heights.
+
+**Pass conditions:** full command visible/selectable, animated glyphs settle without the typewriter look, the background assembles once and then rests, clipboard transfer is visually clear, success is tied to the real browser result, failure is honest, keyboard/reduced-motion paths are complete, and the footer remains static.
+
+### 4.13 Footer — close the page quietly
 
 ### 4.13 Footer — close the page quietly
 
