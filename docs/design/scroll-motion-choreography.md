@@ -144,7 +144,7 @@ The landing page has four kinds of section behavior:
 2. Reveal `npx nextjs-master-setup@latest` left-to-right on one stable baseline. Reserve the complete command's inline width before revealing it, so neither the terminal nor its surrounding layout shifts.
 3. Present the project name and setup questions as terminal prompts. Show actual option rows for project type, language, package manager, styling, code quality and React Compiler.
 4. Move one terminal selection marker between options with a restrained spring settle. Confirm the chosen value, then keep it visible in the transcript.
-5. Show optional integrations as a multi-select list. The selector advances through the list and the configured choices receive their check state; skipped integrations remain unchecked.
+5. Present the foundation and optional integrations in the CLI’s real Yes/No prompt order: React Compiler, Motion, Lenis, theme, state/data tools, form tools, icon choices, shadcn utilities and Navbar. Move the selector between Yes and No, confirm each value, then show Landing sections as a multi-select list with Hero, Features and CTA checked.
 6. Group architecture generation, package installation and validation into short output batches. Avoid one React update per output line and do not invent percentage progress.
 7. Type `cd my-next-app` and `npm run dev`, then show the Next.js ready output. Hold the completed session briefly before a quiet replay handoff.
 
@@ -161,7 +161,7 @@ The landing page has four kinds of section behavior:
 - Page scrolling down or up must not pause, accelerate, rewind, restart or scrub the self-running session.
 
 **Timing and finish**
-- Target a complete playback of roughly 18–22 seconds, including the final ready-state hold.
+- Target a complete playback of roughly 20–22 seconds, including the individual Yes/No prompts, section multi-select and final ready-state hold.
 - Typing uses a consistent natural pace with slightly longer pauses at command boundaries; option movement settles in approximately 170–220ms.
 - Repeated playback may restart only after the completed state has remained visible. The handoff should be brief and quiet, never a sudden content jump.
 
