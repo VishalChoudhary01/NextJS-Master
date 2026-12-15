@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
+import { useIconHover } from "@animateicons/react";
 
 export function ValidationStep({ step, index, prefersReduced }) {
   const Icon = step.icon;
+  const { ref: iconRef, triggerProps } = useIconHover();
 
   return (
     <motion.article
@@ -13,14 +15,16 @@ export function ValidationStep({ step, index, prefersReduced }) {
         delay: prefersReduced ? 0 : index * 0.05,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="min-w-0 bg-surface-raised p-5 sm:p-6 lg:p-7"
+      {...triggerProps}
+      className="group min-w-0 bg-surface-raised p-5 sm:p-6 lg:p-7"
     >
       <div className="mb-6 flex items-center justify-between gap-3">
         <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-brand-primary">
           {step.number}
         </span>
-        <span className="flex size-8 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground transition-colors duration-200 hover:border-brand-primary/50 hover:text-brand-primary">
+        <span className="flex size-8 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground transition-colors duration-200 group-hover:border-brand-primary/50 group-hover:text-brand-primary">
           <Icon
+            ref={iconRef}
             size={17}
             color="currentColor"
             duration={0.7}
