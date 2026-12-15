@@ -2,18 +2,13 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 
 const dimensions = {
   small: { image: 28, text: "text-[13px]" },
   default: { image: 34, text: "text-[16px]" },
   large: { image: 42, text: "text-[19px]" },
 };
-
-const masterGradient =
-  "bg-gradient-to-r from-[#765300] to-[#A17A27] dark:from-[#EBC45D] dark:to-[#C39A43] bg-clip-text text-transparent";
-
-const inverseMasterGradient =
-  "bg-gradient-to-r from-[#EBC45D] to-[#C39A43] bg-clip-text text-transparent";
 
 export function Logo({ size = "default", className = "", inverse = false }) {
   const prefersReducedMotion = useReducedMotion();
@@ -68,15 +63,9 @@ export function Logo({ size = "default", className = "", inverse = false }) {
         >
           NextJS
         </span>
-        <span
-          className={
-            scale.text +
-            " font-extrabold " +
-            (inverse ? inverseMasterGradient : masterGradient)
-          }
-        >
+        <BrandGradientText className={scale.text + " font-extrabold"}>
           Master
-        </span>
+        </BrandGradientText>
       </span>
     </motion.div>
   );

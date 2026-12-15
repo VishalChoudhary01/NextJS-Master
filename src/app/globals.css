@@ -17,6 +17,8 @@
   --brand-primary-foreground: #FFFDFA;
   --brand-decision: #A17A27;
   --brand-decision-foreground: #14130F;
+  --brand-gradient-from: #765300;
+  --brand-gradient-to: #A17A27;
   --button-solid-from: #765300;
   --button-solid-via: #806018;
   --button-solid-to: #89651D;
@@ -60,6 +62,8 @@
   --brand-primary-foreground: #14130F;
   --brand-decision: #C39A43;
   --brand-decision-foreground: #14130F;
+  --brand-gradient-from: #EBC45D;
+  --brand-gradient-to: #C39A43;
   --button-solid-from: #C99A3D;
   --button-solid-via: #EBC45D;
   --button-solid-to: #F1D27C;
@@ -104,6 +108,8 @@
   --color-brand-primary-foreground: var(--brand-primary-foreground);
   --color-brand-decision: var(--brand-decision);
   --color-brand-decision-foreground: var(--brand-decision-foreground);
+  --color-brand-gradient-from: var(--brand-gradient-from);
+  --color-brand-gradient-to: var(--brand-gradient-to);
   --color-button-solid-from: var(--button-solid-from);
   --color-button-solid-via: var(--button-solid-via);
   --color-button-solid-to: var(--button-solid-to);
@@ -234,6 +240,8 @@ samp {
   --brand-primary-foreground: #14130F;
   --brand-decision: #C39A43;
   --brand-decision-foreground: #14130F;
+  --brand-gradient-from: #EBC45D;
+  --brand-gradient-to: #C39A43;
   --button-solid-from: #C99A3D;
   --button-solid-via: #EBC45D;
   --button-solid-to: #F1D27C;

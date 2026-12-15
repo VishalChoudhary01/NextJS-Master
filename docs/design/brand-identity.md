@@ -11,7 +11,7 @@ The parts suggest configurable project foundations: independent structural eleme
 
 ## Wordmark
 
-The exact lockup is a single horizontal line: **NextJS Master**. Keep both names on the same baseline with a compact optical gap. **NextJS** uses the theme's primary text color. **Master** uses a left-to-right gradient between the two established brass accents: Antique Brass `#765300` to Deep Brass `#A17A27` in light theme, and Luminous Brass `#EBC45D` to Warm Brass `#C39A43` in dark theme.
+The exact lockup is a single horizontal line: **NextJS Master**. Keep both names on the same baseline with a compact optical gap. **NextJS** uses the theme's primary text color. **Master** uses the shared `BrandGradientText` component and a left-to-right gradient between the two established brass accents: Antique Brass `#765300` to Deep Brass `#A17A27` in light theme, and Luminous Brass `#EBC45D` to Warm Brass `#C39A43` in dark theme.
 
 The shared website logo uses this one-line lockup in header and footer. Footer/inverse placement keeps the geometry identical and uses the dark-theme foreground and brass gradient. The SVG horizontal lockups must follow the same one-line baseline.
 
@@ -28,6 +28,10 @@ Keep gradients limited to the selected brass tokens. Do not introduce extra colo
 
 All logo and favicon SVGs have transparent backgrounds. The checkerboard in the supplied reference is only a transparency preview and is not part of the artwork.
 
+## Reusable gradient highlight
+
+Use `src/components/shared/brand-gradient-text.js` for selected emphasis inside headings and the `Master` wordmark. It is an inline text component backed by the semantic `--brand-gradient-from` and `--brand-gradient-to` tokens. Define the pair in the light root, dark theme and `.brand-dark-section` scope so a dark section remains correctly colored even when the page theme is light. Apply the gradient only to the intentional emphasis, never to an entire heading phrase by default.
+
 ## Typography
 
 - **Instrument Sans:** one-line wordmark, display, UI, body and navigation.
@@ -36,6 +40,7 @@ All logo and favicon SVGs have transparent backgrounds. The checkerboard in the 
 ## Asset map
 
 - `src/components/shared/logo.js` — responsive one-line theme-aware logo used by header and footer.
+- `src/components/shared/brand-gradient-text.js` — reusable light/dark brass gradient for selected heading phrases and the `Master` wordmark.
 - `public/brand/logo/logo-horizontal-light.svg` and `logo-horizontal-dark.svg` — transparent one-line lockups.
 - `public/brand/logo/symbol-brass.svg` and `symbol-pale-brass.svg` — theme-specific stepped symbols.
 - `public/brand/logo/symbol-ink.svg` and `symbol-paper.svg` — monochrome stepped variants.

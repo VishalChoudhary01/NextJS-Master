@@ -4,6 +4,7 @@ import { Play } from "lucide-react";
 import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { motion } from "motion/react";
 import { Button } from "@/components/common/button";
+import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 
 const contentEase = [0.22, 1, 0.36, 1];
 
@@ -50,7 +51,7 @@ export function HeroContent({ prefersReduced }) {
         className="mt-6 max-w-[650px] text-[clamp(3rem,4.55vw,4.9rem)] font-semibold leading-[0.97] tracking-[-0.068em] text-foreground"
       >
         Start with a{" "}
-        <span className="text-brand-primary">Next.js stack</span> that fits your
+        <BrandGradientText>Next.js stack</BrandGradientText> that fits your
         project.
       </motion.h1>
 

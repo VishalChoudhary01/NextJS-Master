@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SiNpm } from "react-icons/si";
 import { Container } from "@/components/common/container";
 import { CommandBlock } from "./command-block";
+import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 import { FoundationFlowArtwork } from "./foundation-flow-artwork";
 
 const revealEase = [0.22, 1, 0.36, 1];
@@ -87,7 +88,8 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
                 }}
                 className="block"
               >
-                Start with the project you actually need.
+                Start with the project{" "}
+                <BrandGradientText>you actually need.</BrandGradientText>
               </motion.span>
             </h2>
 
