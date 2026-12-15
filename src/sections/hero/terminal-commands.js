@@ -194,7 +194,7 @@ export const terminalSequence = [
       output("-   Local:  http://localhost:3000", "answer"),
       output("✓  Ready", "success"),
     ],
-    hold: 1750,
+    hold: 1600,
   },
 ];
 
