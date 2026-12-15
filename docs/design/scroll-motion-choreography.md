@@ -93,14 +93,15 @@ When `prefers-reduced-motion: reduce` is enabled:
 
 ### Theme-switch reveal
 
-The theme switch is a page-wide state change, not a per-element color animation.
+The theme switch is an instant state update with a circular incoming-snapshot reveal.
 
-- The custom theme provider applies the new root theme class and native `color-scheme` synchronously inside its update callback.
-- When supported and motion is allowed, `document.startViewTransition` captures the previous page and reveals the incoming snapshot from the centre of the theme toggle.
-- Animate only the incoming root snapshot with a circular `clip-path` reveal (approximately 480ms); keep the outgoing snapshot still and disable the browser's default root crossfade.
-- The theme's actual state must not wait for the reveal to finish. Do not apply a broad color transition to all descendants of `main`.
-- Browsers without View Transition support use an immediate theme update. Reduced-motion users skip the snapshot reveal entirely.
-- The root's reveal coordinates are cleared when the active transition settles. Repeated toggles must never apply an outdated theme request.
+- The custom theme provider applies the new root class and native `color-scheme` synchronously inside the View Transition update callback.
+- On activation, calculate the circle origin from the toggle's viewport centre and the final radius from the farthest viewport corner.
+- Wait for `transition.ready`, then use the Web Animations API to animate `::view-transition-new(root)` from a zero-radius circle to the full-viewport radius. The incoming dark snapshot expands over light; the incoming light snapshot expands over dark.
+- Keep the old snapshot static underneath. Disable the default old/new crossfade with `isolation: auto`, `animation: none` and `mix-blend-mode: normal` on the snapshot pseudo-elements.
+- Use approximately 560ms with a smooth ease-out curve. The theme itself must already be active; the reveal never delays the palette.
+- Browsers without the View Transition API or pseudo-element animation support, and reduced-motion users, receive an immediate theme update with no reveal fallback.
+- Rapid repeated clicks always settle on the latest requested theme. No stale update callback may restore the previous destination.
 
 
 ---
