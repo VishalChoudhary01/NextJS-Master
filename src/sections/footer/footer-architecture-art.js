@@ -1,0 +1,182 @@
+"use client";
+
+import { motion } from "motion/react";
+
+const lineGroupVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: 0.12,
+      staggerChildren: 0.055,
+    },
+  },
+};
+
+const lineVariants = {
+  hidden: { pathLength: 0, opacity: 0 },
+  visible: {
+    pathLength: 1,
+    opacity: 0.62,
+    transition: {
+      pathLength: { duration: 0.95, ease: [0.22, 1, 0.36, 1] },
+      opacity: { duration: 0.24, ease: "easeOut" },
+    },
+  },
+};
+
+const planeVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+export function FooterArchitectureArt() {
+  return (
+    <motion.div
+      variants={planeVariants}
+      className="w-full max-w-[390px] justify-self-end"
+      aria-hidden="true"
+    >
+      <div className="mb-1 flex items-center justify-between gap-3 px-1">
+        <span className="font-mono text-[8px] font-medium uppercase tracking-[0.2em] text-[#9B8B68]">
+          Structure study
+        </span>
+        <span className="font-mono text-[8px] tabular-nums tracking-[0.14em] text-[#716B5E]">
+          01 / 03
+        </span>
+      </div>
+
+      <motion.svg
+        viewBox="0 0 620 300"
+        className="block h-auto w-full overflow-visible"
+        fill="none"
+        variants={planeVariants}
+      >
+        <defs>
+          <linearGradient id="footer-plane-top" x1="88" y1="72" x2="528" y2="254" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#EBC45D" stopOpacity=".18" />
+            <stop offset=".52" stopColor="#A17A27" stopOpacity=".09" />
+            <stop offset="1" stopColor="#765300" stopOpacity=".025" />
+          </linearGradient>
+          <linearGradient id="footer-plane-side" x1="180" y1="154" x2="396" y2="292" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#A17A27" stopOpacity=".12" />
+            <stop offset="1" stopColor="#A17A27" stopOpacity=".015" />
+          </linearGradient>
+        </defs>
+
+        <g>
+          <path
+            d="M34 204 246 130 586 205 370 281 34 204Z"
+            fill="url(#footer-plane-top)"
+          />
+          <path
+            d="M34 204v22l336 73v-18L34 204Z"
+            fill="url(#footer-plane-side)"
+          />
+          <path
+            d="M586 205v21l-216 73v-18l216-76Z"
+            fill="#A17A27"
+            fillOpacity=".035"
+          />
+          <path
+            d="M91 157 276 91 518 148 333 216 91 157Z"
+            fill="url(#footer-plane-top)"
+          />
+          <path
+            d="M91 157v15l242 59v-15L91 157Z"
+            fill="#A17A27"
+            fillOpacity=".055"
+          />
+          <path
+            d="M518 148v15l-185 68v-15l185-68Z"
+            fill="#A17A27"
+            fillOpacity=".045"
+          />
+          <path
+            d="m253 87 136-48 151 35-138 49-149-36Z"
+            fill="#EBC45D"
+            fillOpacity=".055"
+          />
+          <path
+            d="M253 87v12l149 36V123L253 87Z"
+            fill="#A17A27"
+            fillOpacity=".075"
+          />
+          <path
+            d="M540 74v13l-138 48v-13l138-48Z"
+            fill="#A17A27"
+            fillOpacity=".06"
+          />
+        </g>
+
+        <motion.g variants={lineGroupVariants}>
+          <motion.path
+            variants={lineVariants}
+            d="M34 204 246 130 586 205 370 281 34 204Z"
+            stroke="#B99A5B"
+            strokeWidth="1.15"
+            strokeLinejoin="round"
+          />
+          <motion.path
+            variants={lineVariants}
+            d="M91 157 276 91 518 148 333 216 91 157Z"
+            stroke="#D1AD5A"
+            strokeWidth="1.05"
+            strokeLinejoin="round"
+          />
+          <motion.path
+            variants={lineVariants}
+            d="m253 87 136-48 151 35-138 49-149-36Z"
+            stroke="#EBC45D"
+            strokeWidth="1.05"
+            strokeLinejoin="round"
+          />
+          <motion.path
+            variants={lineVariants}
+            d="M91 157v15l242 59m185-83v15l-185 68m-80-62v-53m136 86v-64m-73-34v-45m151 35v-13"
+            stroke="#A17A27"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <motion.path
+            variants={lineVariants}
+            d="M151 183v40m112-71v77m114-66v64m100-87v48M34 226l336 73 216-73"
+            stroke="#A17A27"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <motion.path
+            variants={lineVariants}
+            d="M20 118 104 88 168 102M414 25l91-14 83 24M458 275l92-32 48 11"
+            stroke="#8B713B"
+            strokeWidth=".9"
+            strokeLinecap="round"
+            strokeDasharray="2 7"
+          />
+          <motion.path
+            variants={lineVariants}
+            d="M20 118 20 139m0-21 18 6M588 35v22m0-22-18 6M598 254l-18 7m18-7-4-17"
+            stroke="#B99A5B"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </motion.g>
+
+        <g fill="#EBC45D">
+          <circle cx="34" cy="204" r="2.6" fillOpacity=".8" />
+          <circle cx="246" cy="130" r="2.2" fillOpacity=".72" />
+          <circle cx="586" cy="205" r="2.6" fillOpacity=".72" />
+          <circle cx="370" cy="281" r="2.4" fillOpacity=".85" />
+          <circle cx="276" cy="91" r="2.1" fillOpacity=".64" />
+          <circle cx="540" cy="74" r="2.4" fillOpacity=".75" />
+        </g>
+      </motion.svg>
+    </motion.div>
+  );
+}
