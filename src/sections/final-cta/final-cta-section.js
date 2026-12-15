@@ -50,7 +50,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
         <div className="grid items-center gap-10 pb-16 sm:gap-12 sm:pb-20 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 lg:pb-24">
           <motion.div
             initial={prefersReduced ? false : "hidden"}
-            whileInView="visible"
+            whileInView={prefersReduced ? undefined : "visible"}
             viewport={{ once: true, amount: 0.2 }}
             variants={{
               hidden: {},
@@ -136,7 +136,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
             >
               <motion.span
                 initial={prefersReduced ? false : { opacity: 0, scale: 0.72, rotate: -9 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                whileInView={prefersReduced ? undefined : { opacity: 1, scale: 1, rotate: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ type: "spring", stiffness: 220, damping: 18, delay: prefersReduced ? 0 : 0.22 }}
                 className="grid size-10 shrink-0 place-items-center"
