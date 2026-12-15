@@ -6,21 +6,23 @@ import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/common/button";
 import { Logo } from "@/components/shared/logo";
-import { BRAND_INTRO_LOGO_LAYOUT_ID, useBrandIntro } from "@/components/shared/brand-intro-provider";
+import { useBrandIntro } from "@/components/shared/brand-intro-provider";
 import { mainNav } from "@/data/navigation";
 
 export function NavbarDesktop({ activeSection }) {
   const prefersReducedMotion = useReducedMotion();
-  const { introComplete } = useBrandIntro();
+  const { introComplete, logoTransferred } = useBrandIntro();
 
   return (
     <div className="relative flex h-full w-full items-center">
       <Link
         href="/"
+        data-brand-logo-target
+        style={{ visibility: logoTransferred ? "visible" : "hidden" }}
         className="relative z-10 flex w-max shrink-0 items-center whitespace-nowrap rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
         aria-label="NextJS Master home"
       >
-        <Logo size="default" layoutId={introComplete ? BRAND_INTRO_LOGO_LAYOUT_ID : undefined} />
+        <Logo size="default" />
       </Link>
 
       <nav
