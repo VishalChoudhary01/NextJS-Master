@@ -1629,3 +1629,8 @@ The capability library is implemented as a responsive five-chapter reading scene
 - Image transitions use opacity and a restrained 1.025-to-1 scale settle only. No horizontal image movement, parallax, viewport breakout or decorative pattern.
 - The chapter observer must update when scrolling in either direction. The connector segments and chapter rings use scroll-linked motion values; React state changes only when the active chapter changes.
 - At short desktop viewport heights, disable stacked sticky cards to keep all copy reachable without an inner scroll trap.
+
+
+### Stacking refinement
+- Consecutive desktop chapter tracks overlap by 12svh. The later panel has the higher stacking layer and enters over the preceding fully opaque glass panel.
+- Inactive glass panels remain opaque; do not fade their copy and allow the image to show through text. The image crossfade remains independent underneath the content stack.

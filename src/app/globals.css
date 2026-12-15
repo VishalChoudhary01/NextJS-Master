@@ -1683,6 +1683,11 @@ html.theme-transitioning body main * {
   scroll-margin-top: 116px;
 }
 
+.capability-library__chapter-track + .capability-library__chapter-track {
+  margin-top: -12svh;
+  padding-top: 12svh;
+}
+
 .capability-library__category {
   position: sticky;
   top: 108px;
@@ -1724,8 +1729,8 @@ html.theme-transitioning body main * {
 }
 
 .capability-library__category[data-active="false"] .capability-library__glass-panel {
-  opacity: 0.56;
-  transform: translateY(-8px) scale(0.992);
+  opacity: 1;
+  transform: none;
 }
 
 .capability-library__chapter-heading {

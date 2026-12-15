@@ -662,3 +662,8 @@ The five capability chapters now use one persistent image stage on desktop rathe
 5. Scrolling upward restores the preceding chapter and its image.
 6. Tablet and mobile do not inherit the desktop sticky stack.
 7. Long text and generated output remain reachable in both themes without horizontal overflow or a nested scroll trap.
+
+
+### Stacking refinement
+- On desktop, subsequent chapter tracks overlap the preceding track by 12svh. Later chapter panels receive higher stacking order, producing a deliberate card-over-card handoff.
+- Keep inactive glass panels fully opaque. Do not fade the text plane; the photograph is atmospheric and must never compete with reading contrast.
