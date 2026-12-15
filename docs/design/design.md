@@ -1371,6 +1371,14 @@ The Pexels source pages above were checked during this planning pass. They ident
 - Use Motion SVG path drawing and transform animation, with scroll-linked movement limited to a subtle vertical parallax on the background layer only. Do not animate the message, shell panel or command position in response to scrolling.
 - Do not use Three.js/WebGL for this CTA. The visual is a two-dimensional vector construction; inline SVG plus Motion provides path drawing and sequenced transforms without adding a WebGL canvas, a Three.js dependency, GPU resource management or another rendering lifecycle.
 
+### Implementation ownership — Tailwind CSS v4 + Motion only
+
+- Use Tailwind CSS v4 utilities directly in JSX for every static visual property: layout, spacing, typography, responsive behavior, borders, surfaces, gradients, masks and shadows.
+- Use Motion for every animated property and sequence: section reveal, framework SVG path drawing and assembly, command glyph settling, caret movement, scroll parallax, clipboard transfer, clipboard icon drawing and feedback-state transitions.
+- Do not add CTA-specific rules to `globals.css`, CSS Modules, styled-components, `<style>` blocks, section-scoped CSS variables, custom keyframes, CSS animation declarations, CSS transition declarations or a new stylesheet.
+- Static gradients/backgrounds are allowed only as Tailwind arbitrary-value utilities in JSX. Dynamic SVG/transform/opacity values must be animated with Motion components and controls. A Motion `style` prop is reserved for Motion values; normal presentation stays in Tailwind classes.
+- The existing CTA art selectors must be removed from `globals.css`; do not replace them with new CSS selectors.
+
 #### Command reveal choreography
 
 - Trigger the command reveal once when the shell panel enters the viewport. First settle the terminal chrome and prompt gutter; then assemble the exact command from semantic tokens.
