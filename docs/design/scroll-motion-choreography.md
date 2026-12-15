@@ -324,8 +324,8 @@ The capability index is a distinct reading surface after the pinned Inputs → R
 
 **Composition**
 - Move the four concrete consequence mappings into a compact, full-width band with a short introduction and a two-column mapping list.
-- Give the catalogue its own full-width surface and a restrained dependency-architecture pattern. The pattern uses thin module/grid lines, a few connected routes and small registration nodes; keep it around the perimeter and central gutter.
-- Use warm paper / graphite construction lines and muted brass nodes in light mode. Use ink / graphite lines and subdued brass nodes in dark mode. The pattern must fade before it competes with text.
+- Give the catalogue one broad, diagonally cut solid background plane, treated as an architectural surface shift rather than line artwork. Use a soft gradient wash for depth; no repeating grid, diagonal strokes, crossing routes, node dots or registration marks.
+- Light mode: a warm raised-paper plane over ivory. Dark mode: a muted graphite plane over ink. The cut is one filled shape with a smooth tonal transition, never a thin outline. The foreground catalogue surface stays near-opaque and preserves the reading contrast.
 - Put all catalogue content on a near-opaque raised surface (approximately 97–98% surface mix) with a subtle blur, border and 4px radius. Do not put descriptions or output paths directly on the decorative layer.
 - Arrange the five groups in two explicit columns. Left: Build (5) and State & data (3). Right: Experience (3), Forms (2) and UI (4). This gives an 8/9 choice balance.
 - Each category has a numbered heading, choice count, purpose summary and compact rows. Every row keeps its capability name, full detail, effect label and exact output string. The effect label and monospace output sit in a visually separate, muted sub-surface.
@@ -346,7 +346,7 @@ The capability index is a distinct reading surface after the pinned Inputs → R
 **Pass conditions**
 - All 5 groups, 17 choices, full descriptions, effect labels and output paths are visible without interaction.
 - The two columns contain 8 and 9 choices respectively.
-- Pattern lines and nodes remain decorative; they never cross readable copy at a contrast that competes with it.
+- The diagonal is a broad filled surface transition, not a thin stroke; there are no crossing lines, grid, nodes or details beneath readable copy.
 - Category groups reveal once, and all content remains visible without animation.
 
 ### 4.9 UI primitives — composed specimen sheet
