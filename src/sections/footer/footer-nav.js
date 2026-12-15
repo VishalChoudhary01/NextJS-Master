@@ -40,9 +40,37 @@ const navLinkVariants = {
     y: 0,
     transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
   },
+  hover: {
+    color: "#EBC45D",
+    transition: { duration: 0.18 },
+  },
+  focus: {
+    color: "#EBC45D",
+    transition: { duration: 0.18 },
+  },
 };
 
-function FooterLink({ href, children }) {
+const navUnderlineVariants = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 0 },
+  hover: {
+    scaleX: 1,
+    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+  },
+  focus: {
+    scaleX: 1,
+    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const navExternalIconVariants = {
+  hidden: { x: 0, y: 0, opacity: 0.45 },
+  visible: { x: 0, y: 0, opacity: 0.45 },
+  hover: { x: 2, y: -2, opacity: 1 },
+  focus: { x: 2, y: -2, opacity: 1 },
+};
+
+function FooterLink({ href, children, prefersReduced }) {
   const external = href.startsWith("http");
 
   return (
@@ -51,22 +79,20 @@ function FooterLink({ href, children }) {
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       variants={navLinkVariants}
+      whileHover={prefersReduced ? undefined : "hover"}
+      whileFocus={prefersReduced ? undefined : "focus"}
       className="group relative inline-flex w-fit items-center gap-1.5 py-0.5 text-[12px] leading-5 text-[#B6B1A4] outline-none transition-colors duration-200 hover:text-[#EBC45D] focus-visible:text-[#EBC45D] focus-visible:ring-2 focus-visible:ring-[#EBC45D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14130F]"
     >
       <span>{children}</span>
       <motion.span
         aria-hidden="true"
+        variants={navUnderlineVariants}
         className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#A17A27]"
-        initial={{ scaleX: 0 }}
-        whileHover={{ scaleX: 1 }}
-        whileFocus={{ scaleX: 1 }}
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       />
       {external ? (
         <motion.span
-          className="inline-flex opacity-45"
-          whileHover={{ x: 2, y: -2, opacity: 1 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
+          variants={navExternalIconVariants}
+          className="inline-flex"
         >
           <ArrowUpRight size={11} aria-hidden="true" />
         </motion.span>
@@ -75,7 +101,7 @@ function FooterLink({ href, children }) {
   );
 }
 
-export function FooterNav({ variants, className = "" }) {
+export function FooterNav({ variants, className = "", prefersReduced = false }) {
   return (
     <motion.div
       variants={variants}
@@ -103,7 +129,7 @@ export function FooterNav({ variants, className = "" }) {
             className="flex flex-col items-start gap-2"
           >
             {group.links.map((link) => (
-              <FooterLink key={link.href + link.label} href={link.href}>
+              <FooterLink key={link.href + link.label} href={link.href} prefersReduced={prefersReduced}>
                 {link.label}
               </FooterLink>
             ))}
