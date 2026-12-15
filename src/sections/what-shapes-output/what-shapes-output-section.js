@@ -150,7 +150,7 @@ function CapabilityProgressMarker({ index, status, prefersReduced }) {
   return (
     <span
       className={
-        "relative inline-flex size-9 shrink-0 items-center justify-center overflow-visible rounded-[3px] border font-mono text-[9px] font-semibold tabular-nums transition-colors duration-200 " +
+        "relative inline-flex size-9 shrink-0 items-center justify-center overflow-visible rounded-[3px] border font-mono text-[9px] font-semibold tabular-nums transition-colors duration-200 motion-reduce:transition-none " +
         (isActive
           ? "border-transparent bg-surface-raised text-brand-primary"
           : isComplete
@@ -240,7 +240,7 @@ function CapabilityProgressStep({
           {String(category.items.length).padStart(2, "0")} choices
         </p>
       </div>
-      <span className="sr-only">
+      <span className="sr-only min-[900px]:hidden">
         {category.label}, {category.items.length} choices
         {isActive ? ", current chapter" : ""}
       </span>
