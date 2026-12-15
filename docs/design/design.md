@@ -1968,7 +1968,7 @@ grid-template-areas:
 
 ## 30. What shapes the output — content-rich reading scene revision
 
-**Status: planning specification only.** This revision defines the next implementation pass; the current React component and styling have not been changed. It supersedes the earlier conflicting layout directions in §§28–29 and the older capability-library notes. The source-of-truth rules and approved image meanings remain unchanged.
+**Status: implemented on `feature/abstract-brass-brand-identity`.** The current React component now follows this composition, and the section-specific capability styles have moved to Tailwind CSS v4 utilities in JSX. This revision supersedes the earlier conflicting layout directions in §§28–29 and the older capability-library notes. The source-of-truth rules and approved image meanings remain unchanged.
 
 The section keeps three connected content layers:
 
