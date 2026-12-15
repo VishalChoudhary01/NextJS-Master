@@ -92,7 +92,7 @@ The landing page has four kinds of section behavior:
 - **Designed specimen scene:** UI primitives uses one full-width Unsplash image with a local drafting overlay and six distinct, bounded component previews. The background stays still while the six previews animate once; it does not become a continuous dashboard animation.
 - **Auto-running scene:** The work before the work runs its own four-step loop after first entry. Scroll position never controls its progress or active stage.
 - **Scroll-aware scenes:** Behind the generator, What shapes the output and Validated output use viewport entry to update a sticky narrative or reveal a factual diagram. They do not use a scroll scrub for the manual setup sequence.
-- **Contextual visual scenes:** The work before the work and Two approaches use relevant photography; hero uses coordinate geometry, Real configurations uses file-tree paths, UI primitives uses one selected Unsplash image plus a local drafting overlay, CLI proof uses a terminal coordinate field and validation uses blueprint routing. Every layer stays tied to the section's subject.
+- **Contextual visual scenes:** The work before the work and Two approaches use relevant photography; hero uses coordinate geometry, Real configurations uses file-tree paths, UI primitives uses one selected Unsplash image plus a local drafting overlay, and CLI proof uses a terminal coordinate field. Validation and recovery uses only its source-backed process and recovery content on a quiet solid surface—no background artwork.
 - **Depth:** Images stay visible and contrast-masked rather than being faded into wallpaper. Patterns use theme-aware tokens so they remain legible in both themes.
 
 | Order | Section | Primary behavior | Supporting behavior | Sticky? | Parallax? |
@@ -107,7 +107,7 @@ The landing page has four kinds of section behavior:
 | 08 | What shapes the output | Inputs → Resolve → Write pinned trace, followed by five capability story chapters with a pinned category spine | Active story follows down/up scroll; compact output rows remain stable | Yes, desktop only; two bounded scenes | No |
 | 09 | UI primitives | The full-width textured section and six-piece bento enter as one composition | 55–70ms tile stagger; Button press/settle, Card layer assembly, Input focus-border preview, Label/control pairing, Separator center-outward draw, Skeleton two-pass shimmer while visible | No | No |
 | 10 | Real CLI recording | Video/player enters as one static media unit | Terminal coordinate field supports the real recording; chapter highlight follows actual video time | No | No |
-| 11 | Validated output and reliability | Diagram connector draws once; factual pipeline nodes remain static | Blueprint routing paths frame the process; recovery rows reveal in reading order | No | No |
+| 11 | Validated output and reliability | Four grouped execution moments reveal as one factual composition | Conditional gates and three recovery scenarios reveal in reading order; static promotion rule closes the section | No | No |
 | 12 | Final CTA | CTA copy is revealed once | CTA artwork moves behind content | No | Yes, current ±28px desktop / ±14px mobile may be retained, then tune to ±18px / ±10px if it feels too strong |
 | 13 | Footer | Static close | Quiet hover/focus only | No | No |
 
@@ -413,17 +413,44 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 
 **Pass conditions:** no video load/play caused by scrolling; chapter selection seeks to the supplied timestamp; native controls work; only the current chapter is highlighted.
 
-### 4.11 Validated output and reliability — factual pipeline, not a live status
+### 4.11 Validated output and reliability — restrained factual choreography
 
-**Purpose:** explain the real order of validation and what happens on failure.
+**Purpose:** explain the actual validation boundary and recovery behavior without implying that a CLI run is taking place in the browser.
 
-- Keep the pipeline in source order. Use one horizontal/branched diagram at desktop and one vertical sequence at mobile.
-- Draw the connector path once when it enters view. The nodes themselves are static facts; they do not animate into a success state.
-- Failure/recovery rows appear as short editorial rows. Reveal the group once with restrained 6–8px movement and short opacity transitions.
-- No sticky pipeline. No number counters, percentage, fake green check, shimmer, spinner or “build passed” animation.
-- Preserve the conditional TypeScript / ESLint / Biome detail and best-effort cleanup/final-move behavior from the generator source.
+**Composition**
+- Keep the heading as an independent editorial introduction.
+- Use one unified workspace with four grouped execution moments across the top.
+- The second row contains two editorial columns: conditional validation gates and the three recovery scenarios.
+- Finish with a full-width promotion rule: the staged project moves to the requested destination only after every applicable check succeeds.
+- No separate cards for every process step, no dashboard grid and no decorative process artwork.
 
-**Pass conditions:** the viewer can distinguish mandatory checks from conditional quality gates; no UI suggests a real build is running; all failure details remain visible without hover.
+**Motion**
+- The heading reveals once with a restrained opacity and 6px movement.
+- Reveal the outer workspace as one composition. Stagger the four execution moments by 45–60ms; keep icons static.
+- Reveal conditional-gate and recovery rows in reading order with 4–6px movement and short opacity transitions.
+- Keep the promotion rule static or reveal it with the workspace; do not animate it as a success state.
+- No connector draw, progress fill, spinner, shimmer, fake green check, percentage, terminal typewriter, scroll-scrub or automatic running/passed state.
+
+**Background and layering**
+- Use a plain, theme-aware section surface.
+- Remove `validation-blueprint-art`, `validation-blueprint-scene` and the topographic contour layer from this section.
+- Do not replace the old vertical/diagonal/repeating line field with another image, SVG, grid, radial gradient or generic texture.
+- Use one outer workspace surface with subtle internal separators. Keep all content on opaque theme-aware surfaces.
+- Implement all section layout and surface styling with Tailwind CSS v4 utilities in JSX. Remove validation-specific rules from `globals.css`; use Motion only for the bounded DOM reveal behavior.
+
+**Responsive and reduced motion**
+- Desktop: four execution moments in one row; gates and recovery in two columns below.
+- Tablet: execution moments become a 2×2 layout; gates and recovery stack when text width is constrained.
+- Mobile: execution moments become one ordered vertical sequence. Keep all gate conditions and recovery details visible without hover or nested scrolling.
+- Reduced motion shows the entire composition immediately with no stagger or movement.
+
+**Pass conditions**
+- The preflight/destination check, staging, generation, dependency verification, integrity checks, always-on build, conditional checks and final promotion rule are all represented accurately.
+- Always-on and conditional checks are visually distinct.
+- Validation failure, interruption and failed final move communicate three different outcomes.
+- No background vertical, diagonal or repeating lines remain.
+- No motion suggests a live build or a guaranteed cleanup.
+- The entire section is readable in light/dark themes and at desktop, tablet and mobile widths.
 
 ### 4.12 Final CTA — one calm depth moment
 
