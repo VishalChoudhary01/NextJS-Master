@@ -33,11 +33,22 @@ Use the direct CDN URLs above as explicit sources. Do not construct URLs dynamic
 | Real configurations | Actual source-backed file-tree/output preview with a visible branching file/path pattern in the surrounding negative space. | No stock image. Never fabricate a screenshot or claim it is a live run. |
 | What shapes the output | Pinned Inputs → Resolve → Write trace followed by a pinned five-step progress rail on the left and five image-backed frosted chapter panels on the right. | The right panel image changes with the active chapter. The left rail has a vertical reading-progress connector and five numbered square markers. The active marker uses a single clockwise 360° brass border trace; the number stays visible and no fill/check animation is layered over it. Text stays inside each near-opaque glass panel. |
 | Capability architecture stories | Pinned left reading-progress rail and five right-hand scrolling chapter panels. Each chapter panel uses its matched photo beneath a frosted glass content plane. | Left: the vertical connector fills with scroll progress; the active numbered square gets one 360° clockwise border trace on chapter entry. Completed and upcoming markers remain quiet, with no checkmark or fill-sweep animation. Right: photo changes by active chapter, with 90% light / 94% dark glass, 20–22px blur and 3px radius. No text directly on raw image; no horizontal viewport breakout. |
-| UI primitives | Full-bleed architectural-paper texture across the section, with a centered, asymmetrical six-tile bento. Keep each real DOM primitive on a solid, theme-aware specimen surface. | Implemented product-owned `public/brand/artwork/shadcn-bento-texture.svg`: broad abstract shadow planes, fine paper-grain pattern, sparse drafting lines and registration marks. Static, theme-aware and full-width; specimen tiles keep opaque surfaces so texture never sits directly beneath component previews or source paths. Original SVG; no stock photo. |
+| UI primitives | Full-bleed layered photographic texture across the section, framed by a local architectural drafting overlay. The centered six-tile bento remains the focal point; component specimens stay readable on lightly translucent, theme-aware surfaces. | Five user-supplied Unsplash CDN references are layered as irregular, grayscale/brass-toned image planes, with the local `public/brand/artwork/shadcn-bento-texture.svg` retained as a secondary drafting/registration overlay. Static, pointer-inert and responsive; source paths and controls remain legible. |
 | Real CLI recording | The recording and poster provide the visual; an Ink terminal-coordinate field frames the recording without simulating terminal output. | No background stock image, autoplay or scroll-scrubbed playback. |
 | Validated output and reliability | Blueprint-like route lines, node coordinates and technical boundary marks as an original CSS/SVG pattern. | Diagram remains factual and static except its one-time connector reveal. |
 | Final CTA | Existing hero-framework.svg with a clear but restrained right-side presence. | Do not add another stock photo. |
 | Footer | Continuous Ink/Carbon field with a fine brass separator and minimal structural pattern. | Keep the footer still and uncluttered. |
+
+
+### UI primitives photographic texture references
+
+These five image URLs were supplied for the shadcn section and are used as background layers only. They remain hotlinked from Unsplash and are not downloaded into the repository:
+
+1. https://images.unsplash.com/photo-1594922234647-4ade6282c369?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+2. https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+3. https://images.unsplash.com/photo-1454117096348-e4abbeba002c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+4. https://images.unsplash.com/photo-1613679169453-ef00f3730ed4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+5. https://images.unsplash.com/photo-1520758594221-872948699332?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
 
 ## Direct source and license verification
 
