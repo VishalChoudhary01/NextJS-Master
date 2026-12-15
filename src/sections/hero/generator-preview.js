@@ -334,7 +334,7 @@ export function GeneratorPreview() {
               ease: "linear",
             });
             typingControlsRef.current = controls;
-            await controls.finished;
+            await controls.finished.catch(() => {});
             typingControlsRef.current = null;
             if (stopped) return;
 
@@ -352,7 +352,7 @@ export function GeneratorPreview() {
             setActiveChoiceIndex(startingIndex);
             setActiveSelections([]);
             publishCheckpoint();
-            await wait(220);
+            await wait(event.promptDelay ?? 220);
             if (stopped) return;
 
             if (event.type === "multi-choice") {
@@ -378,7 +378,7 @@ export function GeneratorPreview() {
               }
             }
 
-            await wait(260);
+            await wait(event.confirmDelay ?? 260);
             if (stopped) return;
 
             setHistory((previous) => [...previous, event]);
@@ -542,7 +542,7 @@ export function GeneratorPreview() {
               />
             ) : null}
 
-            {!isStatic && phase === "standby" && !activeText && !activeChoice ? (
+            {!isStatic && (phase === "standby" || phase === "starting") && !activeText && !activeChoice ? (
               <div className="flex items-center gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px]">
                 <span className="text-[#A8B0B8]">$</span>
                 <motion.span
