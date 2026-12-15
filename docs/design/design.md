@@ -1537,16 +1537,57 @@ The section now presents its cause/effect story as a desktop scroll scene rather
 
 The exact interaction, sticky-safety constraints and QA pass conditions are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8.
 
-## 29. Capability architecture catalogue — balanced source-backed index
+## 29. Capability architecture stories — five pinned chapters
 
-The capability index is now a separate full-width reading composition below the pinned architecture trace and the concrete consequence band.
+The capability index follows the pinned Inputs → Resolve → Write trace and the concrete consequence band. Keep the existing five source-backed categories and all 17 choices, but change the catalogue from one long two-column list into **five sequential reading stories**. This is a content-led scroll scene, not a second configurator.
 
-- The consequence examples form their own compact full-width band rather than sharing a narrow row with the capability list.
-- The catalogue becomes a full-viewport-width architectural scene. Its background uses one purposeful inline SVG system map: five capability input lanes (Build, State, Experience, Forms and UI) converge toward a generated-project file tree. The art belongs to this section's actual story; it is not ornamental geometry.
-- The full-bleed base transitions between the warm paper surface in light mode and ink/graphite surfaces in dark mode, with a restrained brass wash. A centered near-opaque reading surface (96–97% raised surface mix), light backdrop blur, fine border and 4px radius protects every title, description and output string. The diagram remains visible in the outer full-width gutters.
-- The group columns are explicitly balanced: Build (5) + State & data (3) on the left; Experience (3) + Forms (2) + UI (4) on the right. All 17 options remain visible in document order, with no tabs or hidden rows.
-- Every row retains the source data's capability name, full detail, effect label and exact output mapping. The output metadata is visually separated from the explanatory copy.
-- Reveal the consequence band once and each category once on viewport entry. Keep the pinned interaction limited to Inputs → Resolve → Write; the capability library itself is not sticky, parallax-driven or scroll-scrubbed.
-- At narrower tablet widths and on mobile, stack the two columns without changing category order. Reduced-motion users receive the complete static content.
+This section supersedes the earlier two-column/full-bleed-SVG catalogue treatment. Remove the old giant file-tree illustration and the centered, full-length catalogue panel.
 
-Implementation and motion pass conditions are documented in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8.
+### Story order
+
+| Chapter | Category | Choices | Story heading |
+|---:|---|---:|---|
+| 01 | Build / Foundation | 5 | Choose the foundation before adding tooling. |
+| 02 | State & data | 3 | Keep client state and server data in their right places. |
+| 03 | Experience | 3 | Add only the experience layer the product needs. |
+| 04 | Forms | 2 | Keep form handling and validation independent until they need to connect. |
+| 05 | UI | 4 | Choose the primitives and icon tools the interface actually uses. |
+
+Use the story heading as context only. Preserve each category summary and every item's exact source data: capability name, full detail, effect label and output string. The five stories cover JavaScript/TypeScript, Tailwind CSS v4/Global CSS, React Compiler, ESLint/Biome/None; Redux Toolkit/Zustand/TanStack React Query; Motion/Lenis/Theme; React Hook Form/Zod; and shadcn/ui/React Icons/Lucide React/class-name utilities. Retain all conditional rules, including the form resolver and the shadcn/Tailwind eligibility.
+
+### Layered composition — back to front
+
+1. **Section field:** full-width, quiet and theme-aware. Light mode uses warm paper and restrained graphite boundaries; dark mode uses Carbon/Ink and muted graphite. Brass is reserved for the active chapter and connector points. No photo, wallpaper, radial cloud or generic repeated grid.
+2. **Capability spine:** a narrow left rail with one connected vertical path and five numbered chapter markers. Each marker includes its category label and choice count. The current chapter receives a restrained brass marker and a current-story label. The spine is the visual map; do not add unrelated floating geometry.
+3. **Chapter reading plane:** the right side contains five separate chapter blocks. Each block has a number, category label, story heading and source-backed summary. Give each chapter a near-opaque raised surface, fine border, restrained shadow and 4px radius. Do not wrap all five chapters in one oversized glass card.
+4. **Capability rows:** each chapter contains a compact vertical list. On desktop, align capability name + complete description on the left and effect label + exact output path on the right. Separate output metadata with a subtle inset surface and narrow brass-tinted rule. Use fine row dividers, not individual cards.
+5. **Negative space:** let the base field show around the spine and reading planes. Any secondary line must connect a real chapter or output relationship and must not cross text. No arbitrary diagonal shapes or random patterns.
+
+### Desktop scroll story
+
+- At **1200px and wider**, keep the category spine sticky below the fixed site header while the five chapter blocks pass through the adjacent reading column. The rail stays bounded by the five-chapter parent and releases at its end.
+- Each chapter has a target minimum scene height around 60–66svh. This is a minimum, not a fixed height: content expands naturally when rows wrap or the viewport is short. Never clip the Build chapter to force five choices into a viewport.
+- Keep all five labels and counts visible in the rail. It is an informational index, not a tab bar.
+- Fill the connector from this story region's own scroll progress. Set the active chapter from the block crossing the central reading zone; active marker and label reverse naturally on upward scroll.
+- Reveal each chapter once with a restrained opacity + 8–12px settle. Do not scrub text opacity or animate each row independently.
+- The rail is not clickable and does not auto-advance. No scroll snapping, progress percentage or second configurator.
+- Keep the concrete consequence mappings before this scene in a separate compact band; do not repeat them inside the five chapters.
+
+### Tablet, mobile and reduced motion
+
+- From 768px to 1199px, remove sticky positioning and keep all chapters in normal flow. Use the two-region row layout only while both sides retain comfortable widths; otherwise place effect/output below the description.
+- Below 768px, hide the desktop spine. Each chapter begins with its number, category label and story heading, followed by every capability row in normal document order. Do not replace the spine with horizontally scrolling tabs or a tiny category selector.
+- Under reduced motion, use normal flow with no pinned rail, scroll-linked connector or entrance movement.
+- At 360px and 390px, long package names and paths wrap safely. No horizontal page overflow, fixed-height text clipping or hover-only content.
+
+### Acceptance checks
+
+- All five chapters appear in Build → State & data → Experience → Forms → UI order.
+- All 17 choices remain present with complete details, effect labels and exact output mappings.
+- Desktop chapter tracking works in both scroll directions; the spine releases at the end of its scene.
+- The five-choice Build chapter expands rather than clipping at a short viewport.
+- Light and dark modes preserve strong reading contrast; brass marks the active chapter without tinting the entire panel.
+- Mobile and reduced-motion users receive the same information in normal flow.
+- No full-bleed map illustration, stock image, generic card grid, parallax, auto-advance or scroll-jacking is introduced.
+
+Implementation and motion pass conditions are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8.

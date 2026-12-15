@@ -103,7 +103,7 @@ The landing page has four kinds of section behavior:
 | 05 | Two approaches | Two isolated visual windows reveal from opposite edges; glass content planes lift into place | Step rows stagger once inside the readable foreground planes | No | No |
 | 06 | Behind the generator | Sticky phase rail tracks three narrative blocks as they enter the reading zone | One-time icon playback and marker/check transition | **Yes, desktop only** | Existing SVG layer: 8–10px |
 | 07 | Real configurations | Primary file-tree visual reveals in a controlled sequence | File-tree branch/path pattern fills the surrounding negative space; two supporting summaries stagger once | No | No |
-| 08 | What shapes the output | Input → resolver → generated architecture connector draws as the diagram enters | Output nodes appear in reading order | No | Yes, 10–14px |
+| 08 | What shapes the output | Inputs → Resolve → Write pinned trace, followed by five capability story chapters with a pinned category spine | Active story follows down/up scroll; compact output rows remain stable | Yes, desktop only; two bounded scenes | No |
 | 09 | UI primitives | One-time reveal of the configuration rail and specimen workspace | Six actual DOM previews stagger in reading order; perimeter drafting marks stay static | No | No |
 | 10 | Real CLI recording | Video/player enters as one static media unit | Terminal coordinate field supports the real recording; chapter highlight follows actual video time | No | No |
 | 11 | Validated output and reliability | Diagram connector draws once; factual pipeline nodes remain static | Blueprint routing paths frame the process; recovery rows reveal in reading order | No | No |
@@ -318,36 +318,50 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 - Mobile and reduced-motion layouts use normal flow with no pinned content or horizontal overflow.
 
 
-#### Capability architecture catalogue — full-width composition
+#### Capability architecture stories — five scroll chapters
 
-The capability index is a distinct reading surface after the pinned Inputs → Resolve → Write scene and its concrete consequence examples. It is not a tabbed selector, accordion or second configurator.
+**Purpose:** turn the 17 supported capabilities into five readable chapters, oriented by one pinned category spine. This follows the pinned Inputs → Resolve → Write scene and the separate consequence band. It explains what each group contributes; it is not an interactive selector.
 
-**Composition**
-- Move the four concrete consequence mappings into a compact, full-width band with a short introduction and a two-column mapping list.
-- Let the catalogue break out to the full viewport width. Use a purposeful inline SVG background map: five category input rails converge toward a generated-project file tree. Keep the map in the outer gutters so its meaning is visible without drawing through content.
-- Light mode: warm paper surface, graphite boundaries and muted brass markers. Dark mode: ink/graphite surface, soft neutral boundaries and subdued brass markers. A full-width tonal wash supports the map; the centered near-opaque catalogue surface protects copy, descriptions and output paths.
-- Put all catalogue content on a near-opaque raised surface (approximately 97–98% surface mix) with a subtle blur, border and 4px radius. Do not put descriptions or output paths directly on the decorative layer.
-- Arrange the five groups in two explicit columns. Left: Build (5) and State & data (3). Right: Experience (3), Forms (2) and UI (4). This gives an 8/9 choice balance.
-- Each category has a numbered heading, choice count, purpose summary and compact rows. Every row keeps its capability name, full detail, effect label and exact output string. The effect label and monospace output sit in a visually separate, muted sub-surface.
-- Keep the column order and all 17 options in normal document flow. Do not hide any content behind tabs, accordions or a "show more" control.
+**Story sequence**
+1. **Build / Foundation (5):** choose the foundation before adding tooling. JavaScript or TypeScript, Tailwind CSS v4, Global CSS, React Compiler, and ESLint / Biome / None.
+2. **State & data (3):** keep client state and server data in their right places. Redux Toolkit, Zustand and TanStack React Query.
+3. **Experience (3):** add only the experience layer the product needs. Motion, Lenis and Theme.
+4. **Forms (2):** keep form handling and validation independent until they need to connect. React Hook Form and Zod, including the conditional resolver behavior.
+5. **UI (4):** choose the primitives and icon tools the interface actually uses. shadcn/ui, React Icons, Lucide React and class-name utilities.
 
-**Scroll behavior**
-- Reveal the consequence band once as one group.
-- Reveal each capability category once as it enters the viewport. Animate the category as a group; do not animate every description or output path independently.
-- No sticky capability panel, scroll scrubbing, parallax, auto-advance or interactive category navigation. The pinned behavior ends with the three-stage architecture trace.
-- Under reduced motion, render all content immediately with no entrance movement.
+Preserve each category summary and every source-backed option name, full detail, effect label and exact output string. Editorial story headings do not replace generator facts.
 
-**Responsive and contrast**
-- Desktop: two balanced columns with a quiet vertical divider. Keep Build + State on the left and Experience + Forms + UI on the right.
-- Tablet: preserve two columns only while each category retains comfortable text and code widths; stack the columns at narrower widths.
-- Mobile: stack categories in the same reading order, keep output strings wrapping safely and avoid horizontal scrolling.
-- Check the warm-paper/brass treatment and the ink/graphite/brass treatment separately. The raised content surface must preserve comfortable contrast in both themes.
+**Layer order (back to front)**
+1. **Theme field:** full-width warm-paper in light mode and Carbon/Ink in dark mode. Keep it calm and nearly solid. No photo, full-screen diagram, radial wallpaper or arbitrary pattern.
+2. **Pinned capability spine:** compact left rail with one vertical connector and five numbered category markers. Each marker includes the category label and choice count. The current marker and current-story label use the restrained brass token.
+3. **Chapter plane:** five separate right-column chapter blocks. Each contains its number, category, story heading and complete category summary. Use a near-opaque raised surface, fine border, restrained shadow and 4px radius; do not wrap all chapters in one oversized card.
+4. **Option rows:** compact editorial rows, not a card grid. Desktop: capability name and full detail on the left; effect label and exact monospace output on the right. Separate output with a muted inset surface and fine brass-tinted rule.
+5. **Negative space:** the spine and actual chapter/output relationships provide the visual structure. Do not retain the old five-lane-to-file-tree SVG or add unrelated geometry.
+
+**Desktop pin and scroll behavior (≥ 1200px)**
+- Keep the spine sticky below the fixed header. It remains inside the five-chapter parent and releases naturally after the last chapter.
+- The five chapter blocks pass through the right reading column in normal flow. Set a minimum scene height around 60–66svh, never a fixed height. The Build chapter may expand when its five full-detail rows wrap.
+- Bind one connector fill to this story region's scroll progress. Set the active category from the chapter crossing the central reading zone; marker and label reverse on upward scroll.
+- Use one observer per chapter or one shared observer. Avoid React state updates on every scroll frame; Motion may drive only the connector transform.
+- Reveal each chapter once with restrained opacity + 8–12px settle. Do not scrub text opacity, stagger every row, animate output strings or auto-advance the spine.
+- The spine is informational, not clickable. No tabs, snap scrolling, progress percentage or second configurator.
+- Keep the preceding Inputs → Resolve → Write trace bounded separately. The capability spine begins after the consequence band; do not merge the two indexes.
+
+**Responsive and reduced-motion behavior**
+- At 768–1199px, disable sticky behavior and keep all chapters in normal flow. Use two-region rows only while both sides remain readable; otherwise place effect/output below the description.
+- Below 768px, hide the desktop spine. Each chapter becomes a normal-flow block with number, category, title, summary and all option rows. No horizontal tabs or scrollable category menu.
+- Under reduced motion, remove sticky positioning and scroll-linked connector movement; render all five chapters immediately without entrance movement.
+- Check 1440, 1280, 1024, 768, 390 and 360px widths plus a short desktop viewport. Verify long paths wrap and the page never scrolls horizontally.
 
 **Pass conditions**
-- All 5 groups, 17 choices, full descriptions, effect labels and output paths are visible without interaction.
-- The two columns contain 8 and 9 choices respectively.
-- The full-width artwork reads as one connected capability-to-project map, not isolated geometry. The lane labels and file-tree nodes are intentional and align with the five supported capability groups and generated output concept.
-- Category groups reveal once, and all content remains visible without animation.
+- All 17 options and full source details/output paths remain visible.
+- Desktop chapter tracking works down and up, and the spine releases at the section end.
+- Build (five options) expands rather than clipping on short viewports.
+- No content depends on hover, animation or category selection.
+- Theme contrast works in both modes; brass is a restrained active marker.
+- The section reads as five intentional stories, not a dense catalogue or equal-card pile.
+- Mobile and reduced-motion users can read everything in normal flow.
+- No full-bleed map, photo, random shapes, parallax or auto-advance remains in this catalogue.
 
 ### 4.9 UI primitives — composed specimen sheet
 
