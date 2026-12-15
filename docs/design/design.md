@@ -739,16 +739,17 @@ The single npm trust strip belongs directly below the hero. Do not create a seco
 
 Use a focused closing section on Carbon with restrained pale-brass accents.
 
-**Headline:** Make the setup yours.
+**Headline:** Start with the project you actually need.
 
-**Copy:** Remind visitors that they can choose the stack and structure they need, then generate and validate the matching foundation.
+**Copy:** Choose the stack, capabilities and structure. Generate a focused Next.js foundation, then spend your time building what makes the project yours.
 
 Include:
-- A primary action.
-- The canonical copyable npm command.
-- A link to the npm package.
+- The canonical, selectable and copyable command: `npx nextjs-master-setup@latest`.
+- One clickable npm package lockup using the official `SiNpm` mark, package name, optional version and optional last-seven-days download count.
+- A terminal-style command panel with a one-time token reveal and real clipboard action.
+- A restrained one-time assembly of the existing six-piece brand framework in Motion SVG.
 
-Do not add a large illustration or another complex interaction at the end of the page.
+The final CTA may use a short, meaningful command/copy interaction, but it must not become a fake install demo, large 3D/WebGL illustration or another statistics-card section. Its detailed animation, reduced-motion, responsive and Tailwind/Motion-only rules are defined in the Final CTA contract later in this document.
 
 ### 4.14 Footer
 
