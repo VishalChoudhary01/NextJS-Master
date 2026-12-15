@@ -175,17 +175,18 @@ The terminal storyboard is its own review checkpoint between the hero direction 
 
 ### 0.11 Shared button system
 
-Use one shared `Button` primitive across the landing page instead of recreating CTA styles in individual sections.
+Use one shared `Button` primitive across the landing page. The primitive owns the visual variants, sizes, link/button semantics, icon slots, loading/disabled states and interaction behavior. Individual sections must not recreate CTA styling.
 
-- Supported visual variants for the landing page: **solid** and **outline**.
-- Solid uses a genuinely theme-aware contrast pair: light theme uses deep antique brass (#765300) with warm paper text (#FFFDFA); dark theme and dark brand sections use pale brass (#EBC45D) with ink text (#14130F). Hover changes only to a tested nearby tone; it must not wash out the label.
-- The chosen solid pairs are approximately 6.88:1 (light) and 11.14:1 (dark) before hover; the hover pairs are approximately 8.43:1 and 12.22:1. Keep these comfortably above WCAG AA for normal text.
-- Outline uses the current foreground, a quiet theme-aware surface and a restrained brass-tinted border. Hover strengthens the border and adds a subtle accent wash.
-- Support consistent small, medium and large sizes, leading/trailing icons, full-width layout where needed, disabled and loading states, and both link and native button semantics.
-- Keep the established minimal radius (4px); do not use pill buttons.
-- Hover behavior is a single short light sweep with a few small brass/paper particles, a 1px lift and a slight trailing-icon response. It is event-triggered, not a continuous pulse. Touch and reduced-motion environments must remain calm and fully usable.
-- The same effect must be legible in light and dark themes, including when the button is rendered inside a dark section. Use tokens so local theme scopes work without per-section overrides.
-- Use the shared primitive for primary and secondary actions in the header, hero, section CTAs and footer. Keep utility controls such as icon-only copy buttons separate.
+- Supported visual variants: **solid** and **outline**. Keep the established 4px radius; never use pill buttons.
+- Styling is authored with Tailwind CSS v4 utilities. Motion from `motion/react` owns the short, event-driven lift, metallic sweep, perimeter trace and icon response. Do not add component-specific button CSS, CSS keyframes, global button selectors or custom animation classes.
+- Solid uses a three-stop theme token gradient. Light mode uses deep antique brass with warm paper text; dark mode and `.brand-dark-section` use pale brass with ink text. All three gradient stops must preserve readable label contrast.
+- Solid hover: one diagonal metallic highlight crosses the surface, the button lifts 1px and its shadow deepens slightly. The gradient itself remains stable; do not rely on brightness filters or a continuous glow.
+- Outline uses a quiet theme-raised surface, current foreground and a brass-tinted border. Hover draws one thin perimeter trace and passes a subtle brass wash across the surface. It must remain visibly secondary to solid.
+- Shared semantic tokens are declared in the existing theme scopes and exposed through Tailwind's `@theme inline`: solid gradient stops/border/foreground, outline surface/border/wash and shadow colors. The `.brand-dark-section` scope must define the same semantic tokens as `.dark`, so local dark sections do not depend on the page theme.
+- Both variants share a 1px lift, restrained 3px trailing-icon response, 140–200ms micro feedback and visible keyboard focus ring. No particle decoration, bouncing, pulsing or long-running hover animation.
+- Reduced-motion mode removes decorative movement while preserving static contrast, hover/focus surface feedback and all functionality. Touch environments must not retain hover state.
+- Support small, medium and large sizes, leading/trailing icons, full-width layout, disabled and loading states, and both Next Link and native button semantics.
+- Use the shared primitive for header, hero, section CTAs and footer. Keep utility controls such as icon-only copy buttons separate.
 
 ### 0.12 Hero asset and layer map
 
