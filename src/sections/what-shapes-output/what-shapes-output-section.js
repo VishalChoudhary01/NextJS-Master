@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Container } from "@/components/common/container";
 import { categories } from "@/sections/capabilities/capabilities.data";
@@ -673,10 +673,7 @@ export function WhatShapesOutputSection() {
               <div className="sticky top-[88px] h-[min(62svh,34rem)] min-w-0 min-[768px]:top-[82px] min-[768px]:h-[clamp(26rem,66svh,40rem)] min-[1200px]:top-[108px] min-[1200px]:h-[clamp(32.5rem,72svh,47.5rem)]">
                 <ol className="m-0 flex h-full list-none flex-col items-stretch justify-between gap-0 p-0">
                   {categories.map((category, index) => (
-                    <li
-                      className="contents"
-                      key={category.id}
-                    >
+                    <Fragment key={category.id}>
                       <CapabilityProgressStep
                         category={category}
                         index={index}
@@ -691,7 +688,7 @@ export function WhatShapesOutputSection() {
                           prefersReduced={prefersReduced}
                         />
                       ) : null}
-                    </li>
+                    </Fragment>
                   ))}
                 </ol>
               </div>
