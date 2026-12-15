@@ -1359,74 +1359,331 @@ html.theme-transitioning body main * {
 
 
 
-/* Capability story: real sticky cards with a dedicated pinned progress rail. */
-/* Capability story: transparent vertical navigator + opaque chapter cards. */
-.capability-library{position:relative;isolation:isolate;width:100%;max-width:100%;min-width:0;padding-block:clamp(2.5rem,4.5vw,4.5rem)}
-.capability-library::before{content:none}
-.capability-library__intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1.75rem;width:100%;min-width:0;padding-bottom:clamp(1.5rem,2.8vw,2.5rem);border-bottom:1px solid var(--border-strong)}
-.capability-library__totals{display:flex;align-items:center;gap:1.25rem;padding-left:1.5rem;border-left:1px solid var(--border)}
-.capability-library__totals>span{width:1px;height:2rem;background:var(--border)}
-.capability-library__layout{display:grid;grid-template-columns:minmax(220px,.34fr) minmax(0,1fr);align-items:stretch;gap:clamp(2rem,4vw,4rem);width:100%;min-width:0;padding-top:clamp(2rem,3.2vw,3rem)}
-.capability-library__progress-column,.capability-library__chapters{min-width:0}
-.capability-library__progress-column{position:relative;align-self:stretch}
-.capability-library__progress-sticky{position:sticky;top:108px;min-width:0;padding:0;background:transparent}
-.capability-library__progress-list{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0;list-style:none}
-.capability-library__progress-step{display:flex;min-width:0;min-height:48px;align-items:center;gap:.95rem;color:var(--muted);transition:color 220ms ease}
-.capability-library__progress-step[data-active="true"]{color:var(--foreground)}
-.capability-library__progress-step-copy{min-width:0;flex:1}
-.capability-library__progress-step-label{font-size:12px;font-weight:560;line-height:1.35;letter-spacing:-.012em}
-.capability-library__progress-step-count{margin-top:3px;color:var(--muted);font-family:var(--font-ibm-plex-mono),monospace;font-size:8px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase}
-.capability-library__progress-marker{display:inline-flex;width:36px;height:36px;flex:0 0 36px;align-items:center;justify-content:center;border:1px solid var(--border-strong);border-radius:3px;background:transparent;color:var(--muted);font-family:var(--font-ibm-plex-mono),monospace;font-size:9px;font-weight:600;font-variant-numeric:tabular-nums;transition:background-color 220ms ease,border-color 220ms ease,color 220ms ease}
-.capability-library__progress-marker svg{width:14px;height:14px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
-.capability-library__progress-marker[data-status="complete"]{border-color:color-mix(in srgb,var(--brand-primary) 68%,var(--border-strong));background:color-mix(in srgb,var(--brand-primary) 9%,transparent);color:var(--brand-primary)}
-.capability-library__progress-marker[data-status="active"]{border-color:transparent;background:var(--brand-primary);color:var(--brand-primary-foreground)}
-.capability-library__progress-segment{position:relative;width:36px;height:34px;flex:0 0 34px;margin:-1px 0;padding:0}
-.capability-library__progress-segment-track,.capability-library__progress-segment-fill{position:absolute;top:0;bottom:0;left:50%;display:block;width:1px;pointer-events:none}
-.capability-library__progress-segment-track{background:color-mix(in srgb,var(--border-strong) 78%,transparent)}
-.capability-library__progress-segment-fill{background:var(--brand-primary);transform-origin:top center}
-.capability-library__chapters{position:relative;display:flex;min-width:0;flex-direction:column;align-items:stretch;padding-bottom:24svh;isolation:isolate}
-.capability-library__chapter-sentinel{display:block;width:100%;height:1px;flex:0 0 1px;margin:0;pointer-events:none}
-.capability-library__category{--chapter-index:0;position:sticky;top:var(--chapter-top,108px);display:block;min-width:0;min-height:clamp(540px,70svh,700px);margin:0 0 clamp(150px,22svh,210px);padding:0;overflow:hidden;border:1px solid var(--border-strong);border-radius:4px;isolation:isolate;background:var(--surface-raised);box-shadow:0 18px 48px -42px rgba(20,19,15,.5);scroll-margin-top:108px}
-.capability-library__category:last-child{margin-bottom:0}
-.capability-library__chapter-card{display:flex;width:100%;min-height:inherit;flex-direction:column;justify-content:center;padding:clamp(1.2rem,2vw,1.85rem);background:var(--surface-raised)}
-.capability-library__chapter-heading{display:grid;grid-template-columns:minmax(0,1fr) 164px;align-items:center;gap:clamp(1rem,2vw,1.6rem);min-width:0}
-.capability-library__chapter-copy{min-width:0}
-.capability-library__chapter-visual{width:100%;height:116px;margin:0;overflow:hidden;border:1px solid var(--border);border-radius:3px;background:var(--surface)}
-.capability-library__chapter-visual img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.56) sepia(.08) contrast(.98)}
-.dark .capability-library__chapter-visual img{filter:grayscale(.18) sepia(.1) saturate(.5) contrast(1.02) brightness(.82)}
-.capability-library__items{min-width:0;border-bottom:1px solid color-mix(in srgb,var(--border) 84%,transparent)}
-.capability-library__item{min-width:0;padding:.64rem 0;border-top:1px solid color-mix(in srgb,var(--border) 84%,transparent)}
-.capability-library__item:first-child{border-top:0}
-.capability-library__output{min-width:0;padding:.48rem .58rem;border-left:2px solid color-mix(in srgb,var(--brand-primary) 52%,var(--border));border-radius:2px;background:var(--surface);overflow-wrap:anywhere}
-.capability-library__footer{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border-strong)}
+/* Capability story: full-height vertical navigator, normal reading flow and a pinned image stage. */
+.capability-library {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-block: clamp(2.5rem, 4.5vw, 4.5rem);
+}
 
-/* Tablet and short desktop keep the same vertical navigator but release the card stack. */
-@media(max-width:1199px),(max-height:699px){
-  .capability-library__layout{grid-template-columns:minmax(180px,.32fr) minmax(0,1fr);gap:clamp(1.1rem,2.5vw,2.2rem)}
-  .capability-library__progress-sticky{top:82px}
-  .capability-library__chapters{padding-bottom:0}
-  .capability-library__chapter-sentinel{display:none}
-  .capability-library__category{position:relative;top:auto;min-height:0;margin-bottom:1.35rem}
-  .capability-library__category:last-child{margin-bottom:0}
-  .capability-library__chapter-card{min-height:0;padding:clamp(1rem,2vw,1.4rem)}
-  .capability-library__chapter-heading{grid-template-columns:minmax(0,1fr) 112px;gap:.9rem}
-  .capability-library__chapter-visual{height:92px}
+.capability-library::before { content: none; }
+
+.capability-library__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.75rem;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: clamp(1.5rem, 2.8vw, 2.5rem);
+  border-bottom: 1px solid var(--border-strong);
 }
-@media(max-height:699px){.capability-library__progress-sticky{position:relative;top:auto}}
-@media(max-width:767px){
-  .capability-library{padding-block:2rem}
-  .capability-library__intro{grid-template-columns:minmax(0,1fr);gap:1.25rem}
-  .capability-library__totals{width:fit-content;padding-left:0;border-left:0}
-  .capability-library__layout{grid-template-columns:minmax(0,1fr);gap:1.15rem;padding-top:1.35rem}
-  .capability-library__progress-sticky{position:relative;top:auto;padding:0}
-  .capability-library__progress-list{max-width:320px}
-  .capability-library__progress-step{min-height:40px;gap:.75rem}
-  .capability-library__progress-marker{width:30px;height:30px;flex-basis:30px}
-  .capability-library__progress-segment{width:30px;height:23px;flex-basis:23px;margin:-1px 0}
-  .capability-library__chapter-card{padding:1rem}
-  .capability-library__chapter-heading{grid-template-columns:minmax(0,1fr) 86px;gap:.65rem}
-  .capability-library__chapter-visual{height:84px}
-  .capability-library__item{padding:.72rem 0}
-  .capability-library__footer{flex-direction:column}
+
+.capability-library__totals {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
 }
-@media(prefers-reduced-motion:reduce){.capability-library__progress-marker,.capability-library__progress-step{transition:none}}
+
+.capability-library__totals > span { width: 1px; height: 2rem; background: var(--border); }
+
+.capability-library__layout {
+  display: grid;
+  grid-template-columns: minmax(205px, 0.55fr) minmax(0, 1fr) minmax(245px, 0.68fr);
+  align-items: start;
+  gap: clamp(1.6rem, 3vw, 3.25rem);
+  width: 100%;
+  min-width: 0;
+  padding-top: clamp(2rem, 3.2vw, 3rem);
+}
+
+.capability-library__progress-column,
+.capability-library__chapters,
+.capability-library__visual-column { min-width: 0; }
+
+.capability-library__progress-column { position: relative; align-self: stretch; }
+
+.capability-library__progress-sticky {
+  position: sticky;
+  top: 108px;
+  min-width: 0;
+  height: clamp(500px, 70svh, 740px);
+  padding: 0;
+  background: transparent;
+}
+
+.capability-library__progress-list {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capability-library__progress-step {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--muted);
+  transition: color 220ms ease;
+}
+
+.capability-library__progress-step[data-active="true"] { color: var(--foreground); }
+.capability-library__progress-step-copy { min-width: 0; flex: 1; }
+.capability-library__progress-step-label { font-size: 12px; font-weight: 560; line-height: 1.35; letter-spacing: -0.012em; }
+.capability-library__progress-step-count {
+  margin-top: 3px;
+  color: var(--muted);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.capability-library__progress-marker {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 9px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.capability-library__progress-marker svg {
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.capability-library__progress-marker[data-status="complete"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 68%, var(--border-strong));
+  background: color-mix(in srgb, var(--brand-primary) 9%, transparent);
+  color: var(--brand-primary);
+}
+
+.capability-library__progress-marker[data-status="active"] {
+  border-color: transparent;
+  background: var(--brand-primary);
+  color: var(--brand-primary-foreground);
+}
+
+.capability-library__progress-segment {
+  position: relative;
+  width: 36px;
+  min-height: 22px;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.capability-library__progress-segment-track,
+.capability-library__progress-segment-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 17.5px;
+  display: block;
+  width: 1px;
+  pointer-events: none;
+}
+
+.capability-library__progress-segment-track { background: color-mix(in srgb, var(--border-strong) 78%, transparent); }
+.capability-library__progress-segment-fill { background: var(--brand-primary); transform-origin: top center; }
+
+.capability-library__chapters { display: flex; min-width: 0; flex-direction: column; align-items: stretch; }
+
+.capability-library__category {
+  position: relative;
+  display: block;
+  min-width: 0;
+  margin: 0 0 clamp(2.4rem, 4vw, 3.75rem);
+  padding: 0 0 clamp(2rem, 3vw, 2.75rem);
+  border-bottom: 1px solid var(--border-strong);
+  background: transparent;
+  scroll-margin-top: 124px;
+}
+
+.capability-library__category:last-child { margin-bottom: 0; border-bottom: 0; }
+.capability-library__chapter-card { display: block; width: 100%; min-width: 0; padding: 0; background: transparent; }
+
+.capability-library__chapter-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 116px;
+  align-items: center;
+  gap: clamp(0.85rem, 1.4vw, 1.3rem);
+  min-width: 0;
+}
+
+.capability-library__chapter-copy { min-width: 0; }
+.capability-library__chapter-visual-inline {
+  display: none;
+  width: 100%;
+  height: 104px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface-raised);
+}
+
+.capability-library__chapter-visual-inline img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.58) sepia(0.08) contrast(0.98);
+}
+
+.dark .capability-library__chapter-visual-inline img {
+  filter: grayscale(0.18) sepia(0.1) saturate(0.5) contrast(1.02) brightness(0.82);
+}
+
+.capability-library__items { min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 84%, transparent); }
+.capability-library__item { min-width: 0; padding: 0.64rem 0; border-top: 1px solid color-mix(in srgb, var(--border) 84%, transparent); }
+.capability-library__item:first-child { border-top: 0; }
+
+.capability-library__output {
+  min-width: 0;
+  padding: 0.48rem 0.58rem;
+  border-left: 2px solid color-mix(in srgb, var(--brand-primary) 52%, var(--border));
+  border-radius: 2px;
+  background: var(--surface-raised);
+  overflow-wrap: anywhere;
+}
+
+.capability-library__visual-column { position: relative; align-self: stretch; }
+.capability-library__visual-sticky { position: sticky; top: 108px; min-width: 0; }
+
+.capability-library__visual-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 66svh, 690px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+}
+
+.capability-library__visual-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.62) sepia(0.08) contrast(1.02);
+}
+
+.dark .capability-library__visual-frame img {
+  filter: grayscale(0.18) sepia(0.12) saturate(0.52) contrast(1.04) brightness(0.76);
+}
+
+.capability-library__visual-index {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 78%, transparent);
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  color: var(--foreground);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(10px);
+}
+
+.capability-library__visual-caption { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+
+.capability-library__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+/* Tablet: keep the vertical navigator and return images to chapter headers. */
+@media (max-width: 1199px) {
+  .capability-library__layout {
+    grid-template-columns: minmax(160px, 0.32fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .capability-library__progress-sticky { top: 82px; height: clamp(430px, 68svh, 660px); }
+  .capability-library__visual-column { display: none; }
+  .capability-library__chapter-visual-inline { display: block; }
+  .capability-library__category { margin-bottom: 2.25rem; padding-bottom: 2rem; }
+  .capability-library__chapter-heading { grid-template-columns: minmax(0, 1fr) 112px; }
+}
+
+/* Mobile: a narrow vertical marker rail stays beside normal-flow chapters. */
+@media (max-width: 767px) {
+  .capability-library { padding-block: 2rem; }
+  .capability-library__intro { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .capability-library__totals { width: fit-content; padding-left: 0; border-left: 0; }
+  .capability-library__layout { grid-template-columns: 34px minmax(0, 1fr); gap: 0.85rem; padding-top: 1.5rem; }
+  .capability-library__progress-sticky { position: sticky; top: 88px; height: min(66svh, 520px); }
+  .capability-library__progress-list { height: 100%; }
+  .capability-library__progress-step { min-height: 32px; justify-content: center; }
+  .capability-library__progress-step-copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  .capability-library__progress-marker { width: 28px; height: 28px; flex-basis: 28px; }
+  .capability-library__progress-segment { width: 28px; min-height: 18px; flex-basis: auto; }
+  .capability-library__progress-segment-track,
+  .capability-library__progress-segment-fill { left: 13.5px; }
+  .capability-library__chapter-heading { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .capability-library__chapter-visual-inline { height: 132px; }
+  .capability-library__category { margin-bottom: 1.8rem; padding-bottom: 1.6rem; }
+  .capability-library__item { padding: 0.72rem 0; }
+  .capability-library__footer { flex-direction: column; }
+}
+
+@media (max-height: 699px) and (min-width: 768px) {
+  .capability-library__progress-sticky,
+  .capability-library__visual-sticky { position: relative; top: auto; }
+  .capability-library__visual-frame { height: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-library__progress-marker,
+  .capability-library__progress-step { transition: none; }
+}

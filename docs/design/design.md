@@ -1725,3 +1725,26 @@ The capability section is a two-column reading scene with one persistent vertica
 4. The current chapter card is fully opaque. No text, border or image from a lower card is visible through its content.
 5. Chapter photography is isolated from copy in its own bounded visual.
 6. Desktop sticky cards still hand off in both scroll directions; tablet/mobile chapter cards remain in normal flow.
+
+
+## Capability section: three-column active-visual reading layout — 15 December 2026
+
+The capability story no longer uses sticky stacked content cards. The five chapter descriptions are read in normal document flow while one shared visual stays pinned on the right.
+
+- Desktop (1200px and wider, viewport height at least 700px): use three columns — vertical chapter rail, normal-flow chapter content, sticky image stage. The image stage is bounded by the capability section and stays at the right-hand reading position while content scrolls.
+- The left navigator uses the available section/viewport height. Its five steps are vertically distributed with the connector segments expanding to fill the space. Keep the rail transparent, preserve readable labels/counts, and use the existing square states: completed check, brass-filled active step, outlined upcoming step.
+- The center content is a simple editorial flow. Chapter articles are not sticky, do not overlap, do not share a stacking context for handoff, and do not depend on z-index offsets. Separate chapters with whitespace and a subtle divider.
+- The right visual is a single shared stage containing five preloaded image layers. Only the active chapter image is visible; image opacity and scale transition smoothly on active chapter change. Keep the chapter caption below the image, never over image detail.
+- The active chapter is derived from the chapter article currently crossing the center reading zone. The progress rail, image and caption all use this same active state.
+- Tablet (768–1199px): retain the vertical labelled step rail at left and normal-flow content at right. Hide the shared sticky visual stage and place each chapter image in a small bounded thumbnail beside its heading so the reading column remains wide enough.
+- Mobile (below 768px): use a narrow vertical marker rail at the left of the normal-flow chapter content. Keep labels in the chapter headings, not repeated in the narrow rail. The tracker uses viewport-height spacing and square markers. Put each chapter image as an inline landscape visual below its heading; no sticky image stage or horizontal stepper.
+- Short viewports release sticky positioning so the rail and right visual never collide with the header or run out of available height.
+- All five stories, all 17 choices, descriptions, effect labels and generated output examples remain unchanged.
+
+**Acceptance checks**
+1. Desktop content scrolls normally with no card stacking or text overlap.
+2. One image stage remains sticky at the right side of the capability section and crossfades when the active chapter changes.
+3. The vertical rail uses the full available height with steps spaced evenly; its connector fill is synchronized with section scroll.
+4. Tablet keeps a vertical labelled rail, normal content flow and compact per-chapter image thumbnails.
+5. Mobile keeps a vertical marker rail beside content and places images within each chapter; there is no horizontal tracker.
+6. The shared visual stage releases at the capability section boundary and in short viewports.

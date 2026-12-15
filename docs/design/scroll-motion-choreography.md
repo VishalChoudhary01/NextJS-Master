@@ -752,3 +752,24 @@ The capability story keeps its pinned vertical chapter index but removes the tra
 4. Photographs occupy isolated thumbnails, never the copy plane.
 5. The capability section does not introduce a background band that differs from the page.
 6. All capability text, output mappings and responsive behavior remain available.
+
+
+## Capability active-visual narrative — 15 December 2026
+
+The right-hand capability column is now a sticky image reference, not a sticky content-card stack.
+
+- Desktop layout has three columns: tall vertical navigator / normal-flow chapter copy / sticky image stage.
+- Distribute the five progress steps through a `clamp(500px, 70svh, 740px)` rail. Connector items flex to consume the space between square markers. The active step is brass filled; completed shows a check; upcoming is outlined.
+- The chapter content column is regular document flow. No chapter article may use `position: sticky`, increasing top offsets, z-index handoff or negative margins to overlap another chapter.
+- One right-side sticky figure holds five absolutely positioned image layers. Crossfade opacity and settle scale when the observed active chapter changes. Caption sits below the image and changes with the same active state.
+- Observe normal-flow chapter articles with a section-scoped IntersectionObserver; use one shared active index for tracker, photo and caption. Do not observe hidden sentinels.
+- Tablet keeps the vertical progress list on the left and puts each story image in a bounded header thumbnail. The shared right visual is hidden to protect reading width.
+- Mobile uses a narrow vertical marker-only rail beside the chapter stream. Chapter headings keep the full category name and images move into the normal content flow below the heading. Never convert this section to a horizontal stepper.
+- Reduced motion removes image crossfades/scale while retaining the correct active image and caption.
+
+**Pass conditions**
+1. The content cards never overlap or obscure one another during down/up scroll.
+2. The right image remains pinned only inside the capability section and transitions to the active chapter.
+3. Progress markers are spread down the left rail rather than clustered at its top.
+4. Tablet/mobile preserve vertical progress but do not force a narrow center column beside a sticky image.
+5. No image sits behind copy or causes copy contrast to vary by theme.
