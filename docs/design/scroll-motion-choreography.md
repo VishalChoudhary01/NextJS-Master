@@ -90,6 +90,19 @@ When `prefers-reduced-motion: reduce` is enabled:
 - Keep focus, active-step labels and current video chapter state understandable without movement.
 - Do not hide content until Motion hydrates.
 
+
+### Theme-switch reveal
+
+The theme switch is a page-wide state change, not a per-element color animation.
+
+- The custom theme provider applies the new root theme class and native `color-scheme` synchronously inside its update callback.
+- When supported and motion is allowed, `document.startViewTransition` captures the previous page and reveals the incoming snapshot from the centre of the theme toggle.
+- Animate only the incoming root snapshot with a circular `clip-path` reveal (approximately 480ms); keep the outgoing snapshot still and disable the browser's default root crossfade.
+- The theme's actual state must not wait for the reveal to finish. Do not apply a broad color transition to all descendants of `main`.
+- Browsers without View Transition support use an immediate theme update. Reduced-motion users skip the snapshot reveal entirely.
+- The root's reveal coordinates are cleared when the active transition settles. Repeated toggles must never apply an outdated theme request.
+
+
 ---
 
 ## 3. Page-wide scroll choreography
