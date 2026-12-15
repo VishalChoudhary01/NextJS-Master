@@ -201,7 +201,7 @@ export function CommandBlock() {
       onViewportEnter={() => setHasRevealed(true)}
       viewport={{ once: true, amount: 0.38 }}
       initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.62, ease: springEase }}
       className="relative w-full min-w-0"
     >
