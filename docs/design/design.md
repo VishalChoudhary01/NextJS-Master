@@ -1534,42 +1534,50 @@ No fake percentage, no spinner over the whole page and no loader that waits for 
 
 Under reduced motion, skip the hero entrance and show the complete static terminal transcript. The loader must never prevent keyboard or screen-reader access to the page.
 
-## 20. Theme first paint and whole-page transition contract — revision required
+## 20. Theme first paint and circular view transition — implemented 16 December 2026
 
-The current theme switch has a visible flicker/transition defect and is **not signed off**. The present implementation manually changes the root `light`/`dark` classes and then calls `setTheme`, while a broad `.theme-transitioning` selector transitions many nested `span` and `svg` elements. This duplicates theme ownership and makes the transition unnecessarily broad.
+The theme switch uses a synchronous palette update with a browser-native View Transition reveal. The new theme becomes active as part of the update callback; the circular clip-path is only a visual handoff between the old and new snapshots. The animation must never delay the actual theme state.
 
 ### Single source of truth and first paint
 
-- Keep `next-themes` as the only owner of the root theme class, persistence, system preference and cross-tab synchronization.
-- Keep `ThemeProvider` with `attribute="class"`, `defaultTheme="system"`, `enableSystem`, `enableColorScheme` and `storageKey="theme"`.
-- Let the provider's early script apply saved/system preference before first paint. Do not run a second bootstrap path, manually remove both theme classes or directly set the root `colorScheme` inside the toggle handler.
-- The theme toggle must render a stable, visible control before hydration. Do not replace it with an empty disabled button while waiting for `mounted`. Use a theme-neutral glyph/label during hydration, then expose the resolved state without a blank-to-icon flash.
-- The theme button calls `setTheme` only. It must not manually switch root classes and then ask next-themes to do the same operation.
+- The custom `ThemeProvider` in `src/lib/theme/theme-provider.js` owns the saved preference, system preference, cross-tab synchronization, root theme attribute and native `color-scheme`.
+- Keep `public/theme-bootstrap.js` as the single early first-paint script. It reads the saved `theme` preference or system color preference and applies the root `light` / `dark` class and `color-scheme` before the page paints.
+- `setTheme` persists the selected value and synchronously applies the resolved root class and `color-scheme` before notifying React subscribers. Do not wait for a passive effect to apply a user-initiated theme change.
+- Use `useLayoutEffect` to reconcile provider state with the root after cross-tab storage changes or operating-system preference changes. It must not introduce a second visible palette transition.
+- `ThemeToggle` owns only the interaction and the reveal origin. It must call provider `setTheme`; it must not independently mutate root classes or native `color-scheme`.
+- The control remains visible before hydration with a neutral glyph. After the resolved preference is available, the icon changes directly; it must not wait for an exit animation before showing the new icon.
 
-### Smooth transition across the complete landing page
+### Circular reveal interaction
 
-- Use the theme tokens already defined in `:root` and `.dark`; sections and shared components must use those tokens rather than hard-coded theme-dependent text/surface values, except for deliberately fixed Carbon/Ink media/CTA sections.
-- Apply a consistent short transition to theme-bound properties: background color, text color, border color, outline, icon/currentColor, fill/stroke and shadow. Target section roots and explicit theme surfaces, not every nested `span` and `svg` indiscriminately.
-- Use one motion curve and one duration family (about 240–280ms). Do not fade the whole page, animate layout/transform, crossfade duplicate page trees or transition terminal typing/video contents.
-- Keep the hero terminal and video surface intentionally near-black in both themes. Keep CTA/footer continuous Carbon/Ink as a fixed brand surface; switching the rest of the page must not cause those sections to flash.
-- Use `color-scheme` tokens so native controls, browser scrollbars and selection remain consistent with the active theme.
-- Remove the current broad `html.theme-transitioning main :is(... span, svg)` transition rule. Prefer explicit theme surface/content selectors or a shared `data-theme-transition` marker. Avoid a body-background `transitionend` listener as the sole completion condition for the entire page.
+- On activation, read the toggle's viewport centre from its bounding rectangle and pass those coordinates to the root as `--theme-reveal-x` and `--theme-reveal-y`.
+- When supported and motion is allowed, wrap the provider update in `document.startViewTransition(() => setTheme(...))`. The provider synchronously applies the new class inside that callback.
+- Keep the outgoing snapshot still. Reveal only the incoming root snapshot with a circular `clip-path` expanding from the toggle centre to `160vmax` over approximately 480ms, using `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Override the browser's default root crossfade so the page does not double-fade beneath the circular reveal. Remove the coordinate custom properties after the active transition finishes.
+- Rapid repeated activation must use the latest requested theme, never apply a stale callback's destination, and leave the toggle responsive.
+- When View Transitions are unsupported or the update fails, apply the theme immediately with no delayed fallback fade.
+- Under reduced motion, skip the View Transition entirely and apply the new theme immediately.
 
-### Motion, reduced motion and verification
+### Styling and motion boundaries
 
-- Theme glyph change must be a separate small crossfade, not a reason to delay or blank the button.
-- With `prefers-reduced-motion: reduce`, switch the palette immediately and suppress the glyph's decorative movement.
-- Verify saved Light, Dark and System preferences on a hard reload and a new tab. Check for a flash before hydration, rapid repeated toggles, cross-tab changes, light→dark and dark→light, native input/select colors, image overlays, terminal contrast and fixed dark sections.
-- Theme transition is complete only when the whole page changes coherently with no white/black flash, no nested icon flicker and no hydration-dependent blank control.
+- Do not transition every color-bearing element across `main`. Remove `.theme-transitioning` and all global 280ms palette transitions; they caused nested text/icon jitter and made the new theme appear late.
+- Keep the new reveal limited to native `::view-transition-*` pseudo-elements. This small global rule and its clip-path keyframes are necessary because those browser-generated pseudo-elements cannot be targeted by Tailwind utilities or Motion components.
+- All actual application surfaces and colors continue to use the existing theme tokens and Tailwind CSS v4 utilities. Keep the existing Carbon/Ink terminal, CTA and footer surfaces intentionally stable.
+- Native inputs, selects, browser controls and scrollbars follow the synchronously updated `color-scheme`.
+- The theme glyph uses a short independent Motion settle and never blocks the root theme change.
 
-### Current implementation findings to fix later
+### Verification
 
-1. `ThemeToggle` currently mutates `document.documentElement.classList` and `style.colorScheme` before calling `setTheme`; remove that duplicate ownership.
-2. Its unmounted branch returns an empty disabled button; replace it with a stable neutral control to avoid a visible icon/control pop-in.
-3. The global transition selector currently includes all headings, paragraphs, anchors, buttons, labels, spans and SVGs, plus substring selectors for token classes. Narrow this to theme-dependent surfaces and semantic content.
-4. The current body `transitionend` listener and 380ms fallback are coupled to one specific property. Remove the broad transition lifecycle once the token transition is centralized.
+- [ ] Saved Light, Dark and System preferences resolve before first paint on a hard reload.
+- [ ] Light → Dark and Dark → Light reveal from the actual theme-toggle centre.
+- [ ] Theme class, text/surface tokens and native `color-scheme` update in the same View Transition callback.
+- [ ] Rapid repeated clicks always settle on the latest requested theme.
+- [ ] Browsers without `document.startViewTransition` switch immediately without an error.
+- [ ] Reduced-motion mode skips the reveal and updates immediately.
+- [ ] Cross-tab storage and OS preference updates reconcile before paint.
+- [ ] The fixed Carbon/Ink sections, terminal, video and footer do not flash or change palette.
+- [ ] No hydration-dependent blank control, global color tween, nested icon flicker or horizontal/layout shift appears.
 
-Do not mark the theme system as complete until this whole-page verification passes.
+The source implementation is `src/lib/theme/theme-provider.js`, `src/components/shared/theme-toggle.js`, `src/app/globals.css` and `public/theme-bootstrap.js`.
 
 ## 21. Footer composition and closing motion
 
