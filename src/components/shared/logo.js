@@ -4,9 +4,9 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 
 const dimensions = {
-  small: { image: 32, top: "text-[12px]", bottom: "text-[13px]" },
-  default: { image: 40, top: "text-[16px]", bottom: "text-[18px]" },
-  large: { image: 50, top: "text-[20px]", bottom: "text-[22px]" },
+  small: { image: 28, text: "text-[13px]" },
+  default: { image: 34, text: "text-[16px]" },
+  large: { image: 42, text: "text-[19px]" },
 };
 
 const masterGradient =
@@ -58,11 +58,23 @@ export function Logo({ size = "default", className = "", inverse = false }) {
         </>
       )}
 
-      <span className="flex flex-col leading-[0.88] tracking-[-0.055em]">
-        <span className={scale.top + " font-bold " + (inverse ? "text-[#F2F0E9]" : "text-[#191A1D] dark:text-[#F2F0E9]")}>
+      <span className="inline-flex shrink-0 items-baseline gap-[3px] whitespace-nowrap leading-none tracking-[-0.045em]">
+        <span
+          className={
+            scale.text +
+            " font-bold " +
+            (inverse ? "text-[#F2F0E9]" : "text-[#191A1D] dark:text-[#F2F0E9]")
+          }
+        >
           NextJS
         </span>
-        <span className={scale.bottom + " mt-[2px] font-extrabold " + (inverse ? inverseMasterGradient : masterGradient)}>
+        <span
+          className={
+            scale.text +
+            " font-extrabold " +
+            (inverse ? inverseMasterGradient : masterGradient)
+          }
+        >
           Master
         </span>
       </span>

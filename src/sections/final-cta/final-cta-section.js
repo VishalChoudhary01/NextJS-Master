@@ -35,19 +35,19 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
       ref={sectionRef}
       id="get-started"
       aria-labelledby="cta-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-[#14130F] bg-[radial-gradient(ellipse_at_78%_46%,rgba(195,154,67,0.105),transparent_56%),linear-gradient(180deg,#14130F_0%,#171610_100%)] pt-16 text-[#F2F0E9] sm:pt-20 lg:pt-24"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#14130F] bg-[radial-gradient(ellipse_at_78%_46%,rgba(195,154,67,0.095),transparent_58%),linear-gradient(180deg,#14130F_0%,#171610_100%)] pt-16 text-[#F2F0E9] sm:pt-20 lg:pt-24"
     >
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-64 top-[-4%] z-0 h-[430px] w-[680px] opacity-55 sm:-right-52 sm:top-[-9%] sm:h-[590px] sm:w-[900px] lg:-right-[7%] lg:top-[-14%] lg:h-[790px] lg:w-[1120px]"
+        className="pointer-events-none absolute -right-[22rem] top-[-5rem] z-0 h-[570px] w-[760px] opacity-35 sm:-right-[19rem] sm:top-[-7rem] sm:h-[700px] sm:w-[900px] lg:-right-[10rem] lg:top-[-9rem] lg:h-[820px] lg:w-[960px] lg:opacity-60"
         style={{ y: prefersReduced ? 0 : artworkY }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_47%,rgba(195,154,67,0.12),transparent_66%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_48%,rgba(195,154,67,0.11),transparent_65%)]" />
         <FoundationFlowArtwork prefersReduced={prefersReduced} />
       </motion.div>
 
       <Container className="relative z-10">
-        <div className="grid items-center gap-10 pb-16 sm:gap-12 sm:pb-20 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 lg:pb-24">
+        <div className="grid items-center gap-10 pb-16 sm:gap-12 sm:pb-20 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pb-24">
           <motion.div
             initial={prefersReduced ? false : "hidden"}
             whileInView={prefersReduced ? undefined : "visible"}
@@ -56,7 +56,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
               hidden: {},
               visible: { transition: { staggerChildren: 0.12, delayChildren: 0.04 } },
             }}
-            className="relative z-10 max-w-[560px]"
+            className="relative z-10 max-w-[680px]"
           >
             <motion.div
               variants={{
@@ -73,40 +73,22 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
 
             <h2
               id="cta-heading"
-              className="max-w-[560px] text-[clamp(2.45rem,5.1vw,4.35rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-[#F2F0E9]"
+              className="max-w-[680px] text-[clamp(2.35rem,4.35vw,3.8rem)] font-semibold leading-[1.045] tracking-[-0.058em] text-[#F2F0E9]"
             >
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  variants={{
-                    hidden: { opacity: 0, y: "108%", filter: "blur(5px)" },
-                    visible: {
-                      opacity: 1,
-                      y: "0%",
-                      filter: "blur(0px)",
-                      transition: { duration: 0.72, ease: revealEase },
-                    },
-                  }}
-                  className="inline-block"
-                >
-                  Start with the project
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  variants={{
-                    hidden: { opacity: 0, y: "108%", filter: "blur(5px)" },
-                    visible: {
-                      opacity: 1,
-                      y: "0%",
-                      filter: "blur(0px)",
-                      transition: { duration: 0.78, delay: 0.08, ease: revealEase },
-                    },
-                  }}
-                  className="inline-block text-[#EBC45D]"
-                >
-                  you actually need.
-                </motion.span>
-              </span>
+              <motion.span
+                variants={{
+                  hidden: { opacity: 0, y: 18, filter: "blur(5px)" },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    filter: "blur(0px)",
+                    transition: { duration: 0.76, ease: revealEase },
+                  },
+                }}
+                className="block"
+              >
+                Start with the project you actually need.
+              </motion.span>
             </h2>
 
             <motion.p
@@ -114,7 +96,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
                 hidden: { opacity: 0, y: 10 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.52, ease: revealEase } },
               }}
-              className="mt-5 max-w-[490px] text-[14px] leading-[1.85] text-[#B6B1A4] sm:text-[15px]"
+              className="mt-5 max-w-[540px] text-[14px] leading-[1.85] text-[#B6B1A4] sm:text-[15px]"
             >
               Choose your stack, capabilities and structure. Generate a focused
               Next.js foundation, then spend your time building what makes the
@@ -168,9 +150,8 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
               </span>
 
               <motion.span
-                whileHover={prefersReduced ? undefined : { x: 3, y: -3 }}
-                transition={{ duration: 0.22, ease: revealEase }}
                 whileHover={prefersReduced ? undefined : { x: 3, y: -3, color: "#EBC45D" }}
+                transition={{ duration: 0.22, ease: revealEase }}
                 className="ml-1 shrink-0 text-[#9F998B]"
               >
                 <ArrowUpRight size={15} aria-hidden="true" />

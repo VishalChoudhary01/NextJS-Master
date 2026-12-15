@@ -571,35 +571,42 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 - No motion suggests a live build or a guaranteed cleanup.
 - The entire section is readable in light/dark themes and at desktop, tablet and mobile widths.
 
-### 4.12 Final CTA — Foundation Flow
+### 4.12 Final CTA — stacked foundation scene
 
-**Status: implemented on `feature/abstract-brass-brand-identity`.** The CTA uses Tailwind CSS v4 JSX utilities for layout and atmosphere, with Motion SVG artwork. The previous six-piece hexagonal framework and central circular traces are retired. The command panel, real clipboard interaction, npm package link, version and download data remain unchanged.
+**Status: implemented on `feature/abstract-brass-brand-identity`.** The CTA uses one-line brand typography and a clear three-plate architectural stack. The artwork is SVG geometry rather than an ambiguous trail of open diagonal lines.
 
-**Purpose:** make the final action feel like a foundation coming together: separate structural layers become one coherent, ready-to-configure starting point.
+**Purpose:** make the concept of a dependable project foundation immediately readable: three substantial, separate structural plates with visible top faces and thick front edges.
 
 - Keep CTA and footer on one continuous Carbon/Ink surface. The footer begins below one fine divider and stays still.
-- Keep the asymmetric desktop split: editorial message and npm context at left; one substantial shell-command panel at right. Stack in that order on tablet/mobile.
+- Use a balanced desktop split with a wider editorial column at left and a slightly narrower shell-command column at right. The left copy must have enough room to breathe; use a natural wrapping headline with no manually split words or forced line break.
 - Keep the npm context as one clickable package lockup using the official `SiNpm` mark in npm red (`#CB3837`), `nextjs-master-setup`, optional version and optional last-seven-days downloads. Reuse the supplied data and current npm URL; do not add another fetch or statistics card.
-- Replace the hexagonal framework with `FoundationFlowArtwork`: three offset, open architectural planes linked by partial structural risers. The planes are asymmetric, layered and deliberately open-ended; do not create a closed badge, centered monogram, hexagon, cube, orbit or ring.
-- On first viewport entry, the three planes settle in a short stagger, the structural risers draw in reading order, and the connection points resolve. A single fine brass signal then travels along the foundation route on a quiet 10.5-second repeat. Anchor points breathe at different offsets; the structure itself remains essentially still.
-- Keep the artwork atmospheric and behind content. A broad local brass falloff may illuminate the right side, but no high-contrast glow, excessive metallic gradient or visual obstruction is allowed. The shell panel remains the foreground focus.
-- The existing spring-smoothed artwork drift may remain at approximately ±14px. Do not scroll-scrub the signal, animate command content from scroll, add pointer tracking or introduce a spinner-like loop.
+- Replace the previous open-plane illustration with `FoundationFlowArtwork`: three broad isometric slabs arranged in a clear vertical stack. Each slab has one readable top plane and two thick visible side faces. The layers share a consistent footprint and are drawn bottom → middle → top so the depth order is obvious.
+- Keep inset seams sparse and aligned to the plate perspective. Do not add loose diagonal rails, floating dots, random anchor constellations, orbit geometry, or open line networks that make the artwork read as an abstract diagram.
+- On first viewport entry, the lower, middle and upper plates settle into place in a restrained stagger. A single narrow brass light trace glides across the upper plate's front seam on a quiet 8.8-second cycle. The slabs themselves remain still after assembly.
+- Keep the stack behind the content and command panel, but let the upper/right and lower/right portions remain visible so the three-layer silhouette is legible. Use a soft brass falloff only; no bright glow or heavy metallic effects.
+- Preserve subtle spring-smoothed vertical artwork drift (approximately ±14px desktop, ±6px mobile). Do not scroll-scrub the signal or animate command/copy content from scroll.
 - Preserve the clipboard selection → payload flight → clipboard draw/check sequence and its real success/failure states.
-- At tablet/mobile widths, scale and crop the artwork toward the outer edge, reduce its opacity and retain normal-flow content. Never let the artwork create horizontal overflow or sit behind readable copy with enough contrast to compete.
+- At tablet/mobile widths, scale and crop the stack toward the outer edge and lower its opacity. Never create horizontal overflow or cover readable content.
+
+**Typography and spacing**
+- The shared brand lockup is one line: `NextJS Master`, with only `Master` carrying the brass gradient.
+- The CTA headline is one natural text block: `Start with the project you actually need.`. Do not force a line break after “project”. Let the wider left column and responsive type scale determine its natural wrap.
+- Maintain a clear gap between headline, supporting copy, npm context and the command panel. Do not compress the copy to make room for background artwork.
 
 **Reduced motion**
-- Render all planes, risers, route and anchors in their fully assembled static state.
-- Disable the continuous travelling signal, pulsing nodes and artwork parallax.
+- Render all three completed plates and their thick side faces as a static stack.
+- Disable the travelling light trace and artwork parallax.
 - Keep the command, copy action and confirmation state fully functional.
 
 **Pass conditions**
-1. No CTA reference to the retired hexagonal framework, six-piece geometry or circular orbit traces remains.
-2. The art reads as three offset architectural planes connected by open risers, not a logo or closed badge.
-3. Entrance is one-time; only the subtle signal and anchor breathing repeat.
-4. Motion remains behind the existing CTA copy and command panel.
-5. Clipboard behavior, npm destination, package version and download data are unchanged.
-6. Reduced motion leaves a complete static illustration and preserves all interactions.
-7. Desktop, tablet and mobile have no horizontal overflow or obscured copy.
+1. The CTA artwork is immediately recognizable as three solid stacked plates, not an abstract set of diagonal line fragments.
+2. Each plate visibly has a top face and side thickness; all three are aligned as one layered object.
+3. The animation assembles bottom → middle → top once, then runs only the restrained upper-surface light trace.
+4. The left text column is wider and the headline has no forced line break.
+5. The brand name appears on one line in header and footer, with the brass gradient applied to `Master`.
+6. Clipboard behavior, npm destination, package version and download data remain unchanged.
+7. Reduced motion leaves a complete static stack and preserves all interactions.
+8. Desktop, tablet and mobile have no horizontal overflow or obscured copy.
 
 ---
 
