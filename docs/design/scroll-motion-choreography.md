@@ -324,8 +324,8 @@ The capability index is a distinct reading surface after the pinned Inputs → R
 
 **Composition**
 - Move the four concrete consequence mappings into a compact, full-width band with a short introduction and a two-column mapping list.
-- Give the catalogue one broad, diagonally cut solid background plane, treated as an architectural surface shift rather than line artwork. Use a soft gradient wash for depth; no repeating grid, diagonal strokes, crossing routes, node dots or registration marks.
-- Light mode: a warm raised-paper plane over ivory. Dark mode: a muted graphite plane over ink. The cut is one filled shape with a smooth tonal transition, never a thin outline. The foreground catalogue surface stays near-opaque and preserves the reading contrast.
+- Let the catalogue break out to the full viewport width. Use a purposeful inline SVG background map: five category input rails converge toward a generated-project file tree. Keep the map in the outer gutters so its meaning is visible without drawing through content.
+- Light mode: warm paper surface, graphite boundaries and muted brass markers. Dark mode: ink/graphite surface, soft neutral boundaries and subdued brass markers. A full-width tonal wash supports the map; the centered near-opaque catalogue surface protects copy, descriptions and output paths.
 - Put all catalogue content on a near-opaque raised surface (approximately 97–98% surface mix) with a subtle blur, border and 4px radius. Do not put descriptions or output paths directly on the decorative layer.
 - Arrange the five groups in two explicit columns. Left: Build (5) and State & data (3). Right: Experience (3), Forms (2) and UI (4). This gives an 8/9 choice balance.
 - Each category has a numbered heading, choice count, purpose summary and compact rows. Every row keeps its capability name, full detail, effect label and exact output string. The effect label and monospace output sit in a visually separate, muted sub-surface.
@@ -346,7 +346,7 @@ The capability index is a distinct reading surface after the pinned Inputs → R
 **Pass conditions**
 - All 5 groups, 17 choices, full descriptions, effect labels and output paths are visible without interaction.
 - The two columns contain 8 and 9 choices respectively.
-- The diagonal is a broad filled surface transition, not a thin stroke; there are no crossing lines, grid, nodes or details beneath readable copy.
+- The full-width artwork reads as one connected capability-to-project map, not isolated geometry. The lane labels and file-tree nodes are intentional and align with the five supported capability groups and generated output concept.
 - Category groups reveal once, and all content remains visible without animation.
 
 ### 4.9 UI primitives — composed specimen sheet

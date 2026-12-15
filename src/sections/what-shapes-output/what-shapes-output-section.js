@@ -339,7 +339,81 @@ export function WhatShapesOutputSection() {
           aria-labelledby="capability-library-heading"
           className="capability-library mt-14 sm:mt-16"
         >
-          <div className="capability-library__art" aria-hidden="true" />
+          <div className="capability-library__art" aria-hidden="true">
+            <svg viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
+              <g fill="none" stroke="var(--border-strong)" strokeWidth="1.15" strokeLinecap="square">
+                <path d="M150 309 H172 V457 H232" />
+                <path d="M150 383 H172" />
+                <path d="M150 457 H232" />
+                <path d="M150 531 H172" />
+                <path d="M150 605 H172 V457" />
+                <path d="M172 309 V605" strokeOpacity=".52" />
+                <path d="M1268 300 V640" strokeOpacity=".62" />
+                <path d="M1268 320 H1288 M1268 386 H1288 M1268 452 H1288 M1268 518 H1288 M1268 584 H1288" />
+              </g>
+
+              <g fill="var(--surface-raised)" fillOpacity=".74" stroke="var(--border-strong)" strokeWidth="1">
+                <rect x="26" y="288" width="124" height="42" rx="2" />
+                <rect x="26" y="362" width="124" height="42" rx="2" />
+                <rect x="26" y="436" width="124" height="42" rx="2" />
+                <rect x="26" y="510" width="124" height="42" rx="2" />
+                <rect x="26" y="584" width="124" height="42" rx="2" />
+              </g>
+
+              <g fill="var(--muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="8.5" letterSpacing=".7">
+                <text x="36" y="313">01</text>
+                <text x="36" y="387">02</text>
+                <text x="36" y="461">03</text>
+                <text x="36" y="535">04</text>
+                <text x="36" y="609">05</text>
+                <text x="60" y="313">BUILD</text>
+                <text x="60" y="387">STATE</text>
+                <text x="60" y="461">EXPERIENCE</text>
+                <text x="60" y="535">FORMS</text>
+                <text x="60" y="609">UI</text>
+                <text x="26" y="264" fontSize="8" letterSpacing="1.4">CAPABILITY INPUTS</text>
+              </g>
+
+              <g fill="var(--brand-primary)">
+                <rect x="137" y="304" width="5" height="10" />
+                <rect x="137" y="378" width="5" height="10" />
+                <rect x="137" y="452" width="5" height="10" />
+                <rect x="137" y="526" width="5" height="10" />
+                <rect x="137" y="600" width="5" height="10" />
+                <circle cx="172" cy="457" r="3.5" />
+                <circle cx="1268" cy="452" r="3.5" />
+              </g>
+
+              <g>
+                <rect x="1288" y="282" width="128" height="358" rx="2" fill="var(--surface-raised)" fillOpacity=".8" stroke="var(--border-strong)" />
+                <path d="M1288 312 H1416" stroke="var(--border-strong)" strokeWidth="1" />
+                <text x="1300" y="302" fill="var(--brand-primary)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" letterSpacing=".8">GENERATED OUTPUT</text>
+
+                <g fill="var(--muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="8.1">
+                  <text x="1316" y="337">package.json</text>
+                  <text x="1316" y="403">src / app</text>
+                  <text x="1316" y="469">components</text>
+                  <text x="1316" y="535">providers</text>
+                  <text x="1316" y="601">config</text>
+                </g>
+                <g fill="none" stroke="var(--border-strong)" strokeWidth="1">
+                  <path d="M1301 329 h8 v8 h-8 z M1305 329 v-3 h8" />
+                  <path d="M1301 395 h8 v8 h-8 z M1305 395 v-3 h8" />
+                  <path d="M1301 461 h8 v8 h-8 z M1305 461 v-3 h8" />
+                  <path d="M1301 527 h8 v8 h-8 z M1305 527 v-3 h8" />
+                  <path d="M1301 593 h8 v8 h-8 z M1305 593 v-3 h8" />
+                  <path d="M1288 320 H1278 M1288 386 H1278 M1288 452 H1278 M1288 518 H1278 M1288 584 H1278" strokeOpacity=".7" />
+                </g>
+                <g fill="var(--brand-primary)" fillOpacity=".92">
+                  <rect x="1404" y="328" width="4" height="4" />
+                  <rect x="1404" y="394" width="4" height="4" />
+                  <rect x="1404" y="460" width="4" height="4" />
+                  <rect x="1404" y="526" width="4" height="4" />
+                  <rect x="1404" y="592" width="4" height="4" />
+                </g>
+              </g>
+            </svg>
+          </div>
           <div className="capability-library__surface relative">
             <header className="grid gap-5 border-b border-border px-5 py-6 sm:px-7 sm:py-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-9 lg:py-9">
               <div className="min-w-0">

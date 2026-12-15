@@ -1359,55 +1359,68 @@ html.theme-transitioning body main * {
 
 
 
-/* Capability catalogue: one deliberate architectural plane, not a field of
-   intersecting drafting lines. The broad cut stays behind the reading surface. */
+/* Full-bleed capability map: five option lanes resolve into a generated
+   project tree. The SVG is a purposeful system diagram, not background noise. */
 .capability-library {
-  --capability-plane: color-mix(in srgb, var(--surface-raised) 58%, var(--surface));
-  --capability-glow: color-mix(in srgb, var(--brand-primary) 8%, transparent);
   position: relative;
   isolation: isolate;
+  padding-block: clamp(2.75rem, 5vw, 5rem);
 }
 
-.dark .capability-library {
-  --capability-plane: color-mix(in srgb, var(--surface-raised) 48%, var(--surface));
-  --capability-glow: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+.capability-library::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  border-block: 1px solid color-mix(in srgb, var(--border-strong) 54%, transparent);
+  background:
+    radial-gradient(ellipse at 8% 48%, color-mix(in srgb, var(--brand-primary) 10%, transparent), transparent 27%),
+    radial-gradient(ellipse at 92% 52%, color-mix(in srgb, var(--brand-primary) 8%, transparent), transparent 28%),
+    linear-gradient(180deg, var(--surface) 0%, var(--background) 52%, var(--surface) 100%);
 }
 
 .capability-library__art {
   position: absolute;
   z-index: -1;
-  inset: -1.75rem -5vw -1.5rem;
-  overflow: hidden;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 86% 14%, var(--capability-glow), transparent 43%);
+  color: var(--border-strong);
+  opacity: 0.88;
 }
 
-.capability-library__art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    138deg,
-    var(--capability-plane) 0%,
-    color-mix(in srgb, var(--capability-plane) 72%, var(--surface)) 100%
-  );
-  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
+.capability-library__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dark .capability-library__art {
+  opacity: 0.72;
 }
 
 .capability-library__surface {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1120px);
+  margin-inline: auto;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--surface-raised) 97%, transparent);
-  box-shadow: 0 24px 64px -54px rgba(20, 19, 15, 0.32);
-  -webkit-backdrop-filter: blur(14px) saturate(1.08);
-  backdrop-filter: blur(14px) saturate(1.08);
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+  box-shadow: 0 28px 72px -54px rgba(20, 19, 15, 0.34);
+  -webkit-backdrop-filter: blur(10px) saturate(1.06);
+  backdrop-filter: blur(10px) saturate(1.06);
 }
 
 .dark .capability-library__surface {
-  background: color-mix(in srgb, var(--surface-raised) 98%, transparent);
-  box-shadow: 0 28px 72px -52px rgba(0, 0, 0, 0.78);
+  background: color-mix(in srgb, var(--surface-raised) 97%, transparent);
+  box-shadow: 0 30px 76px -52px rgba(0, 0, 0, 0.72);
 }
 
 .capability-library__category {
@@ -1434,24 +1447,29 @@ html.theme-transitioning body main * {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1199px) {
   .capability-library__art {
-    inset: -1rem -10vw;
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 767px) {
+  .capability-library {
+    padding-block: 2rem;
   }
 
-  .capability-library__art::before {
-    clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%);
+  .capability-library__art {
+    opacity: 0.12;
   }
 
   .capability-library__surface {
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .capability-library__art,
-  .capability-library__art::before {
-    transform: none !important;
+  .capability-library__art {
+    transform: translateX(-50%) !important;
   }
 }
