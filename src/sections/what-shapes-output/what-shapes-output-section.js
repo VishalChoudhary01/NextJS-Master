@@ -10,7 +10,8 @@ const outputStages = [
     number: "01",
     label: "Inputs",
     title: "Start with the project you are actually building.",
-    description: "Project type, language, styling and selected capabilities establish the requirements before the generator resolves the implementation.",
+    description:
+      "Project type, language, styling and selected capabilities establish the requirements before the generator resolves the implementation.",
     details: [
       { label: "Project type", value: "Landing Page, Website or Dashboard" },
       { label: "Language", value: "JavaScript or TypeScript" },
@@ -22,7 +23,8 @@ const outputStages = [
     number: "02",
     label: "Resolve",
     title: "Turn those choices into a dependency plan.",
-    description: "The generator resolves required and optional packages, provider wiring and conditional relationships. Unselected integrations stay out of the plan.",
+    description:
+      "The generator resolves required and optional packages, provider wiring and conditional relationships. Unselected integrations stay out of the plan.",
     details: [
       { label: "Required packages", value: "The dependencies needed by the selected foundation" },
       { label: "Optional tools", value: "Added only when their capability is selected" },
@@ -34,7 +36,8 @@ const outputStages = [
     number: "03",
     label: "Write",
     title: "Generate the architecture that matches the plan.",
-    description: "The final project receives the selected source files, routes, providers and component integrations—not a generic bundle of every available option.",
+    description:
+      "The final project receives the selected source files, routes, providers and component integrations—not a generic bundle of every available option.",
     details: [
       { label: "Source files", value: "JavaScript or TypeScript extensions follow the language choice" },
       { label: "Routes and components", value: "Only the structures required by the selected project" },
@@ -50,6 +53,91 @@ const sampleMappings = [
   { input: "TypeScript selected", output: ".ts / .tsx source and tsc --noEmit validation" },
   { input: "Global CSS selected", output: "Global stylesheet; no Tailwind or shadcn path" },
 ];
+
+const capabilityColumns = [
+  ["build", "state"],
+  ["experience", "forms", "ui"],
+].map((ids) =>
+  ids
+    .map((id) => categories.find((category) => category.id === id))
+    .filter(Boolean),
+);
+
+const capabilityCount = categories.reduce(
+  (total, category) => total + category.items.length,
+  0,
+);
+
+function CapabilityItem({ item, index }) {
+  return (
+    <li className="capability-library__item">
+      <div className="grid min-w-0 gap-2.5 sm:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] sm:gap-4">
+        <div className="min-w-0">
+          <div className="flex items-start gap-2.5">
+            <span className="mt-[2px] shrink-0 font-mono text-[9px] tabular-nums text-brand-primary/80">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h5 className="min-w-0 text-[12px] font-semibold leading-[1.45] text-foreground">
+              {item.name}
+            </h5>
+          </div>
+          <p className="mt-1.5 pl-[22px] text-[10px] leading-[1.7] text-muted sm:text-[10.5px]">
+            {item.detail}
+          </p>
+        </div>
+
+        <div className="capability-library__output min-w-0 sm:mt-0.5">
+          <p className="mb-1 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-muted">
+            {item.effectLabel}
+          </p>
+          <code className="block break-words font-mono text-[9px] leading-[1.65] text-foreground/85">
+            {item.output}
+          </code>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function CapabilityCategory({ category, index, prefersReduced }) {
+  return (
+    <motion.article
+      initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.46,
+        delay: (index % 2) * 0.055,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="capability-library__category min-w-0"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="font-mono text-[9px] font-semibold tabular-nums text-brand-primary">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h4 className="text-[14px] font-semibold tracking-[-0.015em] text-foreground">
+            {category.label}
+          </h4>
+        </div>
+        <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+          {String(category.items.length).padStart(2, "0")} choices
+        </span>
+      </div>
+
+      <p className="mt-2 max-w-[520px] text-[10.5px] leading-[1.7] text-muted">
+        {category.summary}
+      </p>
+
+      <ul className="mt-3.5">
+        {category.items.map((item, itemIndex) => (
+          <CapabilityItem key={item.name} item={item} index={itemIndex} />
+        ))}
+      </ul>
+    </motion.article>
+  );
+}
 
 export function WhatShapesOutputSection() {
   const prefersReduced = useReducedMotion();
@@ -73,12 +161,17 @@ export function WhatShapesOutputSection() {
               <span className="h-px w-6 bg-brand-primary/75" aria-hidden="true" />
               What shapes the output
             </p>
-            <h2 id="capabilities-heading" className="max-w-[700px] text-[clamp(1.9rem,3.5vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.05em] text-foreground">
+            <h2
+              id="capabilities-heading"
+              className="max-w-[700px] text-[clamp(1.9rem,3.5vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
+            >
               Your choices change what the generator writes.
             </h2>
           </div>
           <p className="max-w-[540px] text-[13px] leading-[1.85] text-muted sm:text-[14px] lg:justify-self-end">
-            Project type, language, styling and selected capabilities resolve into a matching dependency plan, provider wiring, configuration and source files. Follow the path from the first decision to the generated architecture.
+            Project type, language, styling and selected capabilities resolve into a matching
+            dependency plan, provider wiring, configuration and source files. Follow the path from
+            the first decision to the generated architecture.
           </p>
         </div>
 
@@ -99,11 +192,15 @@ export function WhatShapesOutputSection() {
                   From project choices to source files.
                 </h3>
                 <p className="mt-2 max-w-[270px] text-[11px] leading-[1.7] text-muted">
-                  The map stays in view while each part of the process moves through the reading area.
+                  The map stays in view while each part of the process moves through the reading
+                  area.
                 </p>
 
                 <div className="relative mt-9 flex flex-col gap-8">
-                  <span className="absolute bottom-4 left-[17px] top-4 w-px bg-border" aria-hidden="true" />
+                  <span
+                    className="absolute bottom-4 left-[17px] top-4 w-px bg-border"
+                    aria-hidden="true"
+                  />
                   <motion.span
                     aria-hidden="true"
                     className="absolute bottom-4 left-[17px] top-4 w-px origin-top bg-brand-primary"
@@ -196,101 +293,132 @@ export function WhatShapesOutputSection() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-12 border-t border-border-strong pt-10 lg:grid-cols-[minmax(240px,0.72fr)_minmax(0,1.28fr)] lg:gap-16">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.16 }}
-            transition={{ duration: 0.48 }}
-            className="min-w-0"
-          >
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-              Concrete consequences
-            </p>
-            <h3 className="mt-3 max-w-[360px] text-[21px] font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-              A choice has an explicit output.
-            </h3>
-            <p className="mt-2 max-w-[420px] text-[11px] leading-[1.75] text-muted">
-              Selected and omitted options lead to different dependencies, file paths and validation behavior.
-            </p>
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-16 border-y border-border-strong py-8 sm:py-9"
+        >
+          <div className="grid gap-6 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)] lg:items-start lg:gap-12">
+            <div className="min-w-0">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+                Concrete consequences
+              </p>
+              <h3 className="mt-3 max-w-[360px] text-[21px] font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
+                A choice has an explicit output.
+              </h3>
+              <p className="mt-2 max-w-[420px] text-[11px] leading-[1.75] text-muted">
+                Selected and omitted options lead to different dependencies, file paths and
+                validation behavior.
+              </p>
+            </div>
 
-            <div className="mt-6 divide-y divide-border border-y border-border">
-              {sampleMappings.map((item) => (
+            <div className="grid min-w-0 gap-x-8 sm:grid-cols-2">
+              {sampleMappings.map((item, index) => (
                 <div
                   key={item.input}
-                  className="grid gap-1.5 py-3.5 sm:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] sm:gap-4"
+                  className={
+                    "min-w-0 border-t border-border/80 py-4 " +
+                    (index < 2 ? "sm:border-t-0 sm:pt-0" : "")
+                  }
                 >
-                  <p className="text-[11px] font-medium leading-[1.5] text-foreground">
+                  <p className="text-[11px] font-semibold leading-[1.5] text-foreground">
                     {item.input}
                   </p>
-                  <p className="break-words font-mono text-[9px] leading-[1.7] text-muted">
+                  <p className="mt-1.5 break-words font-mono text-[9px] leading-[1.7] text-muted">
                     {item.output}
                   </p>
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
+        </motion.div>
 
-          <div className="min-w-0">
-            <div className="mb-6">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-                Capability index
-              </p>
-              <h3 className="mt-3 text-[21px] font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-                Supported choices, mapped to their output.
-              </h3>
-              <p className="mt-2 max-w-[540px] text-[11px] leading-[1.75] text-muted">
-                Each group keeps its own purpose and lists the packages or source structures it contributes.
-              </p>
-            </div>
-
-            <div className="grid gap-x-9 lg:grid-cols-2">
-              {categories.map((category, index) => (
-                <motion.article
-                  key={category.id}
-                  initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.42, delay: (index % 2) * 0.06 }}
-                  className="min-w-0 border-t border-border py-5"
+        <section
+          aria-labelledby="capability-library-heading"
+          className="capability-library mt-14 sm:mt-16"
+        >
+          <div className="capability-library__art" aria-hidden="true" />
+          <div className="capability-library__surface relative">
+            <header className="grid gap-5 border-b border-border px-5 py-6 sm:px-7 sm:py-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-9 lg:py-9">
+              <div className="min-w-0">
+                <p className="mb-3 flex items-center gap-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                  <span className="h-px w-5 bg-brand-primary/75" aria-hidden="true" />
+                  Capability architecture / catalogue
+                </p>
+                <h3
+                  id="capability-library-heading"
+                  className="max-w-[650px] text-[clamp(1.55rem,2.6vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-foreground"
                 >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h4 className="text-[13px] font-semibold text-foreground">
-                      {category.label}
-                    </h4>
-                    <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
-                      {category.items.length} choices
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[10px] leading-[1.7] text-muted">
-                    {category.summary}
-                  </p>
+                  Choose what the project needs. Leave the rest out.
+                </h3>
+                <p className="mt-3 max-w-[620px] text-[11px] leading-[1.8] text-muted sm:text-[12px]">
+                  Five groups organize the supported capabilities. Every option maps to its
+                  dependency, configuration or generated source output; none is presented as a
+                  bundle enabled by default.
+                </p>
+              </div>
 
-                  <ul className="mt-4 grid gap-4">
-                    {category.items.map((item) => (
-                      <li key={item.name} className="min-w-0 border-l border-border/70 pl-3">
-                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <p className="text-[10px] font-semibold text-foreground">
-                            {item.name}
-                          </p>
-                          <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted">
-                            {item.effectLabel}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-[10px] leading-[1.65] text-muted">
-                          {item.detail}
-                        </p>
-                        <p className="mt-1.5 break-words font-mono text-[9px] leading-[1.65] text-brand-primary/90">
-                          {item.output}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.article>
+              <div className="flex items-center gap-5 border-t border-border pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                <div>
+                  <p className="font-mono text-[20px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
+                    {String(categories.length).padStart(2, "0")}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                    Groups
+                  </p>
+                </div>
+                <span className="h-8 w-px bg-border" aria-hidden="true" />
+                <div>
+                  <p className="font-mono text-[20px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
+                    {String(capabilityCount).padStart(2, "0")}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                    Choices
+                  </p>
+                </div>
+              </div>
+            </header>
+
+            <div className="grid min-w-0 gap-8 px-5 py-2 sm:px-7 lg:grid-cols-2 lg:gap-0 lg:px-9">
+              {capabilityColumns.map((column, columnIndex) => (
+                <div
+                  key={columnIndex === 0 ? "foundation-and-state" : "experience-and-interface"}
+                  className={
+                    "min-w-0 space-y-7 py-5 sm:space-y-8 sm:py-7 " +
+                    (columnIndex === 1
+                      ? "border-t border-border lg:border-l lg:border-t-0 lg:pl-8"
+                      : "lg:pr-8")
+                  }
+                >
+                  {column.map((category, categoryIndex) => (
+                    <CapabilityCategory
+                      key={category.id}
+                      category={category}
+                      index={columnIndex === 0 ? categoryIndex : categoryIndex + 2}
+                      prefersReduced={prefersReduced}
+                    />
+                  ))}
+                </div>
               ))}
             </div>
+
+            <footer className="flex flex-wrap items-start justify-between gap-3 border-t border-border bg-surface/70 px-5 py-4 sm:px-7 lg:px-9">
+              <p className="max-w-[720px] text-[10px] leading-[1.7] text-muted">
+                Capability support is conditional. The selected project foundation determines
+                which packages, providers and source paths are included in the generated output.
+              </p>
+              <a
+                href="#explore-wizard"
+                className="inline-flex min-h-8 shrink-0 items-center gap-1.5 text-[10px] font-medium text-brand-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                Explore the wizard
+                <span aria-hidden="true">↗</span>
+              </a>
+            </footer>
           </div>
-        </div>
+        </section>
       </Container>
     </section>
   );

@@ -317,6 +317,38 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 - All mappings and all supported capability details remain present, readable and accessible without animation.
 - Mobile and reduced-motion layouts use normal flow with no pinned content or horizontal overflow.
 
+
+#### Capability architecture catalogue — full-width composition
+
+The capability index is a distinct reading surface after the pinned Inputs → Resolve → Write scene and its concrete consequence examples. It is not a tabbed selector, accordion or second configurator.
+
+**Composition**
+- Move the four concrete consequence mappings into a compact, full-width band with a short introduction and a two-column mapping list.
+- Give the catalogue its own full-width surface and a restrained dependency-architecture pattern. The pattern uses thin module/grid lines, a few connected routes and small registration nodes; keep it around the perimeter and central gutter.
+- Use warm paper / graphite construction lines and muted brass nodes in light mode. Use ink / graphite lines and subdued brass nodes in dark mode. The pattern must fade before it competes with text.
+- Put all catalogue content on a near-opaque raised surface (approximately 97–98% surface mix) with a subtle blur, border and 4px radius. Do not put descriptions or output paths directly on the decorative layer.
+- Arrange the five groups in two explicit columns. Left: Build (5) and State & data (3). Right: Experience (3), Forms (2) and UI (4). This gives an 8/9 choice balance.
+- Each category has a numbered heading, choice count, purpose summary and compact rows. Every row keeps its capability name, full detail, effect label and exact output string. The effect label and monospace output sit in a visually separate, muted sub-surface.
+- Keep the column order and all 17 options in normal document flow. Do not hide any content behind tabs, accordions or a "show more" control.
+
+**Scroll behavior**
+- Reveal the consequence band once as one group.
+- Reveal each capability category once as it enters the viewport. Animate the category as a group; do not animate every description or output path independently.
+- No sticky capability panel, scroll scrubbing, parallax, auto-advance or interactive category navigation. The pinned behavior ends with the three-stage architecture trace.
+- Under reduced motion, render all content immediately with no entrance movement.
+
+**Responsive and contrast**
+- Desktop: two balanced columns with a quiet vertical divider. Keep Build + State on the left and Experience + Forms + UI on the right.
+- Tablet: preserve two columns only while each category retains comfortable text and code widths; stack the columns at narrower widths.
+- Mobile: stack categories in the same reading order, keep output strings wrapping safely and avoid horizontal scrolling.
+- Check the warm-paper/brass treatment and the ink/graphite/brass treatment separately. The raised content surface must preserve comfortable contrast in both themes.
+
+**Pass conditions**
+- All 5 groups, 17 choices, full descriptions, effect labels and output paths are visible without interaction.
+- The two columns contain 8 and 9 choices respectively.
+- Pattern lines and nodes remain decorative; they never cross readable copy at a contrast that competes with it.
+- Category groups reveal once, and all content remains visible without animation.
+
 ### 4.9 UI primitives — composed specimen sheet
 
 **Purpose:** communicate the supported primitives and their visual quality without looking like a dashboard or interactive playground.

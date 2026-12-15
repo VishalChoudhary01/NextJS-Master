@@ -1334,3 +1334,95 @@ html.theme-transitioning body main * {
   }
 }
 
+
+
+/* Capability catalogue: theme-aware dependency-map atmosphere kept behind a
+   near-opaque reading surface. The artwork stays at the perimeter and gutter. */
+.capability-library {
+  --capability-grid: rgba(118, 83, 0, 0.13);
+  --capability-node: rgba(118, 83, 0, 0.34);
+  position: relative;
+  isolation: isolate;
+}
+
+.dark .capability-library {
+  --capability-grid: rgba(235, 196, 93, 0.13);
+  --capability-node: rgba(235, 196, 93, 0.38);
+}
+
+.capability-library__art {
+  position: absolute;
+  z-index: -1;
+  inset: -1.75rem -5vw -1.5rem;
+  pointer-events: none;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(circle at 7% 18%, var(--capability-node) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 12% 72%, var(--capability-node) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 92% 26%, var(--capability-node) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 87% 84%, var(--capability-node) 0 1.5px, transparent 2.5px),
+    linear-gradient(32deg, transparent 0 17.9%, var(--capability-grid) 18% 18.08%, transparent 18.18% 100%),
+    linear-gradient(148deg, transparent 0 41.9%, var(--capability-grid) 42% 42.08%, transparent 42.18% 100%),
+    linear-gradient(90deg, transparent 0 49.95%, var(--capability-grid) 50% 50.06%, transparent 50.12% 100%),
+    repeating-linear-gradient(0deg, var(--capability-grid) 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(90deg, var(--capability-grid) 0 1px, transparent 1px 38px);
+  mask-image: linear-gradient(90deg, #000 0%, #000 8%, transparent 27%, transparent 73%, #000 92%, #000 100%);
+}
+
+.capability-library__surface {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface-raised) 97%, transparent);
+  box-shadow: 0 24px 64px -54px rgba(20, 19, 15, 0.32);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  backdrop-filter: blur(14px) saturate(1.08);
+}
+
+.dark .capability-library__surface {
+  background: color-mix(in srgb, var(--surface-raised) 98%, transparent);
+  box-shadow: 0 28px 72px -52px rgba(0, 0, 0, 0.78);
+}
+
+.capability-library__category {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 1.15rem;
+}
+
+.capability-library__item {
+  min-width: 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+.capability-library__item:first-child {
+  border-top: 0;
+  padding-top: 0.15rem;
+}
+
+.capability-library__output {
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  border-left: 2px solid color-mix(in srgb, var(--brand-primary) 52%, var(--border));
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .capability-library__art {
+    inset: -1rem -10vw;
+    opacity: 0.46;
+    background-size: auto;
+  }
+
+  .capability-library__surface {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-library__art {
+    transform: none !important;
+  }
+}
