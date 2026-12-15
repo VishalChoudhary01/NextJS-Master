@@ -198,6 +198,39 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* A quiet brass scrollbar shared by the page and nested scroll regions. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand-primary) 55%, var(--border-strong)) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--brand-primary) 55%, var(--border-strong));
+  background-clip: padding-box;
+  transition: background-color 160ms ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--brand-primary) 24%, transparent);
   color: var(--foreground);
@@ -426,12 +459,12 @@ samp {
 .cli-terminal__viewport {
   background: #10100E;
   overscroll-behavior: contain;
-  scrollbar-color: #514C3D #191811;
+  scrollbar-color: color-mix(in srgb, var(--brand-primary) 55%, #514C3D) #191811;
   scrollbar-width: thin;
 }
 
 .cli-terminal__viewport::-webkit-scrollbar {
-  width: 7px;
+  width: 9px;
 }
 
 .cli-terminal__viewport::-webkit-scrollbar-track {
@@ -439,9 +472,17 @@ samp {
 }
 
 .cli-terminal__viewport::-webkit-scrollbar-thumb {
+  min-height: 36px;
   border: 2px solid #191811;
   border-radius: 4px;
-  background: #514C3D;
+  background: color-mix(in srgb, var(--brand-primary) 55%, #514C3D);
+  background-clip: padding-box;
+  transition: background-color 160ms ease;
+}
+
+.cli-terminal__viewport::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+  background-clip: padding-box;
 }
 
 @media (prefers-reduced-motion: reduce) {
