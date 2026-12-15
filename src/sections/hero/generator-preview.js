@@ -220,6 +220,7 @@ export function GeneratorPreview() {
   const prefersReducedMotion = useReducedMotion();
   const isReduced = Boolean(prefersReducedMotion);
   const [history, setHistory] = useState([]);
+  const [showStaticTranscript, setShowStaticTranscript] = useState(false);
   const [activeText, setActiveText] = useState(null);
   const [activeChoice, setActiveChoice] = useState(null);
   const [activeChoiceIndex, setActiveChoiceIndex] = useState(0);
@@ -231,7 +232,6 @@ export function GeneratorPreview() {
   const shouldFollowRef = useRef(true);
   const autoScrollRef = useRef(false);
   const hasPlayedRef = useRef(false);
-  const showFullStaticRef = useRef(false);
   const typingControlsRef = useRef(null);
 
   const typingProgress = useMotionValue(0);
@@ -251,7 +251,7 @@ export function GeneratorPreview() {
   });
 
   useEffect(() => {
-    if (!scrollRevision || isReduced || showFullStaticRef.current) return;
+    if (!scrollRevision || isReduced || showStaticTranscript) return;
 
     const viewport = viewportRef.current;
     if (!viewport || !shouldFollowRef.current) return;
@@ -266,13 +266,13 @@ export function GeneratorPreview() {
       top: viewport.scrollHeight,
       behavior: "smooth",
     });
-  }, [scrollRevision, isReduced]);
+  }, [scrollRevision, isReduced, showStaticTranscript]);
 
   useEffect(() => {
     if (isReduced) {
-      showFullStaticRef.current = true;
       shouldFollowRef.current = false;
-      return undefined;
+      const timer = window.setTimeout(() => setShowStaticTranscript(true), 0);
+      return () => window.clearTimeout(timer);
     }
 
     if (!isInView || hasPlayedRef.current) return undefined;
@@ -297,10 +297,10 @@ export function GeneratorPreview() {
     async function playSession() {
       let cycle = 0;
       shouldFollowRef.current = true;
+      setShowStaticTranscript(false);
 
       while (!stopped) {
         cycle += 1;
-        showFullStaticRef.current = false;
         setHistory([]);
         setActiveText(null);
         setActiveChoice(null);
@@ -452,7 +452,7 @@ export function GeneratorPreview() {
     shouldFollowRef.current = distanceFromBottom < 36;
   }
 
-  const isStatic = isReduced || showFullStaticRef.current;
+  const isStatic = isReduced || showStaticTranscript;
   const statusLabel = isStatic ? "static" : statusLabels[phase] || "running";
   const visibleHistory = isStatic ? terminalStaticLines : history;
 
