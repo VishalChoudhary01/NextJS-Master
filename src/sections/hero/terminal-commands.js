@@ -119,7 +119,7 @@ export const terminalSequence = [
     type: "output",
     phase: "generating",
     lines: [
-      output("◇  Resolving the selected project architecture...", "step"),
+      output("◇  Creating the current Next.js scaffold...", "step"),
       output("◆  nextjs-master-setup 0.4.2", "strong"),
       output("│  npm  ·  TypeScript  ·  Tailwind CSS v4", "info"),
       output("│  Selected: Motion, Lenis, Theme, React Icons, tailwind-merge", "muted"),
