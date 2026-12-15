@@ -629,29 +629,76 @@ Keep these chapter times from `src/data/media.js`:
 
 If the recording changes, update the source timestamps and design content from the recording itself. Never invent timestamps.
 
-### 4.11 Validated output and reliability
+### 4.11 Validated output and reliability — a clear path, explicit gates, honest recovery
 
-Present validation and failure recovery together as one source-backed trust section. Keep the main visual as an open pipeline with an adjacent recovery explanation, not two separate card or stepper sections.
+**Purpose:** show why generated output is safe to move into the requested destination, what is always checked, what depends on the chosen configuration, and what the CLI preserves when a run cannot finish.
 
-The audited generator source is `VishalChoudhary01/NextJS-Master-Setup`, package `0.4.2`, commit `57365529bf3887129d814f1a00d63b37e27e2ea8`. The inspected execution order is:
+**Source of truth**
 
-1. Collect configuration, run preflight checks and reject an existing destination.
-2. Create temporary staging under the operating system's temp directory.
-3. Scaffold the selected Next.js application in staging.
-4. Resolve selected packages/configuration and write the selected architecture.
-5. Install dependencies once, then verify every selected dependency and dev dependency is present.
-6. Run generated-project integrity checks for import declarations, local aliases, required/disabled files and configuration consistency.
-7. Run the Next.js production build.
-8. Run `tsc --noEmit` only for TypeScript projects.
-9. Run ESLint only when selected; Biome uses its fix pass and then the generated lint script; None runs neither.
-10. Promote to the requested destination only after every applicable check succeeds.
+The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package `0.4.2`, source commit `57365529bf3887129d814f1a00d63b37e27e2ea8`. Keep every label, command and recovery outcome aligned with this versioned source.
 
-Failure and recovery must remain accurate:
-- Before validation succeeds, generation/install/integrity/build/typecheck/lint failure triggers best-effort staging cleanup; the requested destination is not populated with unvalidated output.
-- On SIGINT/SIGTERM, the CLI tries to stop its active child process and remove staging.
-- If validation succeeded but the final move fails, the CLI preserves the valid staging project and prints a manual move command rather than deleting it.
+**Section copy**
 
-Do not imply TypeScript, ESLint and Biome all run together. The integrity check is not a full application test suite. This section is explanatory documentation of actual generator behavior, not a live run or fabricated progress display.
+- Eyebrow: **VALIDATION AND RECOVERY · SOURCE AUDITED**
+- Heading: **Validate the foundation before promotion.**
+- Supporting copy: “Each project is built in temporary staging, checked against its selected architecture, and moved to the requested destination only after the production build and applicable quality gates pass.”
+- Do not add a second explanatory paragraph or a fabricated “passed” result.
+
+**Content hierarchy**
+
+1. **Execution path — four grouped moments**
+   - **01 · Preflight and staging:** collect configuration, run preflight checks, reject an existing destination, then create temporary staging under the operating system's temp directory.
+   - **02 · Generate and resolve:** scaffold the selected Next.js application in staging, resolve selected packages/configuration and write the chosen architecture.
+   - **03 · Install and inspect:** install dependencies once; verify every selected dependency and dev dependency; check import declarations, local aliases, required/disabled files and configuration consistency.
+   - **04 · Build and applicable checks:** run the Next.js production build for every project. Run TypeScript and the selected code-quality path only when their conditions apply.
+2. **Conditional gates — make the always-on rule distinct from optional checks**
+   - **Always:** Next.js production build.
+   - **TypeScript projects:** `tsc --noEmit`.
+   - **ESLint selected:** run the generated project's lint script.
+   - **Biome selected:** run the Biome fix pass, then the generated project's lint script.
+   - **Code quality set to None:** run neither ESLint nor Biome.
+   - Never imply that TypeScript, ESLint and Biome all run together.
+3. **Promotion rule — one explicit outcome**
+   - Copy: **Only after every applicable check succeeds does the CLI move the staged project to the requested destination.**
+   - Keep the destination move as a separate final band after the four execution moments and conditional-gate explanation. Do not present it as another validation command.
+4. **Failure and recovery — three precise scenarios**
+   - **Generation or validation fails:** staging cleanup is attempted on a best-effort basis. Unvalidated output is not promoted and the requested destination is not populated with a partial project.
+   - **The run is interrupted:** on SIGINT/SIGTERM, the CLI tries to stop the active child process and best-effort remove staging.
+   - **The final move fails after validation:** preserve the complete validated project in staging and print its location plus a manual move command. Do not delete valid work or describe it as a validation failure.
+
+**Layout and layering**
+
+- Remove the full-section blueprint artwork, topographic contour SVG, diagonal line, vertical line and repeating horizontal line layers. Do not replace them with a new pattern, grid, photograph, radial wash or unrelated illustration.
+- Use a quiet, full-width, theme-aware solid section surface. Its depth comes from the content hierarchy and one restrained workspace surface, not background decoration.
+- Keep the heading outside the workspace with a clear left alignment and a readable copy width.
+- Below the heading, use one unified validation workspace with an **execution-path band** across its full width. At desktop, show four evenly weighted columns; each step contains its index, a small static icon, a short title and its source-backed explanation. Use only restrained internal separators; no decorative connector crossing the content.
+- Beneath the execution path, split the workspace into two editorial columns: **Conditional gates** and **Failure and recovery**. The gates side distinguishes the always-on production build from the three conditional code-quality cases. The recovery side presents the three failure scenarios as concise rows with trigger and actual CLI response.
+- Put the **Promote only after validation** statement in one full-width footer band, visually connected to the workspace but clearly separated from the failure states.
+- Use one outer surface with subtle internal dividers. Do not create an individual bordered card for every step or recovery item; do not use a dashboard/card grid.
+- Keep surfaces opaque and theme-aware. No frosted glass, translucent copy overlays or media behind text. Use the brand's existing 4px corner treatment and quiet brass only for labels and the promotion rule.
+
+**Responsive behavior**
+
+- Desktop: four execution columns in one row; conditional gates and recovery sit side by side below.
+- Tablet: execution path becomes a 2×2 grid; conditional gates and recovery stack when the available width would make either text column cramped.
+- Mobile: four execution moments become one ordered vertical list; gates and recovery remain fully expanded in reading order; the promotion rule follows them. No horizontal scrolling, nested scroll areas, fixed-height panels or hover-only content.
+
+**Motion**
+
+- Reveal the heading once with a short opacity/6px settle.
+- Reveal the execution-path workspace as one composition; step content follows with a restrained 45–60ms stagger.
+- Reveal the conditional-gate rows and recovery rows once in reading order. Movement stays within 4–6px with short opacity transitions.
+- Keep all icons static. No animated checkmarks, spinner, shimmer, percentage counter, progress fill, terminal typing, fake build output, automatic “passed” state or scroll-scrub.
+- Reduced motion renders every item immediately with no stagger or movement.
+
+**Truthfulness and implementation constraints**
+
+- The integrity check verifies generated-project structure/configuration. Do not call it a full application test suite.
+- Cleanup is best-effort; do not promise that temporary staging is always removed.
+- A failed final move after successful validation preserves the valid staging project. Make this distinct from a failed validation.
+- This is explanatory product documentation, not a live run. Never label any stage as currently running or passed.
+- Implement section layout, backgrounds, borders, responsive behavior and spacing with Tailwind CSS v4 utilities in JSX. Keep the Motion behavior in the existing Motion components. Remove the validation-specific selectors from `globals.css`; do not add replacement section CSS.
+- Keep the complete content available without animation and ensure light/dark contrast for every label, divider and state.
 
 ### 4.12 npm package trust strip — one location only
 
