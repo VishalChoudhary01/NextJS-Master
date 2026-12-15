@@ -130,108 +130,52 @@ const capabilityVisuals = {
 
 function CapabilityProgressMarker({ index, status }) {
   return (
-    <span
-      className="capability-library__progress-marker"
-      data-status={status}
-      aria-hidden="true"
-    >
-      {String(index + 1).padStart(2, "0")}
+    <span className="capability-library__progress-marker" data-status={status} aria-hidden="true">
+      {status === "complete" ? (
+        <svg viewBox="0 0 16 16" focusable="false"><path d="m3.25 8.25 3.1 3.1 6.4-6.6" /></svg>
+      ) : String(index + 1).padStart(2, "0")}
     </span>
   );
 }
 
 function CapabilityProgressStep({ category, index, activeIndex }) {
-  const status =
-    index < activeIndex ? "complete" : index === activeIndex ? "active" : "upcoming";
-
+  const status = index < activeIndex ? "complete" : index === activeIndex ? "active" : "upcoming";
   return (
-    <li
-      className="capability-library__progress-step"
-      data-active={index === activeIndex ? "true" : "false"}
-      aria-current={index === activeIndex ? "step" : undefined}
-    >
+    <li className="capability-library__progress-step" data-active={index === activeIndex ? "true" : "false"} aria-current={index === activeIndex ? "step" : undefined}>
       <CapabilityProgressMarker index={index} status={status} />
       <div className="capability-library__progress-step-copy">
         <p className="capability-library__progress-step-label">{category.label}</p>
-        <p className="capability-library__progress-step-count">
-          {String(category.items.length).padStart(2, "0")} choices
-        </p>
+        <p className="capability-library__progress-step-count">{String(category.items.length).padStart(2, "0")} choices</p>
       </div>
     </li>
   );
 }
 
-function CapabilityProgressSegment({
-  index,
-  total,
-  scrollProgress,
-  prefersReduced,
-}) {
+function CapabilityProgressSegment({ index, total, scrollProgress, prefersReduced }) {
   const start = index / total;
   const end = (index + 1) / total;
   const segmentProgress = useTransform(scrollProgress, [start, end], [0, 1]);
-
   return (
     <li className="capability-library__progress-segment" aria-hidden="true">
       <span className="capability-library__progress-segment-track" />
-      <motion.span
-        className="capability-library__progress-segment-fill"
-        style={{
-          scaleY: prefersReduced ? 0 : segmentProgress,
-        }}
-      />
+      <motion.span className="capability-library__progress-segment-fill" style={{ scaleY: prefersReduced ? 0 : segmentProgress }} />
     </li>
   );
 }
 
-function CapabilityCategory({
-  category,
-  index,
-  activeIndex,
-  story,
-  chapterRef,
-  prefersReduced,
-}) {
-  const status =
-    index < activeIndex ? "complete" : index === activeIndex ? "active" : "upcoming";
+function CapabilityCategory({ category, index, activeIndex, story, chapterRef }) {
   const isActive = index === activeIndex;
-
   return (
     <motion.article
       ref={chapterRef}
       data-capability-chapter={category.id}
       data-active={isActive ? "true" : "false"}
       className="capability-library__category"
-      style={{
-        zIndex: index + 1,
-        "--chapter-top": String(108 + index * 12) + "px",
-      }}
+      style={{ zIndex: index + 1, "--chapter-top": String(108 + index * 12) + "px" }}
     >
-      <div className="capability-library__chapter-backdrop" aria-hidden="true">
-        <motion.img
-          className="capability-library__chapter-image"
-          src={story.image}
-          alt=""
-          loading={index === 0 ? "eager" : "lazy"}
-          decoding="async"
-          style={{ objectPosition: story.imagePosition }}
-          initial={false}
-          animate={{
-            opacity: isActive ? 0.2 : 0.12,
-            scale: isActive ? 1 : 1.035,
-          }}
-          transition={{
-            duration: prefersReduced ? 0 : 0.58,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        />
-        <span className="capability-library__chapter-image-wash" />
-      </div>
-
-      <div className="capability-library__glass-panel">
+      <div className="capability-library__chapter-card">
         <header className="capability-library__chapter-heading">
-          <CapabilityProgressMarker index={index} status={status} />
-          <div className="min-w-0 flex-1">
+          <div className="capability-library__chapter-copy">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
                 Chapter {String(index + 1).padStart(2, "0")}
@@ -240,22 +184,19 @@ function CapabilityCategory({
                 {String(category.items.length).padStart(2, "0")} choices
               </span>
             </div>
-            <h4
-              id={"capability-" + category.id + "-heading"}
-              className="mt-1.5 text-[clamp(1.22rem,1.8vw,1.65rem)] font-semibold leading-[1.16] tracking-[-0.035em] text-foreground"
-            >
+            <h4 id={"capability-" + category.id + "-heading"} className="mt-2 text-[clamp(1.22rem,1.8vw,1.65rem)] font-semibold leading-[1.16] tracking-[-0.035em] text-foreground">
               {story.heading}
             </h4>
             <p className="mt-2 max-w-[620px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
               {category.summary}
             </p>
           </div>
+          <figure className="capability-library__chapter-visual" aria-hidden="true">
+            <img src={story.image} alt="" loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: story.imagePosition }} />
+          </figure>
         </header>
-
         <ul className="capability-library__items mt-5">
-          {category.items.map((item, itemIndex) => (
-            <CapabilityItem key={item.name} item={item} index={itemIndex} />
-          ))}
+          {category.items.map((item, itemIndex) => <CapabilityItem key={item.name} item={item} index={itemIndex} />)}
         </ul>
       </div>
     </motion.article>
@@ -330,11 +271,10 @@ export function WhatShapesOutputSection() {
     0,
     categories.findIndex((category) => category.id === activeCapability),
   );
-  const activeCategory = categories[activeIndex] || categories[0];
   return (
     <section
       aria-labelledby="capabilities-heading"
-      className="relative isolate bg-surface py-14 sm:py-16 md:py-20 lg:py-24"
+      className="relative isolate bg-background py-14 sm:py-16 md:py-20 lg:py-24"
     >
       <Container>
         <div className="grid gap-7 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:items-end lg:gap-16">
@@ -496,100 +436,20 @@ export function WhatShapesOutputSection() {
                 <ol className="capability-library__progress-list">
                   {categories.map((category, index) => (
                     <Fragment key={category.id}>
-                      <CapabilityProgressStep
-                        category={category}
-                        index={index}
-                        activeIndex={activeIndex}
-                      />
+                      <CapabilityProgressStep category={category} index={index} activeIndex={activeIndex} />
                       {index < categories.length - 1 && (
-                        <CapabilityProgressSegment
-                          index={index}
-                          total={categories.length - 1}
-                          scrollProgress={capabilityProgress}
-                          prefersReduced={prefersReduced}
-                        />
+                        <CapabilityProgressSegment index={index} total={categories.length - 1} scrollProgress={capabilityProgress} prefersReduced={prefersReduced} />
                       )}
                     </Fragment>
                   ))}
                 </ol>
-
-                <div className="capability-library__tablet-progress">
-                  <ol>
-                    {categories.map((category, index) => {
-                      const status =
-                        index < activeIndex
-                          ? "complete"
-                          : index === activeIndex
-                            ? "active"
-                            : "upcoming";
-                      return (
-                        <li key={category.id} data-status={status}>
-                          <CapabilityProgressMarker
-                            index={index}
-                            progress={null}
-                            status={status}
-                            prefersReduced={prefersReduced}
-                          />
-                          <span>{category.shortLabel || category.label}</span>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                  <div className="capability-library__tablet-progress-bars">
-                    {categories.map((category, index) => (
-                      <span
-                        key={category.id}
-                        data-status={
-                          index < activeIndex
-                            ? "complete"
-                            : index === activeIndex
-                              ? "active"
-                              : "upcoming"
-                        }
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="capability-library__mobile-progress" aria-hidden="true">
-                  <div className="capability-library__mobile-progress-copy">
-                    <span>Chapter {String(activeIndex + 1).padStart(2, "0")} / 05</span>
-                    <strong>{activeCategory.label}</strong>
-                  </div>
-                  <div className="capability-library__mobile-progress-bars">
-                    {categories.map((category, index) => (
-                      <span
-                        key={category.id}
-                        data-status={
-                          index < activeIndex
-                            ? "complete"
-                            : index === activeIndex
-                              ? "active"
-                              : "upcoming"
-                        }
-                      />
-                    ))}
-                  </div>
-                </div>
               </div>
             </aside>
-
             <div className="capability-library__chapters" ref={capabilityStackRef}>
               {categories.map((category, index) => (
                 <Fragment key={category.id}>
-                  <span
-                    className="capability-library__chapter-sentinel"
-                    data-capability-sentinel={category.id}
-                    aria-hidden="true"
-                  />
-                  <CapabilityCategory
-                    category={category}
-                    index={index}
-                    activeIndex={activeIndex}
-                    story={capabilityVisuals[category.id]}
-                    chapterRef={capabilityChapterRefs.current[index]}
-                    prefersReduced={prefersReduced}
-                  />
+                  <span className="capability-library__chapter-sentinel" data-capability-sentinel={category.id} aria-hidden="true" />
+                  <CapabilityCategory category={category} index={index} activeIndex={activeIndex} story={capabilityVisuals[category.id]} chapterRef={capabilityChapterRefs.current[index]} />
                 </Fragment>
               ))}
             </div>

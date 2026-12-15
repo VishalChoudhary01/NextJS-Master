@@ -1701,3 +1701,27 @@ The left pinned chapter navigator is a transparent page-level guide, not a secon
 - Keep the right-hand chapter card as the only glass/background panel in this two-column scene. Its theme-aware frosted surface protects the copy over the atmospheric photograph.
 - Chapter headings describe the actual capability group: project foundation, application data, interface behavior, form handling and interface system. Avoid generic motivational language.
 - Tablet retains its horizontal chapter index without a background panel; mobile retains the compact chapter indicator and progress bars in normal flow.
+
+
+## Capability section composition correction — 15 December 2026
+
+The capability section is a two-column reading scene with one persistent vertical chapter navigator and a stack of opaque chapter cards.
+
+- The section uses the same `--background` token as the page. Do not introduce a second gradient, dark band, or tinted pseudo-element behind the capability library.
+- Keep the navigator vertical at desktop, tablet and mobile. The five labels and choice counts remain readable beside the markers.
+- Use square step markers: completed chapters show a brass check; the active chapter uses a solid brass square with a contrasting number and no halo/ring; upcoming chapters use an understated outlined square.
+- The connector is a thin vertical track between the marker squares. Its brass fill follows the chapter scroll position and must never cross a marker.
+- Keep the desktop navigator sticky alongside the chapter stack. On tablet/short desktop, retain the vertical rail while releasing the sticky card stack. On mobile, keep the rail vertical above the normal-flow chapter cards.
+- Each right-side chapter is one opaque `--surface-raised` card. Do not use translucent panel fills or backdrop blur on body copy; underlying chapter content must never be visible through the current card.
+- Remove the full-bleed photo behind the text. Place the chapter photograph in a dedicated, bounded thumbnail beside the heading so it cannot lower text contrast or show through stacked cards.
+- Remove nested panel borders. The outer chapter card is the only card surface; the heading, choice rows and output blocks remain inside it.
+- Preserve all 17 capability choices, their descriptions, effect labels and generated-output mappings.
+- Keep chapter titles concrete and capability-specific rather than motivational.
+
+**Acceptance checks**
+1. The section background matches the surrounding page in light and dark themes.
+2. The left tracker stays vertical and transparent at every breakpoint.
+3. Completed, active and upcoming steps are visually distinct with square markers; the active step is brass-filled with no circular ring.
+4. The current chapter card is fully opaque. No text, border or image from a lower card is visible through its content.
+5. Chapter photography is isolated from copy in its own bounded visual.
+6. Desktop sticky cards still hand off in both scroll directions; tablet/mobile chapter cards remain in normal flow.

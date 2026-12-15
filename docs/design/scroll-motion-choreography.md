@@ -729,3 +729,26 @@ On desktop, observe the normal-flow chapter sentinels rather than the pinned car
 3. The right frosted panel remains the only background panel in the chapter composition.
 4. No generic reading-progress headline or explanatory paragraph remains.
 5. All five chapter titles describe the capabilities shown in their cards.
+
+
+## Capability section card and vertical progress redesign — 15 December 2026
+
+The capability story keeps its pinned vertical chapter index but removes the translucent full-bleed chapter image panels that allowed underlying card content to show through.
+
+- Page and section background: use the same theme `--background` token. Remove the library's gradient pseudo-surface and avoid a contrasting full-width section band.
+- Progress: one vertical five-step rail at every breakpoint. Completed marker = square brass check; active marker = solid brass square with contrasting number; upcoming marker = quiet outlined square. No circles, perimeter rings, outer halo or active glow.
+- The vertical connector is a separate element between markers. Keep its track subtle and its scroll-linked brass fill restrained; it must not run under a marker.
+- Desktop: left rail is sticky at the header-safe offset. Right chapter cards retain their staggered sticky handoff, but each chapter is a fully opaque `--surface-raised` surface with a single outer border.
+- The content card must not rely on 88–96% translucent fills or backdrop blur. Those allowed previous chapter copy and image detail to bleed through the active chapter. Use an opaque card surface and opaque output blocks.
+- Move each chapter image into a dedicated thumbnail beside the chapter heading. Do not put a full-bleed photo behind copy or below a frosted layer.
+- Do not nest another bordered glass panel inside the outer chapter card. Use one card boundary and a clear internal content grid.
+- Tablet/short desktop: keep the navigator vertical and side-by-side; release the sticky cards to normal flow.
+- Mobile: keep the navigator vertical above the normal-flow content cards. Do not turn the tracker into a horizontal progress strip.
+
+**Pass conditions**
+1. One vertical progress rail is used across all breakpoints.
+2. Active square is brass-filled and has no ring or outer glow; completed steps show a check.
+3. Right cards are fully opaque in both themes and no lower chapter text bleeds through.
+4. Photographs occupy isolated thumbnails, never the copy plane.
+5. The capability section does not introduce a background band that differs from the page.
+6. All capability text, output mappings and responsive behavior remain available.
