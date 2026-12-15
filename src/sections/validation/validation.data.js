@@ -1,32 +1,42 @@
 import {
   AppWindow,
   Boxes,
-  FileCode,
-  ShieldCheck,
+  ClipboardCheck,
+  PackageCheck,
 } from "lucide-react";
 
 export const pipelineSteps = [
   {
-    icon: FileCode,
-    label: "Generate inside a staging directory",
-    note: "The CLI scaffolds Next.js and writes the selected architecture in a temporary workspace, not the requested destination.",
+    number: "01",
+    icon: ClipboardCheck,
+    label: "Preflight and stage",
+    note: "Collect the selected configuration, run preflight checks, reject an existing destination, then create temporary staging under the operating system's temp directory.",
   },
   {
+    number: "02",
     icon: Boxes,
-    label: "Install and verify selected packages",
-    note: "The chosen package manager installs the manifest. The CLI then checks that each selected dependency is present.",
+    label: "Generate and resolve",
+    note: "Scaffold the selected Next.js application in staging, resolve the chosen packages and configuration, then write the selected architecture.",
   },
   {
-    icon: ShieldCheck,
-    label: "Check generated-project integrity",
-    note: "Required files, disabled output paths, declared import packages, local aliases and selected configuration are checked.",
+    number: "03",
+    icon: PackageCheck,
+    label: "Install and inspect",
+    note: "Install dependencies once. Verify selected dependencies and dev dependencies, import declarations, local aliases, required and disabled files, and configuration consistency.",
   },
   {
+    number: "04",
     icon: AppWindow,
-    label: "Build and run the applicable checks",
-    note: "A Next.js production build always runs. TypeScript and the selected code-quality tool are conditional.",
+    label: "Build and applicable checks",
+    note: "Run a Next.js production build for every project. TypeScript and the selected code-quality path run only when their conditions apply.",
   },
 ];
+
+export const alwaysCheck = {
+  label: "Next.js production build",
+  condition: "Every generated project",
+  detail: "The production build is always part of validation, regardless of the selected lint tool.",
+};
 
 export const conditionalChecks = [
   {
@@ -47,11 +57,11 @@ export const conditionalChecks = [
   {
     label: "No lint tool",
     condition: "When code quality is set to None",
-    detail: "No ESLint or Biome command is added to the validation run.",
+    detail: "Neither ESLint nor Biome is run.",
   },
 ];
 
 export const promotionStep = {
-  label: "Promote the validated project",
+  label: "Promote only after validation",
   note: "Only after every applicable check succeeds does the CLI move the staged project to the requested destination.",
 };
