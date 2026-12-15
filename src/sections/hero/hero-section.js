@@ -35,7 +35,7 @@ export function HeroSection() {
             delay: heroReady && !reduceMotion ? 0.26 : 0,
             ease: heroEase,
           }}
-          className="relative min-w-0 w-full"
+          className="hero-intro-preview relative min-w-0 w-full"
         >
           <GeneratorPreview />
         </motion.div>

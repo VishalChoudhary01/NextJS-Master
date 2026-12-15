@@ -63,6 +63,9 @@ export default function RootLayout({ children }) {
       <body className={instrumentSans.variable + " " + ibmPlexMono.variable}>
         <JsonLd />
         <script async src="/theme-bootstrap.js" blocking="render" />
+        <noscript>
+          <style>{".brand-intro-loader{display:none!important}.hero-intro-content,.hero-intro-content *,.hero-intro-preview{opacity:1!important;transform:none!important;filter:none!important}"}</style>
+        </noscript>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme storageKey="theme">
           <Providers>
             <ServiceWorkerRegister />

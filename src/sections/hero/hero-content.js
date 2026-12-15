@@ -40,7 +40,7 @@ export function HeroContent({ prefersReduced }) {
       variants={contentVariants}
       initial={prefersReduced ? false : "hidden"}
       animate={heroReady ? "visible" : "hidden"}
-      className="w-full max-w-[650px]"
+      className="hero-intro-content w-full max-w-[650px]"
     >
       <motion.div variants={itemVariants} className="flex items-center gap-3">
         <span className="h-px w-8 shrink-0 bg-brand-primary" />

@@ -32,8 +32,7 @@ function BrandIntroLoader({
     <div
       aria-hidden="true"
       className={[
-        "pointer-events-auto fixed inset-0 z-[120] overflow-hidden motion-reduce:hidden",
-        introComplete ? "pointer-events-none" : "",
+        "brand-intro-loader pointer-events-auto fixed inset-0 z-[120] overflow-hidden motion-reduce:hidden",
       ].join(" ")}
     >
       <motion.div
