@@ -1,6 +1,6 @@
 # NextJS Master — Landing Page Design Specification
 
-**Status:** Implementation in progress — phased, section-by-section build starting with the header  
+**Status:** All planned sections implemented; visual polish, responsive/accessibility and performance verification in progress  
 **Repository:** `VishalChoudhary01/NextJS-Master`  
 **Branch:** `feature/abstract-brass-brand-identity`  
 **Document:** `docs/design/design.md`  
@@ -131,7 +131,7 @@ Use this as the product story and keep the rendered page in the same order:
 13. Final CTA with the real npm command and npm package link.
 14. Footer.
 
-Keep the workflow as a compact three-phase explainer only because it documents the generator's staging, installation, validation and promotion behavior. It is not a numbered stepper or a second configuration surface; do not animate completion or imply that the visitor's scroll is running the CLI.
+Keep the workflow as one compact three-phase progress rail because it documents the generator's staging, installation, validation and promotion behavior. It is not a second configuration surface. When it enters the viewport, auto-play the connector fill, active marker's rotating brass edge, active phase icon and number-to-check transition once, then stop at the completed state. Keep it labelled as illustrative and separate from actual generation state; no scroll progress or visitor action may imply that the CLI is running on the visitor's device.
 
 ### 0.10 Phased implementation and terminal design gate
 
@@ -753,7 +753,7 @@ Use the existing `motion/react` dependency for purposeful interaction and reveal
 - Use `useReducedMotion` and provide an equally complete static state.
 - Pause expensive or continuous visual work when it is not visible.
 - No important information may exist only on hover.
-- The progress line and number-to-check transformation must follow the actual progress state.
+- The Behind the generator rail is a clearly labelled illustration: drive its connector, active marker and number-to-check transitions from its own one-time sequence state. Any indicator that claims to represent a real CLI operation must be driven by actual operation events.
 - A modular hero illustration may assemble selected modules when configuration changes, then settle. It should not rotate continuously while idle.
 - If a 3D/WebGL scene is eventually justified, lazy-load it, keep an SVG/static fallback, respect reduced motion and avoid heavy post-processing.
 
