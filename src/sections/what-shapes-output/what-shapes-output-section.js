@@ -128,7 +128,17 @@ const capabilityVisuals = {
   },
 };
 
-function CapabilityProgressRing({ index, progress, prefersReduced }) {
+function CapabilityProgressRing({
+  index,
+  progress,
+  prefersReduced,
+}) {
+  const ringProgress = useTransform(
+    progress,
+    [index / categories.length, (index + 1) / categories.length],
+    [1, 0],
+  );
+
   return (
     <span
       className="capability-library__progress-ring"
@@ -150,7 +160,9 @@ function CapabilityProgressRing({ index, progress, prefersReduced }) {
           r="17"
           pathLength="1"
           strokeDasharray="1 1"
-          style={{ strokeDashoffset: prefersReduced ? 1 : progress }}
+          style={{
+            strokeDashoffset: prefersReduced ? 1 : ringProgress,
+          }}
         />
       </svg>
       <span>{String(index + 1).padStart(2, "0")}</span>
@@ -158,13 +170,48 @@ function CapabilityProgressRing({ index, progress, prefersReduced }) {
   );
 }
 
-function CapabilityCategory({ category, index, prefersReduced, story, active }) {
+function CapabilityProgressStep({
+  category,
+  index,
+  active,
+  progress,
+  prefersReduced,
+}) {
+  return (
+    <li
+      className="capability-library__progress-step"
+      data-active={active ? "true" : "false"}
+    >
+      <CapabilityProgressRing
+        index={index}
+        progress={progress}
+        prefersReduced={prefersReduced}
+      />
+      <div className="min-w-0 flex-1">
+        <p className="capability-library__progress-step-label">
+          {category.label}
+        </p>
+        <p className="capability-library__progress-step-count">
+          {String(category.items.length).padStart(2, "0")} choices
+        </p>
+      </div>
+      <span
+        className="capability-library__progress-step-state"
+        aria-hidden="true"
+      />
+    </li>
+  );
+}
+
+function CapabilityCategory({
+  category,
+  index,
+  prefersReduced,
+  story,
+  active,
+  progress,
+}) {
   const categoryRef = useRef(null);
-  const { scrollYProgress: chapterProgress } = useScroll({
-    target: categoryRef,
-    offset: ["start 0.82", "end 0.22"],
-  });
-  const ringProgress = useTransform(chapterProgress, [0, 1], [1, 0]);
 
   return (
     <motion.article
@@ -177,48 +224,58 @@ function CapabilityCategory({ category, index, prefersReduced, story, active }) 
       transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
       className="capability-library__category min-w-0"
     >
-      <div className="capability-library__mobile-visual" aria-hidden="true">
-        <img
+      <div className="capability-library__chapter-backdrop" aria-hidden="true">
+        <motion.img
+          className="capability-library__chapter-image"
+          data-scene={story.id}
           src={story.image}
           alt=""
-          loading="lazy"
+          loading={index === 0 ? "eager" : "lazy"}
           decoding="async"
           style={{ objectPosition: story.imagePosition }}
+          initial={false}
+          animate={{ opacity: active ? 1 : 0.72 }}
+          transition={{
+            duration: prefersReduced ? 0 : 0.6,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         />
       </div>
 
-      <div className="capability-library__chapter-heading">
-        <CapabilityProgressRing
-          index={index}
-          progress={ringProgress}
-          prefersReduced={prefersReduced}
-        />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-              Chapter {String(index + 1).padStart(2, "0")}
+      <div className="capability-library__glass-panel">
+        <div className="capability-library__chapter-heading">
+          <CapabilityProgressRing
+            index={index}
+            progress={progress}
+            prefersReduced={prefersReduced}
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+                Chapter {String(index + 1).padStart(2, "0")}
+              </p>
+              <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                {String(category.items.length).padStart(2, "0")} choices
+              </span>
+            </div>
+            <h4
+              id={`capability-${category.id}-heading`}
+              className="mt-1.5 text-[clamp(1.22rem,1.8vw,1.65rem)] font-semibold leading-[1.16] tracking-[-0.035em] text-foreground"
+            >
+              {story.heading}
+            </h4>
+            <p className="mt-2 max-w-[620px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
+              {category.summary}
             </p>
-            <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
-              {String(category.items.length).padStart(2, "0")} choices
-            </span>
           </div>
-          <h4
-            id={`capability-${category.id}-heading`}
-            className="mt-1.5 text-[clamp(1.22rem,1.8vw,1.65rem)] font-semibold leading-[1.16] tracking-[-0.035em] text-foreground"
-          >
-            {story.heading}
-          </h4>
-          <p className="mt-2 max-w-[620px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
-            {category.summary}
-          </p>
         </div>
-      </div>
 
-      <ul className="capability-library__items mt-5">
-        {category.items.map((item, itemIndex) => (
-          <CapabilityItem key={item.name} item={item} index={itemIndex} />
-        ))}
-      </ul>
+        <ul className="capability-library__items mt-5">
+          {category.items.map((item, itemIndex) => (
+            <CapabilityItem key={item.name} item={item} index={itemIndex} />
+          ))}
+        </ul>
+      </div>
     </motion.article>
   );
 }
@@ -234,6 +291,15 @@ export function WhatShapesOutputSection() {
     offset: ["start start", "end end"],
   });
   const connectorProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const { scrollYProgress: capabilityProgress } = useScroll({
+    target: capabilityStoryRef,
+    offset: ["start start", "end end"],
+  });
+  const capabilityConnectorProgress = useTransform(
+    capabilityProgress,
+    [0, 1],
+    [0, 1],
+  );
 
   useEffect(() => {
     const story = capabilityStoryRef.current;
@@ -253,8 +319,8 @@ export function WhatShapesOutputSection() {
       },
       {
         root: null,
-        rootMargin: "-40% 0px -40% 0px",
-        threshold: [0, 0.1, 0.25, 0.5],
+        rootMargin: "-44% 0px -44% 0px",
+        threshold: [0, 0.01],
       },
     );
 
@@ -454,7 +520,7 @@ export function WhatShapesOutputSection() {
           aria-labelledby="capability-library-heading"
           className="capability-library mt-14 sm:mt-16"
         >
-          <div className="capability-library__intro">
+          <header className="capability-library__intro">
             <div className="min-w-0">
               <p className="mb-3 flex items-center gap-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
                 <span className="h-px w-5 bg-brand-primary/75" aria-hidden="true" />
@@ -467,12 +533,15 @@ export function WhatShapesOutputSection() {
                 Choose what the project needs. Leave the rest out.
               </h3>
               <p className="mt-3 max-w-[700px] text-[11px] leading-[1.8] text-muted sm:text-[12px]">
-                Follow five capability stories, from the project foundation to the interface.
-                Every option maps to its dependency, configuration or generated source output;
-                nothing is treated as enabled by default.
+                Follow five capability stories, from the project foundation to the
+                interface. Every option maps to its dependency, configuration or generated
+                source output; nothing is treated as enabled by default.
               </p>
             </div>
-            <div className="capability-library__totals" aria-label="Capability catalogue totals">
+            <div
+              className="capability-library__totals"
+              aria-label="Capability catalogue totals"
+            >
               <div>
                 <p className="font-mono text-[20px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
                   {String(categories.length).padStart(2, "0")}
@@ -491,48 +560,55 @@ export function WhatShapesOutputSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </header>
 
-          <div ref={capabilityStoryRef} className="capability-library__layout">
-            <aside className="capability-library__visual-column" aria-label="Chapter visual">
-              <div className="capability-library__visual-sticky">
-                <figure className="capability-library__visual">
-                  <div className="capability-library__visual-frame">
-                    {Object.values(capabilityVisuals).map((visual) => (
-                      <motion.img
-                        key={visual.id}
-                        className="capability-library__visual-image"
-                        data-scene={visual.id}
-                        src={visual.image}
-                        alt=""
-                        aria-hidden="true"
-                        loading={visual.id === "build" ? "eager" : "lazy"}
-                        decoding="async"
-                        fetchPriority={visual.id === "build" ? "high" : "auto"}
-                        style={{ objectPosition: visual.imagePosition }}
-                        initial={{ opacity: visual.id === "build" ? 1 : 0 }}
-                        animate={{
-                          opacity: activeCapability === visual.id ? 1 : 0,
-                        }}
-                        transition={{
-                          duration: prefersReduced ? 0 : 0.48,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <figcaption className="capability-library__visual-caption">
-                    <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-                      Active chapter / {String(categories.findIndex((category) => category.id === activeCapability) + 1).padStart(2, "0")} of 05
-                    </p>
-                    <h4 className="mt-2 text-[18px] font-semibold leading-[1.2] tracking-[-0.03em] text-foreground">
-                      {activeVisual.heading}
-                    </h4>
-                    <p className="mt-2 text-[11px] leading-[1.7] text-muted">
-                      {activeVisual.caption}
-                    </p>
-                  </figcaption>
-                </figure>
+          <div
+            ref={capabilityStoryRef}
+            className="capability-library__layout"
+          >
+            <aside
+              className="capability-library__progress-column"
+              aria-label="Capability reading progress"
+            >
+              <div className="capability-library__progress-sticky">
+                <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                  Reading progress
+                </p>
+                <h4 className="mt-3 max-w-[230px] text-[19px] font-semibold leading-[1.2] tracking-[-0.035em] text-foreground">
+                  Five steps. One considered foundation.
+                </h4>
+                <p className="mt-2 max-w-[250px] text-[11px] leading-[1.7] text-muted">
+                  Scroll through each capability group to see what it adds to the generated project.
+                </p>
+
+                <ol className="capability-library__progress-list">
+                  <span className="capability-library__progress-track" aria-hidden="true" />
+                  <motion.span
+                    className="capability-library__progress-fill"
+                    aria-hidden="true"
+                    style={{
+                      scaleY: prefersReduced ? 0 : capabilityConnectorProgress,
+                    }}
+                  />
+                  {categories.map((category, index) => (
+                    <CapabilityProgressStep
+                      key={category.id}
+                      category={category}
+                      index={index}
+                      active={activeCapability === category.id}
+                      progress={capabilityProgress}
+                      prefersReduced={prefersReduced}
+                    />
+                  ))}
+                </ol>
+
+                <div className="capability-library__progress-current" aria-live="polite">
+                  <span>Currently exploring</span>
+                  <strong>
+                    {categories.find((category) => category.id === activeCapability)?.label ||
+                      categories[0].label}
+                  </strong>
+                </div>
               </div>
             </aside>
 
@@ -544,6 +620,7 @@ export function WhatShapesOutputSection() {
                   index={index}
                   story={capabilityVisuals[category.id]}
                   active={activeCapability === category.id}
+                  progress={capabilityProgress}
                   prefersReduced={prefersReduced}
                 />
               ))}
