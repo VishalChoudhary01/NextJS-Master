@@ -1932,6 +1932,8 @@ html.theme-transitioning body main * {
 
 @media (prefers-reduced-motion: reduce) {
   .capability-library__progress-marker,
+  .capability-library__progress-marker::before,
+  .capability-library__progress-marker *,
   .capability-library__progress-step,
   .capability-library__progress-step-copy::before {
     transition: none !important;
@@ -1959,11 +1961,7 @@ html.theme-transitioning body main * {
   }
 
   .capability-library__progress-marker[data-status="active"] .capability-library__progress-check,
-  .capability-library__progress-marker[data-status="active"] .capability-library__progress-check path {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-
+  .capability-library__progress-marker[data-status="active"] .capability-library__progress-check path,
   .capability-library__progress-marker[data-status="complete"] .capability-library__progress-check,
   .capability-library__progress-marker[data-status="complete"] .capability-library__progress-check path {
     opacity: 1;
