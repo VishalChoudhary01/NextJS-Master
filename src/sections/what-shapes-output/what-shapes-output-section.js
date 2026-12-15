@@ -56,7 +56,7 @@ const sampleMappings = [
   {
     input: "JavaScript or TypeScript",
     output:
-      "JavaScript writes .js / .jsx. TypeScript writes .ts / .tsx and enables the TypeScript check.",
+      "JavaScript writes .js / .jsx. TypeScript writes .ts / .tsx and runs tsc --noEmit.",
   },
   {
     input: "React Hook Form + Zod",
