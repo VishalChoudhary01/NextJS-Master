@@ -235,7 +235,13 @@ export function ShadcnSection() {
 
   return (
     <section aria-labelledby="shadcn-heading" className="shadcn-specimen-scene relative isolate overflow-hidden bg-surface py-14 sm:py-16 lg:py-20">
-      <div aria-hidden="true" className="shadcn-specimen-art" />
+      <div aria-hidden="true" className="shadcn-specimen-art">
+        <span data-artwork="one" />
+        <span data-artwork="two" />
+        <span data-artwork="three" />
+        <span data-artwork="four" />
+        <span data-artwork="five" />
+      </div>
       <Container className="relative z-10">
         <ShadcnHeader prefersReduced={prefersReduced} />
 
