@@ -14,6 +14,33 @@ const stageVariants = {
   },
 };
 
+function WorkflowPhaseIcon({ Icon, active, prefersReduced }) {
+  const iconRef = useRef(null);
+
+  useEffect(() => {
+    const icon = iconRef.current;
+
+    if (!icon) return undefined;
+
+    if (active && !prefersReduced) {
+      icon.startAnimation?.();
+    } else {
+      icon.stopAnimation?.();
+    }
+
+    return () => icon.stopAnimation?.();
+  }, [active, prefersReduced]);
+
+  return (
+    <Icon
+      ref={iconRef}
+      size={18}
+      color="currentColor"
+      isAnimated={false}
+    />
+  );
+}
+
 function ProgressMarker({ stage, active, complete }) {
   return (
     <span
@@ -156,10 +183,10 @@ export function WorkflowProgress({ prefersReduced }) {
                     }
                     aria-hidden="true"
                   >
-                    <Icon
-                      size={18}
-                      color="currentColor"
-                      isAnimated={active && !prefersReduced}
+                    <WorkflowPhaseIcon
+                      Icon={Icon}
+                      active={active}
+                      prefersReduced={prefersReduced}
                     />
                   </span>
                   <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted/65">
