@@ -1771,3 +1771,17 @@ The capability section uses one right-side image background behind the scrolling
 4. Chapter panels scroll normally, never stack over previous chapter text, and preserve readable content in both themes.
 5. The left stepper fills the available vertical space and stays aligned with the chapter sequence.
 6. Tablet and mobile retain the same image-behind-panel concept with their responsive rail and stage sizing.
+
+---
+
+## 15 December 2026 — Capability marker border-trace correction
+
+This is the current capability navigator marker behavior and supersedes earlier notes that describe active circular rings, a solid active fill, number replacement, or checkmark animation.
+
+- Keep five square markers with their chapter numbers continuously visible in the centre.
+- When a chapter becomes active, draw one brass rectangular perimeter clockwise through 360°. Reuse the same Motion SVG `rect` path-length animation as the four-step sequence in **The work before the work**: `pathLength` 0 → 1, linear, 0.86 seconds.
+- The active marker uses the animated SVG stroke as its only visible border. Do not layer a second visible border, circular ring, fill sweep, number fade, checkmark, or success state over the number.
+- Completed markers keep a quiet brass-tinted border and number; upcoming markers remain neutral. The vertical connector remains the actual scroll-linked progress indicator and reverses naturally when scrolling upward.
+- Under reduced motion, render the active perimeter in its completed static state without animating it.
+- Keep the marker size and its alignment unchanged across desktop, tablet and mobile. Do not change the pinned rail, the normal-flow chapter content, or the shared image-behind-panels behavior.
+
