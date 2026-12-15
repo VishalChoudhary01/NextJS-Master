@@ -306,7 +306,7 @@ export function GeneratorPreview() {
         setActiveChoice(null);
         setActiveSelections([]);
         setPhase("starting");
-        await wait(520);
+        await wait(480);
         if (stopped) return;
 
         for (const event of terminalSequence) {
@@ -397,7 +397,7 @@ export function GeneratorPreview() {
         }
 
         setPhase("complete");
-        await wait(1450);
+        await wait(1250);
         if (stopped) return;
 
         setHistory([
