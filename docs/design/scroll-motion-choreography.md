@@ -150,14 +150,16 @@ The landing page has four kinds of section behavior:
 
 **Motion implementation**
 - Drive typed text with a Motion value and a clipping reveal. Do not update React state once per character.
-- Keep the command text on a fixed monospace baseline. The caret follows the reveal position; it does not rise, scale, blur or spring between glyphs.
-- Use a separate Motion selector for option movement. Keep output-line reveals grouped and short, with a small stagger.
+- Insert each active command or answer into transcript history once. Keep its keyed row mounted while it types and when it becomes confirmed static text; do not remove an animated row and replace it with a second line component.
+- Keep the command text on a fixed monospace baseline with its full text width reserved. The caret follows the reveal position; it does not rise, scale, blur or spring between glyphs.
+- Use a separate Motion selector for option movement. Keep output-line reveals grouped and short; animate opacity only so line heights never shift as output appears.
 - The terminal viewport retains a fixed height. Page scroll never changes playback time, active option or selection state.
 
 **Scroll ownership**
-- Automatic following happens only after a completed command, prompt/selection or output group—not during text reveal or selector movement.
-- Use smooth internal scrolling at those checkpoints. Do not write `scrollTop` on each character or React render.
-- When a visitor scrolls manually inside the terminal, suspend auto-follow. Resume only after the visitor returns near the bottom.
+- A single Motion spring follows the terminal's latest content height. Retarget it when a new command, question/selection or output group is appended instead of restarting native smooth-scroll animations.
+- Keep the transcript row mounted during typing, so the next line is appended below it without a replacement/remount jump. Let the spring carry the viewport to the new reading position.
+- Do not write `scrollTop` during text reveal, selector movement or every React render. The spring is the only automatic scroll writer.
+- When a visitor scrolls manually inside the terminal, stop following and synchronize the spring to the visitor's position. Resume only when they return near the bottom.
 - Page scrolling down or up must not pause, accelerate, rewind, restart or scrub the self-running session.
 
 **Timing and finish**
