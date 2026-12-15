@@ -1271,53 +1271,236 @@ html.theme-transitioning body main * {
   opacity: 0.88;
 }
 
-/* UI primitives: restrained architectural marks stay at the scene perimeter. */
+/* UI primitives: full-width architectural texture with a six-piece responsive bento. */
 .shadcn-specimen-scene {
-  background: radial-gradient(ellipse at 88% 12%, color-mix(in srgb, var(--brand-primary) 5%, transparent), transparent 34%), var(--surface);
+  background:
+    radial-gradient(ellipse at 88% 8%, color-mix(in srgb, var(--brand-primary) 5%, transparent), transparent 38%),
+    var(--surface);
 }
-.dark .shadcn-specimen-scene {
-  background: radial-gradient(ellipse at 88% 12%, color-mix(in srgb, var(--brand-primary) 7%, transparent), transparent 38%), var(--surface);
-}
+
 .shadcn-specimen-art {
-  --specimen-line: color-mix(in srgb, var(--border-strong) 28%, transparent);
-  --specimen-mark: color-mix(in srgb, var(--brand-primary) 34%, transparent);
-  position: absolute; z-index: 0; inset: 0; pointer-events: none;
-  background-image:
-    radial-gradient(circle at 5% 22%, var(--specimen-mark) 0 1.3px, transparent 2.2px),
-    radial-gradient(circle at 96% 18%, var(--specimen-mark) 0 1.3px, transparent 2.2px),
-    radial-gradient(circle at 92% 86%, var(--specimen-mark) 0 1.3px, transparent 2.2px),
-    linear-gradient(28deg, transparent 0 17.9%, var(--specimen-line) 18% 18.07%, transparent 18.15%),
-    linear-gradient(151deg, transparent 0 74.9%, var(--specimen-line) 75% 75.07%, transparent 75.15%),
-    linear-gradient(90deg, transparent 0 7.5%, var(--specimen-line) 7.55% 7.62%, transparent 7.68%),
-    linear-gradient(0deg, transparent 0 12%, var(--specimen-line) 12.05% 12.12%, transparent 12.18%);
-  background-size: 100% 100%; opacity: 0.72;
-  mask-image: linear-gradient(90deg, #000 0%, transparent 17%, transparent 83%, #000 100%);
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/brand/artwork/shadcn-bento-texture.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.46;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
 }
+
+.dark .shadcn-specimen-scene {
+  background:
+    radial-gradient(ellipse at 88% 8%, color-mix(in srgb, var(--brand-primary) 7%, transparent), transparent 42%),
+    var(--surface);
+}
+
 .dark .shadcn-specimen-art {
-  --specimen-line: color-mix(in srgb, var(--border-strong) 38%, transparent);
-  --specimen-mark: color-mix(in srgb, var(--brand-primary) 42%, transparent);
-  opacity: 0.7;
+  opacity: 0.14;
+  filter: invert(1) sepia(0.12) saturate(0.72);
+  mix-blend-mode: screen;
 }
-.shadcn-specimen__configuration, .shadcn-specimen__workspace {
-  border: 1px solid var(--border); border-radius: 4px;
+
+.shadcn-bento__eligibility {
+  min-width: 0;
+}
+
+.shadcn-bento__grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "card card button input"
+    "card card separator separator"
+    "label skeleton skeleton skeleton";
+  grid-auto-rows: minmax(166px, auto);
+  gap: 14px;
+}
+
+.shadcn-bento__tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(0.9rem, 1.45vw, 1.25rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
   background: color-mix(in srgb, var(--surface-raised) 98%, transparent);
-  box-shadow: 0 20px 56px -48px rgba(20,19,15,.32);
+  box-shadow: 0 18px 44px -40px rgba(20, 19, 15, 0.42);
 }
-.dark .shadcn-specimen__configuration, .dark .shadcn-specimen__workspace {
+
+.dark .shadcn-bento__tile {
+  border-color: color-mix(in srgb, var(--border-strong) 92%, transparent);
   background: color-mix(in srgb, var(--surface-raised) 98%, transparent);
-  box-shadow: 0 24px 64px -48px rgba(0,0,0,.62);
+  box-shadow: 0 24px 52px -42px rgba(0, 0, 0, 0.7);
 }
-.shadcn-specimen__preview {
-  min-width: 0; min-height: 116px; display: flex; align-items: center;
-  padding: .7rem; border: 1px solid var(--border); border-radius: 3px;
+
+.shadcn-bento__tile[data-tile="card"] { grid-area: card; }
+.shadcn-bento__tile[data-tile="button"] { grid-area: button; }
+.shadcn-bento__tile[data-tile="input"] { grid-area: input; }
+.shadcn-bento__tile[data-tile="separator"] { grid-area: separator; }
+.shadcn-bento__tile[data-tile="label"] { grid-area: label; }
+.shadcn-bento__tile[data-tile="skeleton"] { grid-area: skeleton; }
+
+.shadcn-bento__heading {
+  min-width: 0;
+}
+
+.shadcn-bento__card-stage {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: flex-end;
+  padding-top: 1rem;
+}
+
+.shadcn-bento__card-preview {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 3px;
   background: var(--surface);
+  box-shadow: 0 12px 28px -26px rgba(20, 19, 15, 0.55);
 }
-@media (min-width: 640px) {
-  .shadcn-specimen__item:nth-child(odd) { border-right: 1px solid var(--border); }
+
+.dark .shadcn-bento__card-preview {
+  box-shadow: 0 16px 30px -24px rgba(0, 0, 0, 0.72);
 }
+
+.shadcn-bento__primary-action {
+  min-width: min(100%, 11rem);
+  box-shadow: 0 6px 18px -14px color-mix(in srgb, var(--brand-primary) 65%, transparent);
+  transition: box-shadow 220ms ease, filter 220ms ease;
+}
+
+.shadcn-bento__primary-action:hover,
+.shadcn-bento__primary-action:focus-visible {
+  filter: brightness(1.035);
+  box-shadow: 0 8px 22px -14px color-mix(in srgb, var(--brand-primary) 72%, transparent);
+}
+
+.shadcn-bento__input-wrap {
+  isolation: isolate;
+}
+
+.shadcn-bento__input-trace {
+  position: absolute;
+  z-index: 1;
+  right: 1px;
+  bottom: 1px;
+  left: 1px;
+  height: 1px;
+  background: var(--brand-primary);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--brand-primary) 25%, transparent);
+  pointer-events: none;
+}
+
+.shadcn-bento__skeleton-preview {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.shadcn-bento__skeleton-shimmer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  display: block;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--brand-primary) 24%, var(--surface-raised)),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.shadcn-bento__setup-shell {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface-raised) 98%, transparent);
+  box-shadow: 0 16px 40px -38px rgba(20, 19, 15, 0.4);
+}
+
+.dark .shadcn-bento__setup-shell {
+  box-shadow: 0 22px 48px -38px rgba(0, 0, 0, 0.68);
+}
+
+@media (max-width: 1023px) {
+  .shadcn-bento__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "card card"
+      "button input"
+      "label separator"
+      "skeleton skeleton";
+    grid-auto-rows: minmax(176px, auto);
+    gap: 12px;
+  }
+
+  .shadcn-bento__tile[data-tile="card"] {
+    min-height: 252px;
+  }
+}
+
 @media (max-width: 767px) {
-  .shadcn-specimen-art { opacity: .3; mask-image: radial-gradient(ellipse at 92% 4%, #000 0%, transparent 72%); }
-  .shadcn-specimen__configuration, .shadcn-specimen__workspace { box-shadow: 0 14px 34px -32px rgba(20,19,15,.26); }
+  .shadcn-specimen-scene { padding-block: 2.8rem; }
+
+  .shadcn-specimen-art {
+    opacity: 0.28;
+    background-position: 58% top;
+    mask-image: radial-gradient(ellipse at 88% 4%, #000 0%, transparent 76%);
+  }
+
+  .dark .shadcn-specimen-art { opacity: 0.1; }
+
+  .shadcn-bento__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "card"
+      "button"
+      "input"
+      "separator"
+      "label"
+      "skeleton";
+    grid-auto-rows: auto;
+    gap: 10px;
+  }
+
+  .shadcn-bento__tile {
+    min-height: 154px;
+    padding: 1rem;
+  }
+
+  .shadcn-bento__tile[data-tile="card"] { min-height: 282px; }
+  .shadcn-bento__tile[data-tile="button"] { min-height: 146px; }
+  .shadcn-bento__tile[data-tile="input"],
+  .shadcn-bento__tile[data-tile="label"] { min-height: 172px; }
+  .shadcn-bento__tile[data-tile="separator"] { min-height: 196px; }
+  .shadcn-bento__tile[data-tile="skeleton"] { min-height: 184px; }
+
+  .shadcn-bento__setup-shell { margin-top: 0.75rem; }
+  .shadcn-specimen-art { background-size: auto 74%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn-bento__primary-action {
+    transition: none !important;
+  }
+
+  .shadcn-bento__skeleton-shimmer {
+    display: none !important;
+  }
 }
 
 /* The real recording gets a terminal-like coordinate bed without a mock overlay. */
