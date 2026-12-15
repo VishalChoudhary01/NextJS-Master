@@ -432,11 +432,12 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 - No connector draw, progress fill, spinner, shimmer, fake green check, percentage, terminal typewriter, scroll-scrub or automatic running/passed state.
 
 **Background and layering**
-- Use a plain, theme-aware section surface.
-- Remove `validation-blueprint-art`, `validation-blueprint-scene` and the topographic contour layer from this section.
-- Do not replace the old vertical/diagonal/repeating line field with another image, SVG, grid, radial gradient or generic texture.
-- Use one outer workspace surface with subtle internal separators. Keep all content on opaque theme-aware surfaces.
-- Implement all section layout and surface styling with Tailwind CSS v4 utilities in JSX. Remove validation-specific rules from `globals.css`; use Motion only for the bounded DOM reveal behavior.
+- Use the planned product-owned `public/brand/artwork/validation-paper-grain.svg` as a full-bleed seamless micro-speckle paper texture. Its 480×480 tile contains only irregular, naturally distributed low-contrast speckles; no directional scratches, strokes, paths, grid, geometry, topographic contours or straight lines.
+- Layer one very soft, off-centre radial light falloff behind the workspace: Antique Brass at 4–6% peak strength in light mode and Pale Brass at 2–4% in dark mode. No visible ellipse edge, hard stop, radial rings or spotlight effect.
+- The paper texture and radial falloff are static, pointer-inert background layers; neither moves with scroll nor changes with active content. Keep the outer workspace opaque so texture remains in the surrounding negative space instead of showing through text.
+- Remove `validation-blueprint-art`, `validation-blueprint-scene` and the topographic contour layer from this section. No diagonal, vertical or repeating horizontal linework remains.
+- Use a plain theme-aware Paper/Carbon base and one outer workspace surface with subtle internal separators.
+- Implement the asset background URL, repeat size, opacity, radial background utility, positioning and responsive treatment with Tailwind CSS v4 utilities in JSX. Remove validation-specific rules from `globals.css`; use Motion only for the bounded DOM reveal behavior.
 
 **Responsive and reduced motion**
 - Desktop: four execution moments in one row; gates and recovery in two columns below.
@@ -448,7 +449,7 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 - The preflight/destination check, staging, generation, dependency verification, integrity checks, always-on build, conditional checks and final promotion rule are all represented accurately.
 - Always-on and conditional checks are visually distinct.
 - Validation failure, interruption and failed final move communicate three different outcomes.
-- No background vertical, diagonal or repeating lines remain.
+- The only background texture is the static fine-grain tile plus the soft radial falloff; no diagonal, vertical, horizontal, contour or grid linework remains.
 - No motion suggests a live build or a guaranteed cleanup.
 - The entire section is readable in light/dark themes and at desktop, tablet and mobile widths.
 
