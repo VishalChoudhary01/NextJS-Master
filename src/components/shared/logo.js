@@ -4,9 +4,9 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 
 const dimensions = {
-  small: { image: 22, text: "text-[14px]" },
-  default: { image: 28, text: "text-[16px]" },
-  large: { image: 36, text: "text-[19px]" },
+  small: { image: 32, top: "text-[12px]", bottom: "text-[13px]" },
+  default: { image: 40, top: "text-[16px]", bottom: "text-[18px]" },
+  large: { image: 50, top: "text-[20px]", bottom: "text-[22px]" },
 };
 
 export function Logo({ size = "default", className = "", inverse = false }) {
@@ -51,16 +51,14 @@ export function Logo({ size = "default", className = "", inverse = false }) {
           />
         </>
       )}
-      <span
-        className={
-          scale.text +
-          " font-semibold tracking-[-0.035em] " +
-          (inverse
-            ? "text-[#F2F0E9]"
-            : "text-[#765300] dark:text-[#EBC45D]")
-        }
-      >
-        NextJS Master
+
+      <span className="flex flex-col leading-[0.88] tracking-[-0.055em]">
+        <span className={scale.top + " font-bold " + (inverse ? "text-[#F2F0E9]" : "text-[#191A1D] dark:text-[#F2F0E9]")}>
+          NextJS
+        </span>
+        <span className={scale.bottom + " mt-[2px] font-extrabold " + (inverse ? "text-[#EBC45D]" : "text-[#765300] dark:text-[#EBC45D]")}>
+          Master
+        </span>
       </span>
     </motion.div>
   );
