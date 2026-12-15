@@ -1432,16 +1432,12 @@ html.theme-transitioning body main * {
   padding: 0.35rem 0 1.5rem;
 }
 
-.capability-library__progress-intro {
-  max-width: 290px;
-}
-
 .capability-library__progress-list {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-  margin: 2.1rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -1484,10 +1480,10 @@ html.theme-transitioning body main * {
 
 .capability-library__progress-segment {
   position: relative;
-  width: 44px;
+  width: 28px;
   height: 28px;
-  flex: 0 0 44px;
-  margin: 0;
+  flex: 0 0 28px;
+  margin: -8px 0;
   padding: 0;
 }
 
@@ -1511,15 +1507,6 @@ html.theme-transitioning body main * {
   transform-origin: top center;
 }
 
-.capability-library__progress-current {
-  display: grid;
-  gap: 5px;
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.capability-library__progress-current span,
 .capability-library__mobile-progress-copy span {
   color: var(--muted);
   font-family: var(--font-ibm-plex-mono), monospace;
@@ -1529,7 +1516,6 @@ html.theme-transitioning body main * {
   text-transform: uppercase;
 }
 
-.capability-library__progress-current strong,
 .capability-library__mobile-progress-copy strong {
   color: var(--foreground);
   font-size: 13px;
@@ -1541,78 +1527,31 @@ html.theme-transitioning body main * {
   display: none;
 }
 
-.capability-library__progress-ring {
-  position: relative;
+.capability-library__progress-marker {
   display: inline-flex;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
   align-items: center;
   justify-content: center;
-  overflow: visible;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  background: var(--surface-raised);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
   color: var(--muted);
-  transition:
-    background-color 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease,
-    box-shadow 240ms ease;
-}
-
-.capability-library__progress-ring[data-status="complete"] {
-  border-color: var(--brand-primary);
-  background: color-mix(in srgb, var(--brand-primary) 12%, var(--surface-raised));
-  color: var(--foreground);
-}
-
-.capability-library__progress-ring[data-status="active"] {
-  border-color: var(--brand-primary);
-  background: var(--brand-primary);
-  color: var(--brand-primary-foreground);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 13%, transparent);
-}
-
-.capability-library__progress-ring svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  transform: rotate(-90deg);
-}
-
-.capability-library__progress-ring-track,
-.capability-library__progress-ring-fill {
-  fill: none;
-  stroke-width: 1.55;
-}
-
-.capability-library__progress-ring-track {
-  stroke: var(--border-strong);
-}
-
-.capability-library__progress-ring-fill {
-  stroke: var(--brand-primary);
-  stroke-linecap: round;
-}
-
-.capability-library__progress-ring[data-status="active"] .capability-library__progress-ring-track {
-  stroke: color-mix(in srgb, var(--brand-primary-foreground) 38%, transparent);
-}
-
-.capability-library__progress-ring[data-status="active"] .capability-library__progress-ring-fill {
-  stroke: var(--brand-primary-foreground);
-}
-
-.capability-library__progress-ring > span {
-  position: relative;
-  z-index: 1;
   font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 9px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.capability-library__progress-marker[data-status="complete"] {
+  color: var(--brand-primary);
+}
+
+.capability-library__progress-marker[data-status="active"] {
+  background: var(--brand-primary);
+  color: var(--brand-primary-foreground);
 }
 
 /* Sticky-card stack: every card is a direct child of this tall, non-clipping column. */
@@ -1715,7 +1654,7 @@ html.theme-transitioning body main * {
   min-width: 0;
 }
 
-.capability-library__chapter-heading .capability-library__progress-ring {
+.capability-library__chapter-heading .capability-library__progress-marker {
   display: none;
 }
 
@@ -1768,17 +1707,13 @@ html.theme-transitioning body main * {
   .capability-library__progress-sticky {
     position: sticky;
     top: 82px;
-    padding: 0.7rem 0.9rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    box-shadow: 0 12px 28px -24px rgba(20, 19, 15, 0.45);
-    -webkit-backdrop-filter: blur(20px) saturate(1.04);
-    backdrop-filter: blur(20px) saturate(1.04);
-  }
-
-  .dark .capability-library__progress-sticky {
-    background: color-mix(in srgb, var(--surface-raised) 97%, transparent);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .capability-library__progress-intro,
@@ -1821,10 +1756,10 @@ html.theme-transitioning body main * {
     line-height: 1.25;
   }
 
-  .capability-library__tablet-progress .capability-library__progress-ring {
-    width: 36px;
-    height: 36px;
-    flex-basis: 36px;
+  .capability-library__tablet-progress .capability-library__progress-marker {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
   }
 
   .capability-library__tablet-progress-bars,
@@ -1868,7 +1803,7 @@ html.theme-transitioning body main * {
     margin-bottom: 0;
   }
 
-  .capability-library__chapter-heading .capability-library__progress-ring {
+  .capability-library__chapter-heading .capability-library__progress-marker {
     display: inline-flex;
   }
 
@@ -1934,17 +1869,17 @@ html.theme-transitioning body main * {
 
   .capability-library__glass-panel {
     padding: 1rem;
-    background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
   }
 
   .capability-library__chapter-heading {
     gap: 0.7rem;
   }
 
-  .capability-library__chapter-heading .capability-library__progress-ring {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
+  .capability-library__chapter-heading .capability-library__progress-marker {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
   }
 
   .capability-library__item {
@@ -1957,7 +1892,7 @@ html.theme-transitioning body main * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .capability-library__progress-ring,
+  .capability-library__progress-marker,
   .capability-library__progress-step {
     transition: none;
   }

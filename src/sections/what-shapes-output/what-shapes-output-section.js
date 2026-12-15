@@ -93,90 +93,54 @@ function CapabilityItem({ item, index }) {
 const capabilityVisuals = {
   build: {
     id: "build",
-    heading: "A foundation built from deliberate choices.",
+    heading: "Define the project foundation.",
     caption: "The project starts with a stable base: language, styling and the tooling that shapes the source.",
     image: "https://images.unsplash.com/photo-1680700688903-99102eaa0dcf?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
     imagePosition: "center 48%",
   },
   state: {
     id: "state",
-    heading: "Separate stores. Connected data.",
+    heading: "Choose how application data is managed.",
     caption: "Client state and server data have different jobs, with a clear path between them.",
     image: "https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 52%",
   },
   experience: {
     id: "experience",
-    heading: "Behavior that moves with the product.",
+    heading: "Shape how the interface behaves.",
     caption: "Motion, scrolling and theme support shape how an interface feels without forcing every project to carry them.",
     image: "https://images.pexels.com/photos/9841363/pexels-photo-9841363.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 50%",
   },
   forms: {
     id: "forms",
-    heading: "A clear path from input to validation.",
+    heading: "Set up reliable form handling.",
     caption: "Form state and schema rules stay independent until a project needs them to work together.",
     image: "https://images.pexels.com/photos/6169648/pexels-photo-6169648.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 48%",
   },
   ui: {
     id: "ui",
-    heading: "Small interface parts. A coherent system.",
+    heading: "Build a consistent interface system.",
     caption: "Primitives, controls and icon libraries give the interface a consistent vocabulary.",
     image: "https://images.pexels.com/photos/38101249/pexels-photo-38101249/free-photo-of-industrial-light-switch-on-minimalist-wall.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 50%",
   },
 };
 
-function CapabilityProgressRing({
-  index,
-  progress,
-  status,
-  prefersReduced,
-}) {
-  const dashOffset =
-    status === "complete"
-      ? 0
-      : status === "upcoming" || prefersReduced
-        ? 1
-        : progress ?? 1;
-
+function CapabilityProgressMarker({ index, status }) {
   return (
     <span
-      className="capability-library__progress-ring"
+      className="capability-library__progress-marker"
       data-status={status}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 40 40">
-        <circle
-          className="capability-library__progress-ring-track"
-          cx="20"
-          cy="20"
-          r="17"
-          pathLength="1"
-        />
-        <motion.circle
-          className="capability-library__progress-ring-fill"
-          cx="20"
-          cy="20"
-          r="17"
-          pathLength="1"
-          strokeDasharray="1 1"
-          style={{ strokeDashoffset: dashOffset }}
-        />
-      </svg>
-      <span>{String(index + 1).padStart(2, "0")}</span>
+      {String(index + 1).padStart(2, "0")}
     </span>
   );
 }
 
-function CapabilityProgressStep({
-  category,
-  index,
-  activeIndex,
-  progress,
-  prefersReduced,
-}) {
+function CapabilityProgressStep({ category, index, activeIndex }) {
   const status =
     index < activeIndex ? "complete" : index === activeIndex ? "active" : "upcoming";
 
@@ -186,16 +150,9 @@ function CapabilityProgressStep({
       data-active={index === activeIndex ? "true" : "false"}
       aria-current={index === activeIndex ? "step" : undefined}
     >
-      <CapabilityProgressRing
-        index={index}
-        progress={progress}
-        status={status}
-        prefersReduced={prefersReduced}
-      />
+      <CapabilityProgressMarker index={index} status={status} />
       <div className="capability-library__progress-step-copy">
-        <p className="capability-library__progress-step-label">
-          {category.label}
-        </p>
+        <p className="capability-library__progress-step-label">{category.label}</p>
         <p className="capability-library__progress-step-count">
           {String(category.items.length).padStart(2, "0")} choices
         </p>
@@ -273,12 +230,7 @@ function CapabilityCategory({
 
       <div className="capability-library__glass-panel">
         <header className="capability-library__chapter-heading">
-          <CapabilityProgressRing
-            index={index}
-            progress={null}
-            status={status}
-            prefersReduced={prefersReduced}
-          />
+          <CapabilityProgressMarker index={index} status={status} />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
@@ -379,12 +331,6 @@ export function WhatShapesOutputSection() {
     categories.findIndex((category) => category.id === activeCapability),
   );
   const activeCategory = categories[activeIndex] || categories[0];
-  const activeRingProgress = useTransform(
-    capabilityProgress,
-    [activeIndex / categories.length, (activeIndex + 1) / categories.length],
-    [1, 0],
-  );
-
   return (
     <section
       aria-labelledby="capabilities-heading"
@@ -545,20 +491,8 @@ export function WhatShapesOutputSection() {
           </header>
 
           <div className="capability-library__layout">
-            <aside className="capability-library__progress-column" aria-label="Capability reading progress">
+            <aside className="capability-library__progress-column" aria-label="Capability chapters">
               <div className="capability-library__progress-sticky">
-                <div className="capability-library__progress-intro">
-                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
-                    Reading progress
-                  </p>
-                  <h4 className="mt-3 max-w-[250px] text-[19px] font-semibold leading-[1.2] tracking-[-0.035em] text-foreground">
-                    Five steps. One considered foundation.
-                  </h4>
-                  <p className="mt-2 max-w-[260px] text-[11px] leading-[1.7] text-muted">
-                    Each chapter adds a deliberate part of the generated project. Follow the reading path to see every choice and its output.
-                  </p>
-                </div>
-
                 <ol className="capability-library__progress-list">
                   {categories.map((category, index) => (
                     <Fragment key={category.id}>
@@ -566,8 +500,6 @@ export function WhatShapesOutputSection() {
                         category={category}
                         index={index}
                         activeIndex={activeIndex}
-                        progress={activeRingProgress}
-                        prefersReduced={prefersReduced}
                       />
                       {index < categories.length - 1 && (
                         <CapabilityProgressSegment
@@ -581,11 +513,6 @@ export function WhatShapesOutputSection() {
                   ))}
                 </ol>
 
-                <div className="capability-library__progress-current" aria-live="polite">
-                  <span>Currently exploring</span>
-                  <strong>{activeCategory.label}</strong>
-                </div>
-
                 <div className="capability-library__tablet-progress">
                   <ol>
                     {categories.map((category, index) => {
@@ -597,7 +524,7 @@ export function WhatShapesOutputSection() {
                             : "upcoming";
                       return (
                         <li key={category.id} data-status={status}>
-                          <CapabilityProgressRing
+                          <CapabilityProgressMarker
                             index={index}
                             progress={null}
                             status={status}

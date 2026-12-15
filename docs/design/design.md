@@ -1688,3 +1688,16 @@ The single shared stage was replaced after it did not produce the expected visib
 
 ### Responsive observer correction
 The active chapter observer switches targets with the desktop breakpoint: desktop observes the 1px normal-flow sentinels preceding the sticky cards; tablet/mobile observe the visible normal-flow chapter articles. Hidden desktop sentinels must never be used to drive responsive progress state.
+
+
+## Capability navigator refinement — 15 December 2026
+
+The left pinned chapter navigator is a transparent page-level guide, not a second card or dark panel.
+
+- Remove all background fills, borders, shadows and backdrop filters from the desktop, tablet and mobile progress container. It must sit directly on the capability section surface without a hard rectangular edge.
+- Remove the generic “Reading progress” eyebrow, the “Five steps. One considered foundation.” headline, its explanatory paragraph and the redundant “Currently exploring” label. The section heading already explains the five-chapter capability map; the navigator should only identify the chapters.
+- Use five compact square-cornered chapter markers. The active marker alone receives a solid theme-aware brass fill and contrasting index. No circular shape, perimeter border, SVG ring or outer glow. Completed and upcoming markers remain unfilled; their text colors distinguish state.
+- Keep the narrow connector between markers as the only continuous progress trace. Its fill follows the chapter reading position and does not cross the marker faces.
+- Keep the right-hand chapter card as the only glass/background panel in this two-column scene. Its theme-aware frosted surface protects the copy over the atmospheric photograph.
+- Chapter headings describe the actual capability group: project foundation, application data, interface behavior, form handling and interface system. Avoid generic motivational language.
+- Tablet retains its horizontal chapter index without a background panel; mobile retains the compact chapter indicator and progress bars in normal flow.

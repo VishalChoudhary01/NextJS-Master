@@ -711,3 +711,21 @@ The capability chapter story now uses actual CSS sticky cards rather than a shar
 
 ### Responsive observer correction
 On desktop, observe the normal-flow chapter sentinels rather than the pinned cards. On tablet/mobile, observe the visible chapter articles because the desktop sentinels are display:none. Reconnect the observer when the 1200px / 700px layout media query changes.
+
+
+## Capability progress navigator refinement — 15 December 2026
+
+- The pinned left navigator is transparent in both themes and at every responsive breakpoint. No panel background, border, shadow or backdrop blur is allowed; remove the hard edge that made it read as a separate dark card.
+- Remove the generic reading-progress pitch and redundant current-chapter copy. The chapter labels and choice counts are the navigation content.
+- Replace circular rings with plain compact square markers. Only the active chapter marker is brass-filled; there is no circular stroke, perimeter border, halo or ring animation. Completed/upcoming markers remain unfilled.
+- Keep a thin vertical connector and its restrained scroll-linked fill between marker positions. Do not draw the connector through a marker.
+- The right-side frosted chapter panel remains the sole filled panel in the chapter composition and continues to carry readable content above the image atmosphere layer.
+- Chapter titles are direct and descriptive: “Define the project foundation,” “Choose how application data is managed,” “Shape how the interface behaves,” “Set up reliable form handling” and “Build a consistent interface system.”
+- Tablet's horizontal index has no containing background or border. Mobile keeps the compact active-chapter label and segmented progress strip without introducing a separate panel.
+
+**Pass conditions**
+1. The left rail visually disappears into the section surface except for its markers, labels and connector.
+2. The active marker is solid brass with a contrasting number and has no ring or outline.
+3. The right frosted panel remains the only background panel in the chapter composition.
+4. No generic reading-progress headline or explanatory paragraph remains.
+5. All five chapter titles describe the capabilities shown in their cards.
