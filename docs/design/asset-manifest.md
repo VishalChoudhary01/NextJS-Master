@@ -40,15 +40,14 @@ Use the direct CDN URLs above as explicit sources. Do not construct URLs dynamic
 | Footer | Continuous Ink/Carbon field with a fine brass separator and minimal structural pattern. | Keep the footer still and uncluttered. |
 
 
-### UI primitives photographic texture references
+### UI primitives photographic texture reference
 
-These five image URLs were supplied for the shadcn section and are used as background layers only. They remain hotlinked from Unsplash and are not downloaded into the repository:
+Use one selected image only. The remaining four URLs supplied during review are alternatives and are intentionally not used.
 
-1. https://images.unsplash.com/photo-1594922234647-4ade6282c369?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-2. https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-3. https://images.unsplash.com/photo-1454117096348-e4abbeba002c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-4. https://images.unsplash.com/photo-1613679169453-ef00f3730ed4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-5. https://images.unsplash.com/photo-1520758594221-872948699332?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+- Selected image: https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=1600&auto=format&fit=crop&q=75&ixlib=rb-4.1.0
+- Treatment: one full-bleed crop, grayscale with restrained brass warmth in light theme; lower brightness and muted pale-brass tint in dark theme.
+- Supporting artwork: `public/brand/artwork/shadcn-bento-texture.svg` as a fine drafting/registration overlay only.
+- No multiple image planes, repeated image crops, or photo collage.
 
 ## Direct source and license verification
 
