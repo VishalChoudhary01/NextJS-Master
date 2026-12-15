@@ -1127,7 +1127,7 @@ Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` 
 | CLI proof | Existing MP4 and its poster. | The recording is the proof visual, not a decorative background. | Native controls, no autoplay/parallax. |
 | Validated output and reliability | Planned `public/brand/artwork/validation-paper-grain.svg` (not created yet), plus a Tailwind radial light utility. | Full-bleed, low-contrast irregular paper speckles and one diffuse brass-toned light falloff behind an opaque source-backed workspace. No photo, grid, contour, diagonal/vertical/horizontal linework or diagram artwork. | Background remains static. The factual workspace reveals once; no fake completion. |
 | Final CTA | `public/brand/artwork/hero-framework.svg`. | Inline Motion SVG assembly based on the six framework faces, right-side and behind the shell panel; warm radial falloff in Tailwind. | One-time piece drawing and settling, paired circular traces, spring-smoothed ±14px vertical parallax, no looping motion. |
-| Footer | None | Continuous Carbon/Ink surface. | No parallax. |
+| Footer | Separate wide architectural cutaway in its own layout zone; explicitly not a logo or brand mark. | One-time Motion path drawing within the footer reveal, then still. No parallax. |
 
 Use imagery only when it explains or strengthens a specific part of the product story. Prefer a section-specific, self-hosted image or a project-owned vector pattern over generic developer/laptop stock photography. Keep source page, creator, license, retrieval date and any required attribution in `docs/design/asset-manifest.md` before shipping a third-party image. Never hotlink a stock image in production.
 
