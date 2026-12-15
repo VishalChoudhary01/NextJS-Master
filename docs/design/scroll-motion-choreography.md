@@ -89,10 +89,10 @@ When `prefers-reduced-motion: reduce` is enabled:
 The landing page has four kinds of section behavior:
 
 - **Still editorial scenes:** npm trust strip, Real configurations, CLI recording and footer. Their value comes from typography, evidence and composition—not generic entrance effects.
-- **Designed specimen scene:** UI primitives uses five layered, full-width Unsplash image planes with a local drafting overlay and six distinct, bounded component previews. The collage stays still while the six previews animate once; it does not become a continuous dashboard animation.
+- **Designed specimen scene:** UI primitives uses one full-width Unsplash image with a local drafting overlay and six distinct, bounded component previews. The background stays still while the six previews animate once; it does not become a continuous dashboard animation.
 - **Auto-running scene:** The work before the work runs its own four-step loop after first entry. Scroll position never controls its progress or active stage.
 - **Scroll-aware scenes:** Behind the generator, What shapes the output and Validated output use viewport entry to update a sticky narrative or reveal a factual diagram. They do not use a scroll scrub for the manual setup sequence.
-- **Contextual visual scenes:** The work before the work and Two approaches use relevant photography; hero uses coordinate geometry, Real configurations uses file-tree paths, UI primitives uses five supplied Unsplash image crops plus a local drafting overlay, CLI proof uses a terminal coordinate field and validation uses blueprint routing. Every layer stays tied to the section's subject.
+- **Contextual visual scenes:** The work before the work and Two approaches use relevant photography; hero uses coordinate geometry, Real configurations uses file-tree paths, UI primitives uses one selected Unsplash image plus a local drafting overlay, CLI proof uses a terminal coordinate field and validation uses blueprint routing. Every layer stays tied to the section's subject.
 - **Depth:** Images stay visible and contrast-masked rather than being faded into wallpaper. Patterns use theme-aware tokens so they remain legible in both themes.
 
 | Order | Section | Primary behavior | Supporting behavior | Sticky? | Parallax? |
