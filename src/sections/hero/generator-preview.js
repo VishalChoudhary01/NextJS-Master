@@ -231,6 +231,7 @@ export function GeneratorPreview() {
   const shouldFollowRef = useRef(true);
   const autoScrollRef = useRef(false);
   const hasPlayedRef = useRef(false);
+  const showFullStaticRef = useRef(false);
   const typingControlsRef = useRef(null);
 
   const typingProgress = useMotionValue(0);
@@ -250,7 +251,7 @@ export function GeneratorPreview() {
   });
 
   useEffect(() => {
-    if (!scrollRevision || isReduced) return;
+    if (!scrollRevision || isReduced || showFullStaticRef.current) return;
 
     const viewport = viewportRef.current;
     if (!viewport || !shouldFollowRef.current) return;
@@ -269,10 +270,7 @@ export function GeneratorPreview() {
 
   useEffect(() => {
     if (isReduced) {
-      setHistory(terminalStaticLines);
-      setActiveText(null);
-      setActiveChoice(null);
-      setPhase("complete");
+      showFullStaticRef.current = true;
       shouldFollowRef.current = false;
       return undefined;
     }
@@ -298,9 +296,11 @@ export function GeneratorPreview() {
 
     async function playSession() {
       let cycle = 0;
+      shouldFollowRef.current = true;
 
       while (!stopped) {
         cycle += 1;
+        showFullStaticRef.current = false;
         setHistory([]);
         setActiveText(null);
         setActiveChoice(null);
@@ -452,7 +452,7 @@ export function GeneratorPreview() {
     shouldFollowRef.current = distanceFromBottom < 36;
   }
 
-  const isStatic = isReduced;
+  const isStatic = isReduced || showFullStaticRef.current;
   const statusLabel = isStatic ? "static" : statusLabels[phase] || "running";
   const visibleHistory = isStatic ? terminalStaticLines : history;
 
@@ -516,7 +516,7 @@ export function GeneratorPreview() {
               <TerminalEvent key={event.id} event={event} reduced={isStatic} />
             ))}
 
-            {activeText ? (
+            {!isStatic && activeText ? (
               <div className="space-y-0.5">
                 {activeText.type === "input" ? (
                   <div className="font-mono text-[10px] leading-[1.75] text-[#8DB9C8] sm:text-[11px]">
@@ -533,7 +533,7 @@ export function GeneratorPreview() {
               </div>
             ) : null}
 
-            {activeChoice ? (
+            {!isStatic && activeChoice ? (
               <ChoiceBlock
                 event={activeChoice}
                 active
