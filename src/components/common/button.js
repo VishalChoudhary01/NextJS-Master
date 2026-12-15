@@ -8,15 +8,19 @@ const allowedVariants = new Set(["solid", "outline"]);
 const allowedSizes = new Set(["sm", "md", "lg"]);
 const ease = [0.22, 1, 0.36, 1];
 
-function ButtonIcon({ children, placement, reduced }) {
+function ButtonIcon({ children, placement }) {
   if (!children) return null;
 
   return (
     <motion.span
       aria-hidden="true"
       className="relative z-10 inline-flex shrink-0 items-center justify-center"
-      initial={false}
-      whileHover={reduced ? undefined : { x: placement === "trailing" ? 3 : -1 }}
+      variants={{
+        rest: { x: 0 },
+        hover: { x: placement === "trailing" ? 3 : -1 },
+        focus: { x: placement === "trailing" ? 3 : -1 },
+        tap: { x: 0 },
+      }}
       transition={{ duration: 0.2, ease }}
     >
       {children}
@@ -35,9 +39,12 @@ function ButtonContent({ children, leadingIcon, trailingIcon, loading, reduced, 
             ? "bg-[linear-gradient(108deg,transparent_20%,rgba(255,255,255,0.10)_38%,rgba(255,255,255,0.52)_50%,rgba(255,255,255,0.08)_62%,transparent_80%)]"
             : "bg-[linear-gradient(108deg,transparent_20%,var(--color-button-outline-wash)_50%,transparent_80%)]")
         }
-        initial={{ x: "-135%" }}
-        whileHover={reduced ? undefined : { x: "135%" }}
-        whileFocus={reduced ? undefined : { x: "135%" }}
+        variants={{
+          rest: { x: "-135%" },
+          hover: { x: "135%" },
+          focus: { x: "135%" },
+          tap: { x: "-135%" },
+        }}
         transition={{ duration: 0.68, ease }}
       />
 
@@ -59,9 +66,12 @@ function ButtonContent({ children, leadingIcon, trailingIcon, loading, reduced, 
             strokeWidth="1.5"
             pathLength="1"
             strokeDasharray="1"
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileHover={reduced ? undefined : { pathLength: 1, opacity: 1 }}
-            whileFocus={reduced ? undefined : { pathLength: 1, opacity: 1 }}
+            variants={{
+              rest: { pathLength: 0, opacity: 0 },
+              hover: { pathLength: 1, opacity: 1 },
+              focus: { pathLength: 1, opacity: 1 },
+              tap: { pathLength: 0, opacity: 0 },
+            }}
             transition={{ duration: 0.52, ease }}
           />
         </svg>
@@ -75,13 +85,13 @@ function ButtonContent({ children, leadingIcon, trailingIcon, loading, reduced, 
           transition={reduced ? undefined : { duration: 0.8, repeat: Infinity, ease: "linear" }}
         />
       ) : (
-        <ButtonIcon placement="leading" reduced={reduced}>{leadingIcon}</ButtonIcon>
+        <ButtonIcon placement="leading">{leadingIcon}</ButtonIcon>
       )}
 
       <span className="relative z-10 inline-flex items-center">{children}</span>
 
       {!loading ? (
-        <ButtonIcon placement="trailing" reduced={reduced}>{trailingIcon}</ButtonIcon>
+        <ButtonIcon placement="trailing">{trailingIcon}</ButtonIcon>
       ) : null}
     </>
   );
@@ -135,9 +145,16 @@ export function Button({
   ].filter(Boolean).join(" ");
 
   const motionProps = {
-    initial: false,
-    whileHover: inactive || prefersReducedMotion ? undefined : { y: -1 },
-    whileTap: inactive || prefersReducedMotion ? undefined : { y: 0, scale: 0.985 },
+    initial: "rest",
+    variants: {
+      rest: { y: 0, scale: 1 },
+      hover: { y: -1, scale: 1 },
+      focus: { y: 0, scale: 1 },
+      tap: { y: 0, scale: 0.985 },
+    },
+    whileHover: inactive || prefersReducedMotion ? undefined : "hover",
+    whileFocus: inactive || prefersReducedMotion ? undefined : "focus",
+    whileTap: inactive || prefersReducedMotion ? undefined : "tap",
     transition: { duration: 0.18, ease },
   };
 
