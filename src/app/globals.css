@@ -1243,22 +1243,6 @@ html.theme-transitioning body main * {
   opacity: 0.88;
 }
 
-/* The real recording gets a terminal-like coordinate bed without a mock overlay. */
-.proof-terminal-art {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse at 75% 26%, rgba(235, 196, 93, 0.12), transparent 46%),
-    repeating-linear-gradient(0deg, transparent 0 35px, rgba(242, 240, 233, 0.055) 35px 36px),
-    repeating-linear-gradient(90deg, transparent 0 58px, rgba(242, 240, 233, 0.04) 58px 59px),
-    linear-gradient(135deg, transparent 0 63%, rgba(235, 196, 93, 0.16) 63.1% 63.2%, transparent 63.3%);
-  background-size: 100% 100%;
-  opacity: 0.9;
-  mask-image: radial-gradient(ellipse at 70% 42%, #000 0%, #000 48%, transparent 86%);
-}
-
 @media (max-width: 767px) {
   .hero-section-scene::before {
     mask-image: linear-gradient(180deg, #000 0%, transparent 64%);
