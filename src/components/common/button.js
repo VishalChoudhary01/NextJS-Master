@@ -8,13 +8,16 @@ const allowedVariants = new Set(["solid", "outline"]);
 const allowedSizes = new Set(["sm", "md", "lg"]);
 const ease = [0.22, 1, 0.36, 1];
 
-function ButtonIcon({ children, placement }) {
+function ButtonIcon({ children, placement, variant }) {
   if (!children) return null;
 
   return (
     <motion.span
       aria-hidden="true"
-      className="relative z-10 inline-flex shrink-0 items-center justify-center"
+      className={[
+        "relative z-10 inline-flex shrink-0 items-center justify-center",
+        variant === "solid" ? "text-[color:var(--button-solid-foreground)]" : "",
+      ].filter(Boolean).join(" ")}
       variants={{
         rest: { x: 0 },
         hover: { x: placement === "trailing" ? 3 : -1 },
@@ -85,13 +88,13 @@ function ButtonContent({ children, leadingIcon, trailingIcon, loading, variant }
           transition={reduced ? undefined : { duration: 0.8, repeat: Infinity, ease: "linear" }}
         />
       ) : (
-        <ButtonIcon placement="leading">{leadingIcon}</ButtonIcon>
+        <ButtonIcon placement="leading" variant={variant}>{leadingIcon}</ButtonIcon>
       )}
 
       <span className="relative z-10 inline-flex items-center text-[color:var(--button-solid-foreground)]">{children}</span>
 
       {!loading ? (
-        <ButtonIcon placement="trailing">{trailingIcon}</ButtonIcon>
+        <ButtonIcon placement="trailing" variant={variant}>{trailingIcon}</ButtonIcon>
       ) : null}
     </>
   );
