@@ -10,8 +10,9 @@ export function ValidationSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section aria-labelledby="validation-heading" className="relative overflow-hidden bg-surface py-14 sm:py-16 lg:py-20">
-      <Container>
+    <section aria-labelledby="validation-heading" className="validation-blueprint-scene relative isolate overflow-hidden bg-surface py-14 sm:py-16 lg:py-20">
+      <div aria-hidden="true" className="validation-blueprint-art" />
+      <Container className="relative z-10">
         <ValidationHeader prefersReduced={prefersReduced} />
         <ValidationPipeline prefersReduced={prefersReduced} />
 

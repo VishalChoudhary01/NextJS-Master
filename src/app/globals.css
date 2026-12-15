@@ -1096,3 +1096,138 @@ html.theme-transitioning body main * {
     opacity: 0.52;
   }
 }
+
+
+
+/* Hero coordinate field: technical context in negative space, never behind terminal content. */
+.hero-section-scene::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 18% 28%, color-mix(in srgb, var(--brand-primary) 11%, transparent), transparent 44%),
+    linear-gradient(90deg, transparent 0 7.9%, color-mix(in srgb, var(--border-strong) 26%, transparent) 8%, transparent 8.1%),
+    repeating-linear-gradient(0deg, transparent 0 47px, color-mix(in srgb, var(--border) 36%, transparent) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, color-mix(in srgb, var(--border) 36%, transparent) 47px 48px);
+  background-size: 100% 100%, 100% 100%, 50% 50%, 50% 50%;
+  mask-image: linear-gradient(90deg, #000 0%, #000 38%, transparent 74%);
+  opacity: 0.72;
+}
+
+.dark .hero-section-scene::before {
+  opacity: 0.88;
+}
+
+/* Product example scene: branching file-tree geometry and path markers. */
+.project-examples-scene {
+  isolation: isolate;
+}
+
+.project-examples-art {
+  position: absolute;
+  z-index: 0;
+  top: 4%;
+  right: -7%;
+  width: min(66%, 900px);
+  height: 92%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 72% 24%, color-mix(in srgb, var(--brand-primary) 18%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 54%, color-mix(in srgb, var(--border-strong) 48%, transparent) 0 2px, transparent 3px),
+    linear-gradient(90deg, transparent 0 15%, color-mix(in srgb, var(--border-strong) 52%, transparent) 15.1% 15.2%, transparent 15.3%),
+    linear-gradient(0deg, transparent 0 32%, color-mix(in srgb, var(--border) 54%, transparent) 32.1% 32.25%, transparent 32.4%),
+    repeating-linear-gradient(0deg, transparent 0 30px, color-mix(in srgb, var(--border) 42%, transparent) 30px 31px);
+  background-size: 100% 100%;
+  opacity: 0.72;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 100%);
+}
+
+.dark .project-examples-art {
+  opacity: 0.88;
+}
+
+/* UI specimen drafting field: measured baselines and quiet registration points. */
+.shadcn-specimen-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--brand-primary) 58%, transparent) 0 1px, transparent 1.6px),
+    linear-gradient(90deg, transparent 0 49.9%, color-mix(in srgb, var(--border) 55%, transparent) 50%, transparent 50.1%),
+    repeating-linear-gradient(0deg, transparent 0 39px, color-mix(in srgb, var(--border) 38%, transparent) 39px 40px);
+  background-size: 28px 28px, 100% 100%, 100% 100%;
+  background-position: right 12% top 8%, center, center;
+  opacity: 0.42;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 50%, #000 100%);
+}
+
+.dark .shadcn-specimen-art {
+  opacity: 0.6;
+}
+
+/* The real recording gets a terminal-like coordinate bed without a mock overlay. */
+.proof-terminal-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 75% 26%, rgba(235, 196, 93, 0.12), transparent 46%),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(242, 240, 233, 0.055) 35px 36px),
+    repeating-linear-gradient(90deg, transparent 0 58px, rgba(242, 240, 233, 0.04) 58px 59px),
+    linear-gradient(135deg, transparent 0 63%, rgba(235, 196, 93, 0.16) 63.1% 63.2%, transparent 63.3%);
+  background-size: 100% 100%;
+  opacity: 0.9;
+  mask-image: radial-gradient(ellipse at 70% 42%, #000 0%, #000 48%, transparent 86%);
+}
+
+/* Validation uses blueprint routing paths around a static, factual process. */
+.validation-blueprint-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--brand-primary) 82%, transparent) 0 2px, transparent 2.8px),
+    radial-gradient(circle at 74% 66%, color-mix(in srgb, var(--brand-primary) 70%, transparent) 0 2px, transparent 2.8px),
+    linear-gradient(135deg, transparent 0 59%, color-mix(in srgb, var(--border-strong) 54%, transparent) 59.1% 59.25%, transparent 59.4%),
+    linear-gradient(90deg, transparent 0 84%, color-mix(in srgb, var(--border) 50%, transparent) 84.1% 84.25%, transparent 84.4%),
+    repeating-linear-gradient(0deg, transparent 0 33px, color-mix(in srgb, var(--border) 36%, transparent) 33px 34px);
+  opacity: 0.72;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
+}
+
+.dark .validation-blueprint-art {
+  opacity: 0.84;
+}
+
+@media (max-width: 767px) {
+  .hero-section-scene::before {
+    mask-image: linear-gradient(180deg, #000 0%, transparent 64%);
+    opacity: 0.52;
+  }
+
+  .project-examples-art {
+    top: 0;
+    right: -35%;
+    width: 120%;
+    height: 48%;
+    opacity: 0.68;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  }
+
+  .shadcn-specimen-art {
+    background-position: right 6% top 2%, center, center;
+    opacity: 0.36;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 92%);
+  }
+
+  .validation-blueprint-art {
+    opacity: 0.45;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 80%);
+  }
+}
+

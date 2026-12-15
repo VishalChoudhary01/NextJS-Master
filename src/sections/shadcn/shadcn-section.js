@@ -28,8 +28,9 @@ export function ShadcnSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section aria-labelledby="shadcn-heading" className="bg-background py-14 sm:py-16 lg:py-20">
-      <Container>
+    <section aria-labelledby="shadcn-heading" className="shadcn-specimen-scene relative isolate overflow-hidden bg-background py-14 sm:py-16 lg:py-20">
+      <div aria-hidden="true" className="shadcn-specimen-art" />
+      <Container className="relative z-10">
         <ShadcnHeader prefersReduced={prefersReduced} />
 
         <div className="grid gap-9 lg:grid-cols-[minmax(230px,0.72fr)_minmax(0,1.28fr)] lg:gap-14">

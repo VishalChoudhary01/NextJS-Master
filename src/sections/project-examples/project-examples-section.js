@@ -15,9 +15,10 @@ export function ProjectExamplesSection() {
   return (
     <section
       aria-labelledby="examples-heading"
-      className="relative overflow-hidden bg-background py-14 sm:py-16 md:py-20 lg:py-24"
+      className="project-examples-scene relative isolate overflow-hidden bg-background py-14 sm:py-16 md:py-20 lg:py-24"
     >
-      <Container>
+      <div aria-hidden="true" className="project-examples-art" />
+      <Container className="relative z-10">
         <ExamplesHeader prefersReduced={prefersReduced} />
 
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14">

@@ -13,7 +13,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-background py-14 sm:py-16 xl:py-18"
+      className="hero-section-scene relative isolate flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-background py-14 sm:py-16 xl:py-18"
     >
       <div className="hero-shell relative z-10 grid w-full grid-cols-1 items-center gap-10 xl:grid-cols-[minmax(480px,0.93fr)_minmax(0,1.07fr)] xl:gap-14">
         <div className="w-full max-w-[680px] xl:pr-2">

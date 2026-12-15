@@ -35,9 +35,10 @@ export function ProofSection() {
   return (
     <section
       aria-labelledby="real-run-title"
-      className="brand-dark-section relative scroll-mt-20 overflow-hidden bg-background py-16 sm:py-20 lg:py-24"
+      className="proof-terminal-scene brand-dark-section relative isolate scroll-mt-20 overflow-hidden bg-background py-16 sm:py-20 lg:py-24"
     >
-      <Container>
+      <div aria-hidden="true" className="proof-terminal-art" />
+      <Container className="relative z-10">
         <ProofHeader prefersReduced={prefersReduced} />
 
         <div className="grid min-w-0 gap-7 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-9">

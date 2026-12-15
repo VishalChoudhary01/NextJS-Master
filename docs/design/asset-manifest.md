@@ -16,16 +16,16 @@ The landing page must not read as a stack of flat, solid-color sections. Use a s
 
 | Section | Visual treatment | Usage rule |
 |---|---|---|
-| Hero | Terminal is the primary product artifact. Add a subtle coordinate/grid field and brass radial lighting around the composition, never behind terminal text. | No stock photo or decorative 3D object behind the terminal. |
+| Hero | Terminal is the primary product artifact. Add a visible coordinate/grid field and brass radial lighting in negative space around the composition, never behind terminal text. | No stock photo or decorative 3D object behind the terminal. |
 | npm trust strip | Brand mark, quiet rule and small tonal surface shift. | Keep it visually compact; do not turn it into another panel grid. |
 | The work before the work | Pexels IDE/Git photograph with a strong right-side crop and a theme-aware text scrim. The photograph stays visible; only its left edge blends into the section surface. | No notebook, pen, desk flat-lay or generic office image. No scroll parallax. |
 | Two approaches | Manual side: original CSS pattern resembling offset file tabs, diff fragments, irregular config lines and overlapping file outlines. Structured side: Unsplash geometric building modules with a matching crop and contrast mask. | These are visual metaphors, not screenshots of actual generator output. Never add more list rows or duplicate the manual cleanup story. |
 | Behind the generator | Existing workflow-layers.svg plus a visible route/phase grid and brass connector. | No stock photography. The sticky phase rail is the focal point. |
-| Real configurations | Actual source-backed file-tree/output preview; faint path/file-name texture can extend into the empty background. | No stock image. Never fabricate a screenshot or claim it is a live run. |
+| Real configurations | Actual source-backed file-tree/output preview with a visible branching file/path pattern in the surrounding negative space. | No stock image. Never fabricate a screenshot or claim it is a live run. |
 | What shapes the output | Strong technical grid, module boundaries, connector geometry and brass node paths. | Keep diagram labels fully readable. No random architectural desk or model photo required. |
-| UI primitives | Drafting/specimen grid and subtle corner marks behind the real DOM samples. | Do not use an image as the main content or turn the section into a dashboard. |
-| Real CLI recording | The recording and poster provide the visual. A subtle deep-ink terminal surround is enough. | No background stock image, autoplay or scroll-scrubbed playback. |
-| Validated output and reliability | Blueprint-like path lines, stages and boundary marks as an original CSS/SVG pattern. | Diagram remains factual and static except its one-time connector reveal. |
+| UI primitives | Measured drafting grid, specimen baselines and corner registration marks behind the real DOM samples. | Do not use an image as the main content or turn the section into a dashboard. |
+| Real CLI recording | The recording and poster provide the visual; an Ink terminal-coordinate field frames the recording without simulating terminal output. | No background stock image, autoplay or scroll-scrubbed playback. |
+| Validated output and reliability | Blueprint-like route lines, node coordinates and technical boundary marks as an original CSS/SVG pattern. | Diagram remains factual and static except its one-time connector reveal. |
 | Final CTA | Existing hero-framework.svg with a clear but restrained right-side presence. | Do not add another stock photo. |
 | Footer | Continuous Ink/Carbon field with a fine brass separator and minimal structural pattern. | Keep the footer still and uncluttered. |
 

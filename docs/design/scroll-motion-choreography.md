@@ -91,21 +91,22 @@ The landing page has four kinds of section behavior:
 - **Still editorial scenes:** npm trust strip, Real configurations, UI primitives, CLI recording and footer. Their value comes from typography, evidence and composition—not generic entrance effects.
 - **Auto-running scene:** The work before the work runs its own four-step loop after first entry. Scroll position never controls its progress or active stage.
 - **Scroll-aware scenes:** Behind the generator, What shapes the output and Validated output use viewport entry to update a sticky narrative or reveal a factual diagram. They do not use a scroll scrub for the manual setup sequence.
-- **Depth scenes:** The work before the work and Two approaches use contextual photography/patterns; other scenes use product-owned diagrams and SVG artwork. Images stay visible and contrast-masked rather than being faded into wallpaper.
+- **Contextual visual scenes:** The work before the work and Two approaches use relevant photography; hero uses coordinate geometry, Real configurations uses file-tree paths, UI primitives uses drafting marks, CLI proof uses a terminal coordinate field and validation uses blueprint routing. Every layer stays tied to the section's subject.
+- **Depth:** Images stay visible and contrast-masked rather than being faded into wallpaper. Patterns use theme-aware tokens so they remain legible in both themes.
 
 | Order | Section | Primary behavior | Supporting behavior | Sticky? | Parallax? |
 |---:|---|---|---|---|---|
 | 01 | Header | Sticky navigation surface changes after scroll threshold | Mobile menu enters/exits | Header only | No |
-| 02 | Hero | Copy and terminal enter as two separate beats; terminal runs its own bounded transcript | Small action/step-rail reveal | No | No |
+| 02 | Hero | Copy and terminal enter as two separate beats; terminal runs its own bounded transcript | Coordinate grid and brass radial field live in the negative space, never behind terminal text | No | No |
 | 03 | npm trust strip | Remains still and readable | None | No | No |
 | 04 | The work before the work | Four-step connector runs a continuous 10.4-second auto-loop after first viewport entry | Active icon and marker advance through the four stages; a soft invisible reset restarts the loop | No | No |
 | 05 | Two approaches | The two image scenes reveal from opposite edges | Supporting evidence rows enter as one group | No | No |
 | 06 | Behind the generator | Sticky phase rail tracks three narrative blocks as they enter the reading zone | One-time icon playback and marker/check transition | **Yes, desktop only** | Existing SVG layer: 8–10px |
-| 07 | Real configurations | Primary file-tree visual reveals in a controlled sequence | Two supporting configuration summaries stagger once | No | No |
+| 07 | Real configurations | Primary file-tree visual reveals in a controlled sequence | File-tree branch/path pattern fills the surrounding negative space; two supporting summaries stagger once | No | No |
 | 08 | What shapes the output | Input → resolver → generated architecture connector draws as the diagram enters | Output nodes appear in reading order | No | Yes, 10–14px |
-| 09 | UI primitives | Specimen groups reveal as a single measured composition | A short row stagger | No | No |
-| 10 | Real CLI recording | Video/player enters as one static media unit | Chapter highlight follows actual video time | No | No |
-| 11 | Validated output and reliability | Diagram connector draws once; factual pipeline nodes remain static | Recovery rows reveal in reading order | No | No |
+| 09 | UI primitives | Specimen groups reveal as a single measured composition | Drafting baselines and registration points frame the samples; a short row stagger | No | No |
+| 10 | Real CLI recording | Video/player enters as one static media unit | Terminal coordinate field supports the real recording; chapter highlight follows actual video time | No | No |
+| 11 | Validated output and reliability | Diagram connector draws once; factual pipeline nodes remain static | Blueprint routing paths frame the process; recovery rows reveal in reading order | No | No |
 | 12 | Final CTA | CTA copy is revealed once | CTA artwork moves behind content | No | Yes, current ±28px desktop / ±14px mobile may be retained, then tune to ±18px / ±10px if it feels too strong |
 | 13 | Footer | Static close | Quiet hover/focus only | No | No |
 
