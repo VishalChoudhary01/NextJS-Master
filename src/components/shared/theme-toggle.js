@@ -145,45 +145,47 @@ export function ThemeToggle() {
       className="group inline-flex size-10 shrink-0 items-center justify-center bg-transparent p-0 text-brand-primary transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {isResolved ? (
-        <AnimatePresence
-          initial={false}
-          mode="sync"
-          custom={travelDirection}
-        >
-          <motion.span
-            key={isDark ? "moon" : "sun"}
+        <span className="relative inline-flex size-8 shrink-0 items-center justify-center overflow-hidden">
+          <AnimatePresence
+            initial={false}
+            mode="sync"
             custom={travelDirection}
-            variants={iconVariants}
-            initial={prefersReducedMotion ? false : "enter"}
-            animate="center"
-            exit={prefersReducedMotion ? { opacity: 0 } : "exit"}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0.01 }
-                : {
-                    type: "spring",
-                    stiffness: 390,
-                    damping: 34,
-                    mass: 0.72,
-                  }
-            }
-            className="inline-flex items-center justify-center will-change-transform"
           >
-            {isDark ? (
-              <WiMoonAltWaxingCrescent4
-                size={25}
-                aria-hidden="true"
-                focusable="false"
-              />
-            ) : (
-              <IoSunny
-                size={23}
-                aria-hidden="true"
-                focusable="false"
-              />
-            )}
-          </motion.span>
-        </AnimatePresence>
+            <motion.span
+              key={isDark ? "moon" : "sun"}
+              custom={travelDirection}
+              variants={iconVariants}
+              initial={prefersReducedMotion ? false : "enter"}
+              animate="center"
+              exit={prefersReducedMotion ? { opacity: 0 } : "exit"}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0.01 }
+                  : {
+                      type: "spring",
+                      stiffness: 390,
+                      damping: 34,
+                      mass: 0.72,
+                    }
+              }
+              className="absolute inset-0 inline-flex items-center justify-center will-change-transform"
+            >
+              {isDark ? (
+                <WiMoonAltWaxingCrescent4
+                  size={24}
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              ) : (
+                <IoSunny
+                  size={24}
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              )}
+            </motion.span>
+          </AnimatePresence>
+        </span>
       ) : (
         <SunMoon size={20} strokeWidth={1.8} aria-hidden="true" />
       )}
