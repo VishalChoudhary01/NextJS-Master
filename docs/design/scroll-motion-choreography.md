@@ -305,84 +305,124 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 
 **Pass conditions:** the Landing Page tree is the dominant evidence; Website and Dashboard remain visible without repeating long copy; the section is materially shorter and easier to scan; no decorative background competes with the real output; every displayed fact and path matches the versioned example data.
 
-### 4.8 What shapes the output — pinned architecture trace
+### 4.8 What shapes the output — the decision path and capability reading scene
 
-**Purpose:** make the relationship between selected project choices and generated architecture tangible without placing a decorative pattern or photograph behind explanatory content.
+**Purpose:** show how a small set of project decisions becomes a specific generated foundation. The section combines the Inputs → Resolve → Write explanation, concrete cause/effect examples and the complete five-chapter capability catalogue. It is explanatory product evidence, not a second wizard or a simulated CLI run.
 
-**Composition**
-- Keep the section on a quiet, theme-aware solid surface. Remove the large background grid, radial artwork and modular-building photograph; none of those layers may sit behind the copy.
-- After the section heading, use a two-column desktop scene: a compact architecture rail on the left and three reading stages on the right.
-- The left rail remains pinned beneath the site header while the right-side stages pass through the reading area. It contains three numbered nodes — Inputs, Resolve and Write — with one connected vertical path and a small current-stage label.
-- The right side contains three distinct editorial stage blocks. Keep the stages concise and use compact, clearly labelled detail rows rather than forcing all content into one oversized viewport card.
-- Below the pinned scene, retain the consequence mappings and the complete supported-capability index as separate scroll-reveal groups. Preserve every category, item description, effect label and generated output path from the capability data.
+#### Overall composition and content hierarchy
 
-**Scroll behavior**
-- Bind the connector fill to the scene's own scroll progress with `useScroll` / `useTransform`. It progresses from the first stage to the final stage as the right-side reading area moves through the viewport and reverses naturally on upward scroll.
-- The currently read stage highlights its matching numbered node when the stage enters the central reading area. Keep the nodes numbered; do not turn them into completion checks or imply that a CLI process is running.
-- Reveal each stage once with restrained opacity and vertical movement. The consequence mappings and capability groups reveal once as their regions enter view.
-- No timer, auto-advance, scroll snapping, fake build state, percentage counter, success color or typewriter effect.
-- Do not add background parallax; the pinned diagram and active connector are the only moving visual in this section.
+1. **Editorial introduction.** Keep the section on the normal theme-aware page surface. Use one clear heading and a concise explanation of the relationship between project choices, dependencies, providers, configuration and generated files. Do not place a photograph, grid, radial field, texture, diagonal linework or other artwork behind this introduction.
+2. **Inputs → Resolve → Write.** Retain one compact three-column editorial sequence immediately below the introduction. This is a non-sticky explanatory sequence, not a second progress rail. Each stage receives a persistent number and label, a meaningful title, a short explanatory paragraph and a compact set of factual detail rows. Use one shared top/bottom boundary and quiet column dividers; do not create three separate cards.
+3. **Concrete consequences.** Follow the three stages with a concise choice-to-output ledger. Keep it as paired rows rather than another card grid. It must demonstrate both inclusion and omission, and use exact source-backed package/file/validation details.
+4. **Capability catalogue.** Introduce the five capability chapters with the total number of groups and choices. Then use the two-column reading scene below: a transparent left progress rail and one right reading scene with a shared chapter image layer behind the scrolling content panels.
 
-**Sticky safety and responsive behavior**
-- At desktop (≥ 1024px), use `position: sticky` with a top offset below the fixed header. The pinned rail must release naturally at the end of the three-stage scene.
-- Do not apply `overflow: hidden`, `overflow: auto`, transforms or containment that changes the sticky containing block to the section, container or any ancestor of the rail.
-- At tablet and mobile (< 1024px), disable sticky positioning and hide the desktop rail. Keep the three stage blocks in normal document flow, with their stage number and label visible. Do not compress the three stages into columns.
-- Under reduced motion, the connector is shown in its completed static state, entrance transitions are removed and the rail is not sticky.
+#### Inputs → Resolve → Write sequence
 
-**Pass conditions**
-- No background art, grid or photograph interferes with light-theme copy.
-- The left trace stays visible while the reader moves through the three right-side stages, then releases at the scene end.
-- Connector fill follows down-scroll and reverses on up-scroll; the highlighted stage follows the reader in both directions.
-- All mappings and all supported capability details remain present, readable and accessible without animation.
-- Mobile and reduced-motion layouts use normal flow with no pinned content or horizontal overflow.
+- **01 — Inputs:** explain the supported project type, JavaScript/TypeScript choice, Tailwind CSS v4/Global CSS choice and selected capabilities. Make clear that only selected capabilities become part of the project.
+- **02 — Resolve:** explain required versus optional packages, conditional package relationships, and the provider/configuration wiring required by the selected foundation. Describe omission as an intentional outcome, not a missing feature.
+- **03 — Write:** explain that the generator writes language-matched source extensions, the selected routes/components and integration files, plus the provider/configuration wiring. Mention checks only where the selected path actually enables them.
+- Detail rows should use readable body text and clearly labelled technical metadata. Do not force the whole explanation into one oversized viewport card or reduce core copy to tiny annotation text.
+- Desktop: three equal editorial columns with a simple shared sequence cue. Tablet: retain the three columns only while each column can keep readable line lengths; otherwise stack them in order. Mobile: stack all three stages vertically with their numbers and labels.
+- Reveal the stage group once as it enters view. Draw the shared sequence cue once, then reveal each stage in reading order with a short stagger. The cue is explanatory decoration only; it must not look like a live task tracker.
 
+#### Concrete cause/effect examples
 
-#### Capability architecture stories — pinned stepper and frosted image panels
+Use four source-backed examples, expressed as a simple two-column ledger (**decision** → **generated consequence**) with four separated rows:
 
-**Purpose:** let the visitor follow five capability groups while a left-side stepper stays pinned and the right-side content panels scroll naturally. Each right panel places its matching chapter image behind a readable frosted glass plane.
+- **Motion selected / omitted:** selected adds the Motion dependency and its integration files; omitted leaves out the dependency and Motion-specific integration.
+- **JavaScript / TypeScript:** show the matching `.js/.jsx` or `.ts/.tsx` source extensions; show `tsc --noEmit` only for the TypeScript path.
+- **React Hook Form + Zod:** show that the resolver integration is conditional on both capabilities being selected; Zod can remain selected independently.
+- **Tailwind CSS v4 / Global CSS:** show the different styling path and the Tailwind-only shadcn/ui eligibility. Global CSS must not be described as generating the Tailwind or shadcn path.
 
-**Left progress rail (desktop ≥ 1024px)**
-- The left column contains a short “Reading progress” introduction followed by five numbered steps: Build, State & data, Experience, Forms and UI.
-- Connect the markers with one thin vertical track. A brass fill grows downward using the scroll progress of the five-chapter region.
-- Each marker has its own 40px circular SVG ring. It fills according to the associated chapter's local scroll interval; the chapter number stays visible in its center.
-- Keep the active category label and a small active-state marker clear. Previous rings remain complete; future rings remain empty.
-- Make the stepper sticky below the fixed header for the entire five-chapter parent. The progress column must stretch to the full height of the chapter column. A grid using align-items:start makes the column collapse to its own content and breaks sticky positioning; use stretch alignment.
-- Do not put an image behind the left stepper. It is a clean progress/navigation cue, not a second media panel.
+Keep the examples static and clearly illustrative. Do not add editable fields, option chips, tabs, checkboxes, toggles, category filters or another wizard. Keep package names and output paths selectable/copyable as ordinary text; do not animate them as though they are being written.
 
-**Right chapter panels**
-1. Build / Foundation — concrete construction blocks; project structure and foundational choices.
-2. State & data — organized network patch panel and fiber connections; separate but connected data paths.
-3. Experience — flowing white fabric/render; motion and interaction without neon effects.
-4. Forms — a form being completed on a clipboard; input handling and validation.
-5. UI — a minimalist wall switch/control; purposeful interface controls and primitives.
+#### Five-chapter capability catalogue
 
-- Each chapter remains a normal scrolling article with its complete category summary and all option rows.
-- The outer chapter scene uses its matching chapter photo as the background. A near-opaque frosted panel is inset over the photo and contains every heading, description, effect label and output path.
-- Glass surface: approximately 90% raised-surface opacity in light mode and 94% in dark mode; 20–22px backdrop blur; fine border; 3px radius.
-- Keep a little image visible around the pane edges and softly through the frosted surface. Do not let text sit directly on photo detail.
-- As the active chapter changes, increase that panel's image opacity to full over about 600ms; quiet inactive chapter images slightly. Do not animate panel geometry or use parallax.
-- At the right content width, stack capability description and output metadata until both columns can hold readable line lengths. Long paths must wrap safely.
-- Use minmax(0, ...) for all grid tracks and avoid viewport-width breakouts.
+**Content source:** `src/sections/capabilities/capabilities.data.js`. Preserve all five categories, all 17 option records, their complete descriptions, effect labels and generated-output values. Do not trim the detail to make the composition fit.
 
-**Active chapter and progress logic**
-- Use one Intersection Observer with a narrow center reading zone to update the active chapter in both scroll directions.
-- Use a section-scoped Motion value for the vertical line and a chapter-targeted Motion value for each ring's local progress.
-- Never run state updates per scroll frame. No timers, auto-advance, fake completion checkmarks, percentage counter or scroll snap.
-- The chapter ring is reader progress, not generator execution status.
+| Chapter | Category | Choices | Chapter meaning |
+|---|---|---:|---|
+| 01 | Build / Foundation | 5 | The project language, styling path and code-quality/tooling foundation. |
+| 02 | State & data | 3 | Client-state and server-data tools, kept distinct but able to work together. |
+| 03 | Experience | 3 | Motion, scrolling and theme behavior as optional experience layers. |
+| 04 | Forms | 2 | Form state and schema validation, including the conditional resolver relationship. |
+| 05 | UI | 4 | Component primitives, icon collections and class-name utilities with their styling-path conditions. |
 
-**Responsive and reduced motion**
-- Below 1024px, disable the pinned rail; keep the right chapter image/glass panel composition in normal flow and show a numbered ring in each chapter heading.
-- Below 768px, reduce the backdrop image height and panel inset; stack option detail and output regions; preserve the image behind the glass, not below/behind text.
-- Under reduced motion, render all five photos and content in normal flow, disable scroll-driven connector/ring animation and image-opacity transitions, and use static numbered circles.
-- Check 1440, 1280, 1024, 768, 390 and 360px, plus a short desktop viewport. Confirm no horizontal overflow, clipped path or overlapping content.
+Each chapter panel must contain:
+- A factual chapter number, category label and choice count.
+- A category-specific title and the existing category summary, without replacing the summary with generic marketing copy.
+- Every option as a readable row. The option name and full explanation sit on the left; its effect label and exact generated output sit on the right when width allows.
+- Package names and file paths in a restrained monospace treatment. Long output values wrap safely and never widen the grid.
+- No extra interactive selection state. The panel is an index of what the generator supports, not a selector.
 
-**Pass conditions**
-- The left progress rail stays pinned for the five right-hand chapter panels, then releases at their end.
-- Connector and chapter rings visibly fill in the correct order and reverse on upward scroll.
-- All 17 capability choices and their full source-backed content remain accessible.
-- The right-hand photo meaning matches its chapter, remains behind a frosted plane and transitions smoothly with active state.
-- No photo is used behind the left progress rail; no text depends on image contrast.
-- Both themes remain readable and the page has no horizontal overflow.
+#### Layering and image treatment
+
+- The section base stays a quiet, theme-aware Paper/Carbon page surface. Do not add a separate dark band, gradient wallpaper, repeating grid, coordinate field, diagonal gradient, random geometric shapes or full-width photo.
+- The left chapter rail remains transparent and image-free. It is a reading guide, not a panel/card.
+- The right side contains **one shared image viewport**. The five existing semantically matched chapter photographs remain layered in this viewport; only the active category image is visible. The image viewport stays behind the chapter panels and releases at the end of the capability reading scene.
+- Keep the image behind the right-side content rather than placing a separate image column beside it or duplicating an image in every chapter. The photo should be visible around the panel edges and only faintly through the frosted surface; never put copy directly on the raw photograph.
+- Use approximately 92% raised-surface opacity in light mode and 95% in dark mode, with a restrained 20–24px backdrop blur, fine theme-aware border and 3–4px radius. The content must remain fully readable in both themes.
+- Keep the photo grading calm and subject-preserving: muted saturation, restrained warmth and a soft neutral tonal scrim. Remove the current diagonal 135-degree overlay treatment; use a neutral tint/vignette only if the selected photo needs it.
+- Do not add a new decorative asset. Retain the existing matched subjects and URLs: concrete/build foundation, network patch panel/state, flowing white form/experience, clipboard/forms and physical interface control/UI. Confirm each URL resolves before implementation; do not substitute unrelated stock imagery.
+
+#### Progress and active chapter behavior
+
+- Keep a vertical five-step rail on the left, with readable category labels and choice counts wherever the viewport allows. Use square numbered markers; do not change the number into a checkmark.
+- The active marker receives one clockwise 360-degree Antique Brass rectangular border trace. The chapter number remains visible throughout. Do not add a fill sweep, halo, circular ring or second competing border.
+- Completed and upcoming markers stay quiet. The narrow connector is split into four segments between the markers; it never crosses through marker faces. Its fill follows the capability-scene scroll progress and reverses naturally on upward scroll.
+- Use one Intersection Observer around the central reading zone to update the active chapter in both directions. React state changes only when the active chapter ID changes; do not set React state on every scroll frame.
+- The active chapter drives the rail state, image layer and image index together. Do not create separate observers or independently derived active states for those elements.
+- Use section-scoped Motion values for the connector. Keep the chapter marker trace a one-pass Motion path-length animation on active-state entry.
+- The image crossfade runs for approximately 580–650ms with opacity and a restrained 1.025 → 1 scale settle. Do not use horizontal movement, parallax, cursor tracking or continuous animation.
+- Reveal each chapter panel once with a small opacity/vertical entrance. Keep all text fully opaque and readable; do not bind text opacity to scroll progress. If option rows receive a stagger, keep it short and bounded so the catalogue does not feel like a long animated checklist.
+
+#### Responsive and sticky behavior
+
+- **Desktop (≥ 1200px, viewport height ≥ 700px):** two columns only. The left progress rail is sticky below the site header. The right shared image viewport is sticky behind the normal-flow chapter panels. Both release naturally at the end of the capability scene.
+- **Tablet (768–1199px):** keep the vertical labelled rail and right reading scene. Reduce the available rail/stage dimensions and keep the glass surface more opaque. Sticky behavior may remain only when the header, rail and stage fit without collision; release it on short viewports. Do not turn the rail into a horizontal carousel.
+- **Mobile (< 768px):** keep a narrow vertical marker rail beside the normal-flow chapter panels. The chapter title and category label remain visible in the panel even when the rail's duplicate label is visually hidden. Use a shorter shared image viewport behind the panel and a stronger opaque surface; keep the content in one readable column.
+- **Short viewport:** release sticky positioning when the available height cannot safely fit beneath the header. No nested scroll region, clipped chapter copy or fixed-height text panel.
+- At every width, use `minmax(0, ...)` tracks, `min-w-0` on nested content and safe word wrapping for package paths. Do not use a 100vw breakout or negative horizontal offset.
+
+#### Motion order and reveal choreography
+
+1. The heading and supporting introduction reveal as one editorial group.
+2. The three stage columns reveal in reading order, with the shared cue drawing once.
+3. The consequence ledger enters as one group; its four rows reveal with a restrained short stagger.
+4. The capability heading/counts reveal before the reading scene begins.
+5. The vertical progress connector follows the chapter reading progress; the active marker draws its perimeter once.
+6. The chapter panel reveals once. The shared photo crossfades to the semantic active chapter and settles subtly.
+7. The footer note and “Explore the wizard” destination reveal last, without another large motion effect.
+
+Do not add a timer, auto-advance, scroll snapping, fake build state, success color, percentage counter, typewriter effect, autoplay or animated package-install sequence. Motion is there to clarify reading order and chapter context, not to impersonate generator execution.
+
+#### Implementation constraints
+
+- Use the existing `motion/react` dependency and `useReducedMotion`; do not add an animation library.
+- Move all section-specific `.capability-library*` styling out of `src/app/globals.css` and into Tailwind CSS v4 utilities in the JSX components. Keep `globals.css` for shared tokens and genuinely global rules only.
+- Keep semantic data in the existing capabilities data module. Do not duplicate the 17 records inside presentation components or create a second source of truth.
+- Keep the image URLs and crop positions explicit. Do not construct image URLs dynamically.
+- Preserve the `#explore-wizard` destination and all existing navigation behavior.
+
+#### Reduced motion and accessibility
+
+- Under reduced motion, render the complete stage sequence, all four consequence rows and all 17 capability records immediately.
+- Disable scroll-linked marker drawing, image scale/crossfade and entrance movement. Use static active-state styling and a static connector; no information may depend on motion.
+- Keep all chapter names and counts accessible even when the narrow mobile rail visually hides duplicate labels.
+- Background images remain decorative with empty alt text; the image caption/index and every factual detail remain in normal document content.
+- Preserve heading order, visible focus treatment, sufficient contrast and keyboard navigation to the existing CTA link.
+
+#### Pass conditions
+
+- Inputs → Resolve → Write reads as one compact three-part explanation, not three disconnected cards or another sticky rail.
+- The four consequence examples make the actual selected/omitted output differences clear.
+- The capability index contains all 17 full option records across the five correct categories.
+- The left rail remains readable and aligned; the active state follows both downward and upward scrolling.
+- The shared image remains visibly behind the right-side frosted panel, changes with the active chapter and never competes with the copy.
+- Desktop/tablet/mobile do not overflow horizontally or trap content behind sticky layers.
+- Light, dark and reduced-motion states show the same information with appropriate contrast.
+- The section contains no decorative grid, diagonal linework, random background shapes, parallax, fake execution or second configurator.
+
 ### 4.9 UI primitives — full-width animated bento specimen sheet
 
 **Purpose:** make the six supported shadcn primitives feel tangible and crafted while keeping the section explanatory rather than turning it into a second setup wizard.
