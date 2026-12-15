@@ -103,13 +103,7 @@ export function WorkflowProgress({ prefersReduced }) {
         </span>
       </div>
 
-      <motion.ol
-        aria-label="Illustrative three-phase generator workflow"
-        initial={prefersReduced ? "visible" : "hidden"}
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.18 }}
-        className="workflow-progress-rail relative grid grid-cols-1 gap-y-7 md:grid-cols-3 md:gap-x-7 md:gap-y-0 xl:gap-x-12"
-      >
+      <div className="workflow-progress-rail relative">
         <span
           aria-hidden="true"
           className="workflow-progress-track workflow-progress-track--mobile"
@@ -129,6 +123,13 @@ export function WorkflowProgress({ prefersReduced }) {
           />
         </span>
 
+        <motion.ol
+          aria-label="Illustrative three-phase generator workflow"
+          initial={prefersReduced ? "visible" : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.18 }}
+          className="relative grid grid-cols-1 gap-y-7 md:grid-cols-3 md:gap-x-7 md:gap-y-0 xl:gap-x-12"
+        >
         {workflow.map((stage, index) => {
           const Icon = stage.icon;
           const complete = !prefersReduced && activeIndex > index;
@@ -176,7 +177,8 @@ export function WorkflowProgress({ prefersReduced }) {
             </motion.li>
           );
         })}
-      </motion.ol>
+        </motion.ol>
+      </div>
     </div>
   );
 }
