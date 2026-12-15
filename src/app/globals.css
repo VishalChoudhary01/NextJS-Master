@@ -1599,7 +1599,7 @@ html.theme-transitioning body main * {
 
 .capability-library__chapter-backdrop {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
