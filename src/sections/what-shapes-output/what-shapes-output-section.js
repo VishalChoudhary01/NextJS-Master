@@ -128,29 +128,58 @@ const capabilityVisuals = {
   },
 };
 
-function CapabilityProgressMarker({ index, status }) {
+function CapabilityProgressMarker({ index, status, prefersReduced }) {
+  const isActive = status === "active";
+
   return (
-    <span className="capability-library__progress-marker" data-status={status} aria-hidden="true">
-      {status !== "complete" && (
-        <svg className="capability-library__progress-outline" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
-          <rect x="1" y="1" width="34" height="34" rx="2" pathLength="100" />
-        </svg>
-      )}
-      <span className="capability-library__progress-number">{String(index + 1).padStart(2, "0")}</span>
-      {(status === "complete" || status === "active") && (
-        <svg className="capability-library__progress-check" data-status={status} viewBox="0 0 16 16" focusable="false">
-          <path d="m3.25 8.25 3.1 3.1 6.4-6.6" />
-        </svg>
-      )}
+    <span
+      className="capability-library__progress-marker"
+      data-status={status}
+      aria-hidden="true"
+    >
+      <svg
+        className="capability-library__progress-outline"
+        viewBox="0 0 36 36"
+        fill="none"
+        focusable="false"
+      >
+        <motion.rect
+          x="0.75"
+          y="0.75"
+          width="34.5"
+          height="34.5"
+          rx="2.5"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          pathLength={1}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{
+            pathLength: isActive ? 1 : 0,
+            opacity: isActive ? 1 : 0,
+          }}
+          transition={{
+            pathLength: {
+              duration: prefersReduced ? 0 : 0.86,
+              ease: "linear",
+            },
+            opacity: {
+              duration: prefersReduced ? 0 : isActive ? 0.12 : 0.18,
+            },
+          }}
+        />
+      </svg>
+      <span className="capability-library__progress-number">
+        {String(index + 1).padStart(2, "0")}
+      </span>
     </span>
   );
 }
 
-function CapabilityProgressStep({ category, index, activeIndex }) {
+function CapabilityProgressStep({ category, index, activeIndex, prefersReduced }) {
   const status = index < activeIndex ? "complete" : index === activeIndex ? "active" : "upcoming";
   return (
     <li className="capability-library__progress-step" data-active={index === activeIndex ? "true" : "false"} aria-current={index === activeIndex ? "step" : undefined}>
-      <CapabilityProgressMarker index={index} status={status} />
+      <CapabilityProgressMarker index={index} status={status} prefersReduced={prefersReduced} />
       <div className="capability-library__progress-step-copy">
         <p className="capability-library__progress-step-label">{category.label}</p>
         <p className="capability-library__progress-step-count">{String(category.items.length).padStart(2, "0")} choices</p>
@@ -483,6 +512,7 @@ export function WhatShapesOutputSection() {
                         category={category}
                         index={index}
                         activeIndex={activeIndex}
+                        prefersReduced={prefersReduced}
                       />
                       {index < categories.length - 1 && (
                         <CapabilityProgressSegment
