@@ -33,12 +33,18 @@ export function CommandBlock() {
       setCopyState("idle");
       animate(".cta-copy-payload", { opacity: 0, x: 0, y: 0, scale: 1 }, { duration: 0.16 });
       animate(".cta-copy-selection", { opacity: 0, scaleX: 0 }, { duration: 0.16 });
+      animate(".cta-copy-trace", { pathLength: 0, opacity: 0 }, { duration: 0.16 });
       resetTimerRef.current = null;
     }, 1650);
   }
 
   async function handleCopy() {
     if (copyBusyRef.current) return;
+
+    if (resetTimerRef.current) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
 
     copyBusyRef.current = true;
     setCopyState("copying");
@@ -82,16 +88,23 @@ export function CommandBlock() {
         { duration: 0.72, ease: springEase },
       );
 
-      await animate(
-        ".cta-copy-payload",
-        {
-          opacity: [0, 1, 1, 0],
-          x: [0, targetX * 0.34, targetX * 0.76, targetX],
-          y: [0, targetY - 12, targetY - 7, targetY],
-          scale: [1, 0.9, 0.62, 0.24],
-        },
-        { duration: 0.94, ease: springEase },
-      );
+      await Promise.all([
+        animate(
+          ".cta-copy-payload",
+          {
+            opacity: [0, 1, 1, 0],
+            x: [0, targetX * 0.34, targetX * 0.76, targetX],
+            y: [0, targetY - 12, targetY - 7, targetY],
+            scale: [1, 0.9, 0.62, 0.24],
+          },
+          { duration: 0.94, ease: springEase },
+        ),
+        animate(
+          ".cta-copy-trace",
+          { pathLength: [0, 1], opacity: [0, 0.42, 0] },
+          { duration: 0.94, ease: springEase },
+        ),
+      ]);
     } catch {
       // Clipboard success is authoritative; an animation interruption must not
       // turn a successful copy into a reported failure.
@@ -154,6 +167,23 @@ export function CommandBlock() {
             initial={{ opacity: 0, scaleX: 0 }}
             className="cta-copy-selection pointer-events-none absolute inset-y-0 left-0 z-10 w-full origin-left bg-[linear-gradient(90deg,rgba(195,154,67,0.02),rgba(235,196,93,0.16),rgba(195,154,67,0.02))]"
           />
+          <svg
+            viewBox="0 0 1000 80"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[15] h-full w-full overflow-visible"
+          >
+            <motion.path
+              className="cta-copy-trace"
+              d="M 120 48 C 350 -8 675 -8 930 48"
+              fill="none"
+              stroke="#EBC45D"
+              strokeOpacity="0.5"
+              strokeWidth="1.1"
+              strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }}
+            />
+          </svg>
 
           <span className="relative z-0 shrink-0 font-mono text-[13px] text-[#EBC45D] sm:text-[14px]" aria-hidden="true">
             $
