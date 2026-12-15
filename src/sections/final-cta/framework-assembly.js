@@ -156,11 +156,7 @@ export function FrameworkAssembly({ prefersReduced = false }) {
         variants={contourVariants}
       />
 
-      <motion.g
-        variants={nodeGroupVariants}
-        initial={false}
-        style={{ transformBox: "fill-box", transformOrigin: "center" }}
-      >
+      <motion.g variants={nodeGroupVariants}>
         {anchorPoints.map(([cx, cy]) => (
           <motion.circle
             key={`${cx}-${cy}`}
