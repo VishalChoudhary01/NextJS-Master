@@ -1351,14 +1351,61 @@ The Pexels source pages above were checked during this planning pass. They ident
 
 ### Final CTA and footer contract
 
-- Keep the CTA and footer on one continuous Carbon/Ink surface; the footer starts immediately below the CTA with one thin rule.
-- The final CTA command is the canonical `npx nextjs-master-setup@latest` command. Keep the command visible/selectable and independently copyable with an accessible status message.
-- Keep the npm action pointed at the real `https://www.npmjs.com/package/nextjs-master-setup` package page. Display only the version and last-seven-days download value passed from the existing server-side npm data layer; omit a value when unavailable.
-- Use the existing `hero-framework.svg` only in the CTA. Desktop artwork is right-aligned and no wider than 700px at roughly 0.12 opacity; mobile uses the same asset at roughly 0.07 opacity. The left-to-right contrast mask protects the CTA copy and the artwork is pointer-inert and aria-hidden.
-- CTA artwork parallax is vertical only: +28px at progress 0, 0px at 0.5, and -28px at 1 on desktop; mobile uses ±14px. Reduced motion fixes translation to 0. Do not animate scale, rotation or cursor response.
-- The footer uses the existing `footer-data.js` destinations. Do not add guessed documentation, social or community URLs. External links open safely in a new tab; in-page links must point to real section IDs.
-- Desktop uses a brand column plus three link groups. Tablet uses two link columns; mobile keeps the brand first and lets the link groups wrap to two columns.
-- Keep copyright, MIT license and a compact back-to-top control in the bottom row. The back-to-top control uses automatic scrolling when reduced motion is requested.
+#### Final CTA — Start building: kinetic install scene
+
+- Keep the CTA and footer on one continuous Carbon/Ink surface. The footer begins immediately below the CTA with one fine separator.
+- Use an editorial two-column composition at desktop: message and npm context on the left; one dominant shell-command panel on the right. On tablet/mobile, stack the message first and the shell panel second. Do not turn the final CTA into a repeated card grid.
+- Preserve the established message: “Start with the project you actually need.” Keep the supporting explanation concise and focused on choosing a stack, generating a foundation and then building the product.
+- Preserve the canonical command exactly as `npx nextjs-master-setup@latest`. Keep it visible, selectable and independently copyable. The command is a shell command preview; it does not execute in the browser and must not show fake installation output or success.
+- Render a real terminal-style panel rather than an editor mockup: restrained window chrome, a clear `bash` label, prompt gutter, monospace command, command-ready caret and a dedicated copy control. Avoid invented tabs, file names, logs, package installation status or fabricated execution results.
+- Keep the npm action pointed at `https://www.npmjs.com/package/nextjs-master-setup`. Display only the version and last-seven-days download value passed from the existing server-side npm data layer; omit either value when unavailable.
+- Preserve the existing one-line npm destination and the exact npm statistics data source. Do not introduce guessed docs, community, GitHub or support links.
+
+#### CTA background and framework pattern
+
+- Keep the base section on the continuous Carbon/Ink surface, with a restrained warm brass light falloff and soft edge vignette. Protect heading and command contrast.
+- Derive the expressive background motif from the existing six-piece geometry in `public/brand/artwork/hero-framework.svg`. Render the animated paths inline in a small CTA artwork component so Motion can animate their individual paths; do not rasterize the motif or add a stock image.
+- On first entry, reveal the six separated framework segments in a short, controlled assembly: each segment traces or moves a few pixels into alignment, then a pair of thin circular paths resolves around the central aperture. This is an abstract brand pattern, not a product-progress indicator.
+- The assembly runs once and settles into a low-opacity static composition. No endless rotation, orbiting particles, pulsing rings, cursor-following, grid, diagonal linework or looping shimmer.
+- The assembled motif stays behind the right-side shell panel and in the surrounding negative space. It must never overlap readable command text or reduce contrast.
+- Use Motion SVG path drawing and transform animation, with scroll-linked movement limited to a subtle vertical parallax on the background layer only. Do not animate the message, shell panel or command position in response to scrolling.
+- Do not use Three.js/WebGL for this CTA. The visual is a two-dimensional vector construction; inline SVG plus Motion provides path drawing and sequenced transforms without adding a WebGL canvas, a Three.js dependency, GPU resource management or another rendering lifecycle.
+
+#### Command reveal choreography
+
+- Trigger the command reveal once when the shell panel enters the viewport. First settle the terminal chrome and prompt gutter; then assemble the exact command from semantic tokens.
+- Do not use the familiar horizontal character-by-character typewriter effect. Each glyph enters from slightly above its final baseline, sharpens from a small blur and settles with a restrained spring. Use tight character staggering within each token and a slightly longer pause between tokens so the command reads naturally.
+- Keep the command on one stable line with an internal horizontal overflow treatment on narrow screens. The page itself must never overflow horizontally.
+- A slim caret follows the insertion point during the reveal, then settles at the end of the command and stops blinking after a brief finish cue. Do not add fake terminal output or imply the command has run.
+- Keep a single, complete accessible command string in the reading/accessibility tree. The animated glyph layer is decorative and hidden from assistive technology; do not expose every character as separate announcements.
+- Add a small, keyboard-accessible replay control in the terminal chrome. It replays only the command reveal, not an install process. The first automatic reveal runs once; it does not loop.
+
+#### Copy-to-clipboard motion choreography
+
+- The copy button performs the actual `navigator.clipboard.writeText(installCommand)` operation. Do not start a success animation or announce success before the clipboard promise resolves.
+- On success, coordinate one short visual transfer:
+  1. The copy control compresses slightly and the command row receives a warm selection sweep.
+  2. A translucent visual duplicate of the command lifts from its baseline, compresses into a slim payload strip and travels along a curved path toward the copy control.
+  3. The clipboard outline draws into place; its document lines settle and resolve into a small confirmation mark.
+  4. The button label transitions to “Copied” and the panel shows a concise confirmation. Return to the idle state after a short hold.
+- Keep the original command visible and selectable throughout. The transfer duplicate is visual only and must not replace or mutate the canonical command text.
+- Use a scoped Motion timeline for the coordinated selection, transfer and icon sequence. Stop/clean up the timeline on unmount and prevent rapid repeated clicks from starting overlapping sequences.
+- On clipboard failure or unavailable browser permissions, do not play the success sequence. Show a clear failure message and retain manual command selection as the fallback.
+- Expose copy success/failure through one polite live region. The icon animation is decorative; the button has a descriptive accessible name and visible keyboard focus.
+- Under reduced motion, show the complete command immediately, skip the framework assembly and transfer choreography, and use a simple immediate copied/failed label state after the real clipboard result.
+
+#### CTA responsive and theme behavior
+
+- Keep the dark terminal surface near-black in both page themes. The CTA/footer remains a fixed Carbon/Ink brand surface and must not flash during theme changes.
+- On desktop, give the shell panel enough width for the full command and the transfer path. On tablet, stack the panel beneath the message when the two-column layout becomes cramped.
+- On mobile, keep the copy control pinned to the right of the command row, make only the command viewport horizontally scrollable, and shorten the visual transfer path to remain inside the panel. No page-level horizontal overflow.
+- At short viewport heights, do not use sticky positioning for the CTA. Avoid parallax or scroll-linked effects that compete with reading or copying.
+- Keep the footer unchanged: existing `footer-data.js` destinations only; external links open safely in a new tab; in-page links point to real section IDs. Desktop uses the brand column plus three link groups; tablet uses two link columns; mobile keeps the brand first and the link groups wrap into two columns.
+- Keep copyright, MIT license and compact back-to-top control in the bottom row. The back-to-top action respects reduced motion.
+
+**Pass conditions:** the background motif assembles once and remains quiet; the full command is readable at every width; the glyph reveal is not a conventional typewriter; copy animation visually transfers the command into the clipboard; success is shown only after the real clipboard operation succeeds; failure remains recoverable; reduced-motion and keyboard paths remain complete.
+
+### Validation and reliability behavior contract
 
 ### Validation and reliability behavior contract
 
