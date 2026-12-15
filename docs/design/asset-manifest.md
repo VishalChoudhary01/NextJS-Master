@@ -40,6 +40,9 @@ Use the direct CDN URLs above as explicit sources. Do not construct URLs dynamic
 | Footer | Continuous Ink/Carbon field with a fine brass separator and minimal structural pattern. | Keep the footer still and uncluttered. |
 
 
+**What shapes the output — implementation status, 15 December 2026:** The component uses the five existing, subject-matched photo URLs listed in its `capabilityVisuals` map. They are loaded into one shared right-side image viewport and crossfade behind the scrolling frosted chapter panels. No new artwork was introduced, and the chapter rail remains image-free. These photos are still external CDN assets rather than locally hosted repository files.
+
+
 ### UI primitives photographic texture reference
 
 Use one selected image only. The remaining four URLs supplied during review are alternatives and are intentionally not used.
