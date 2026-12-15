@@ -51,6 +51,20 @@ const signalVariants = {
   },
 };
 
+const nodeVariants = {
+  hidden: { opacity: 0, scale: 0.5 },
+  visible: (index) => ({
+    opacity: [0.28, 0.78, 0.28],
+    scale: [0.92, 1.08, 0.92],
+    transition: {
+      duration: 4.6,
+      repeat: Infinity,
+      ease: "easeInOut",
+      delay: 1.4 + index * 0.24,
+    },
+  }),
+};
+
 const nodePositions = [
   [250, 122],
   [526, 62],
@@ -179,9 +193,10 @@ export function FoundationFlowArtwork({ prefersReduced = false }) {
         pathLength="1"
         stroke="url(#foundation-signal)"
         strokeWidth="2.25"
-        strokeDasharray="0.12 0.88"
+        strokeDasharray={prefersReduced ? "5 9" : "0.12 0.88"}
         strokeLinecap="round"
-        variants={signalVariants}
+        strokeOpacity={prefersReduced ? 0.35 : 1}
+        variants={prefersReduced ? undefined : signalVariants}
       />
 
       {/* Connection points resolve one by one, then breathe very subtly. */}
@@ -189,24 +204,13 @@ export function FoundationFlowArtwork({ prefersReduced = false }) {
         {nodePositions.map(([cx, cy], index) => (
           <motion.circle
             key={cx + "-" + cy}
+            custom={index}
             cx={cx}
             cy={cy}
             r={index % 3 === 0 ? 3.2 : 2.3}
             fill="#EBC45D"
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.5 }}
-            animate={
-              prefersReduced
-                ? { opacity: 0.55, scale: 1 }
-                : { opacity: [0.28, 0.78, 0.28], scale: [0.92, 1.08, 0.92] }
-            }
-            transition={
-              prefersReduced
-                ? { duration: 0 }
-                : {
-                    opacity: { duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 1.4 + index * 0.24 },
-                    scale: { duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 1.4 + index * 0.24 },
-                  }
-            }
+            fillOpacity={prefersReduced ? 0.55 : 1}
+            variants={nodeVariants}
           />
         ))}
       </g>
