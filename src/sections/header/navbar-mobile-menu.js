@@ -59,35 +59,57 @@ export function NavbarMobileMenu({
                         onClick={closeMobileMenu}
                         aria-current={isActive ? "location" : undefined}
                         className={[
-                          "group flex min-h-[58px] items-center gap-3.5 border-b border-l-2 px-3 py-3 transition-[background-color,border-color,color] duration-200",
+                          "group relative flex min-h-[58px] items-center gap-3.5 border-b border-border/55 px-3 py-3 pl-4 transition-colors duration-200",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary",
                           isActive
-                            ? "border-l-brand-primary border-b-border/65 bg-brand-primary/[0.055] text-foreground"
-                            : "border-l-transparent border-b-border/55 text-muted hover:border-l-border-strong hover:bg-surface/70 hover:text-foreground",
+                            ? "font-semibold text-brand-primary"
+                            : "font-medium text-muted hover:text-foreground",
                         ].join(" ")}
                       >
+                        {isActive ? (
+                          <motion.span
+                            layoutId="mobile-primary-active-marker"
+                            aria-hidden="true"
+                            className="absolute bottom-0 left-0 top-0 my-auto h-6 w-[2px] rounded-full bg-gradient-to-b from-brand-gradient-from to-brand-gradient-to shadow-[0_1px_8px_var(--button-solid-shadow)]"
+                            transition={
+                              prefersReduced
+                                ? { layout: { duration: 0 } }
+                                : {
+                                    layout: {
+                                      type: "spring",
+                                      stiffness: 430,
+                                      damping: 34,
+                                      mass: 0.72,
+                                    },
+                                  }
+                            }
+                          />
+                        ) : null}
+
                         <span
                           className={[
-                            "w-6 shrink-0 font-mono text-[10px] tabular-nums tracking-[0.08em]",
-                            isActive ? "text-brand-primary" : "text-muted/75",
+                            "w-6 shrink-0 font-mono text-[10px] tabular-nums tracking-[0.08em] transition-colors duration-200",
+                            isActive
+                              ? "text-brand-primary"
+                              : "text-muted/75 group-hover:text-brand-primary/80",
                           ].join(" ")}
                         >
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
-                        <span className="text-[14px] font-semibold tracking-[-0.018em]">
+                        <span className="text-[14px] tracking-[-0.018em]">
                           {item.label}
                         </span>
 
                         <span
                           className={[
-                            "ml-auto inline-flex size-8 items-center justify-center rounded-[3px] transition-[background-color,color,transform] duration-200 group-hover:translate-x-0.5",
+                            "ml-auto inline-flex items-center justify-center transition-[color,transform] duration-200 group-hover:translate-x-1",
                             isActive
-                              ? "bg-brand-primary/10 text-brand-primary"
-                              : "text-muted group-hover:bg-surface-raised group-hover:text-foreground",
+                              ? "text-brand-primary"
+                              : "text-muted/70 group-hover:text-foreground",
                           ].join(" ")}
                         >
-                          <ArrowRight02Icon size={15} duration={0.48} />
+                          <ArrowRight02Icon size={16} duration={0.48} />
                         </span>
                       </a>
                     </motion.li>

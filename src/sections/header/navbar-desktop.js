@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/common/button";
@@ -8,6 +9,8 @@ import { Logo } from "@/components/shared/logo";
 import { mainNav } from "@/data/navigation";
 
 export function NavbarDesktop({ activeSection }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className="relative flex h-full w-full items-center">
       <Link
@@ -31,21 +34,39 @@ export function NavbarDesktop({ activeSection }) {
               href={item.href}
               aria-current={isActive ? "location" : undefined}
               className={[
-                "group relative inline-flex min-h-10 items-center rounded-[4px] border px-3.5 text-[12px] tracking-[0.005em] transition-[background-color,border-color,color] duration-200 xl:px-4",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
+                "group relative inline-flex min-h-11 items-center px-4 text-[12px] tracking-[0.005em] transition-colors duration-200 xl:px-[18px]",
+                "focus-visible:rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                 isActive
-                  ? "border-border/65 bg-surface/75 font-semibold text-foreground"
-                  : "border-transparent font-medium text-muted hover:border-border/50 hover:bg-surface/55 hover:text-foreground",
+                  ? "font-semibold text-brand-primary"
+                  : "font-medium text-muted hover:text-foreground",
               ].join(" ")}
             >
-              {item.label}
-              <span
-                aria-hidden="true"
-                className={[
-                  "absolute inset-x-3.5 bottom-[5px] h-px origin-left bg-brand-primary transition-transform duration-200 xl:inset-x-4",
-                  isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-60",
-                ].join(" ")}
-              />
+              <span className="relative z-10">{item.label}</span>
+
+              {isActive ? (
+                <motion.span
+                  layoutId="desktop-primary-active-marker"
+                  aria-hidden="true"
+                  className="absolute bottom-[3px] left-1/2 h-[2px] w-6 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-gradient-from to-brand-gradient-to shadow-[0_1px_8px_var(--button-solid-shadow)]"
+                  transition={
+                    prefersReducedMotion
+                      ? { layout: { duration: 0 } }
+                      : {
+                          layout: {
+                            type: "spring",
+                            stiffness: 430,
+                            damping: 34,
+                            mass: 0.72,
+                          },
+                        }
+                  }
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-[3px] left-1/2 h-px w-3 -translate-x-1/2 origin-center scale-x-0 rounded-full bg-brand-primary/65 opacity-0 transition-[transform,opacity] duration-200 group-hover:scale-x-100 group-hover:opacity-100"
+                />
+              )}
             </a>
           );
         })}
