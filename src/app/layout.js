@@ -1,6 +1,5 @@
 import "./globals.css";
 import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
-import Script from "next/script";
 import { ThemeProvider } from "@/lib/theme/theme-provider";
 import { Providers } from "./providers";
 import { ServiceWorkerRegister } from "@/components/shared/sw-register";
@@ -112,11 +111,7 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body className={instrumentSans.variable + " " + ibmPlexMono.variable}>
         <JsonLd />
-        <Script
-          id="theme-bootstrap"
-          src="/theme-bootstrap.js"
-          strategy="beforeInteractive"
-        />
+        <script async src="/theme-bootstrap.js" blocking="render" />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
