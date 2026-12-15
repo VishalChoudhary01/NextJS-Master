@@ -1814,10 +1814,11 @@ grid-template-areas:
 - Use **one** selected Unsplash reference as the single full-bleed image across the section. The other four supplied URLs are alternatives only and must not be composed into a collage.
 - Selected source: `https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=1600&auto=format&fit=crop&q=75&ixlib=rb-4.1.0`.
 - Use one continuous crop with `cover` sizing and a deliberate centre position. Do not split the source into separate planes, duplicate it in multiple positions, or create a five-image collage.
-- Apply grayscale with a restrained warm/brass tint in light theme. In dark theme, lower brightness and shift the monochrome detail toward muted pale brass. Keep the source visible as a recognisable atmospheric image, not a barely perceptible watermark.
-- Retain the local `public/brand/artwork/shadcn-bento-texture.svg` as a fine secondary drafting/registration overlay over the selected photograph. It must not compete with the image or read as another photo layer.
+- Treat the image as atmosphere only: 8.5% opacity in light theme and 6.5% in dark theme. Use grayscale with a restrained warm/brass tint in light theme; lower brightness and shift the monochrome detail toward muted pale brass in dark theme.
+- Retain the local `public/brand/artwork/shadcn-bento-texture.svg` as a fine secondary drafting/registration overlay at 7.5% light / 5.5% dark opacity. It must not compete with the photo or read as another photo layer.
 - Keep the image and SVG layer static, pointer-inert and `aria-hidden`, behind the centered content container. Do not animate the background or add parallax.
-- Use lightly translucent, theme-aware tile surfaces (about 90% surface mix in light theme and 92% in dark theme) with restrained backdrop saturation. The image should show through at the tile edges and in the interstitial space, while labels, examples and source paths stay readable.
+- Keep tile surfaces opaque and theme-aware so the image remains in the section negative space rather than bleeding through every preview or source label.
+- Implement image treatment, responsive bento placement, tile surfaces, borders, spacing and specimen layout with Tailwind v4 utility classes directly in JSX. Do not add section-specific selectors to `globals.css` or create named CSS classes for the bento.
 - On mobile, retain the same single image, adjust only its crop/position and reduce visual strength slightly.
 
 ### Six component motion studies
