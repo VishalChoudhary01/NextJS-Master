@@ -578,7 +578,7 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 - Reduced motion shows the final complete command and static framework immediately. The actual copy action remains available; after the clipboard result, switch the text state without the transfer animation.
 - Mobile keeps the command viewport internally scrollable, the copy control fixed at the row edge and the transfer animation within the panel. The page itself must not overflow horizontally. Do not use sticky positioning at short viewport heights.
 
-**Pass conditions:** full command visible/selectable, animated glyphs settle without the typewriter look, the background assembles once and then rests, clipboard transfer is visually clear, success is tied to the real browser result, failure is honest, keyboard/reduced-motion paths are complete, and the footer remains static.
+**Pass conditions:** full command visible/selectable, animated glyphs settle without the typewriter look, the background assembles once and then rests, clipboard transfer is visually clear, success is tied to the real browser result, failure is honest, keyboard/reduced-motion paths are complete, and the footer runs its own separate one-time architectural close before settling.
 
 ### 4.13 Footer — an architectural close
 
