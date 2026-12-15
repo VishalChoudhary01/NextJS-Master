@@ -4,7 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useSyncExternalStore,
 } from "react";
@@ -58,6 +58,27 @@ function subscribeSystemTheme(callback) {
   return () => media.removeListener(callback);
 }
 
+function applyResolvedTheme(theme, attribute, enableColorScheme) {
+  if (!theme || typeof document === "undefined") return;
+
+  const root = document.documentElement;
+
+  if (attribute === "class") {
+    root.classList.toggle("light", theme === "light");
+    root.classList.toggle("dark", theme === "dark");
+
+    if (theme !== "light" && theme !== "dark") {
+      root.classList.add(theme);
+    }
+  } else {
+    root.setAttribute(attribute, theme);
+  }
+
+  if (enableColorScheme) {
+    root.style.colorScheme = theme === "dark" ? "dark" : "light";
+  }
+}
+
 export function ThemeProvider({
   children,
   attribute = "class",
@@ -101,25 +122,21 @@ export function ThemeProvider({
         console.error("Unable to save the theme preference.", error);
       }
 
+      // Apply the palette in the same task as the request. The View Transition
+      // API captures the previous frame, then snapshots this synchronous update.
+      const nextResolvedTheme = value === "system" ? getSystemTheme() : value;
+      applyResolvedTheme(nextResolvedTheme, attribute, enableColorScheme);
+
+      // Notify React only after the root theme and native control colors agree.
       themeListeners.forEach((listener) => listener());
     },
-    [defaultTheme, storageKey],
+    [attribute, defaultTheme, enableColorScheme, storageKey],
   );
 
-  useEffect(() => {
-    if (!resolvedTheme) return;
-
-    const root = document.documentElement;
-    if (attribute === "class") {
-      root.classList.remove("light", "dark");
-      root.classList.add(resolvedTheme);
-    } else {
-      root.setAttribute(attribute, resolvedTheme);
-    }
-
-    if (enableColorScheme) {
-      root.style.colorScheme = resolvedTheme;
-    }
+  // Reconcile system preference and cross-tab storage changes before paint.
+  // Theme-toggle writes are already applied synchronously by setTheme above.
+  useLayoutEffect(() => {
+    applyResolvedTheme(resolvedTheme, attribute, enableColorScheme);
   }, [attribute, enableColorScheme, resolvedTheme]);
 
   const contextValue = useMemo(
@@ -143,7 +160,7 @@ export function ThemeProvider({
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider.");
+    throw new Error("useTheme must be used within ThemeProvider.");
   }
   return context;
 }
