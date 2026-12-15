@@ -1539,71 +1539,51 @@ The exact interaction, sticky-safety constraints and QA pass conditions are in [
 
 ## 29. Capability architecture stories — five image-led chapters
 
-The capability index follows the pinned Inputs → Resolve → Write trace and the concrete consequence band. Keep the existing five source-backed categories and all 17 choices, but change the catalogue from one long two-column list into **five sequential reading stories**. This is a content-led scroll scene, not a second configurator.
+The capability index follows the pinned Inputs → Resolve → Write trace and the concrete consequence band. Keep the existing five source-backed categories and all 17 choices, presented as **five sequential reading stories** rather than one long catalogue.
 
-**Remove the previous left-side pinned progress panel and its frosted image background.** The new composition uses a dedicated, sticky chapter-visual scene on the left and the five scrolling capability chapters on the right. The left scene shows only imagery that belongs to the currently active chapter; it is not a progress rail, category menu or text panel.
+The visual approach is a chapter-specific image stage on the left and scrolling capability chapters on the right. There is no separate left progress panel, pinned five-item list, vertical connector or frosted progress pane. The image changes because the meaning of the active chapter changes.
 
-### Story order and narrative
+### Chapter imagery and meaning
 
-| Chapter | Category | Choices | Story heading | Visual scene |
-|---:|---|---:|---|---|
-| 01 | Build / Foundation | 5 | Choose the foundation before adding tooling. | A strong architectural foundation: interlocking stone/glass modules and precise construction layers. |
-| 02 | State & data | 3 | Keep client state and server data in their right places. | Two distinct but connected streams, layered channels and organized nodes representing client and server data. |
-| 03 | Experience | 3 | Add only the experience layer the product needs. | A controlled flowing glass/ribbon path moving around stable architectural forms, suggesting motion, scroll and theme behavior. |
-| 04 | Forms | 2 | Keep form handling and validation independent until they need to connect. | Layered sheets, precise fields and nested translucent forms representing input and schema validation. |
-| 05 | UI | 4 | Choose the primitives and icon tools the interface actually uses. | A curated arrangement of tactile modular interface primitives: panels, controls, separators and icon-like forms, with no readable UI text. |
+| Chapter | Category | Choices | Image meaning and verified source |
+|---|---|---:|---|
+| 01 | Build / Foundation | 5 | **Concrete construction blocks** represent the project's underlying structure and foundation. [Ellis Lee — Unsplash](https://unsplash.com/photos/a-close-up-of-a-building-made-of-concrete-blocks-j4t4CpMuRdQ). |
+| 02 | State & data | 3 | **A network patch panel and organized fiber connections** represent distinct but connected data paths. [Brett Sayles — Pexels](https://www.pexels.com/photo/panel-cables-on-panel-patch-server-4330787/). |
+| 03 | Experience | 3 | **Flowing white fabric/render** represents motion and interaction, without dark neon trails. [Steve A Johnson — Pexels](https://www.pexels.com/photo/white-digital-image-in-close-up-shot-9841363/). |
+| 04 | Forms | 2 | **A paper form being completed on a clipboard** represents input handling and validation. [Tima Miroshnichenko — Pexels](https://www.pexels.com/photo/a-person-filling-up-a-form-on-a-clipboard-6169648/). |
+| 05 | UI | 4 | **A minimalist wall switch/control** represents purposeful interface controls and primitives. [FOX — Pexels](https://www.pexels.com/photo/industrial-light-switch-on-minimalist-wall-38101249/). |
 
-Use the story heading as context only. Preserve each category summary and every item's exact source data: capability name, full detail, effect label and output string. The five stories cover JavaScript/TypeScript, Tailwind CSS v4/Global CSS, React Compiler, ESLint/Biome/None; Redux Toolkit/Zustand/TanStack React Query; Motion/Lenis/Theme; React Hook Form/Zod; and shadcn/ui/React Icons/Lucide React/class-name utilities. Retain all conditional rules, including the form resolver and the shadcn/Tailwind eligibility.
+Images must semantically match the capability they accompany. Do not use a generic house or building as a visual substitute for State, Experience, Forms or UI. Preserve the source image's recognizable subject; apply restrained color grading only to align the mixed sources.
 
-### Desktop composition — visual scene plus reading column
+### Composition
 
-- At **1200px and wider**, use a two-column composition: a left visual stage around 42–46% of the content width and a right reading column around 54–58%. Keep the right column wide enough for complete descriptions and output paths.
-- The left visual stage is sticky below the fixed site header while the five chapter blocks scroll in the right column. It contains one large image for the active chapter, not a progress rail. Crossfade the image when the active chapter changes; do not crossfade while the visitor is between chapters or on every scroll frame.
-- Keep a small optional chapter identifier in the visual stage only if it sits on a stable, high-contrast caption surface. No five-item list, node rail, count badges or progress connector belongs in this left scene.
-- Give the image a clear architectural focal point, restrained warm-neutral palette and enough negative space. The image is a meaningful chapter illustration, not generic dark wallpaper or a random pattern.
-- The active chapter's right-hand content sits on its own near-opaque raised reading plane with a fine border, restrained shadow and 4px radius. Do not put body copy or output paths over image detail. Use a solid or near-opaque panel rather than depending on image contrast.
-- Each chapter contains its number, category label, story heading, complete category summary and all source-backed option rows. On desktop, align capability name + full detail on the left and effect label + exact output path on the right; stack the row regions when they become too narrow.
-- Keep one chapter as the active reading scene. The left image changes to that chapter's corresponding asset when its right-side chapter crosses the central reading zone.
+- At **1200px and wider**, use a two-column layout: a sticky visual stage on the left (approximately 42% of the content area) and scrolling chapter content on the right (approximately 58%).
+- The left visual stage remains pinned beneath the site header for the duration of the five-chapter parent. It contains one large image for the active chapter and a small caption below the image. The caption is not overlaid on the photo.
+- Crossfade between chapter images only when the active chapter identity changes. The transition is approximately 480ms; no parallax, zoom, pan or continuous scroll-scrubbing.
+- Detect the active chapter when its right-side content crosses the central reading zone. Update the left image from that semantic active state.
+- The right column contains five separate chapters. Each preserves its chapter number, category label, story heading, full category summary and all capability rows.
+- Place a 32–38px circular reading-progress ring around each chapter number, beside its heading. The number remains visible in the center.
+- Keep capability names, full descriptions, effect labels and output paths on a clean reading surface. Never place explanatory copy over image detail. Use theme-aware near-opaque surfaces, fine borders and a restrained 4px radius.
 
-### Chapter-local progress ring
+### Reader progress
 
-- Remove the separate vertical progress line and pinned five-node category tracker.
-- Put a 32–36px circular reading-progress ring around the chapter number inside each chapter heading. Keep the number visible in the center.
-- The ring's SVG stroke fills across that chapter's own reading interval. The active chapter ring fills progressively; previous chapter rings stay complete; future rings stay as quiet empty outlines. It reverses naturally on upward scroll.
-- This represents how far the reader has moved through the chapter, not generator activity or success. Never replace the number with a checkmark.
-- Drive the five ring values from one section-scoped scroll progress value segmented by chapter range. Do not use timers, auto-advance, percentage counters or per-frame React state updates.
-- Animate the left visual change with a restrained crossfade (approximately 400–600ms) only when active chapter identity changes. No pan, zoom or parallax is required; the image itself carries the chapter meaning.
+- Each chapter ring tracks reading progress through its own chapter. The active chapter ring fills progressively; previous rings remain complete; upcoming rings remain empty.
+- The ring reverses naturally when the reader scrolls upward. Never replace a number with a checkmark or imply generator execution.
+- Use section/target-scoped Motion values. Do not add timers, auto-advance, percentages or per-frame React state updates.
+- The image changes only when the active chapter changes, not on every scroll frame.
 
-### Image art direction
+### Image treatment
 
-Create five distinct image assets, one per chapter, in a cohesive **Architectural Ink & Brass** art direction:
-- Warm ivory, chalk, limestone and pale translucent glass as the dominant materials.
-- Quiet graphite boundaries and small restrained brass details.
-- Soft natural daylight, realistic depth and editorial architectural photography/render quality.
-- Intentional subject composition and negative space; no dark blueprint texture, high-contrast grid, neon, purple, green or pink.
-- No text, letters, logos, pseudo-code, UI screenshots, watermarks or visible data labels baked into the images.
-- Keep the visual metaphor specific: foundation modules for Build; connected channels for State & data; fluid controlled ribbons for Experience; layered structured sheets for Forms; tangible modular controls for UI.
-- Keep the image visually present in light mode. In dark mode, place it beneath a Carbon/Ink scene tint or a separate dark surface frame; do not turn the subject into a crushed black texture.
-- Images must remain behind the separate visual stage, never behind the right-hand explanatory copy.
+- Use the verified Pexels/Unsplash images from [asset-manifest.md](./asset-manifest.md). Pexels permits free use and modification without mandatory attribution, subject to its restrictions: [Pexels License](https://www.pexels.com/license/). Unsplash permits free commercial and non-commercial use under its license: [Unsplash License](https://unsplash.com/license/).
+- Keep image subjects legible in light mode. Use a gentle warm-neutral grade and controlled saturation rather than a bright white veil.
+- In dark mode, use a restrained Carbon/Ink tint or brightness adjustment; do not crush images into black or high-contrast blueprint textures.
+- The left image stage is visually separate from the right-hand content. It does not bleed underneath text.
 
-### Scroll and responsive behavior
+### Responsive behavior
 
-- The sticky visual stage remains inside the five-chapter parent and releases naturally after the final chapter.
-- Active chapter detection follows the content crossing the central reading zone and reverses correctly on upward scroll. Image changes follow that semantic active state, not raw scroll position.
-- Each chapter has a target minimum scene height around 60–66svh. This is a minimum, not a fixed height: content expands naturally when rows wrap or the viewport is short. Never clip the five-choice Build chapter.
-- At 768–1199px, disable sticky behavior. Place a compact image scene directly above each corresponding chapter, or use an image-and-copy split only if both remain readable. Do not squeeze the desktop two-column scene.
-- Below 768px, each chapter receives its own shallow, full-width image window followed by the content on a solid surface. Do not place text directly on the image and do not use a sticky image.
-- Under reduced motion, keep all images and content present, disable crossfades and scroll-linked ring animation, and show static numbered outlines.
+- At 768–1199px, disable sticky positioning and place each chapter's own image above its content.
+- Below 768px, each chapter receives a shallow 16:7 image window followed by its heading and content on a solid surface.
+- Under reduced motion, keep all five images and all content present, disable crossfades and ring animation, and show static numbered circles.
+- Check 1440, 1280, 1024, 768, 390 and 360px widths. Verify no horizontal overflow or clipped descriptions/output paths.
 
-### Acceptance checks
-
-- All five chapters appear in Build → State & data → Experience → Forms → UI order, with all 17 choices and their full source-backed details/output mappings.
-- The left image stage changes to the matching chapter scene when the active right-hand chapter changes.
-- There is no left-side progress panel, vertical progress rail, pinned category list or frosted progress pane.
-- Every chapter number stays visible inside its local circular ring; rings track reading progress and reverse on upward scrolling.
-- Text and output paths remain on clean, near-opaque reading surfaces and never depend on image contrast.
-- Each image has a distinct category-specific subject but shares the warm neutral / graphite / brass art direction.
-- The sticky visual releases at the end of the five-chapter story. Mobile and reduced-motion layouts remain normal-flow and readable.
-- No dark blueprint wallpaper, random shapes, parallax, auto-advance, tabs or second configurator is introduced.
-
-Implementation and motion pass conditions are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8.
+All 17 options remain available in Build (5), State & data (3), Experience (3), Forms (2) and UI (4). No tabs, accordions, pagination, "show more" or second configurator are introduced.
