@@ -1650,7 +1650,7 @@ html.theme-transitioning body main * {
   border: 1px solid var(--border-strong);
   border-radius: 4px;
   isolation: isolate;
-  background: var(--surface);
+  background: transparent;
   scroll-margin-top: 108px;
 }
 
@@ -1663,7 +1663,7 @@ html.theme-transitioning body main * {
   z-index: 0;
   inset: 0;
   overflow: hidden;
-  background: var(--surface);
+  background: transparent;
 }
 
 .capability-library__chapter-image {
@@ -1682,14 +1682,8 @@ html.theme-transitioning body main * {
 .capability-library__chapter-image-wash {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--background) 12%, transparent), transparent 60%),
-    color-mix(in srgb, var(--background) 14%, transparent);
+  background: transparent;
   pointer-events: none;
-}
-
-.dark .capability-library__chapter-image-wash {
-  background: color-mix(in srgb, var(--background) 20%, transparent);
 }
 
 .capability-library__glass-panel {
@@ -1702,7 +1696,7 @@ html.theme-transitioning body main * {
   padding: clamp(1.2rem, 1.8vw, 1.8rem);
   border: 1px solid color-mix(in srgb, var(--border-strong) 84%, transparent);
   border-radius: 3px;
-  background: color-mix(in srgb, var(--surface-raised) 93%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   box-shadow: 0 22px 60px -42px rgba(20, 19, 15, 0.48);
   -webkit-backdrop-filter: blur(24px) saturate(1.04);
   backdrop-filter: blur(24px) saturate(1.04);
@@ -1710,7 +1704,7 @@ html.theme-transitioning body main * {
 
 .dark .capability-library__glass-panel {
   border-color: color-mix(in srgb, var(--border-strong) 86%, transparent);
-  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   box-shadow: 0 24px 64px -42px rgba(0, 0, 0, 0.7);
 }
 
@@ -1777,7 +1771,7 @@ html.theme-transitioning body main * {
     padding: 0.7rem 0.9rem 0.8rem;
     border: 1px solid var(--border);
     border-radius: 4px;
-    background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
     box-shadow: 0 12px 28px -24px rgba(20, 19, 15, 0.45);
     -webkit-backdrop-filter: blur(20px) saturate(1.04);
     backdrop-filter: blur(20px) saturate(1.04);
@@ -1881,7 +1875,7 @@ html.theme-transitioning body main * {
   .capability-library__glass-panel {
     max-width: none;
     padding: clamp(1.1rem, 2.5vw, 1.55rem);
-    background: color-mix(in srgb, var(--surface-raised) 95%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
     -webkit-backdrop-filter: blur(22px) saturate(1.03);
     backdrop-filter: blur(22px) saturate(1.03);
   }

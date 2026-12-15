@@ -260,7 +260,7 @@ function CapabilityCategory({
           style={{ objectPosition: story.imagePosition }}
           initial={false}
           animate={{
-            opacity: isActive ? 1 : 0.62,
+            opacity: isActive ? 0.2 : 0.12,
             scale: isActive ? 1 : 1.035,
           }}
           transition={{
