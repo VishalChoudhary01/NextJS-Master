@@ -1455,33 +1455,55 @@ html.theme-transitioning body main * {
 
 .capability-library__progress-marker {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   width: 36px;
   height: 36px;
   flex: 0 0 36px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 88%, transparent);
   border-radius: 3px;
-  background: transparent;
+  background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
   color: var(--muted);
   font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 9px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  transition: background-color 240ms ease, border-color 180ms ease, color 180ms ease;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+  transition: border-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+}
+
+.capability-library__progress-marker::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 1px;
+  border-radius: 2px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--brand-primary) 88%, white 12%),
+    var(--brand-primary) 76%
+  );
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  pointer-events: none;
 }
 
 .capability-library__progress-outline {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
   fill: none;
   stroke: var(--brand-primary);
-  stroke-width: 1.5;
-  stroke-linecap: square;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   pointer-events: none;
 }
 
@@ -1492,21 +1514,23 @@ html.theme-transitioning body main * {
 
 .capability-library__progress-number {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  color: inherit;
   transition: opacity 120ms ease;
 }
 
 .capability-library__progress-check {
   position: absolute;
-  z-index: 2;
-  width: 14px;
-  height: 14px;
+  z-index: 3;
+  width: 15px;
+  height: 15px;
   overflow: visible;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 1;
 }
 
 .capability-library__progress-check path {
@@ -1522,16 +1546,49 @@ html.theme-transitioning body main * {
   stroke-dashoffset: 0;
 }
 
+.capability-library__progress-marker[data-status="active"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--brand-primary);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--brand-primary) 9%, transparent),
+    0 5px 14px -9px color-mix(in srgb, var(--brand-primary) 42%, transparent);
+}
+
+.capability-library__progress-marker[data-status="active"]::before {
+  animation: capability-marker-fill-sweep 340ms cubic-bezier(0.22, 1, 0.36, 1) 520ms forwards;
+}
+
+.capability-library__progress-marker[data-status="active"] .capability-library__progress-outline rect {
+  animation: capability-marker-border-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.capability-library__progress-marker[data-status="active"] {
+  animation: capability-marker-ink-shift 340ms ease 520ms forwards;
+}
+
 .capability-library__progress-marker[data-status="active"] .capability-library__progress-number {
-  animation: capability-marker-number-out 140ms ease 780ms forwards;
+  animation: capability-marker-number-out 300ms ease 560ms forwards;
 }
 
 .capability-library__progress-marker[data-status="active"] .capability-library__progress-check {
-  animation: capability-marker-check-appear 160ms ease 800ms forwards;
+  animation: capability-marker-check-appear 120ms ease 860ms forwards;
 }
 
 .capability-library__progress-marker[data-status="active"] .capability-library__progress-check path {
-  animation: capability-marker-check-draw 300ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
+  animation: capability-marker-check-draw 300ms cubic-bezier(0.22, 1, 0.36, 1) 900ms forwards;
+}
+
+@keyframes capability-marker-border-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes capability-marker-fill-sweep {
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes capability-marker-ink-shift {
+  to { color: var(--brand-primary-foreground); }
 }
 
 @keyframes capability-marker-number-out {
@@ -1550,28 +1607,54 @@ html.theme-transitioning body main * {
   border-color: var(--brand-primary);
   background: var(--brand-primary);
   color: var(--brand-primary-foreground);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent),
+    0 2px 7px -5px color-mix(in srgb, var(--brand-primary) 55%, transparent);
 }
 
-.capability-library__progress-marker[data-status="active"] {
-  border-color: transparent;
-  background: transparent;
-  color: var(--brand-primary);
+.capability-library__progress-marker[data-status="complete"]::before {
+  display: none;
 }
 
-.capability-library__progress-marker[data-status="active"] .capability-library__progress-outline rect {
-  animation: capability-marker-border-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.capability-library__progress-step-copy {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  padding-left: 10px;
 }
 
-.capability-library__progress-marker[data-status="active"] {
-  animation: capability-marker-fill 260ms ease 520ms forwards;
+.capability-library__progress-step-copy::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--brand-primary);
+  opacity: 0;
+  transform: scaleY(0.35);
+  transform-origin: center;
+  transition: opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes capability-marker-border-draw {
-  to { stroke-dashoffset: 0; }
+.capability-library__progress-step[data-active="true"] .capability-library__progress-step-copy::before {
+  opacity: 1;
+  transform: scaleY(1);
 }
 
-@keyframes capability-marker-fill {
-  to { background-color: var(--brand-primary); }
+.capability-library__progress-step-label {
+  transition: color 220ms ease, letter-spacing 220ms ease;
+}
+
+.capability-library__progress-step[data-active="true"] .capability-library__progress-step-label {
+  color: var(--foreground);
+  font-weight: 650;
+  letter-spacing: -0.018em;
+}
+
+.capability-library__progress-step[data-active="true"] .capability-library__progress-step-count {
+  color: color-mix(in srgb, var(--brand-primary) 76%, var(--muted));
 }
 
 .capability-library__progress-segment {
@@ -1594,8 +1677,23 @@ html.theme-transitioning body main * {
   pointer-events: none;
 }
 
-.capability-library__progress-segment-track { background: color-mix(in srgb, var(--border-strong) 78%, transparent); }
-.capability-library__progress-segment-fill { background: var(--brand-primary); transform-origin: top center; }
+.capability-library__progress-segment-track {
+  left: 17.5px;
+  width: 1px;
+  background: color-mix(in srgb, var(--border-strong) 72%, transparent);
+}
+.capability-library__progress-segment-fill {
+  left: 17px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--brand-primary),
+    color-mix(in srgb, var(--brand-primary) 70%, transparent)
+  );
+  box-shadow: 0 0 5px color-mix(in srgb, var(--brand-primary) 18%, transparent);
+  transform-origin: top center;
+}
 
 /* The image and all chapters occupy the same grid cell. The image stays pinned behind scrolling panels. */
 .capability-library__reading-column {
@@ -1807,8 +1905,8 @@ html.theme-transitioning body main * {
   }
   .capability-library__progress-marker { width: 28px; height: 28px; flex-basis: 28px; }
   .capability-library__progress-segment { width: 28px; min-height: 18px; flex-basis: auto; }
-  .capability-library__progress-segment-track,
-  .capability-library__progress-segment-fill { left: 13.5px; }
+  .capability-library__progress-segment-track { left: 13.5px; }
+  .capability-library__progress-segment-fill { left: 13px; }
   .capability-library__background-sticky {
     top: 88px;
     height: min(58svh, 440px);
@@ -1834,46 +1932,43 @@ html.theme-transitioning body main * {
 
 @media (prefers-reduced-motion: reduce) {
   .capability-library__progress-marker,
-  .capability-library__progress-step { transition: none; animation: none !important; }
+  .capability-library__progress-step,
+  .capability-library__progress-step-copy::before {
+    transition: none !important;
+    animation: none !important;
+  }
+
   .capability-library__progress-marker[data-status="active"] {
     border-color: var(--brand-primary);
     background: var(--brand-primary);
     color: var(--brand-primary-foreground);
+    box-shadow: none;
   }
-  .capability-library__progress-marker[data-status="active"] .capability-library__progress-outline rect {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .capability-library__progress-marker[data-status="active"] .capability-library__progress-number {
-    animation: none;
-    color: var(--brand-primary-foreground);
-  }
-  .capability-library__background-frame img { will-change: auto; }
-}
 
-
-@media (prefers-reduced-motion: reduce) {
-  .capability-library__progress-marker[data-status="active"] {
-    animation: none;
-    border-color: var(--brand-primary);
-    background: var(--brand-primary);
-    color: var(--brand-primary-foreground);
+  .capability-library__progress-marker[data-status="active"]::before {
+    opacity: 1;
+    transform: scaleY(1);
   }
 
   .capability-library__progress-marker[data-status="active"] .capability-library__progress-outline rect {
-    animation: none;
     stroke-dashoffset: 0;
   }
 
   .capability-library__progress-marker[data-status="active"] .capability-library__progress-number {
-    animation: none;
     opacity: 0;
   }
 
   .capability-library__progress-marker[data-status="active"] .capability-library__progress-check,
   .capability-library__progress-marker[data-status="active"] .capability-library__progress-check path {
-    animation: none;
     opacity: 1;
     stroke-dashoffset: 0;
   }
+
+  .capability-library__progress-marker[data-status="complete"] .capability-library__progress-check,
+  .capability-library__progress-marker[data-status="complete"] .capability-library__progress-check path {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .capability-library__background-frame img { will-change: auto; }
 }
