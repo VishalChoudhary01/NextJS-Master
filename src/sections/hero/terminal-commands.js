@@ -10,10 +10,10 @@ const toggleChoice = (id, question, enabled) => ({
   options: ["Yes", "No"],
   startIndex: enabled ? 1 : 0,
   selectedIndex: enabled ? 0 : 1,
-  promptDelay: 55,
-  stepDuration: 110,
-  confirmDelay: 60,
-  hold: 45,
+  promptDelay: 60,
+  stepDuration: 180,
+  confirmDelay: 75,
+  hold: 55,
 });
 
 export const terminalSequence = [
@@ -111,7 +111,7 @@ export const terminalSequence = [
     question: "Landing sections · Space to toggle",
     options: ["Hero", "Features", "Testimonials", "Pricing", "FAQ", "CTA"],
     selectedIndices: [0, 1, 5],
-    scanDuration: 135,
+    scanDuration: 180,
     hold: 220,
   },
   {
@@ -125,7 +125,7 @@ export const terminalSequence = [
       output("│  Selected: Motion, Lenis, Theme, React Icons, tailwind-merge", "muted"),
       output("✔  5 optional integrations confirmed.", "success"),
     ],
-    hold: 420,
+    hold: 520,
   },
   {
     id: "create-output",
@@ -149,7 +149,7 @@ export const terminalSequence = [
       output("│  eslint · eslint-config-next · tailwindcss · @tailwindcss/postcss · babel-plugin-react-compiler", "package"),
       output("✔  Package installation completed.", "success"),
     ],
-    hold: 470,
+    hold: 590,
   },
   {
     id: "validation-output",
@@ -164,7 +164,7 @@ export const terminalSequence = [
       output("✔  Type checking and lint checks passed.", "success"),
       output("◆  Created and validated my-next-app.", "success"),
     ],
-    hold: 420,
+    hold: 640,
   },
   {
     id: "change-directory",
