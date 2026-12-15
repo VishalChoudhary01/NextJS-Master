@@ -13,6 +13,37 @@ function getCommandTokens(command) {
 
 export function CommandBlock() {
   const prefersReduced = Boolean(useReducedMotion());
+  const commandLineVariants = {
+    hidden: { opacity: 1 },
+    visible: { opacity: 1 },
+  };
+  const commandCharacterVariants = {
+    hidden: { opacity: 0, y: -8, filter: "blur(3px)" },
+    visible: (delay) => ({
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: prefersReduced
+        ? { duration: 0 }
+        : {
+            type: "spring",
+            stiffness: 460,
+            damping: 29,
+            mass: 0.34,
+            delay,
+          },
+    }),
+  };
+  const commandCursorVariants = {
+    hidden: { opacity: 0, x: 0 },
+    visible: (length) => ({
+      opacity: 1,
+      x: `${length}ch`,
+      transition: prefersReduced
+        ? { duration: 0 }
+        : { duration: 1.02, delay: 0.62, ease: springEase },
+    }),
+  };
   const [scope, animate] = useAnimate();
   const [hasRevealed, setHasRevealed] = useState(false);
   const [revealKey, setRevealKey] = useState(0);
@@ -194,6 +225,7 @@ export function CommandBlock() {
         : busy
           ? "Copying the install command…"
           : "Run this in your project directory. Nothing executes in this page.";
+  let characterOffset = 0;
 
   return (
     <motion.div
@@ -293,9 +325,20 @@ export function CommandBlock() {
           <div className="relative z-0 min-w-0 flex-1 overflow-x-auto [scrollbar-color:#514C3D_#191811] [scrollbar-width:thin]">
             <code className="block min-w-max select-all whitespace-nowrap font-mono text-[11px] font-medium tracking-[-0.025em] text-[#F2F0E9] sm:text-[13px]">
               <span className="sr-only select-none">{installCommand}</span>
-              <span key={revealKey} aria-hidden="true" className="relative inline-block whitespace-pre">
+              <motion.span
+                key={revealKey}
+                aria-hidden="true"
+                initial={prefersReduced ? "visible" : "hidden"}
+                whileInView={prefersReduced ? undefined : "visible"}
+                animate={prefersReduced ? "visible" : undefined}
+                viewport={{ once: true, amount: 0.52 }}
+                variants={commandLineVariants}
+                className="relative inline-block whitespace-pre"
+              >
                 {commandTokens.map((token, tokenIndex) => {
-                  if (/^\s+$/.test(token)) {
+                  if (/^\\s+$/.test(token)) {
+                    characterOffset += token.length;
+
                     return (
                       <span key={`space-${tokenIndex}`} className="inline-block whitespace-pre">
                         {token}
@@ -303,24 +346,16 @@ export function CommandBlock() {
                     );
                   }
 
+                  const tokenOffset = characterOffset;
+                  characterOffset += token.length;
+
                   return (
                     <span key={`token-${tokenIndex}`} className="inline-block">
                       {Array.from(token).map((character, characterIndex) => (
                         <motion.span
                           key={characterIndex}
-                          initial={prefersReduced ? false : { opacity: 0, y: -8, filter: "blur(3px)" }}
-                          animate={revealComplete
-                            ? { opacity: 1, y: 0, filter: "blur(0px)" }
-                            : { opacity: 0, y: -8, filter: "blur(3px)" }}
-                          transition={prefersReduced
-                            ? { duration: 0 }
-                            : {
-                                type: "spring",
-                                stiffness: 460,
-                                damping: 29,
-                                mass: 0.34,
-                                delay: tokenIndex * 0.085 + characterIndex * 0.019,
-                              }}
+                          variants={commandCharacterVariants}
+                          custom={0.62 + (tokenOffset + characterIndex) * 0.032}
                           className="inline-block"
                         >
                           {character}
@@ -331,16 +366,11 @@ export function CommandBlock() {
                 })}
 
                 <motion.span
-                  initial={prefersReduced ? false : { opacity: 0, x: 0 }}
-                  animate={revealComplete
-                    ? { opacity: 1, x: `${commandCharacters.length}ch` }
-                    : { opacity: 0, x: 0 }}
-                  transition={prefersReduced
-                    ? { duration: 0 }
-                    : { duration: 1.02, delay: 0.04, ease: springEase }}
+                  variants={commandCursorVariants}
+                  custom={commandCharacters.length}
                   className="absolute left-0 top-[2px] h-[1.05em] w-px bg-[#EBC45D]"
                 />
-              </span>
+              </motion.span>
             </code>
           </div>
 
