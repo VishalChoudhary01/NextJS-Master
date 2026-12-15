@@ -1850,3 +1850,30 @@ html.theme-transitioning body main * {
   }
   .capability-library__background-frame img { will-change: auto; }
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-library__progress-marker[data-status="active"] {
+    animation: none;
+    border-color: var(--brand-primary);
+    background: var(--brand-primary);
+    color: var(--brand-primary-foreground);
+  }
+
+  .capability-library__progress-marker[data-status="active"] .capability-library__progress-outline rect {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .capability-library__progress-marker[data-status="active"] .capability-library__progress-number {
+    animation: none;
+    opacity: 0;
+  }
+
+  .capability-library__progress-marker[data-status="active"] .capability-library__progress-check,
+  .capability-library__progress-marker[data-status="active"] .capability-library__progress-check path {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
