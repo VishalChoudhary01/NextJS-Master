@@ -132,8 +132,15 @@ function CapabilityProgressMarker({ index, status }) {
   return (
     <span className="capability-library__progress-marker" data-status={status} aria-hidden="true">
       {status === "complete" ? (
-        <svg viewBox="0 0 16 16" focusable="false"><path d="m3.25 8.25 3.1 3.1 6.4-6.6" /></svg>
-      ) : String(index + 1).padStart(2, "0")}
+        <svg className="capability-library__progress-check" viewBox="0 0 16 16" focusable="false"><path d="m3.25 8.25 3.1 3.1 6.4-6.6" /></svg>
+      ) : (
+        <>
+          <svg className="capability-library__progress-outline" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="34" height="34" rx="2" pathLength="100" />
+          </svg>
+          <span className="capability-library__progress-number">{String(index + 1).padStart(2, "0")}</span>
+        </>
+      )}
     </span>
   );
 }
