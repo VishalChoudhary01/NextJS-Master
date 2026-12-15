@@ -149,6 +149,53 @@ html.dark {
   color-scheme: dark;
 }
 
+/*
+ * The View Transition API owns the theme reveal snapshot. Only the incoming
+ * page snapshot is clipped; the actual theme class changes synchronously.
+ * Keep this native pseudo-element styling here because Tailwind utilities
+ * cannot target browser-generated ::view-transition pseudo-elements.
+ */
+::view-transition-group(root) {
+  animation-duration: 480ms;
+}
+
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+::view-transition-old(root) {
+  z-index: 0;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-view-reveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes theme-view-reveal {
+  from {
+    clip-path: circle(
+      0px at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)
+    );
+  }
+  to {
+    clip-path: circle(
+      160vmax at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
 body {
   min-height: 100vh;
   margin: 0;
@@ -311,19 +358,6 @@ samp {
 
 .wizard-progress-panel[data-complete="true"] {
   border-color: color-mix(in srgb, var(--brand-primary) 45%, var(--border));
-}
-
-/*
- * The theme class is applied by next-themes. This temporary class only turns
- * on the palette transition before that class changes. It never transitions
- * layout, transform, opacity or the live terminal/video content.
- */
-html.theme-transitioning body,
-html.theme-transitioning body main,
-html.theme-transitioning body main * {
-  transition-property: background-color, color, border-color, outline-color, box-shadow, fill, stroke;
-  transition-duration: 280ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (max-width: 767px) {
