@@ -48,8 +48,10 @@ function ButtonSpecimen({ prefersReduced }) {
       aria-label="Button primitive preview"
       whileHover={prefersReduced ? undefined : { x: 2 }}
       whileFocus={prefersReduced ? undefined : { x: 2 }}
-      animate={prefersReduced ? undefined : { scale: [1, 0.975, 1] }}
-      transition={{ scale: { duration: 0.42, delay: 0.3, ease: [0.22, 1, 0.36, 1] }, x: { duration: 0.2 } }}
+      initial={prefersReduced ? { scale: 1 } : { scale: 1 }}
+      whileInView={prefersReduced ? undefined : { scale: [1, 0.975, 1] }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ scale: { duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }, x: { duration: 0.2 } }}
       className="shadcn-bento__primary-action inline-flex min-h-10 items-center justify-between gap-5 border border-brand-primary bg-brand-primary px-3.5 text-left text-[10px] font-semibold text-brand-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised"
     >
       <span>Primary action</span>
