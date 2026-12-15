@@ -1,115 +1,180 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import {
   conditionalChecks,
+  alwaysCheck,
   pipelineSteps,
   promotionStep,
 } from "./validation.data";
 import { ValidationStep } from "./validation-step";
 
-export function ValidationPipeline({ prefersReduced }) {
+export function ValidationPipeline({
+  prefersReduced,
+  recoveryPoints = [],
+}) {
   return (
-    <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.68fr)] lg:gap-12">
-      <div className="min-w-0">
-        <div className="mb-2 flex items-center justify-between gap-4 border-b border-border-strong pb-3">
-          <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Execution path
-          </h3>
-          <span className="font-mono text-[10px] text-muted-foreground">
-            NEXTJS-MASTER-SETUP
-          </span>
-        </div>
-
+    <motion.div
+      initial={prefersReduced ? false : { opacity: 0, y: 5 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.42,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="overflow-hidden rounded-[4px] border border-border-strong bg-border/70"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-surface-raised px-5 py-4 sm:px-7">
         <div>
-          {pipelineSteps.map((step, index) => (
-            <ValidationStep
-              key={step.label}
-              step={step}
-              index={index}
-              prefersReduced={prefersReduced}
-            />
-          ))}
+          <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
+            Execution path
+          </p>
+          <h3 className="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-foreground">
+            From preflight to a validated project
+          </h3>
         </div>
+        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+          Temporary staging · 04 moments
+        </span>
       </div>
 
-      <motion.aside
-        initial={prefersReduced ? "visible" : "hidden"}
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={{
-          hidden: { opacity: 0, y: 8 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.42, delay: prefersReduced ? 0 : 0.12 },
-          },
-        }}
-        className="min-w-0 border-y border-border-strong py-4 lg:border-l lg:border-r-0 lg:border-y-0 lg:py-0 lg:pl-7"
-      >
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-primary">
-          Conditional gates
-        </p>
-        <h3 className="mt-3 text-[18px] font-semibold tracking-[-0.025em] text-foreground">
-          Checks follow the choices.
-        </h3>
-        <p className="mt-2 text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
-          The production build runs for every project. These additional checks
-          are added only when the selected configuration calls for them.
-        </p>
+      <div className="grid grid-cols-1 gap-px bg-border/70 sm:grid-cols-2 lg:grid-cols-4">
+        {pipelineSteps.map((step, index) => (
+          <ValidationStep
+            key={step.number}
+            step={step}
+            index={index}
+            prefersReduced={prefersReduced}
+          />
+        ))}
+      </div>
 
-        <div className="mt-5">
-          {conditionalChecks.map((check, index) => (
-            <div
-              key={check.label}
-              className="border-t border-border/70 py-3.5 first:border-t-0 first:pt-0"
+      <div className="grid grid-cols-1 gap-px bg-border/70 lg:grid-cols-2">
+        <section
+          aria-labelledby="validation-gates-heading"
+          className="min-w-0 bg-surface-raised px-5 py-6 sm:px-7 sm:py-7"
+        >
+          <div className="mb-5">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
+              Configuration-dependent checks
+            </p>
+            <h3
+              id="validation-gates-heading"
+              className="mt-2 text-[18px] font-semibold tracking-[-0.03em] text-foreground"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <h4 className="text-[13px] font-semibold text-foreground">
-                  {check.label}
-                </h4>
-                <span className="text-[10px] text-muted-foreground">
-                  {check.condition}
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground sm:text-[12px]">
-                {check.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </motion.aside>
+              Conditional gates
+            </h3>
+            <p className="mt-2 max-w-xl text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
+              The production build is universal. Language and code-quality commands follow the options selected for the project.
+            </p>
+          </div>
 
-      <motion.div
-        initial={prefersReduced ? "visible" : "hidden"}
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.35 }}
-        variants={{
-          hidden: { opacity: 0, y: 8 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.42, delay: prefersReduced ? 0 : 0.08 },
-          },
-        }}
-        className="flex min-w-0 flex-col gap-3 border-t border-brand-primary/35 pt-5 sm:flex-row sm:items-center sm:gap-5 lg:col-span-2"
-      >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-[4px] bg-brand-primary/10 text-brand-primary">
-          <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-[14px] font-semibold text-foreground sm:text-[15px]">
+          <div className="border-l-2 border-brand-primary/45 py-1 pl-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h4 className="text-[13px] font-semibold text-foreground">
+                {alwaysCheck.label}
+              </h4>
+              <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-brand-primary">
+                {alwaysCheck.condition}
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] leading-[1.65] text-muted-foreground sm:text-[12px]">
+              {alwaysCheck.detail}
+            </p>
+          </div>
+
+          <div className="mt-5">
+            {conditionalChecks.map((check, index) => (
+              <motion.article
+                key={check.label}
+                initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.3,
+                  delay: prefersReduced ? 0 : index * 0.045,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="border-t border-border/70 py-3.5 first:pt-3"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h4 className="text-[12px] font-semibold text-foreground sm:text-[13px]">
+                    {check.label}
+                  </h4>
+                  <span className="text-[10px] text-muted-foreground">
+                    {check.condition}
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] leading-[1.65] text-muted-foreground sm:text-[12px]">
+                  {check.detail}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="validation-recovery-heading"
+          className="min-w-0 bg-surface-raised px-5 py-6 sm:px-7 sm:py-7"
+        >
+          <div className="mb-5">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
+              When a run cannot complete
+            </p>
+            <h3
+              id="validation-recovery-heading"
+              className="mt-2 text-[18px] font-semibold tracking-[-0.03em] text-foreground"
+            >
+              Failure and recovery
+            </h3>
+          </div>
+
+          <div>
+            {recoveryPoints.map((point, index) => (
+              <motion.article
+                key={point.label}
+                initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.3,
+                  delay: prefersReduced ? 0 : index * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="border-t border-border/70 py-4 first:border-t-0 first:pt-0 last:pb-0"
+              >
+                <p className="text-[9px] font-semibold uppercase tracking-[0.11em] text-muted-foreground">
+                  {point.label}
+                </p>
+                <h4 className="mt-1.5 text-[13px] font-semibold leading-[1.45] text-foreground">
+                  {point.title}
+                </h4>
+                <p className="mt-1.5 text-[11px] leading-[1.7] text-muted-foreground sm:text-[12px]">
+                  {point.description}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <footer className="flex flex-col gap-3 border-t border-border-strong bg-surface px-5 py-5 sm:flex-row sm:items-center sm:gap-5 sm:px-7 sm:py-6">
+        <span
+          aria-hidden="true"
+          className="h-8 w-[3px] shrink-0 rounded-full bg-brand-primary"
+        />
+        <div className="min-w-0">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
+            Promotion rule
+          </p>
+          <h3 className="mt-1 text-[14px] font-semibold text-foreground sm:text-[15px]">
             {promotionStep.label}
           </h3>
-          <p className="mt-1 text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
+          <p className="mt-1 text-[11px] leading-[1.7] text-muted-foreground sm:text-[12px]">
             {promotionStep.note}
           </p>
         </div>
-        <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-brand-primary">
-          After validation
-        </span>
-      </motion.div>
-    </div>
+      </footer>
+    </motion.div>
   );
 }
