@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { Container } from "@/components/common/container";
 import { ComparisonHeader } from "./comparison-header";
 import { ComparisonCard } from "./comparison-card";
@@ -59,37 +59,28 @@ const productSteps = [
   },
 ];
 
-const comparisonVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.04 },
-  },
-};
-
 export function ComparisonSection() {
   const prefersReduced = useReducedMotion();
 
   return (
     <section
       aria-labelledby="comparison-heading"
-      className="relative overflow-hidden bg-surface py-14 sm:py-16 md:py-20 lg:py-24"
+      className="comparison-section-scene relative isolate overflow-hidden bg-surface py-14 sm:py-16 md:py-20 lg:py-24"
     >
       <Container>
         <ComparisonHeader prefersReduced={prefersReduced} />
 
-        <motion.div
-          variants={comparisonVariants}
-          initial={prefersReduced ? "visible" : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.16 }}
-          className="grid gap-9 sm:grid-cols-2 sm:gap-0"
-        >
+        <div className="grid gap-10 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-border/70">
           <ComparisonCard
             eyebrow="The conventional route"
             title="Typical manual setup"
             description="A general starter is useful, but its foundation still needs to be adapted to your project."
             steps={manualSteps}
-            className="comparison-panel comparison-panel--manual sm:pr-9 lg:pr-14"
+            visualKind="manual"
+            revealFrom="left"
+            sceneIndex="01"
+            prefersReduced={prefersReduced}
+            className="sm:pr-7 lg:pr-10"
           />
 
           <ComparisonCard
@@ -97,10 +88,14 @@ export function ComparisonSection() {
             title="With NextJS Master"
             description="Your project decisions guide what gets selected, generated and checked."
             steps={productSteps}
+            visualKind="structured"
+            revealFrom="right"
+            sceneIndex="02"
             accent
-            className="comparison-panel comparison-panel--structured sm:border-l sm:border-l-border sm:pl-9 lg:pl-14"
+            prefersReduced={prefersReduced}
+            className="sm:pl-7 lg:pl-10"
           />
-        </motion.div>
+        </div>
 
         <p className="mt-8 max-w-2xl border-l border-brand-primary/55 pl-4 text-[12px] leading-[1.7] text-muted sm:mt-10 sm:text-[13px]">
           The difference is when the decisions happen: shape the foundation

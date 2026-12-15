@@ -100,7 +100,7 @@ The landing page has four kinds of section behavior:
 | 02 | Hero | Copy and terminal enter as two separate beats; terminal runs its own bounded transcript | Coordinate grid and brass radial field live in the negative space, never behind terminal text | No | No |
 | 03 | npm trust strip | Remains still and readable | None | No | No |
 | 04 | The work before the work | Four-step connector runs a continuous 10.4-second auto-loop after first viewport entry | Active icon and marker advance through the four stages; a soft invisible reset restarts the loop | No | No |
-| 05 | Two approaches | The two image scenes reveal from opposite edges | Supporting evidence rows enter as one group | No | No |
+| 05 | Two approaches | Two isolated visual windows reveal from opposite edges; glass content planes lift into place | Step rows stagger once inside the readable foreground planes | No | No |
 | 06 | Behind the generator | Sticky phase rail tracks three narrative blocks as they enter the reading zone | One-time icon playback and marker/check transition | **Yes, desktop only** | Existing SVG layer: 8–10px |
 | 07 | Real configurations | Primary file-tree visual reveals in a controlled sequence | File-tree branch/path pattern fills the surrounding negative space; two supporting summaries stagger once | No | No |
 | 08 | What shapes the output | Input → resolver → generated architecture connector draws as the diagram enters | Output nodes appear in reading order | No | Yes, 10–14px |
@@ -201,24 +201,44 @@ The landing page has four kinds of section behavior:
 - Reduced motion renders the full static sequence and performs no automatic animation.
 - No completion checkmarks appear.
 
-### 4.5 Two approaches — contrasting visual scenes
+### 4.5 Two approaches — isolated visual windows and glass content planes
 
-**Purpose:** make the difference between conventional setup and choice-first generation immediately visible.
+**Purpose:** communicate the difference between manual setup and choice-first generation without placing noisy visual material under explanatory copy.
 
-**Composition**
-- Keep two broad visual fields separated by one fine rule, not two raised cards.
-- Conventional/manual side uses the wireframe notebook photograph. Choice-first side uses the geometric architectural facade.
-- Use the same image treatment, crop ratio and contrast-mask logic on both sides so the comparison feels fair.
-- Keep the image as an atmosphere layer; the copy and evidence are always the dominant information.
+**Layer order (back to front)**
+1. Section surface: a quiet warm/neutral base with a small radial light field and fine section texture.
+2. Visual window: a dedicated image/pattern frame with its own border, fixed responsive height and crop. It contains no heading or body copy.
+3. Glass information plane: a separate foreground plane overlaps only the bottom edge of the visual window by 20–26px. Use an 88–92% theme-surface fill, backdrop blur, fine border and a small brass top-edge accent. Keep radius at 4px.
+4. Content: eyebrow, title, explanation and six ordered steps stay inside the glass plane. Their contrast must not depend on the image below.
 
-**Primary motion: opposite-edge image reveal**
-- Manual scene reveals from the left edge; structured scene reveals from the right edge.
-- Use a bounded clip reveal of the image layer only. Copy remains visible and readable; it may enter with a small opacity change but no large slide.
-- The comparison is revealed once when the two-panel composition enters view.
-- Do not use a progress connector, checkmarks or moving arrows between the two panels.
-- Do not add a sticky comparison panel. The reader should see both approaches together.
+**Visual distinction**
+- Manual side: an original dark file/configuration collage. Use offset file outlines, code-window fragments, diff-like line groups and a few restrained brass coordinates. It represents fragmented setup work; it is not a screenshot.
+- Choice-first side: one high-contrast Unsplash geometric architectural facade. Its repeated concrete modules are a visual metaphor for consistent structure.
+- Both visual windows share the same height, crop ratio and baseline. Their images have equal visual weight.
+- No full image overlays, text-on-image labels, large badges or additional card grid.
 
-**Pass conditions:** the visual contrast is clear in both light and dark themes; copy never sits on an unmasked high-detail area; at 768px the composition stacks cleanly; the two images do not dominate the copy.
+**Scroll motion**
+- Each article enters once when it reaches approximately 18% viewport visibility.
+- Manual visual reveals from left to right; structured visual reveals from right to left. The clip reveal lasts 740ms and settles once.
+- The glass plane lifts 16px into position after the visual reveal begins, with a 120ms delay.
+- The six ordered rows stagger at 55ms. Do not animate individual words.
+- Use native document scroll with `whileInView` / Intersection Observer. No scroll-scrubbed image, sticky panel, parallax or automatic replay on scroll reversal.
+
+**Responsive**
+- At desktop/tablet, keep the two sides side-by-side only while each retains readable line lengths.
+- At mobile, stack manual before choice-first. Each visual uses a 168px crop and its glass plane overlaps by 20px.
+- Keep image and glass plane inside the article. Nothing may spill horizontally or collide with the adjacent comparison.
+- For reduced motion, show the complete visual and glass plane immediately, with no clip reveal, lift or stagger.
+
+**Pass conditions**
+- No image or pattern appears directly behind heading, description or step rows.
+- Both visual windows have matching height and aligned edges.
+- Glass surface retains at least 88% theme-surface mix; copy remains readable over all image regions.
+- Manual side reads as fragmented setup; structured side reads as coherent repeated architecture.
+- The two media reveals originate from opposite edges and run once only.
+- Down-scroll and up-scroll do not scrub, reverse or replay the reveal.
+- 4px radius, fine borders and restrained glass treatment remain consistent in light and dark themes.
+- Mobile ordering is manual then choice-first, with no horizontal overflow or column collision.
 
 ### 4.6 Behind the generator — the one sticky narrative scene
 
@@ -451,8 +471,10 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 - [ ] Play the active icon and draw its marker perimeter once per stage; preserve hover and keyboard-focus playback.
 - [ ] Fade the progress trace during reset so the loop wraps without a visible backward sweep.
 - [ ] Verify reduced motion shows a static sequence with no active/completed state.
-- [ ] Implement the two comparison visual treatments: manual file/config pattern and geometric architecture image.
-- [ ] Remove the notebook/pen stock image and unnecessary generic rise animations.
+- [ ] Build dedicated visual windows separate from text, with a readable glass information plane overlapping each image edge.
+- [ ] Reveal manual and structured windows from opposite edges once on viewport entry.
+- [ ] Lift the glass planes after the media reveal and stagger only the six ordered step rows.
+- [ ] Remove any text sitting directly on image/pattern layers; keep reduced-motion rendering static.
 
 **Gate:** the four-stage loop repeats independently of scroll and the comparison communicates manual fragmentation versus deliberate structure.
 
@@ -528,6 +550,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 
 ### Images and themes
 - [ ] Every remote image loads from its approved Pexels or Unsplash CDN URL, or a locally self-hosted equivalent.
+- [ ] Comparison copy sits on its separate opaque glass plane, never on top of image detail.
 - [ ] CSS fallback remains attractive if a photo request fails.
 - [ ] Crop and focal point are correct at 1440, 1280, 1024, 768, 390 and 360px.
 - [ ] Text contrast is acceptable in light and dark themes.

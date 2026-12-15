@@ -1503,3 +1503,20 @@ This section supersedes any conflicting *motion behavior* in §§7, 16 and 18–
 - The complete image/pattern map, source links, direct CDN URLs, responsive crops, theme contrast and asset-delivery caveats are recorded in [asset-manifest.md](./asset-manifest.md). The detailed behavior and QA acceptance rules remain in [scroll-motion-choreography.md](./scroll-motion-choreography.md).
 
 This revision does not authorize generic imagery across every section. Hero terminal, real configurations, workflow, CLI recording and validation continue to use product-owned UI, diagrams, patterns or source evidence where stock photography would weaken the story.
+
+
+
+---
+
+## 27. Two approaches — separate media and readable glass planes
+
+The comparison is not two text columns with photography painted behind the copy. Its composition is now explicitly layered:
+
+- Each side has a dedicated media window above its copy. No heading, description or step text sits inside the image frame.
+- The manual side uses a dark, original file/configuration collage built from CSS layers. The choice-first side uses a verified, high-contrast Unsplash geometric facade photograph.
+- A distinct frosted information plane overlaps only the lower image edge. The panel uses an 88–92% theme surface mix, backdrop blur, a fine border and 4px radius. All explanatory copy stays inside this readable plane.
+- Manual media reveals left-to-right; structured media reveals right-to-left. Each visual reveals once on first viewport entry. The glass plane lifts by 16px, then the six step rows stagger at 55ms.
+- Native scrolling remains in control. The section is not sticky and its image is not scrubbed by scroll position. Reduced motion renders both compositions immediately.
+- The implementation and QA acceptance criteria are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.5; the exact image source and theme/crop rules are in [asset-manifest.md](./asset-manifest.md).
+
+This replaces the previous approach of using the image/pattern as a broad background layer behind the text.

@@ -2,10 +2,16 @@
 
 import { motion } from "motion/react";
 
-export function ComparisonStepList({ steps, accent = false, rowVariants }) {
+export function ComparisonStepList({ steps, accent = false, rowVariants, prefersReduced = false }) {
   return (
     <motion.ul
-      variants={{ visible: { transition: { staggerChildren: 0.055 } } }}
+      initial={prefersReduced ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.16 }}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.055, delayChildren: 0.08 } },
+      }}
       className="flex flex-col border-t border-border/55"
     >
       {steps.map((step) => (
@@ -20,7 +26,7 @@ export function ComparisonStepList({ steps, accent = false, rowVariants }) {
           />
           <div className="min-w-0">
             <p
-              className={`text-[12px] font-medium leading-snug sm:text-[13px] ${accent ? "text-foreground" : "text-muted"}`}
+              className={`text-[12px] font-medium leading-snug sm:text-[13px] ${accent ? "text-foreground" : "text-foreground/85"}`}
             >
               {step.title}
             </p>
