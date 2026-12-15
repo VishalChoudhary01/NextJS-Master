@@ -34,7 +34,9 @@ Pexels source pages were reviewed on **15 December 2026**. Their individual phot
 
 For each downloaded asset, record the actual retrieval date, creator, source page, license, original dimensions and final optimized dimensions. Download the original from the Pexels source page, create a compressed WebP/AVIF version locally and never hotlink the production page. The selected assets must be checked for readable negative space at 1440, 1024, 768, 390 and 360px widths before being accepted.
 
-The old Pexels beige-wall candidate is no longer part of the plan. The new photos are intended as subtle masked layers that reinforce the product story, not as full-bleed wallpaper.## Quality rules
+The old Pexels beige-wall candidate is no longer part of the plan. The new photos are intended as subtle masked layers that reinforce the product story, not as full-bleed wallpaper.
+
+## Quality rules
 
 - Keep decorative artwork pointer-inert and hidden from assistive technology.
 - Use a contrast mask so content remains first.

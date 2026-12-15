@@ -95,7 +95,9 @@ Do not repeat stepper designs across the page. The two progress sections have di
 - Do not assume a bare imperative ref also preserves built-in hover behavior. A controlled icon must explicitly compose its automatic active state with pointer hover and keyboard focus. Keep one controller for the icon so one source does not stop an animation still required by the other.
 - Prefer pointer/focus enter and leave handling or the official helper, while respecting reduced motion. Never rely on hover alone for keyboard or touch users.
 
-Under reduced motion, preserve every label and stage, show the final static sequence, and suppress automatic icon/outline animation. Actual operation progress and success must always come from real operation state; these two diagrams remain explanatory.### 0.6 Required product story and section consolidation
+Under reduced motion, preserve every label and stage, show the final static sequence, and suppress automatic icon/outline animation. Actual operation progress and success must always come from real operation state; these two diagrams remain explanatory.
+
+### 0.6 Required product story and section consolidation
 
 The page must tell one coherent story and avoid repeating the same configuration interaction:
 
@@ -109,7 +111,9 @@ The page must tell one coherent story and avoid repeating the same configuration
 
 Also preserve the hero CLI replay, npm trust strip, real CLI video and chapter navigation, final CTA and footer. The separate **Conditional generation** form and separate **Capabilities** tab panel are retired as standalone sections; their verified explanation is consolidated into **What shapes the output**. The separate **Reliability** section is merged into **Validated output and reliability**. Keep one npm trust strip after the hero; do not add a second npm activity section later in the page.
 
-Do not remove the generator's actual supported behavior. Re-present it as static cause/effect examples and output evidence rather than another configurator.### 0.7 npm identity and theme contrast
+Do not remove the generator's actual supported behavior. Re-present it as static cause/effect examples and output evidence rather than another configurator.
+
+### 0.7 npm identity and theme contrast
 
 Whenever the npm package is referenced as a product/resource destination, use its recognizable npm brand mark (from the existing React Icons dependency or a verified brand asset) next to the label. Do not use a generic package icon in place of the npm identity. Keep package destinations and package name correct.
 
@@ -150,7 +154,9 @@ Use this as the only rendered page order:
 
 The page must not contain a separate interactive wizard, a separate capabilities category navigator, a second npm activity section or a separate reliability section. The hero terminal is the only terminal-style presentation. The real video is the only Watch proof. The CLI package remains the authority for all factual examples.
 
-The workflow rail auto-plays once when it enters the viewport. Its connector fills to each phase; its active marker draws a brass border around the square once; the active icon animates automatically and also responds to hover/focus; completed numbers become checkmarks. It then stops at the completed state. The manual-setup trace remains scroll-linked, uses an active-step icon with hover/focus playback, and never presents a checkmark or false task completion.### 0.10 Phased implementation and terminal design gate
+The workflow rail auto-plays once when it enters the viewport. Its connector fills to each phase; its active marker draws a brass border around the square once; the active icon animates automatically and also responds to hover/focus; completed numbers become checkmarks. It then stops at the completed state. The manual-setup trace remains scroll-linked, uses an active-step icon with hover/focus playback, and never presents a checkmark or false task completion.
+
+### 0.10 Phased implementation and terminal design gate
 
 The revised direction is approved for implementation, with delivery performed one component or section at a time.
 
@@ -510,56 +516,45 @@ Keep the generator's process explanation compact and distinct from the interacti
 
 **Truthfulness rule:** this animation explains the order of the generator's phases. It is not a progress report about work happening on the visitor's device. Actual generation/validation outcomes are shown only by a real run or a clearly labelled recorded example.
 
-### 4.6 Conditional generation demonstration
+### 4.6 What shapes the output — merged explanatory section
 
-**Purpose:** Make the defining product behavior understandable.
+**Purpose:** Explain how choices change the generated architecture without adding another configurator.
 
-Use an interactive example such as **Motion = Yes / No**:
+Merge the useful conditional-generation and capability content into the single **What shapes the output** section defined in §18. Show static, source-backed cause/effect examples such as:
 
-- Yes path: selected dependency is included; the relevant integration is generated; any required provider/configuration is added; the resulting usage is checked.
-- No path: dependency is not added; no unnecessary integration/provider is generated; no unused import is left behind.
+- Motion selected: the dependency is included and the matching integration is generated.
+- Motion not selected: its dependency and integration are omitted; no unused import remains.
+- Tailwind CSS v4 versus Global CSS: show the actual difference in style files and the conditional shadcn path.
+- JavaScript versus TypeScript: show the corresponding output extensions.
+- A selected provider/state/form capability: show only its real package, provider/configuration and generated-file consequences.
 
-The visitor must be able to switch the choice and see the consequences update. Desktop can show both paths together with a clear selected state. Tablet/mobile should show the selected branch with a compact action to inspect the other branch.
+Keep the examples explanatory, not editable. Do not render Yes/No controls, category tabs, option chips or a second wizard. All claims and output names must match the versioned CLI snapshot and generator source.
 
-Do not use an interactive control that only changes its colour while leaving the output unchanged. The demonstrated consequences must match the generator implementation.
+### 4.7 Capability information — content merged into What shapes the output
 
-### 4.7 Capabilities and architecture
+Retain the supported categories as content in the merged section: Build (JavaScript, TypeScript, Tailwind CSS v4, Global CSS); State (Redux Toolkit, Zustand, TanStack React Query); Experience (Motion, Lenis, Theme); Forms (React Hook Form, Zod); UI (shadcn/ui, React Icons, Lucide React).
 
-Use a category-based view with a deliberate information hierarchy. Categories currently represented by the landing data are:
+Explain what each capability changes. Do not imply every option is enabled simultaneously or display a selector/navigation rail.
 
-- **Build:** JavaScript, TypeScript, Tailwind CSS v4, Global CSS.
-- **State:** Redux Toolkit, Zustand, TanStack React Query.
-- **Experience:** Motion, Lenis, Theme.
-- **Forms:** React Hook Form, Zod.
-- **UI:** shadcn/ui, React Icons, Lucide React.
+### 4.8 Real configurations / project templates
 
-Show what a capability is for and what it changes in the generated project. Do not display an unsupported feature as if it is currently selectable.
+Show the three supported project shapes as product evidence:
 
-**Desktop:** category navigation, selected category content and a useful output/dependency explanation can sit side by side.
+- **Landing Page:** a single-page marketing foundation and representative sections.
+- **Website:** a multi-page public site and representative pages.
+- **Dashboard:** an application shell and representative domain features.
 
-**Mobile:** category navigation may scroll horizontally; the content panel remains full readable width. Tabs/chips themselves remain intrinsic-width rather than stretching to fill the row.
+Use real examples from the existing project-example data and verify them against the current generator. These are static example compositions, not user-selectable configuration presets. Prefer one dominant architecture/file-tree example with two quieter supporting summaries rather than three identical cards. Every file tree is conditional evidence, not a promise that every project gets every folder.
 
-### 4.8 Project templates
+### 4.9 shadcn/ui / UI primitives specimen
 
-Show the three supported project shapes:
+Keep shadcn as a conditional part of the architecture story, not a mandatory part of every generated project.
 
-- **Landing Page:** single-page marketing site and selectable landing sections.
-- **Website:** multi-page public site and selectable pages.
-- **Dashboard:** application shell and selectable domain features.
-
-Use real examples from the existing project-example data as the visual baseline, then verify them against the current generator before implementation. File trees must be conditional examples, not a promise that every project gets every folder.
-
-Template interactions should make the selected project type and relevant sections/pages/features clear. Keep labels and metadata compact and readable.
-
-### 4.9 shadcn/ui
-
-Keep shadcn as a conditional part of the capabilities story, not a mandatory part of every generated project.
-
-- shadcn is offered only on the Tailwind CSS v4 path.
-- The Global CSS path must not suggest shadcn is supported.
-- Show the supported primitive choices from the wizard: Button, Card, Input, Label, Separator and Skeleton.
-- The selected primitives and corresponding dependency/configuration output must be driven by the current generator schema.
-- Explain that the package can generate JavaScript or TypeScript according to the visitor's language choice.
+- shadcn is offered only on the Tailwind CSS v4 path; Global CSS must not suggest it is supported.
+- Retain the six supported primitives: Button, Card, Input, Label, Separator and Skeleton.
+- Present them as a static designer's specimen sheet using actual DOM components. Show enough visual variety to communicate generated source without a generic inspector card.
+- Do not include selectable inspector tabs, editable email inputs, save toggles or any form controls. The active specimen is not generator state.
+- Explain that the package can generate JavaScript or TypeScript according to the actual language choice. Keep dependency/configuration implications grounded in the current generator schema.
 
 ### 4.10 Real CLI video and chapter navigation
 
@@ -594,45 +589,33 @@ Keep these chapter times from `src/data/media.js`:
 
 If the recording changes, update the source timestamps and design content from the recording itself. Never invent timestamps.
 
-### 4.11 Validation and reliability
+### 4.11 Validated output and reliability
 
-Explain validation accurately and connect it to user trust.
+Present validation and failure recovery together as one source-backed trust section. Keep the main visual as an open pipeline with an adjacent recovery explanation, not two separate card or stepper sections.
 
-The audited generator source is `VishalChoudhary01/NextJS-Master-Setup`, package `0.4.2`, commit `57365529bf3887129d814f1a00d63b37e27e2ea8`. The detailed landing-page claims below are tied to `src/cli/main.js`, `src/generator/staging.js`, `src/generator/package-json.js`, `src/generator/install.js`, `src/validation/integrity.js`, `src/validation/pipeline.js` and `src/core/process.js`.
+The audited generator source is `VishalChoudhary01/NextJS-Master-Setup`, package `0.4.2`, commit `57365529bf3887129d814f1a00d63b37e27e2ea8`. The inspected execution order is:
 
-The inspected execution order is:
+1. Collect configuration, run preflight checks and reject an existing destination.
+2. Create temporary staging under the operating system's temp directory.
+3. Scaffold the selected Next.js application in staging.
+4. Resolve selected packages/configuration and write the selected architecture.
+5. Install dependencies once, then verify every selected dependency and dev dependency is present.
+6. Run generated-project integrity checks for import declarations, local aliases, required/disabled files and configuration consistency.
+7. Run the Next.js production build.
+8. Run `tsc --noEmit` only for TypeScript projects.
+9. Run ESLint only when selected; Biome uses its fix pass and then the generated lint script; None runs neither.
+10. Promote to the requested destination only after every applicable check succeeds.
 
-1. Collect the configuration, run preflight checks, and reject a destination that already exists.
-2. Create a temporary staging root under the operating system's temp directory.
-3. Scaffold the Next.js application in staging with the selected language, package manager, styling and React Compiler options.
-4. Remove managed packages/configuration that do not apply; resolve selected package versions and prepare the package manifest.
-5. Write the selected architecture and integrations into staging.
-6. Run one install pass with the selected package manager, then verify that every selected dependency and dev dependency is present.
-7. Run generated-project integrity checks: imported packages must be declared; local `@/` imports must resolve; required selected files must exist; selected disabled-path checks must remain absent; and language, styling, shadcn and React Compiler configuration must match the choices.
-8. Run the generated Next.js production build for every project.
-9. Run `tsc --noEmit` only for TypeScript projects.
-10. Run ESLint only when ESLint was selected. When Biome was selected, apply its fix pass and then run the generated lint script. With code quality set to None, neither linter is run.
-11. Promote the project from staging to the requested destination only after every applicable validation step succeeds.
+Failure and recovery must remain accurate:
+- Before validation succeeds, generation/install/integrity/build/typecheck/lint failure triggers best-effort staging cleanup; the requested destination is not populated with unvalidated output.
+- On SIGINT/SIGTERM, the CLI tries to stop its active child process and remove staging.
+- If validation succeeded but the final move fails, the CLI preserves the valid staging project and prints a manual move command rather than deleting it.
 
-Do not imply that TypeScript, ESLint and Biome all run together. The production build is the always-on validation gate; type checking and code-quality commands depend on the user's configuration. The integrity check does not claim to be a full application test suite.
+Do not imply TypeScript, ESLint and Biome all run together. The integrity check is not a full application test suite. This section is explanatory documentation of actual generator behavior, not a live run or fabricated progress display.
 
-### Failure and promotion behavior
+### 4.12 npm package trust strip — one location only
 
-- Before validation succeeds, generation/install/integrity/build/typecheck/lint failure triggers best-effort cleanup of the staging root. The requested project destination is not populated with unvalidated output.
-- On SIGINT or SIGTERM, the CLI attempts to stop its active child process and best-effort removes its staging directory before exiting.
-- If validation has succeeded but the final move fails, the CLI deliberately preserves the fully generated and validated staging project. It reports the staging path and prints a manual move command instead of deleting the valid project.
-- The final move retries transient filesystem failures; cross-device moves use a copy-then-remove fallback. Staging cleanup after a successful promotion is best-effort.
-
-Present these as the generator's implementation behavior, not as live state. Never show all gates as passed, show a percentage, or claim a run was successful unless the displayed result came from a real execution. Keep the technical pipeline distinct from the compact three-phase product-level workflow.
-
-### 4.12 npm activity
-
-Retain the existing npm activity section and its live data behavior. It may sit after the CLI proof/validation content so it supports the credibility story without interrupting the main product explanation.
-
-- Keep live data fetched from the existing source.
-- Provide loading, available and unavailable states.
-- Avoid fabricated history, release activity or download numbers.
-- Preserve server/client boundaries and avoid duplicate polling where the existing data is already available.
+The single npm trust strip belongs directly below the hero. Do not create a second npm activity section later in the page. Reuse the server-fetched stats already supplied to the page: package mark/name, version, one last-seven-days download count and package link. Keep loading/available/unavailable states compact and avoid fabricated historical activity or duplicate polling.
 
 ### 4.13 Final CTA
 
@@ -655,81 +638,27 @@ Keep the footer useful and compact. Organize links into product, resources and c
 
 ---
 
-## 5. Terminal experience: Watch, Explore and Create
+## 5. CLI experience: Replay, Watch and Create
 
-The terminal/configuration preview is a key product surface. Keep three experiences distinct.
+The three visitor experiences have separate responsibilities. The hero is a CLI replay, the video is a real recorded run, and project creation happens locally on the visitor's machine.
+
+### Replay — the hero CLI transcript
+
+This is the only terminal-style presentation on the page. It is a browser-side, source-backed replay of the CLI's prompts, commands and illustrative output. It is not a shell and it does not run npm.
+
+- Keep the command/output sequence in the same hero terminal.
+- Keep its viewport fixed-height and internally scrollable; manual scroll must not be fought by auto-follow.
+- Do not expose a second browser wizard with selectable project-type, language, capability or template controls below the hero.
+- Use the versioned CLI snapshot only to keep the transcript and static examples accurate.
+- Never claim a real file write, install, validation or build result unless produced by an actual execution.
 
 ### Watch — real recording
 
-Use the existing `CliVideo` player and real chapter timestamps. It is a video, not a browser-executed shell.
-
-### Interactive terminal — Explore the CLI flow
-
-This is the **hero terminal itself**, not a separate section or form. It is a browser-side demonstration of the CLI's actual wizard flow.
-
-- Use terminal-native prompts, choices, selected-line markers, typed command/output and a persistent answer history.
-- Let the command and output reveal in a paced sequence; the visitor must be able to pause, make a choice, continue, revisit where practical and replay/reset.
-- After a selection, write the answer into the same terminal transcript and advance to the next applicable prompt.
-- Conditional questions must follow the current generator logic. No repeated web-form cards or second wizard lower down the page.
-- The terminal's generated-architecture summary must be grounded in the same schema and clearly labelled as expected output/preview.
-- Never report a package install, real file write, validation result or build success unless it came from a real execution.
+Use the existing `CliVideo` player and real chapter timestamps. It is the evidence of a real CLI run, not a browser-executed shell or a fabricated synchronized transcript.
 
 ### Create — run locally
 
-Show the real npm command and a copy action. The visitor runs it in their own terminal. A website cannot start an arbitrary npm installation on the visitor's computer.
-
-### Verified wizard flow to represent
-
-The inspected wizard currently groups choices as follows. Reconfirm these against the generator's current source before coding the preview.
-
-| Group | Current choices |
-|---|---|
-| Project name | Project name text input (unless supplied as a command argument) |
-| Project type | Landing Page, Website, Dashboard |
-| Language | TypeScript, JavaScript |
-| Package manager | npm, pnpm, Yarn, Bun |
-| Styling | Tailwind CSS v4, Global CSS |
-| Code quality | ESLint, Biome, None |
-| Core capabilities | React Compiler, Motion, Lenis, Theme |
-| State and data | Redux Toolkit, Zustand, TanStack React Query |
-| Forms | React Hook Form, Zod |
-| UI utilities | React Icons, Lucide Icons |
-| Conditional utilities | clsx and tailwind-merge on applicable Tailwind paths when shadcn is not selected |
-| Conditional UI | shadcn/ui only on Tailwind CSS v4; then Button, Card, Input, Label, Separator, Skeleton |
-| Application structure | Optional Navbar and template-specific selections |
-
-Template-specific choices:
-
-- Landing Page: Hero, Features, Testimonials, Pricing, FAQ, CTA.
-- Website: About, Contact, Projects, Blog.
-- Dashboard: Overview, Users, Settings, Products, Orders.
-
-The default choices are not a restriction on what the visitor may select. If the preview shows defaults, it must make them editable and must use the current wizard's values.
-
-### Preview data architecture
-
-Keep the interactive preview data-driven and versioned. A suitable structure is:
-
-- Wizard schema: question groups, option IDs, labels, defaults and conditional visibility.
-- Capability manifest: selected choice → dependencies, files and integrations.
-- Template manifest: project type → available sections, pages or features.
-- Demo metadata: package version, generator source commit and refresh date.
-
-The generator repo remains the authority. Treat the local preview data as a versioned snapshot for the landing page, with an explicit update step when the CLI changes. Do not maintain two independent sources of truth without a version/pinning note.
-
-### Terminal interaction behavior
-
-Where relevant, provide:
-- Clear current question and selected answer.
-- Previous/next prompt or step navigation for the preview.
-- Reset/replay for a recorded sequence.
-- Readable terminal output and horizontal command scrolling where necessary.
-- Copy command with a visible copied state.
-- Scroll-follow only when it does not fight manual scrolling.
-
-Never invent package-registry responses, exact dependency counts, generated files, build success or validation success. If a UI sequence is illustrative, label it as a preview or simulation and do not style it as an actual completed CLI run.
-
----
+Show the canonical npm command and a copy action. The visitor runs it in their own terminal. The website cannot start an arbitrary npm installation on the visitor's computer.
 
 ## 6. Responsive behavior
 
@@ -1001,26 +930,23 @@ This file should be updated whenever a deliberate design decision changes. Durin
 
 ## 13. Final page order and overall composition
 
-Implement the page in this order:
+Follow the approved 13-section order in §18. In condensed form:
 
-1. Header / navigation
-2. Hero: explanatory copy plus the continuous interactive CLI terminal.
-3. npm trust/activity strip.
-4. The work before the work: typical starter cleanup to do before feature work.
-5. Two approaches: conventional starter cleanup versus choose-first generation.
-6. Workflow explainer: define the project, generate in staging, validate and promote.
-7. Real configurations: Landing Page, Website and Dashboard examples.
-8. Interactive CLI configuration and generated output.
-9. Capabilities / what shapes the output (informational; no duplicate configuration controls).
-10. UI primitives: conditional shadcn/ui path and supported components.
-11. Real CLI video proof.
-12. Validated output and reliability.
-13. Final CTA.
-14. Footer
+1. Header and navigation.
+2. Hero: explanatory copy and one continuous CLI replay.
+3. npm trust strip.
+4. The work before the work.
+5. Two approaches.
+6. Behind the generator.
+7. Real configurations.
+8. What shapes the output (conditional generation + capability explanation).
+9. UI primitives specimen.
+10. Real CLI recording.
+11. Validated output and reliability.
+12. Final CTA.
+13. Footer.
 
-The route keeps the concise manual-setup problem and two-approach comparison near the top, followed by the factual workflow explainer and the interactive CLI preview. The workflow explanation must not duplicate the terminal's controls or imply that its own scroll animation performs generation. Keep the hero terminal as the primary interactive configuration surface.
-
-The npm activity remains close to the hero as a low-height trust strip; it must not become a large dashboard-like statistics section. The real CLI video belongs after the product choices and architecture have been explained. Validation and reliability follow the real video so their claims have context.
+There is no standalone interactive wizard below the hero, no separate capability category navigator and no second npm activity section. The real CLI video is the only Watch proof. The terminal replay, video, static examples and source-backed diagrams each have distinct jobs.
 
 ### Page rhythm
 
@@ -1066,18 +992,20 @@ Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` 
 
 ### Asset ownership and section placement
 
-| Section | Exact asset | Placement and purpose | Scroll treatment |
+| Section | Exact asset / status | Placement and purpose | Scroll treatment |
 |---|---|---|---|
-| Hero | None | Typography, controls and the opaque terminal are the visual proof. | No image and no parallax. |
-| npm activity | None | Brand wordmark is a real icon/brand mark, not a background image. | No parallax. |
-| The work before the work | `public/brand/artwork/setup-paper-layers.svg` + `public/brand/artwork/setup-planes.svg` (project-owned vector image layers) | A visible editorial layered-paper image composition and fine drafting geometry sit as a masked background behind the right side of the four-step sequence; neither obscures copy or connector. | The artwork drifts vertically by a restrained ±24px with section scroll; the connector trace remains independently tied to the list's scroll progress. |
-| Comparison | None | Semantic comparison with a quiet divider and row rules; no stock-photo panel. | Reveal once on entry; no parallax. |
-| Behind the generator | `public/brand/artwork/workflow-layers.svg` (project-owned vector pattern) | Abstract stacked architecture planes sit behind the right side of the three-phase explainer. | Scroll-linked vertical parallax ±32px; a separately triggered, one-time illustrative progress sequence. |
-| Configuration / capabilities / project examples / shadcn | None | Real terminal output, dependency/file-tree views and component examples. Do not use generic laptop, code-editor or dashboard stock imagery. | No parallax. |
-| CLI proof | `/video/nextjs-master-setup.mp4`; poster `/images/webp/thumbnail/nextjs-master-setup - Trim - frame at 0m1s.webp` (declared in `src/data/media.js`). | The video and its poster are the actual product evidence inside the video player, not a decorative section background. | No parallax; retain poster-first loading and native video controls. |
-| Validation / reliability | None | Use actual DOM/SVG process diagrams and concise proof copy. | No parallax. |
-| Final CTA | `public/brand/artwork/hero-framework.svg` (640 × 600) | Single decorative image; right side, Y center at 50%, contain, max 700px wide, behind the CTA content with the existing contrast mask. | Y = +28px → 0 → -28px across CTA scroll progress; mobile ±14px; reduced motion = 0. |
-| Footer | None | Continuous Carbon/Ink surface and separator; do not repeat the CTA artwork. | No parallax. |
+| Hero | None | Typography and opaque DOM terminal only. | No image/parallax. |
+| npm trust | None | Actual npm mark and live package data. | No parallax. |
+| The work before the work | Planned Pexels source: `work-before-work.webp` (pending download). | Masked atmospheric blueprint photo behind the right half of the manual-setup sequence; replaces the rough SVG stack. | Scroll drift ±18px; manual trace remains independently scroll-linked. |
+| Two approaches | Planned Pexels sources: `two-approaches-manual.webp` and `two-approaches-structured.webp` (pending download). | Distinct masked image fields behind conventional setup and choose-first generation. | Short one-time reveal; no looping motion. |
+| Behind the generator | `public/brand/artwork/workflow-layers.svg`. | Project-owned architectural pattern behind the three-phase explanatory rail. | Scroll drift ±24px; one-time progress sequence. |
+| Real configurations | None | Actual DOM/file-tree output examples. | One-time reveal; no selector form. |
+| What shapes the output | Planned Pexels source: `output-modular-model.webp` (pending download). | Masked image behind the static dependency-to-file explanation. | Scroll drift ±16px; connectors reveal once. |
+| UI primitives | None | Actual DOM specimen components. | One-time reveal only. |
+| CLI proof | Existing MP4 and its poster. | The recording is the proof visual, not a decorative background. | Native controls, no autoplay/parallax. |
+| Validated output and reliability | None | Actual pipeline/failure diagram and open explanatory rows. | Static factual information; no fake completion. |
+| Final CTA | `public/brand/artwork/hero-framework.svg`. | CTA-only decorative art, behind open space and protected by a contrast mask. | Existing ±28px desktop / ±14px mobile parallax. |
+| Footer | None | Continuous Carbon/Ink surface. | No parallax. |
 
 Use imagery only when it explains or strengthens a specific part of the product story. Prefer a section-specific, self-hosted image or a project-owned vector pattern over generic developer/laptop stock photography. Keep source page, creator, license, retrieval date and any required attribution in `docs/design/asset-manifest.md` before shipping a third-party image. Never hotlink a stock image in production.
 
@@ -1174,17 +1102,16 @@ Do not use Three.js for:
 - Footer or navigation.
 Those remain semantic HTML and SVG/CSS, animated by Motion where useful.
 
-## 17. Terminal and wizard: complete behavior specification
+## 17. CLI flow reference and hero replay contract
 
-This is the key interactive product demonstration. It must look like a terminal-led wizard while remaining a browser-based, accessible preview.
+This section records the authoritative generator prompt order and branch rules so the hero's illustrative transcript and every static output example remain accurate. **It does not authorize a separate browser wizard or interactive configuration form below the hero.** Real configuration is performed by running the CLI locally.
 
-### Three modes must remain distinct
+### Three visitor modes must remain distinct
 
-**Explore / Preview**
-- A real React interface driven by a versioned snapshot of the CLI wizard.
-- Visitors can select answers, move backwards and forwards, and see the dependency and file output respond to each choice.
-- The preview advances only when the visitor confirms a step; it has no autoplay or pause state.
-- It is not a shell and it does not execute npm or create files on the visitor's computer.
+**Replay / Hero**
+- One DOM terminal transcript in the hero, driven by a versioned snapshot of the CLI prompts and output.
+- The transcript is illustrative. It does not execute npm or write files on the visitor's computer.
+- The lower page must not repeat prompt groups as editable fields, option cards or another terminal.
 
 **Watch / Recorded CLI**
 - The existing MP4 is the real terminal recording.
@@ -1230,87 +1157,23 @@ Project-structure options and current defaults:
 - Website: About, Contact, Projects, Blog. Initial selection: About, Contact.
 - Dashboard: Overview, Users, Settings, Products, Orders. Initial selection: Overview, Users, Settings.
 
-The landing-page preview starts with a sample project-name argument, `my-project`, which visitors can edit. That value is shown in the command and passed positionally, so it is not a second CLI prompt. When no name is supplied to the actual CLI, its project-name prompt appears as described above.
+The wizard also supports non-interactive `--yes` and language flags `--js` / `--ts`. These are generator facts, not permanent design copy. Reconfirm the generator source/version before updating the snapshot.
 
-The wizard also supports non-interactive --yes and language flags --js / --ts. The preview does not need to advertise CLI flags as wizard questions, but it must not contradict their behavior.
+### Snapshot data contract
 
-These are generator-specific facts, not permanent design copy. The generator source and versioned demo snapshot must be checked again at implementation time.
+Keep a versioned reference snapshot for the hero transcript and static examples:
+- Wizard schema: real prompt order, option IDs, labels, defaults and conditional visibility.
+- Capability manifest: selected choice → dependencies, files and integrations.
+- Template manifest: project type → available sections, pages or features.
+- Demo metadata: package version, generator source commit and refresh date.
 
-### Terminal panel layout
+The generator repository remains authoritative. Update the snapshot when the CLI changes; do not improvise prompts or maintain an independent source of truth.
 
-**Desktop**
-- Use a two-panel layout inside the interactive wizard section.
-- Left panel: terminal transcript and current prompt, around 55–60% of the content width.
-- Right panel: live consequence preview, around 40–45%, showing selected dependencies and a conditional file tree.
-- Above the two panels: a compact five-group rail for Project, Foundation, State & Data, UI and Structure. Generation/validation is a separate post-choice phase.
-- Keep the whole section within the shared content width; do not create a full-viewport command-line wall.
+### Hero transcript behavior contract
 
-**Mobile**
-- Stack terminal first, output preview second.
-- Keep prompt options and answer controls full-width only where required for touch interaction; small status labels remain content-sized.
-- Long commands and long file paths scroll within their own code region rather than causing page-level overflow.
-- Keep the five step groups visible in a compact responsive row; do not force a wide, horizontally scrolling rail on small screens. The active group and completed groups remain distinguishable.
+Provide the command/output transcript, an accessible static transcript for reduced-motion users, a bounded internal viewport, manual-scroll-safe auto-follow and copy feedback where the canonical command is shown. Do not render previous/next prompt buttons, answer inputs or editable selection controls on the landing page. Replay is illustrative; visitors can scroll the transcript without changing generator choices.
 
-### Terminal visual hierarchy
-
-1. Small window title/terminal label.
-2. Command line, with a visible prompt marker.
-3. Current question in stronger text.
-4. Options as plain terminal-like rows; selected answer receives a restrained left marker and accent text/background.
-5. The confirmed answer appears as a concise transcript line.
-6. The next question replaces/enters below it; preserve enough previous context to make the flow feel continuous.
-7. The summary state lists the selected configuration and then hands off to the output preview.
-
-Use IBM Plex Mono for commands, questions, options, paths and technical output. Explanatory headings outside the terminal use Instrument Sans. Keep terminal line height comfortable and text contrast high in both themes.
-
-### Step-by-step interaction and motion
-
-The preview is data-driven, not a fixed sequence of hand-authored terminal fragments. Each question uses a stable field ID, input kind, options, default, group and conditional visibility from the versioned schema.
-
-- The preview opens directly on the project-name argument field and first CLI choice; no separate start screen is needed.
-- Changing a selection updates the derived package and file preview immediately.
-- Confirm validates the project name when applicable, records completion for the current group and advances to the next visible field.
-- Previous and the progress rail allow visitors to revisit the current or earlier groups. Editing an earlier answer clears later completion markers so the rail never claims stale progress.
-- Conditional fields are removed from the step sequence when their parent choice no longer applies.
-- Completion keeps the final output visible and explains that the command must be run locally. Reset restores the sample configuration.
-- There is no autoplay, playback cursor or paused state in this manual configuration experience. The separate CLI recording remains the real execution proof.
-
-Motion choreography:
-- The current field enters with a short opacity and vertical transition keyed by its stable field ID.
-- Runtime packages, development tools and representative file paths use restrained layout/opacity transitions as selections add or remove output.
-- The active progress marker uses a quiet border pulse; disable that CSS animation and all transition movement under reduced motion.
-- Preserve the command and confirmed-answer context when the current field changes. Do not remount the entire terminal or move keyboard focus unexpectedly.
-
-### Real progress behavior
-
-The step rail represents completed wizard groups, not a fabricated percentage:
-- A group becomes active when its first visible question is reached.
-- It becomes complete only when every currently applicable question in that group has an answer.
-- Conditional questions that do not apply are skipped; they must not block completion.
-- The connector line fills only as the next group becomes active/completed.
-- A completed numbered panel transitions to a check mark without changing its dimensions.
-- Future groups remain neutral. The five group markers fit within the shared content width at mobile sizes without page-level horizontal overflow.
-- The generation and validation status appears only in the separate real-run recording or as a clearly labelled illustrative post-wizard preview.
-
-### Output panel behavior
-
-The right-side output must be derived from the selected choices and the generator's source behavior:
-- Runtime dependencies and development tools are shown as separate groups with counts derived from the selected configuration.
-- File paths come from the architecture/template generation logic and the sample tree shows representative paths only.
-- Conditional questions must affect the output: for example, shadcn appears only on the Tailwind path; selecting shadcn hides the separate clsx/tailwind-merge questions because shadcn owns those dependencies.
-- TypeScript versus JavaScript changes file extensions in the preview.
-- Landing Page, Website and Dashboard show their own selected sections/pages/features.
-- Selecting no capability must remove its dependency and integration from the preview.
-- Do not invent dependency counts, package versions, installation output or successful build states.
-- Label the right panel as a generated-structure preview until it is tied to a captured real run.
-
-### Data-source contract
-
-Keep a versioned landing-site snapshot under src/data/cli-preview/, with:
-- wizard-schema.js: the prompt order, option IDs, defaults, conditions and generator snapshot metadata.
-- derive-output.js: selected configuration to runtime packages, development tools, generated file paths and local command mapping.
-
-The generator repository remains authoritative. The landing site's snapshot must name the generator version/source commit it represents. Update it whenever the CLI wizard, manifest or architecture changes. Do not import arbitrary files across repositories at runtime and do not quietly let the website's preview drift away from the actual CLI.
+Never invent package-registry responses, dependency counts, generated files, build success or validation success. Label illustrative output honestly and do not style it as an actual completed CLI run.
 
 ## 18. Complete landing-page section map: composition, imagery, motion and responsive behavior
 
@@ -1347,7 +1210,7 @@ The Pexels source pages above were checked during this planning pass. They ident
 ### 18.2 Page-wide composition rules
 
 - Treat the landing page as one visual narrative. Vary section alignment, image placement, visual density and rhythm; do not repeat the same section-header split, card grid, tabs or bordered panel.
-- Use images only in the four explicitly mapped story sections. Hero, npm strip, workflow, real configurations, UI primitives, CLI proof, validation/reliability and footer rely on typography, real product output, diagrams or the video rather than extra stock imagery.
+- Use images only in the three explicitly mapped photo sections (four photos total). Hero, npm strip, workflow, real configurations, UI primitives, CLI proof, validation/reliability and footer rely on typography, real product output, diagrams or the video rather than extra stock imagery.
 - Use one image layer per mapped photo composition. Do not add decorative artwork behind the hero terminal.
 - Keep all decorative images pointer-inert, aria-hidden and masked/overlaid. They must sit below section content in a dedicated layer.
 - Use Motion for one-time section reveals, the two meaningful progress stories, the four planned image parallax layers and small control feedback. Do not animate every section continuously.
@@ -1515,7 +1378,9 @@ The current theme switch has a visible flicker/transition defect and is **not si
 3. The global transition selector currently includes all headings, paragraphs, anchors, buttons, labels, spans and SVGs, plus substring selectors for token classes. Narrow this to theme-dependent surfaces and semantic content.
 4. The current body `transitionend` listener and 380ms fallback are coupled to one specific property. Remove the broad transition lifecycle once the token transition is centralized.
 
-Do not mark the theme system as complete until this whole-page verification passes.## 21. Footer composition in detail
+Do not mark the theme system as complete until this whole-page verification passes.
+
+## 21. Footer composition in detail
 
 The CTA and footer form one closing block, not two unrelated end-of-page cards.
 
@@ -1539,22 +1404,26 @@ The CTA and footer form one closing block, not two unrelated end-of-page cards.
 
 Use the existing footer data module as the source for actual link URLs and labels. Do not invent documentation or social URLs.
 
-## 22. Responsive and interaction verification for this detailed design
+## 22. Responsive and interaction verification for the revised page
 
-In addition to the earlier viewport checklist, explicitly inspect:
+In addition to the global responsive/accessibility checklist, explicitly inspect:
 
-- Hero copy/terminal balance at 1440px, 1280px and 1024px.
-- The exact point where the two-column hero collapses.
-- Terminal question/options at 360px width without clipped labels.
-- Progress rail connector alignment in desktop horizontal and mobile vertical modes.
-- File-tree path overflow within the output panel.
-- The capability tab row without page-level horizontal overflow.
+- Hero copy/terminal balance at 1440px, 1280px and 1024px; full-width terminal reflow at 768px and 360px.
+- No duplicated browser wizard or second terminal below the hero.
+- Problem photo crop, masked text contrast, horizontal desktop trace and vertical mobile trace.
+- Active problem-step icon as the visitor scrolls, plus hover and keyboard-focus playback.
+- Comparison image masks and side-by-side alignment; stack order and image crops on mobile.
+- Workflow rail connector alignment, one-pass perimeter draw, active icon autoplay plus hover/focus behavior in horizontal and vertical modes.
+- Real-configuration file tree and paths without clipping, with no repeated selector/tab controls.
+- What-shapes-output cause/effect labels and image crop at tablet/mobile widths.
+- UI specimen legibility and useful tap targets without tiny form controls.
 - Video 16:9 ratio and chapter tap targets.
+- Combined validation/reliability diagram readable as one source-backed section.
 - CTA-to-footer continuity on narrow devices.
-- Theme toggle with keyboard, touch and reduced motion.
-- Hero entrance timing, mobile reflow and reduced-motion static transcript.
-- Wizard back/next, conditional prompt skip, reset, pause/resume and completion.
-- Focus retention when a wizard prompt changes; focus must not be lost or moved unexpectedly.
+- Saved Light/Dark/System first paint, rapid toggles, cross-tab preference and native control colors.
+- Keyboard focus, touch states, prefers-reduced-motion and no horizontal page overflow at 360, 390, 430, 768, 1024, 1280 and 1440px.
+
+The wizard prompt order and branch rules remain audited for factual accuracy, but there is no landing-page back/next/pause/resume wizard interaction to test.
 
 ## 23. Implementation sequence updated for the whole-page revision
 
@@ -1571,7 +1440,9 @@ In addition to the earlier viewport checklist, explicitly inspect:
 11. **Audit the complete page at desktop, tablet and mobile.** Check visual rhythm, repeated patterns, alignment, no horizontal overflow, image crops, focus/touch behavior, reduced motion and theme transitions.
 12. **Verify without feature loss.** Build and test the existing application; preserve SEO, metadata, npm stats, PWA/service worker, video and chapter behavior, real external links and all source-backed claims.
 
-Do not begin a section implementation until its image source, desktop layout, mobile crop, layer order, active/hover icon behavior and reduced-motion behavior are defined in this document.## 24. Design sign-off checklist
+Do not begin a section implementation until its image source, desktop layout, mobile crop, layer order, active/hover icon behavior and reduced-motion behavior are defined in this document.
+
+## 24. Design sign-off checklist
 
 - [ ] The 13-section product story is implemented in the order defined in §18.
 - [ ] The hero contains the only terminal replay; no standalone configuration wizard remains below it.
@@ -1579,7 +1450,7 @@ Do not begin a section implementation until its image source, desktop layout, mo
 - [ ] The work-before-work photo is locally hosted and replaces the rough setup SVG artwork.
 - [ ] Two approaches uses the selected manual-workspace and geometric-facade image layers with readable overlays.
 - [ ] What shapes the output uses the locally hosted architectural-model photo and one cause/effect architecture map.
-- [ ] Only the four explicitly mapped sections use downloaded photo backgrounds; all other sections use product evidence, diagrams, typography or video.
+- [ ] Only the three explicitly mapped photo sections use downloaded photo backgrounds (four photos total); all other sections use product evidence, diagrams, typography or video.
 - [ ] Source page, creator, license and retrieval date are recorded for every downloaded photo.
 - [ ] The work-before-work active step icon animates from scroll state and also on hover/focus.
 - [ ] Behind-the-generator active phase icon animates automatically and also on hover/focus; its border draws once around the marker and does not rotate endlessly.
@@ -1596,22 +1467,3 @@ Do not begin a section implementation until its image source, desktop layout, mo
 - [ ] Reduced-motion users receive the full information without autoplay, parallax or long entrance transitions.
 - [ ] Existing SEO, PWA/service worker, metadata, npm stats, real CLI video and chapter navigation remain intact.
 - [ ] No component implementation was changed during the planning/documentation pass; implementation begins only against this approved map.
-## 24. Design sign-off checklist
-
-- [ ] The intended page order in section 13 is implemented.
-- [ ] Every section has a clear purpose and a deliberate layout.
-- [ ] The hero stays free of artwork; only the final CTA may use the abstract brand background treatment.
-- [ ] The footer follows directly after the CTA on the same dark surface.
-- [ ] Hero copy and terminal have distinct, uncluttered visual space.
-- [ ] Motion animates the hero copy once and brings the terminal in separately.
-- [ ] The hero remains complete without artwork, a canvas or a blocking loader.
-- [ ] The terminal wizard follows the actual CLI prompt order and conditional branches.
-- [ ] The dependency and file preview reacts to actual wizard state.
-- [ ] The terminal preview is clearly distinguished from a real CLI run.
-- [ ] The Problem-section brass trace follows viewport scroll only and is never presented as task completion; genuine operation progress is tied to real state.
-- [ ] The loader never blocks the page or hides useful content.
-- [ ] Theme changes are smooth, scoped and reduced-motion aware.
-- [ ] All icons are mapped to a real interface purpose and come from existing icon packages.
-- [ ] Light/dark contrast, mobile wrapping, keyboard focus and no-overflow behavior pass.
-- [ ] Existing npm stats, video, metadata, SEO, PWA and service-worker features are preserved.
-- [ ] The landing-page section and its design specification are updated together; the CLI generator behavior remains untouched.
