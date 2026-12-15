@@ -426,7 +426,7 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 
 **Motion**
 - The heading reveals once with a restrained opacity and 6px movement.
-- Reveal the outer workspace as one composition. Stagger the four execution moments by 45–60ms. Each execution icon uses a restrained AnimateIcons path-level hover interaction; it does not autoplay on reveal and is disabled for reduced motion.
+- Reveal the outer workspace as one composition. Stagger the four execution moments by 45–60ms. Hovering anywhere on an execution moment triggers its matching AnimateIcons path-level interaction through `useIconHover`; icons do not autoplay on reveal and remain disabled for reduced motion.
 - Reveal conditional-gate and recovery rows in reading order with 4–6px movement and short opacity transitions.
 - Keep the promotion rule static or reveal it with the workspace; do not animate it as a success state.
 - No connector draw, progress fill, spinner, shimmer, fake green check, percentage, terminal typewriter, scroll-scrub or automatic running/passed state.
