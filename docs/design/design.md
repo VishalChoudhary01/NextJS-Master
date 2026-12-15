@@ -1,6 +1,6 @@
 # NextJS Master — Landing Page Design Specification
 
-**Status:** All planned sections implemented; visual polish, responsive/accessibility and performance verification in progress  
+**Status:** Whole-page experience plan revised; design document and asset map updated before the next implementation pass  
 **Repository:** `VishalChoudhary01/NextJS-Master`  
 **Branch:** `feature/abstract-brass-brand-identity`  
 **Document:** `docs/design/design.md`  
@@ -13,7 +13,7 @@ This document is the source of truth for the landing-page redesign and its imple
 
 ## 0. Revision authority — 15 December 2026
 
-**This section supersedes any conflicting hero, container, terminal, wizard, workflow, stepper, or interactive-preview direction later in this document.** The product owner has approved this direction for phased implementation. Implement one component or section at a time, verify it, then move to the next.
+**This revision is the current authority for the full landing-page story, section order, section composition, imagery, motion, icons, theme behavior and responsive layout. It supersedes conflicting older implementation notes later in this document.** The next implementation pass must follow the complete section map in §18. Do not start component work until this plan is understood as one page-wide system.
 
 ### 0.1 The product experience is a real-looking CLI terminal
 
@@ -60,38 +60,56 @@ Do not add Three.js/WebGL to the hero just to fill space. Reconsider a 3D elemen
 
 Use **AnimateIcons from animateicons.in** for purposeful icon interactions. Confirm the current package/API and available icons before implementation. Use it selectively for meaningful actions and states (for example copy/success, play/pause, theme, external link or selection feedback). Do not animate every icon and do not substitute generic Lucide icons where a suitable AnimateIcons interaction is specifically intended.
 
-### 0.4 One interactive configuration surface — inside the terminal
+### 0.4 One CLI replay; no repeated configurator
 
-The visitor's configuration choices belong in the hero terminal. There must not be a second, separate wizard or a repeated group of option cards lower on the page.
+The hero terminal is the page's single CLI presentation. It is an accessible, illustrative replay of the real command sequence, not a second browser-based configuration form. Its job is to show the product's language, commands, output and technical credibility. The real CLI is where a visitor configures and generates a project on their own machine.
 
-- The hero terminal owns the interactive choices and the continuous prompt/answer/output sequence.
-- Remove the separate **Explore / Interactive configuration** form-style section as a second selection surface. Its useful content should be folded into the terminal flow or presented as non-interactive explanation elsewhere.
-- **What shapes the output** is an explanatory section, not another competing configurator. Explain how project type, styling, language and selected capabilities affect the generated structure. Use stable diagrams/examples or a concise before/after output comparison; do not create a second set of controls that duplicates terminal choices.
-- If any explanatory section has a selected/expanded detail state, keep its layout geometry stable. Reserve the content area or transition within a fixed/min-height region so text changes do not shift following content. Do not use large fixed heights that create empty space; use a stable grid and content-aware reserved region.
-- Do not repeat the same project-type, styling and capability controls across the hero, capabilities, and output-explanation sections. One place owns configuration: the terminal.
+- Keep the command transcript in the hero. Preserve the canonical command, terminal history, internal scroll-follow behavior, replay timing and reduced-motion transcript.
+- Do not add a full interactive wizard or another terminal-shaped form below the hero.
+- Do not recreate project-type, language, styling, state, experience, form or UI option controls as cards/tabs in later sections.
+- **Real configurations** is a product-outcome showcase. Show representative Landing Page, Website and Dashboard results without asking visitors to configure them.
+- **What shapes the output** is a visual explanation of how verified choices affect packages, providers, configuration and generated files. Use static cause/effect examples and an architecture map, not editable fields.
+- **UI primitives** is a visual specimen sheet showing supported shadcn components, not a component selector or form.
+- Keep each section's example grounded in the versioned generator snapshot. If a page uses an example branch, label it as an illustrative supported path rather than claiming it was generated during the visit.
+- Where an explanatory panel changes, reserve a stable content region and animate only the content inside it. Do not create layout jumps.
 
-### 0.5 Progress is evidence, not decoration
+This removes the duplicate configurator feeling while keeping the terminal, project examples, output mapping and supported UI story.### 0.5 Progress and icon motion are two coordinated states
 
-Do not repeat the same stepper motif across the page. Progress visuals have two deliberately different roles:
+Do not repeat stepper designs across the page. The two progress sections have different purposes, but **both must visibly animate the icon for the active step and retain hover/focus playback**.
 
-- **“The work before the work”** keeps its four manual-setup steps and a thin brass trace tied to the visitor's scroll position. It is a reading cue, not task status; it has no percentages, checkmarks or completed states.
-- **“Behind the generator”** uses one auto-playing, three-phase sequence to explain the generator's real order: define the project, generate in staging, then validate and promote. It is explicitly labelled as an illustrative overview, not a live CLI run. Its connector fills in sequence, the active square marker gets a rotating brass edge, and completed numbers transition to checkmarks. It runs once when the section enters view and stops at the final state; it never loops.
+**The work before the work**
+- Keep four manual-setup stages: remove unused packages, delete starter files, adjust configuration, then start building.
+- The connector is linked to the visitor's scroll position. It fills as the visitor moves through the sequence; it is a reading cue, not a task tracker.
+- Determine the active stage from the scroll progress crossing each stage's position. The active icon animates while its stage is active; hovering or keyboard-focusing any stage icon also triggers that icon.
+- When a stage is no longer active and is not hovered/focused, stop the animation and return it to its resting state. Do not change the number into a checkmark and do not invent task completion.
+- Draw a one-pass brass perimeter around the active icon/number container when a new stage becomes active. The outline draws around the square; it does not rotate endlessly.
 
-Under reduced motion, both sections retain their full information with neutral connectors and static markers. For actual operations, progress and success must always come from real operation state. The terminal and real CLI recording remain the sources of product-execution evidence.
+**Behind the generator**
+- Keep one auto-playing, three-phase sequence: define the project; generate in staging; validate and promote.
+- It is explicitly labelled as an illustrative overview, not a live CLI run. The connector fills in sequence; the active square's brass outline draws once around its perimeter; completed numbers transition to checkmarks.
+- The active phase icon must animate automatically on phase entry. Hovering or keyboard-focusing that icon must also animate it. If the visitor leaves the icon while its phase is still active, keep the phase animation running; stop it only when the phase is complete and it is no longer hovered/focused.
+- Run once on viewport entry, stop at the completed state and never loop.
 
-### 0.6 Required product story and sections
+**AnimateIcons implementation rule**
+- Use the installed `@animateicons/react` package and its current `useIconHover` / imperative ref API. The official package documentation confirms that icons expose `startAnimation()` and `stopAnimation()`, and documents `useIconHover` for parent-triggered hover/click behavior: https://www.npmjs.com/package/%40animateicons/react.
+- Do not assume a bare imperative ref also preserves built-in hover behavior. A controlled icon must explicitly compose its automatic active state with pointer hover and keyboard focus. Keep one controller for the icon so one source does not stop an animation still required by the other.
+- Prefer pointer/focus enter and leave handling or the official helper, while respecting reduced motion. Never rely on hover alone for keyboard or touch users.
 
-The redesign must preserve and clearly present these named product sections. They were underrepresented or lost in the previous implementation and are required:
+Under reduced motion, preserve every label and stage, show the final static sequence, and suppress automatic icon/outline animation. Actual operation progress and success must always come from real operation state; these two diagrams remain explanatory.### 0.6 Required product story and section consolidation
 
-1. **Two approaches** — the conventional starter-project approach compared with NextJS Master's choose-first, condition-driven generation approach. Preserve the useful problem/comparison content, but present it as one clear product story rather than two redundant sections.
-2. **Real configurations** — show real Landing Page, Website and Dashboard configurations and meaningful examples of the corresponding selected sections/pages/features. Examples must be grounded in current generator support. This is product proof, not another independent wizard.
-3. **What shapes the output** — explain how each meaningful choice changes dependencies, providers, configuration and files. Keep this explanatory and visually stable; do not duplicate the terminal's interactive controls or cause layout jumps.
-4. **UI primitives** — retain the shadcn/ui story and supported primitives (Button, Card, Input, Label, Separator, Skeleton), with its real Tailwind CSS v4 condition and selected-component dependency implications.
-5. **Validated output** — retain the real staging, generated-file/import checks, conditional TypeScript checks, selected lint path and build-validation story. Make it clear what the generator genuinely checks; never depict a simulated success as a real build.
+The page must tell one coherent story and avoid repeating the same configuration interaction:
 
-Also preserve the existing real CLI video and chapter navigation, npm information, capabilities overview, relevant workflow explanation, final CTA and footer. Content can be reorganized to form a coherent story, but must not be silently removed to make the new hero fit.
+1. **The work before the work** — explain the manual cleanup that often precedes feature work.
+2. **Two approaches** — compare a conventional starter workflow with choose-first generation.
+3. **Behind the generator** — explain the three factual generation phases.
+4. **Real configurations** — show Landing Page, Website and Dashboard as grounded output examples.
+5. **What shapes the output** — combine the useful content from Conditional Generation and Capabilities. Explain how project type, language, styling and selected capabilities change dependencies, providers, configuration and files.
+6. **UI primitives** — retain the shadcn/ui story and supported Button, Card, Input, Label, Separator and Skeleton primitives, including the Tailwind CSS v4 condition.
+7. **Validated output and reliability** — combine the staging, install, integrity, build, conditional quality-gate and failure-recovery story in one section.
 
-### 0.7 npm identity and theme contrast
+Also preserve the hero CLI replay, npm trust strip, real CLI video and chapter navigation, final CTA and footer. The separate **Conditional generation** form and separate **Capabilities** tab panel are retired as standalone sections; their verified explanation is consolidated into **What shapes the output**. The separate **Reliability** section is merged into **Validated output and reliability**. Keep one npm trust strip after the hero; do not add a second npm activity section later in the page.
+
+Do not remove the generator's actual supported behavior. Re-present it as static cause/effect examples and output evidence rather than another configurator.### 0.7 npm identity and theme contrast
 
 Whenever the npm package is referenced as a product/resource destination, use its recognizable npm brand mark (from the existing React Icons dependency or a verified brand asset) next to the label. Do not use a generic package icon in place of the npm identity. Keep package destinations and package name correct.
 
@@ -112,28 +130,27 @@ Every theme-sensitive control must be checked in both themes:
 - Use full-bleed or right-edge media only where it supports the intended composition; maintain safe gutters and legibility on mobile/tablet.
 - Section spacing should come from the relationship between the content, not from a fixed repeated template.
 
-### 0.9 Corrected high-level page order
+### 0.9 Approved whole-page section order
 
-Use this as the product story and keep the rendered page in the same order:
+Use this as the only rendered page order:
 
-1. Header and navigation.
-2. Hero: headline/copy plus the continuous interactive CLI terminal, with terminal extending toward the right edge.
-3. npm trust/activity, using npm brand identity and correctly labelled periods.
-4. **The work before the work** — explain the manual setup that commonly precedes feature work.
-5. **Two approaches** — conventional setup versus choose-first generation.
-6. **Behind the generator** — three factual phases: define the project, generate in staging, validate and promote.
-7. **Real configurations** — Landing Page, Website and Dashboard examples grounded in the generator.
-8. Interactive CLI configuration and generated output (the only configuration surface).
-9. Capabilities / what shapes the output — explain dependency, provider, configuration and file effects without duplicating terminal controls.
-10. **UI primitives** (the conditional shadcn/ui story).
-11. Real CLI recording (Watch).
-12. **Validated output** and reliability proof.
-13. Final CTA with the real npm command and npm package link.
-14. Footer.
+1. **Header and navigation.**
+2. **Hero** — copy and one auto-running CLI replay. No image or pattern behind the terminal.
+3. **npm trust strip** — package identity, live version and last-seven-days download count.
+4. **The work before the work** — four-stage manual cleanup story with an atmospheric blueprint photo layer.
+5. **Two approaches** — conventional setup versus choose-first generation, with distinct photographic backgrounds for the two sides.
+6. **Behind the generator** — one connected three-phase illustrative sequence and a restrained architectural pattern.
+7. **Real configurations** — representative Landing Page, Website and Dashboard output examples; no configuration form.
+8. **What shapes the output** — one architectural cause/effect explanation combining conditional generation and capability mapping, with a locally hosted architectural-model image layer.
+9. **UI primitives** — a static specimen composition of the supported shadcn primitives, not an interactive form.
+10. **Real CLI recording** — one native video with chapter navigation.
+11. **Validated output and reliability** — one section combining the real validation pipeline and failure/recovery behavior.
+12. **Final CTA** — canonical install command, npm package action and CTA artwork.
+13. **Footer** — continuous Carbon/Ink closing surface.
 
-Keep the workflow as one compact three-phase progress rail because it documents the generator's staging, installation, validation and promotion behavior. It is not a second configuration surface. When it enters the viewport, auto-play the connector fill, active marker's rotating brass edge, active phase icon and number-to-check transition once, then stop at the completed state. Keep it labelled as illustrative and separate from actual generation state; no scroll progress or visitor action may imply that the CLI is running on the visitor's device.
+The page must not contain a separate interactive wizard, a separate capabilities category navigator, a second npm activity section or a separate reliability section. The hero terminal is the only terminal-style presentation. The real video is the only Watch proof. The CLI package remains the authority for all factual examples.
 
-### 0.10 Phased implementation and terminal design gate
+The workflow rail auto-plays once when it enters the viewport. Its connector fills to each phase; its active marker draws a brass border around the square once; the active icon animates automatically and also responds to hover/focus; completed numbers become checkmarks. It then stops at the completed state. The manual-setup trace remains scroll-linked, uses an active-step icon with hover/focus playback, and never presents a checkmark or false task completion.### 0.10 Phased implementation and terminal design gate
 
 The revised direction is approved for implementation, with delivery performed one component or section at a time.
 
@@ -1295,27 +1312,49 @@ Keep a versioned landing-site snapshot under src/data/cli-preview/, with:
 
 The generator repository remains authoritative. The landing site's snapshot must name the generator version/source commit it represents. Update it whenever the CLI wizard, manifest or architecture changes. Do not import arbitrary files across repositories at runtime and do not quietly let the website's preview drift away from the actual CLI.
 
-## 18. Section-by-section layout, background, interaction and icon plan
+## 18. Complete landing-page section map: composition, imagery, motion and responsive behavior
 
-The following table is the implementation checklist for every page section. Icon names refer to Lucide React unless the source is explicitly listed as Simple Icons from the already-installed react-icons package.
+This is the implementation map for the entire page. It supersedes older one-section-at-a-time layout notes where they conflict. The page should feel designed as one editorial experience with distinct compositions—not a stack of cards, forms, selectors or repeated split panels.
 
-| Section | Layout and visual layers | Background / artifact | Motion and interaction | Icon plan |
+| Order / section | Purpose and layout / alignment | Image, pattern and visual layers | Motion and icon behavior | Responsive behavior |
 |---|---|---|---|---|
-| Header | One compact horizontal row. Brand lockup left; primary anchors in the middle; theme control and CTA on the right. GitHub and npm are intentionally omitted from the header; their links belong in the footer or relevant product sections. Sticky after scroll with a thin border and stable height. Mobile uses an accessible menu overlay. | Theme surface, subtle bottom border after scroll; no art. | Small opacity/border change on scroll; menu enters/exits with opacity and short vertical movement. Theme glyph cross-fades once. No animated nav underline chasing the pointer. | Filled custom SVG menu/theme glyphs; AnimateIcons arrow on the CTA. No social/package icons in the header. |
-| Hero | Full-width asymmetric layout; confident copy column at left, auto-running DOM terminal at right with viewport-edge bleed. Mobile: copy/actions/workflow rail → full-width terminal. | Theme surface only; no photograph, artwork or WebGL layer in the hero. | One-time staggered reveal of eyebrow, headline, explanation, actions and Configure → Generate → Validate rail; separate restrained terminal entrance; character-typed transcript, fixed viewport, controlled auto-scroll and static reduced-motion state. Clearly labelled illustrative replay. | Terminal, Play, ArrowRight. |
-| npm trust strip | One slim row directly below the hero: actual npm wordmark, package name/current version, one last-seven-days download count and package link. Keep it to one calm line on desktop and wrap naturally on mobile. | Surface tint, thin top/bottom rules; no card or image. | Use the server-fetched `getNpmStats` props; no duplicate client request. Reveal once with a restrained opacity/5px entrance. Display a compact live count and preserve the full count for assistive technology. Omit unavailable version/count rather than inventing data. | SiNpm wordmark, ExternalLink. |
-| Problem — “The work before the work” | Left-aligned heading and one connected four-step manual-setup sequence: remove unused packages, delete starter files, adjust configuration, then start building. Desktop runs horizontally; mobile becomes a readable vertical sequence. No cards. | Page background plus the local `setup-planes.svg` pattern masked behind the sequence; 1px CSS connector and restrained 44px icon tiles. | One-time staggered reveal, a brass connector trace tied to this list's viewport scroll, and a slow ±24px background-art parallax. The trace remains an editorial reading cue, never task status. AnimateIcons play on hover. Reduced motion leaves the connector neutral and the icons static. | `@animateicons/react/lucide`: `PackageXIcon`, `Trash2Icon`, `WrenchIcon`, `RocketIcon`. |
-| Comparison — “Two approaches” | An editorial two-column comparison with matched six-row explanations: Typical manual setup versus With NextJS Master. Desktop uses a quiet vertical divider; mobile stacks the two columns with consistent spacing. No rounded cards, large gold panel, numbered stepper or image. | Secondary surface; column top rules, thin row separators and a restrained brass rule on the choice-first column. | Header and columns reveal once on entry; rows stagger briefly within each column. No scroll-progress line, live status, fake completion or unsupported time-saving claims. Static final state for reduced motion. | Small CSS dots only; no icon repetition. |
-| Workflow — “Behind the generator” | Three connected editorial phases: Define the project; Generate in staging; Validate and promote. Desktop uses three open columns; mobile stacks them into a vertical sequence. No repeated card shells. | Page background plus the local `workflow-layers.svg` pattern masked behind the right side; one thin connector and square number/icon markers. | The rail auto-plays once on entry as an explicitly labelled explainer: connector fill, active rotating brass edge, number-to-check transition and AnimateIcons on the active phase only. It stops at completion and never loops. Artwork moves ±32px with section scroll; reduced motion uses static numbers and a neutral connector. | `@animateicons/react/lucide`: `ClipboardListIcon`, `FolderTreeIcon`, `ShieldCheckIcon`; Lucide Check for completed state. |
-| Interactive wizard / conditional generation | Full terminal panel on the left and generated dependency/file preview on the right. Compact group progress rail above. Mobile stacks terminal then output. | Neutral section surface; terminal has its own opaque Carbon/Ink panel. No image behind terminal copy. | Full state machine in section 17. Options are actionable; selected choices update dependency and file output. The Motion Yes/No example remains a concise comparison within this experience, not a decorative toggle. | Terminal, CircleHelp, ChevronRight, Check, FolderTree, FileCode2, Package. |
-| Capabilities | Category navigation with one explanatory output-mapping panel. Categories cover foundation, state/data, experience, forms and UI. Each row explains its package, source, provider or configuration effect; do not use selected checkmarks or imply mutually exclusive options are enabled together. Desktop uses a compact left category rail; mobile uses a horizontally scrollable category row and one full-width detail panel. | Page background; subtle surface panel and fine separators only. No image artifact. | Category changes use a restrained fade and layout transition; no progress or simulated execution. Final visible state under reduced motion. | Code2, Database, Sparkles, ClipboardList, PanelsTopLeft, ArrowUpRight. |
-| Real configurations | Three selectable examples: Landing Page, Website and Dashboard. A single shared architecture panel shows representative generated paths, matching the chosen language extension, selected pages/sections/features and optional providers. Desktop uses an editorial details/tree split; mobile stacks controls, details and tree. | Page background; semantic DOM file tree, no screenshot or stock image. | Selecting an example updates the details and representative path list with a short restrained transition. No second set of configuration controls; no progress simulation. Reduced motion swaps content without movement. | PanelsTopLeft, Globe2, LayoutDashboard, Folder, FileCode2. |
-| shadcn/ui | Two-part layout: left explains Tailwind CSS v4 eligibility, shared generated files and dependency rules; right is a component inspector for Button, Card, Input, Label, Separator and Skeleton. The inspector is a visual example only, not a second CLI selection surface. | Page background; a single bordered preview panel with fine dividers and no background art. | Switching the inspected primitive changes its rendered example, source path, exports and component-specific packages. Button and Card are the CLI's initial selection when shadcn is enabled; the inspector's active tab does not change that generator selection. Reduced motion removes transitions. | Blocks, Component, FileCode2, FileJson, Package, Check. |
-| CLI proof | One video element leads the composition. At desktop, the 16:9 player takes the flexible main column and an approximately 19rem chapter rail sits beside it. At tablet/mobile, the same chapter navigation moves below the player in a two-column grid (four columns at wider tablet widths). | Carbon/Ink media stage with a near-black player shell; the existing MP4 and its poster are the only visual media. No mock browser chrome, artwork or fabricated terminal overlay. | Keep native video controls and poster-first `preload=none`. Chapter links show their real timestamps and seek within this one recording. Playback time and manual scrubbing update the active chapter. Chapter navigation is not a completion stepper; no past-state checks, progress animation or autoplay on load. Reduced motion removes reveal movement. | Native player controls; no decorative icon set. |
-| Validation | Editorial execution path: staging generation, selected-package install + presence verification, generated-project integrity, production build, conditional quality gates and final promotion. A compact side column explains TypeScript, ESLint, Biome and None conditions. | Secondary surface; restrained rules and small semantic icon markers only. No dashboard cards, image or fake status. | Content reveals once. It describes the audited generator pipeline; no step turns into a green check, no progress is simulated, and promotion is explicitly after all applicable checks. Reduced motion shows the final layout. | FileCode, Boxes, ShieldCheck, AppWindow, ArrowRight. |
-| Reliability | Three editorial rows explain exact failure handling: generation/validation failure removes staging; cancellation stops the active process and removes staging; a final move failure after successful validation preserves the staged project and prints a manual move command. | Page background; open rows, fine separators and typography only. No card grid or image. | Rows reveal once without status badges or success animation. Reduced motion shows the final content. | No icons; use concise labels and explanatory copy. |
-| Final CTA | One left-aligned editorial composition: headline and short explanation lead into the canonical install command with its own copy control, followed by the npm package action and grounded version / last-seven-days download metadata. The command is copyable independently of the package link. | Continuous Carbon/Ink surface. Reuse `public/brand/artwork/hero-framework.svg` only as a low-opacity, right-aligned background crop. It sits behind open space rather than under a second terminal panel. | One-time content reveal. The artwork moves vertically with section scroll progress (+28px → 0 → -28px desktop; ±14px mobile). Reduced motion fixes the artwork at 0. Copy feedback is announced and resets quietly; the npm link opens the real package page. | Copy, Check, ExternalLink, ArrowUpRight. |
-| Footer | Footer follows the CTA directly on the same Carbon surface, separated by a single thin rule. Desktop: brand column plus Product, Resources and Community link groups. Tablet: brand first with two-column link groups. Mobile: brand first, then two-column links that wrap naturally, then copyright / license metadata and a small back-to-top control. | Continuous Carbon/Ink surface and fine separators; no artwork, dot grid, newsletter or oversized mark. Use the existing footer data module for every destination. | Links use quiet colour/focus feedback. Back-to-top is shown after scrolling and uses smooth scrolling only when reduced motion is not requested. | ArrowUpRight, ArrowUp. |
+| 01. Header and navigation | A compact sticky header. Brand left; primary section anchors centered; theme control and one CTA right. Avoid overfilling the header with secondary resource links. | Theme-token surface, fine bottom rule after scroll. No image, pattern or parallax. | Small border/surface change on scroll. Menu opens/closes with short opacity and vertical movement. Theme glyph remains visually stable during first paint. | Desktop: one row. Tablet: collapse lower-priority links before crowding. Mobile: brand, theme toggle and menu trigger; accessible overlay with clear close action and focus management. |
+| 02. Hero | Main product introduction. Desktop uses an asymmetric two-column composition: readable copy on the left; large DOM terminal on the right, aligned to the composition edge. Do not force it into a narrow card. | No image/art behind the hero terminal. The terminal is the product visual: opaque Carbon/Ink, selectable DOM text, real-looking prompt/output hierarchy. | One-time stagger for copy/actions; separate short terminal entrance; command typing/output replay inside a fixed-height internal viewport. No terminal resizing, image parallax or background loop. Reduced motion shows a full static transcript. | Tablet: copy above or beside terminal only while both remain legible. Mobile: copy/actions first, full-width terminal beneath; no page-level horizontal overflow. |
+| 03. npm trust strip | One short credibility row, not a statistic-card section. npm mark, package name/version, last-seven-days downloads and package link. | Quiet surface tint and thin rules. No image or pattern. | Data comes from the existing server-fetched stats. One subtle reveal; no number counter gimmick or duplicate fetch. | Desktop: one line. Tablet/mobile: natural wrap into two compact rows; never truncate the package name or timeframe. |
+| 04. The work before the work | Heading and a single four-stage manual-setup process. Desktop: heading/copy aligned left; horizontal stage sequence below with even reading rhythm. Avoid four separate card shells. | Replace the rough `setup-paper-layers.svg` artwork. Use a self-hosted, locally optimized photo from Pexels: [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/). Planned local file: `public/images/sections/work-before-work.webp`. Use as a right-side, masked image layer with a warm paper/brass overlay; the content and progress line remain above it. | One-time content reveal. The connector fills with scroll position. The active stage icon animates when the reading trace reaches it and also on hover/focus; the square outline draws once and stays. No completion checkmarks. Background drift is restrained (±18px). | Desktop: photo occupies the right 40–50%, with a gradient mask protecting text; steps run horizontally. Tablet: reduce image area and use a two-by-two sequence if a four-wide row becomes cramped. Mobile: vertical sequence; photo becomes a cropped upper/right atmosphere at low opacity; active step stays readable. |
+| 05. Two approaches | A strong editorial comparison between conventional manual setup and choose-first generation. Make the difference understandable at a glance, then use concise matched evidence rows. Do not repeat the four cleanup steps as a second list. Avoid equal rounded cards. | Two photographic background layers: manual side uses [Printed Designs and Drawings over the Work Table — Tima Miroshnichenko](https://www.pexels.com/photo/printed-designs-and-drawings-over-the-work-table-6614747/) at `public/images/sections/two-approaches-manual.webp`; choose-first side uses [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/) at `public/images/sections/two-approaches-structured.webp`. Images are edge-to-edge masked backdrops behind each half, with a theme-aware contrast gradient; do not become full-bleed text wallpaper. | Header and two sides reveal with a restrained stagger; each side may drift 8–12px as it enters view, but no looping parallax or moving connector. No progress icons/checkmarks. | Desktop: two broad adjacent visual fields separated by a single rule; text aligned toward the upper-left of each half. Tablet: stack if copy becomes narrow, maintaining image crops. Mobile: stack the two approaches as two compact editorial panels with the image as a shallow top/backdrop crop, not tall photo cards. |
+| 06. Behind the generator | Explain Define the project → Generate in staging → Validate and promote. Use one connected rail with open editorial columns, not three standalone cards. | Keep the project-owned `workflow-layers.svg` as the single vector pattern, masked to the right/background. Do not use another stock photograph here. | One-time sequence. Connector fills phase by phase. Active square's brass outline draws around its perimeter once—not a spinning 360° ring. Completed number becomes a check. Active icon plays automatically and also on hover/focus. Keep the active animation while the phase is active; stop only when inactive and not hovered/focused. Pattern parallax ±24px. | Desktop: horizontal three-column rail with connector centered on marker. Tablet: preserve three columns only when marker/labels fit; otherwise transition to vertical rail. Mobile: vertical rail, full-width text and connector positioned consistently beside markers. |
+| 07. Real configurations | Show real Landing Page, Website and Dashboard structures as evidence of the generator's range. Prefer one large primary example with two compact supporting examples rather than three matching cards. | No stock image. Use the real semantic file-tree/output preview and example data, not screenshots of generic dashboards. | A calm one-time reveal. No selector form, no tabbed option cards and no progress animation. If one example is expanded, keep the layout stable and reveal its details within a reserved region. | Desktop: asymmetric editorial layout; one primary file-tree preview on the left/center, two supporting configuration summaries in a vertical rail. Tablet: primary example then two side-by-side summaries. Mobile: primary example followed by two compact stacked examples; file paths wrap safely. |
+| 08. What shapes the output | Combine Conditional Generation and Capabilities into one explanatory section. Explain the route from project type/language/styling/capability choices to packages, providers, configuration and generated files. Use one large cause/effect map and static conditional examples (for example Motion selected/not selected) grounded in the CLI snapshot. No editable fields or duplicated option groups. | Use [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) as a locally hosted right-side image layer at `public/images/sections/output-modular-model.webp`. Overlay or pair it with an original, restrained dependency-to-file mapping diagram. Use a gradient/mask to protect labels and code. | Static diagram with staged line/connector reveal. Individual dependency/file nodes can reveal once, but do not animate fake installation, green checks or execution progress. Photo drifts ±16px with scroll. No repeated active stepper. | Desktop: text/cause column left, architectural output map and image layer right. Tablet: map follows copy and image shifts behind the map's outer edge. Mobile: crop image as a top or side atmosphere; present input → resolver → output as a clean vertical sequence, not a tiny horizontal graph. |
+| 09. UI primitives | Retain shadcn eligibility and the six supported primitives: Button, Card, Input, Label, Separator and Skeleton. Present them as a designer's specimen sheet with a clear explanation of Tailwind CSS v4 eligibility and generated source/dependency rules. | No stock image. The actual DOM specimens are the visual artifact. Avoid a giant inspector shell, repeated tabs or a live form. | One-time reveal of the specimen composition. No tab switching, fake Save interaction or configurable controls. Subtle icon hover only where it improves a visible action; static under reduced motion. | Desktop: editorial copy on one side and a deliberately arranged specimen composition on the other. Tablet: copy above specimens in a two-column layout. Mobile: readable specimen rows with consistent gaps; no miniature controls or horizontal scrolling. |
+| 10. Real CLI recording | The real Watch experience: one 16:9 video, native controls and source-backed chapter navigation. | The existing MP4 and poster are the only media. No additional stock image, mock terminal overlay, decorative frame or parallax. | No autoplay. Poster-first, `preload="none"`; chapter seeks and active chapter follow real video time. No completion checkmarks or progress rail. | Desktop: large player with chapter rail beside it. Tablet/mobile: player first, compact chapter navigation below. Maintain full 16:9 content and generous tap targets. |
+| 11. Validated output and reliability | Merge the validation pipeline and failure/recovery explanation into one section. Main area explains staging, selected package install + verification, integrity checks, production build and conditional quality gates. Adjacent area explains cleanup, cancellation and preserving validated staging after a failed final move. | No stock image. Use a clean, purpose-built process diagram and open editorial rows. Do not use a dashboard/card grid. | Reveal the factual pipeline once. Never animate nodes to fake success, show a percentage, or present a live build result. No active check animation. | Desktop: pipeline left/center and failure handling in a narrower side column. Tablet: pipeline first, failure handling beneath. Mobile: vertical process order with clear spacing; the quality-gate conditions remain readable and are not hidden in hover. |
+| 12. Final CTA | Focused closing action: headline, supporting copy, canonical install command, copy feedback, npm link and grounded stats. Keep this as one clear action rather than another terminal. | Keep `hero-framework.svg` as the CTA-only brand artwork; low-opacity right-side crop and contrast mask. No extra image download. | One-time content reveal. Vertical image parallax +28px → 0 → -28px desktop, ±14px mobile. Copy feedback is announced. Reduced motion fixes art at 0. | Desktop: copy/command left with open image area right. Tablet: reduce artwork and keep command readable. Mobile: image becomes a low-opacity crop behind open space, never beneath the command text. |
+| 13. Footer | Continue the CTA's Carbon/Ink surface. Brand column plus Product, Resources and Community link groups, then license/copyright/back-to-top. | No image, no repeated CTA artwork, no grid wallpaper. One thin divider only. | Quiet link/focus states and back-to-top behavior. No scroll parallax. | Desktop: brand plus three link columns. Tablet: brand first, links in two columns. Mobile: brand first, two-column links, then metadata and back-to-top. |
+
+### 18.1 Asset download and licensing gate
+
+The Pexels source pages above were checked during this planning pass. They identify the selected photos as free downloads. Pexels states that its photos may be used for free online, can be modified and do not require attribution, though credit is appreciated: https://www.pexels.com/license/.
+
+**The photos are selected but not yet downloaded into the repository.** During the asset implementation pass:
+- Download the original image files from the photo pages, not from a third-party image mirror.
+- Keep the photo page, creator, retrieval date and license note in `docs/design/asset-manifest.md`.
+- Optimize crops to WebP/AVIF and store local copies in `public/images/sections/`; never hotlink them in the deployed page.
+- Check the crop at desktop, tablet and mobile widths and add a restrained theme-aware overlay so text remains legible.
+- Retire `setup-paper-layers.svg` and `setup-planes.svg` from the Problem section once the photo treatment is implemented. Keep `workflow-layers.svg` and `hero-framework.svg` in their specified roles.
+- If any candidate does not crop cleanly or has a licensing concern, replace it with another verified free source before implementation; do not substitute a random stock image.
+
+### 18.2 Page-wide composition rules
+
+- Treat the landing page as one visual narrative. Vary section alignment, image placement, visual density and rhythm; do not repeat the same section-header split, card grid, tabs or bordered panel.
+- Use images only in the four explicitly mapped story sections. Hero, npm strip, workflow, real configurations, UI primitives, CLI proof, validation/reliability and footer rely on typography, real product output, diagrams or the video rather than extra stock imagery.
+- Use one image layer per mapped photo composition. Do not add decorative artwork behind the hero terminal.
+- Keep all decorative images pointer-inert, aria-hidden and masked/overlaid. They must sit below section content in a dedicated layer.
+- Use Motion for one-time section reveals, the two meaningful progress stories, the four planned image parallax layers and small control feedback. Do not animate every section continuously.
+- Use the same reduced-motion policy everywhere: no automatic progress/icon loops, no parallax and no long entrance motion; all text and structure remain immediately available.
+- Preserve the Ink & Brass identity, 4px default radius, restrained 2–6px corners, natural wrapping and deliberate whitespace. No neon, violet/purple/pink accents, excessive pills or glass cards.
+- Each section must have a clear purpose and an alignment rule. Use full-bleed imagery only where the section map explicitly calls for it.
+- Do not place two adjacent sections with the same background, layout and motion recipe unless their narrative relationship requires a continuous block (CTA and footer are the intentional exception).
 
 ### CLI recording behavior contract
 
@@ -1441,30 +1480,42 @@ No fake percentage, no spinner over the whole page and no loader that waits for 
 
 Under reduced motion, skip the hero entrance and show the complete static terminal transcript. The loader must never prevent keyboard or screen-reader access to the page.
 
-## 20. Implemented light/dark theme transition
+## 20. Theme first paint and whole-page transition contract — revision required
 
-Theme management uses `next-themes@0.4.6`, with the existing `class` attribute contract and CSS tokens preserved.
+The current theme switch has a visible flicker/transition defect and is **not signed off**. The present implementation manually changes the root `light`/`dark` classes and then calls `setTheme`, while a broad `.theme-transitioning` selector transitions many nested `span` and `svg` elements. This duplicates theme ownership and makes the transition unnecessarily broad.
 
-**Provider and first paint**
-- Use `ThemeProvider` with `attribute="class"`, `defaultTheme="system"`, `enableSystem`, `enableColorScheme` and `storageKey="theme"`.
-- Let the provider's early injected script resolve local storage/system preference before the page paints. Do not run a second custom theme bootstrap script or re-apply the stored theme in a post-mount effect.
-- Do not set `disableTransitionOnChange`; user-triggered changes use the scoped transition system below.
-- Keep `suppressHydrationWarning` on `html` and keep theme-dependent controls mounted-gated to avoid hydration mismatch.
+### Single source of truth and first paint
 
-**User-triggered transition**
-1. Add `theme-transitioning`, then update the root class and browser `color-scheme` in the same click task before calling `setTheme`. This removes the provider-effect scheduling gap; next-themes still owns persistence, system preference and cross-tab state.
-2. Transition only theme-aware page surfaces, direct section roots, semantic text/icon elements, token-backed background/border utilities, buttons and selected wizard states.
-3. Transition only `background-color`, `color`, `border-color`, `outline-color`, `box-shadow`, `fill` and `stroke`, using 260ms and the shared easing curve.
-4. Remove the class when the body's background-color transition ends, with a bounded 380ms fallback. Cancel stale listeners/timers when the user switches rapidly.
-5. Keep the theme glyph crossfade separate from the page palette change. Do not animate layout, whole-page opacity, transforms or terminal contents.
+- Keep `next-themes` as the only owner of the root theme class, persistence, system preference and cross-tab synchronization.
+- Keep `ThemeProvider` with `attribute="class"`, `defaultTheme="system"`, `enableSystem`, `enableColorScheme` and `storageKey="theme"`.
+- Let the provider's early script apply saved/system preference before first paint. Do not run a second bootstrap path, manually remove both theme classes or directly set the root `colorScheme` inside the toggle handler.
+- The theme toggle must render a stable, visible control before hydration. Do not replace it with an empty disabled button while waiting for `mounted`. Use a theme-neutral glyph/label during hydration, then expose the resolved state without a blank-to-icon flash.
+- The theme button calls `setTheme` only. It must not manually switch root classes and then ask next-themes to do the same operation.
 
-**Accessibility and verification**
-- With `prefers-reduced-motion: reduce`, switch immediately and skip the decorative icon transition.
-- Preserve keyboard interaction, accessible switch labels, cross-tab synchronization and System preference behavior.
-- Check first paint with saved Light/Dark/System settings, rapid repeated switches, both palette directions and browser-native controls.
-- Keep the terminal's near-black surface intentional in both themes; it should not flash or inherit the page palette. Brass remains a restrained accent with tested text contrast.
+### Smooth transition across the complete landing page
 
-## 21. Footer composition in detail
+- Use the theme tokens already defined in `:root` and `.dark`; sections and shared components must use those tokens rather than hard-coded theme-dependent text/surface values, except for deliberately fixed Carbon/Ink media/CTA sections.
+- Apply a consistent short transition to theme-bound properties: background color, text color, border color, outline, icon/currentColor, fill/stroke and shadow. Target section roots and explicit theme surfaces, not every nested `span` and `svg` indiscriminately.
+- Use one motion curve and one duration family (about 240–280ms). Do not fade the whole page, animate layout/transform, crossfade duplicate page trees or transition terminal typing/video contents.
+- Keep the hero terminal and video surface intentionally near-black in both themes. Keep CTA/footer continuous Carbon/Ink as a fixed brand surface; switching the rest of the page must not cause those sections to flash.
+- Use `color-scheme` tokens so native controls, browser scrollbars and selection remain consistent with the active theme.
+- Remove the current broad `html.theme-transitioning main :is(... span, svg)` transition rule. Prefer explicit theme surface/content selectors or a shared `data-theme-transition` marker. Avoid a body-background `transitionend` listener as the sole completion condition for the entire page.
+
+### Motion, reduced motion and verification
+
+- Theme glyph change must be a separate small crossfade, not a reason to delay or blank the button.
+- With `prefers-reduced-motion: reduce`, switch the palette immediately and suppress the glyph's decorative movement.
+- Verify saved Light, Dark and System preferences on a hard reload and a new tab. Check for a flash before hydration, rapid repeated toggles, cross-tab changes, light→dark and dark→light, native input/select colors, image overlays, terminal contrast and fixed dark sections.
+- Theme transition is complete only when the whole page changes coherently with no white/black flash, no nested icon flicker and no hydration-dependent blank control.
+
+### Current implementation findings to fix later
+
+1. `ThemeToggle` currently mutates `document.documentElement.classList` and `style.colorScheme` before calling `setTheme`; remove that duplicate ownership.
+2. Its unmounted branch returns an empty disabled button; replace it with a stable neutral control to avoid a visible icon/control pop-in.
+3. The global transition selector currently includes all headings, paragraphs, anchors, buttons, labels, spans and SVGs, plus substring selectors for token classes. Narrow this to theme-dependent surfaces and semantic content.
+4. The current body `transitionend` listener and 380ms fallback are coupled to one specific property. Remove the broad transition lifecycle once the token transition is centralized.
+
+Do not mark the theme system as complete until this whole-page verification passes.## 21. Footer composition in detail
 
 The CTA and footer form one closing block, not two unrelated end-of-page cards.
 
@@ -1505,21 +1556,46 @@ In addition to the earlier viewport checklist, explicitly inspect:
 - Wizard back/next, conditional prompt skip, reset, pause/resume and completion.
 - Focus retention when a wizard prompt changes; focus must not be lost or moved unexpectedly.
 
-## 23. Implementation sequence updated for this specification
+## 23. Implementation sequence updated for the whole-page revision
 
-1. **Audit and lock source data:** confirm the current published CLI version, source commit, wizard prompts, defaults, dependency manifest, architecture writer and validation pipeline. Record the snapshot metadata.
-2. **Foundation and theme:** implement the final Ink & Brass tokens, font loading, radius/spacing rules, root theme initialization and smooth theme transition.
-3. **Header and hero:** complete the responsive copy/terminal composition, one-time Motion entrance and reduced-motion static state.
-4. **Page story sections:** implement npm trust, problem, comparison and connected workflow in the final order.
-5. **Wizard preview and output:** add the versioned schema, conditional prompts, dependency/file effects, actual selection state, progress groups and interaction controls.
-6. **Capabilities, examples and shadcn:** map these sections to the current generator options and generated architecture.
-7. **Proof and trust:** refine the real video/chapter layout, validation story and reliability section without fabricating run results.
-8. **CTA and footer:** complete the continuous closing block and real external links.
-9. **Responsive/accessibility/performance pass:** check themes, keyboard/touch, reduced motion, zoom and all target viewport widths.
-10. **Verification:** run the existing lint and build scripts; manually test all preserved functions and the wizard branches.
+1. **Lock this design map and asset manifest.** Confirm the 13-section order, removed/replaced standalone sections, the four Pexels candidates, their local file names, motion rules and responsive compositions.
+2. **Fix theme foundation first.** Remove duplicate root-class ownership from ThemeToggle, make the control hydration-stable, narrow the global transition selectors, and verify saved Light/Dark/System first paint plus smooth switching.
+3. **Acquire and prepare the selected background images.** Download original source files, document source/creator/license/retrieval date, create optimized local WebP/AVIF assets and validate the desktop/tablet/mobile crops.
+4. **Rework The work before the work.** Replace the rough SVG layers with the selected Pexels photo, implement scroll-active marker/icon state and preserve hover/focus playback.
+5. **Recompose Two approaches.** Use the two distinct photo backdrops and matched evidence without cards or a duplicated cleanup sequence.
+6. **Repair Behind the generator motion.** Verify the one-pass perimeter draw, connector fill, number-to-check transition and active + hover/focus AnimateIcons controller.
+7. **Turn Real configurations into an editorial output showcase.** Remove the selector-form appearance; present Landing Page, Website and Dashboard as static, distinct examples grounded in the current CLI snapshot.
+8. **Consolidate What shapes the output.** Merge the useful Conditional Generation and Capabilities evidence into one architecture explanation with the model photo. Remove the standalone wizard and category navigator.
+9. **Recompose UI primitives as a specimen sheet.** Preserve the six supported primitives and Tailwind CSS v4 eligibility; remove the interactive form/tab inspector.
+10. **Merge Validated output and reliability.** Preserve every audited CLI fact while combining pipeline and recovery into one section.
+11. **Audit the complete page at desktop, tablet and mobile.** Check visual rhythm, repeated patterns, alignment, no horizontal overflow, image crops, focus/touch behavior, reduced motion and theme transitions.
+12. **Verify without feature loss.** Build and test the existing application; preserve SEO, metadata, npm stats, PWA/service worker, video and chapter behavior, real external links and all source-backed claims.
 
-Keep the hero complete through DOM content and the terminal alone. Do not add a Three.js object or decorative layer unless a separate, visible product interaction is justified.
+Do not begin a section implementation until its image source, desktop layout, mobile crop, layer order, active/hover icon behavior and reduced-motion behavior are defined in this document.## 24. Design sign-off checklist
 
+- [ ] The 13-section product story is implemented in the order defined in §18.
+- [ ] The hero contains the only terminal replay; no standalone configuration wizard remains below it.
+- [ ] Each section has a distinct layout, alignment and visual purpose; repeated card grids, forms and selectors have been removed.
+- [ ] The work-before-work photo is locally hosted and replaces the rough setup SVG artwork.
+- [ ] Two approaches uses the selected manual-workspace and geometric-facade image layers with readable overlays.
+- [ ] What shapes the output uses the locally hosted architectural-model photo and one cause/effect architecture map.
+- [ ] Only the four explicitly mapped sections use downloaded photo backgrounds; all other sections use product evidence, diagrams, typography or video.
+- [ ] Source page, creator, license and retrieval date are recorded for every downloaded photo.
+- [ ] The work-before-work active step icon animates from scroll state and also on hover/focus.
+- [ ] Behind-the-generator active phase icon animates automatically and also on hover/focus; its border draws once around the marker and does not rotate endlessly.
+- [ ] Completed workflow numbers become checkmarks only in the clearly labelled illustrative workflow.
+- [ ] AnimateIcons controlled refs are wired to both active state and hover/focus; reduced motion is respected.
+- [ ] Real configurations show Landing Page, Website and Dashboard without a second configuration form.
+- [ ] What shapes the output combines conditional and capability consequences without duplicated option groups or tabs.
+- [ ] UI primitives are a visual specimen sheet, not a second interactive form.
+- [ ] Validation and reliability are combined while preserving the audited staging, integrity, build, conditional quality-gate and failure-handling facts.
+- [ ] There is exactly one npm trust strip after the hero; the footer keeps only relevant resource links.
+- [ ] Theme preference resolves before first paint; switching affects the whole page smoothly without duplicated class mutation, flicker or blank theme controls.
+- [ ] Fixed Carbon/Ink terminal, video, CTA and footer surfaces remain intentional during theme changes.
+- [ ] Desktop/tablet/mobile alignment, safe text overlays, keyboard focus, touch targets and no-horizontal-overflow pass.
+- [ ] Reduced-motion users receive the full information without autoplay, parallax or long entrance transitions.
+- [ ] Existing SEO, PWA/service worker, metadata, npm stats, real CLI video and chapter navigation remain intact.
+- [ ] No component implementation was changed during the planning/documentation pass; implementation begins only against this approved map.
 ## 24. Design sign-off checklist
 
 - [ ] The intended page order in section 13 is implemented.
