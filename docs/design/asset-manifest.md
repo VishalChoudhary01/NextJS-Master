@@ -102,3 +102,21 @@ The following free stock assets are reused by the shared desktop image stage and
 | UI | Physical interface control on a minimal wall; represents interface primitives and deliberate controls. | Pexels: https://www.pexels.com/photo/industrial-light-switch-on-minimalist-wall-38101249/ |
 
 The component uses the image URLs and crop positions in capabilityVisuals within src/sections/what-shapes-output/what-shapes-output-section.js. Do not add generated art or unrelated architectural imagery to these chapter scenes. Keep the same assets until there is a clear subject-specific improvement.
+
+---
+
+## Ambient background assets — architectural, paper and topographic
+
+These additions are deliberately limited to sections where the visual supports the section's meaning. The hero terminal and the CLI recording remain free of stock backgrounds.
+
+| Treatment | Placement | Source / creator | Use |
+|---|---|---|---|
+| Abstract architectural shadows | Structured side of **Two Approaches** (`.comparison-visual--structured`) | [Unsplash — Abstract architectural detail with sharp angles and shadows](https://unsplash.com/photos/abstract-architectural-detail-with-sharp-angles-and-shadows-263K1s_H1gU), Mahdi Rezaei | A monochrome brutalist facade gives the structured approach a sense of deliberate geometry. The existing image scrim and frosted content plane remain responsible for legibility. |
+| Minimal paper texture | Background layer of **Two Approaches** (`.comparison-section-scene::before`) | [Unsplash — A textured off-white background with subtle vertical lines](https://unsplash.com/photos/a-textured-off-white-background-with-subtle-vertical-lines-mSapmGSZGrQ), Alexander Nedviga | A low-opacity warm paper grain adds tactile depth to the neutral surface; it is not placed directly behind card copy. Light and dark themes use separate blend/filter treatment. |
+| Topographic contour linework | **Validated output and reliability** (`.validation-blueprint-art`) | Original product artwork: `public/brand/artwork/topographic-contours.svg` | A restrained elevation-map pattern sits toward the right/negative-space side of the validation diagram and complements its existing route/node marks. It is not a background image behind labels or explanatory copy. |
+
+Both Unsplash photo pages identify their images as free to use under the standard [Unsplash License](https://unsplash.com/license). The image sources are explicit CDN URLs in `src/app/globals.css`; do not construct or rewrite them dynamically.
+
+**Download limitation for this pass:** outbound binary downloads from the image CDNs were unavailable in this environment. As requested, the page uses the exact verified CDN links rather than claiming these photographs are stored in the repository. When binary transfer is available, download the same originals from the linked source pages, optimize to WebP/AVIF, store under `public/images/sections/`, and replace only the corresponding CSS URLs. The topographic SVG is already local and self-hosted.
+
+**Treatment rules:** keep the image crop contextual and subordinate; protect all copy with the existing frosted plane or section surface; preserve the light/dark contrast treatment; and keep a neutral CSS background fallback if an external image request fails. Do not reuse the paper texture as a global page overlay or add these assets behind the hero terminal, live output, or CLI recording.
