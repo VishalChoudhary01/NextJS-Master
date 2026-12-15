@@ -108,7 +108,7 @@ The landing page has four kinds of section behavior:
 | 09 | UI primitives | The full-width textured section and six-piece bento enter as one composition | 55–70ms tile stagger; Button press/settle, Card layer assembly, Input focus-border preview, Label/control pairing, Separator center-outward draw, Skeleton two-pass shimmer while visible | No | No |
 | 10 | Real CLI recording | Video/player enters as one static media unit | One-time Motion opacity reveal for diffuse Carbon/Antique Brass monitor ambience behind the video column; chapter highlight follows actual video time | No | No |
 | 11 | Validated output and reliability | Four grouped execution moments reveal as one factual composition | Static full-bleed micro-speckle grain and diffuse tonal falloff; conditional gates and three recovery scenarios reveal in reading order; static promotion rule closes the section | No | No |
-| 12 | Final CTA | CTA copy is revealed once | CTA artwork moves behind content | No | Yes, current ±28px desktop / ±14px mobile may be retained, then tune to ±18px / ±10px if it feels too strong |
+| 12 | Final CTA | Editorial copy and shell panel reveal once; command glyphs drop from above and settle in place | Six framework faces draw and assemble once; copy success triggers a measured curved payload transfer into an animated clipboard mark | No | Yes, spring-smoothed vertical artwork drift of ±14px only; no movement on command or copy content |
 | 13 | Footer | Static close | Quiet hover/focus only | No | No |
 
 **Rhythm check:** do not allow three consecutive sections to use the same entrance direction, same layout split and same motion trigger. Still sections are intentional pauses between animated scenes.
@@ -517,6 +517,8 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 
 ### 4.12 Final CTA — kinetic command scene
 
+**Status: implemented on `feature/abstract-brass-brand-identity`.** The CTA uses Tailwind CSS v4 JSX utilities for static styling and Motion for all animated behavior. The old CTA artwork selectors have been removed from `globals.css`.
+
 **Purpose:** make the final action feel tangible: visitors see the exact install command assemble, then see a clear, physically legible copy transfer.
 
 - Keep CTA and footer on one continuous Carbon/Ink surface. The footer begins below one fine divider and stays still.
@@ -538,7 +540,7 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 - If clipboard access fails, skip the success timeline and show the manual-selection fallback. Do not display a checkmark or “Copied” state on failure.
 - Use Motion's scoped timeline/animation controls and allow cleanup on unmount. Use inline SVG paths for the framework draw and copy-transfer trace.
 - **Tailwind CSS v4 + Motion only:** all static section/panel styling (layout, spacing, typography, surfaces, borders, gradients, masks and responsive rules) must use Tailwind utilities directly in JSX. Every animated property and sequence (SVG paths, glyphs, caret, parallax, transfer and icon state) must use Motion. No CTA selectors in `globals.css`, CSS Modules, new stylesheets, `<style>` blocks, custom keyframes, CSS animation declarations or CSS transition declarations. Static gradients may use Tailwind arbitrary-value classes; dynamic SVG and transform values must use Motion props/controls.
-- Remove the old CTA-only `.cta-art-layer` and `.cta-art-layer-mobile` rules from `globals.css` when implemented; do not replace them with other custom CSS.
+- Implemented: removed the old CTA-only `.cta-art-layer` and `.cta-art-layer-mobile` rules from `globals.css`; no replacement custom CSS was added.
 - Reduced motion shows the final complete command and static framework immediately. The actual copy action remains available; after the clipboard result, switch the text state without the transfer animation.
 - Mobile keeps the command viewport internally scrollable, the copy control fixed at the row edge and the transfer animation within the panel. The page itself must not overflow horizontally. Do not use sticky positioning at short viewport heights.
 
@@ -610,7 +612,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 | UI primitives | `src/sections/shadcn/shadcn-section.js` | Reveal groups, not every specimen |
 | Real recording | `src/sections/proof/proof-section.js`, `chapter-list.js`, shared `CliVideo` | Keep media lifecycle independent of scroll |
 | Validation | `src/sections/validation/validation-section.js`, `validation-pipeline.js`, `validation-step.js` | One diagram line reveal; no fake success animation |
-| CTA | `src/sections/final-cta/final-cta-section.js` | Tune parallax range and verify reduced motion |
+| CTA | `src/sections/final-cta/final-cta-section.js`, `command-block.js`, `framework-assembly.js` | Implemented; build/runtime verification remains pending |
 | Images | `src/sections/*` + `public/images/sections/` | Use only manifest-approved Pexels URLs or self-hosted assets |
 
 ### Sticky workflow implementation notes
