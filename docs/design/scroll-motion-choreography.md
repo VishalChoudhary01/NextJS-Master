@@ -104,7 +104,7 @@ The landing page has four kinds of section behavior:
 | 06 | Behind the generator | Sticky phase rail tracks three narrative blocks as they enter the reading zone | One-time icon playback and marker/check transition | **Yes, desktop only** | Existing SVG layer: 8–10px |
 | 07 | Real configurations | Primary file-tree visual reveals in a controlled sequence | File-tree branch/path pattern fills the surrounding negative space; two supporting summaries stagger once | No | No |
 | 08 | What shapes the output | Input → resolver → generated architecture connector draws as the diagram enters | Output nodes appear in reading order | No | Yes, 10–14px |
-| 09 | UI primitives | Specimen groups reveal as a single measured composition | Drafting baselines and registration points frame the samples; a short row stagger | No | No |
+| 09 | UI primitives | One-time reveal of the configuration rail and specimen workspace | Six actual DOM previews stagger in reading order; perimeter drafting marks stay static | No | No |
 | 10 | Real CLI recording | Video/player enters as one static media unit | Terminal coordinate field supports the real recording; chapter highlight follows actual video time | No | No |
 | 11 | Validated output and reliability | Diagram connector draws once; factual pipeline nodes remain static | Blueprint routing paths frame the process; recovery rows reveal in reading order | No | No |
 | 12 | Final CTA | CTA copy is revealed once | CTA artwork moves behind content | No | Yes, current ±28px desktop / ±14px mobile may be retained, then tune to ±18px / ±10px if it feels too strong |
