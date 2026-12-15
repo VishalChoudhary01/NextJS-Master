@@ -423,6 +423,19 @@ Do not add a timer, auto-advance, scroll snapping, fake build state, success col
 - Light, dark and reduced-motion states show the same information with appropriate contrast.
 - The section contains no decorative grid, diagonal linework, random background shapes, parallax, fake execution or second configurator.
 
+**Implementation status — 15 December 2026**
+
+The revised section is implemented in `src/sections/what-shapes-output/what-shapes-output-section.js`.
+
+- The Inputs → Resolve → Write explanation is a richer three-stage editorial sequence, followed by four static source-backed consequence mappings.
+- All five capability groups and 17 options continue to come from `src/sections/capabilities/capabilities.data.js`; names, summaries, details, effect labels and generated output values are preserved.
+- The capability scene uses a transparent left chapter rail and one shared right-side image viewport behind normal-flow frosted content panels. The active chapter drives the rail marker, connector, image crossfade and image label.
+- The stage, ledger, chapter panels, image treatment, rail and responsive layout use Tailwind CSS v4 utilities in JSX. The section-specific `.capability-library*` rules have been removed from `src/app/globals.css`.
+- The existing five subject-matched external image URLs and crop positions remain in use; no new artwork or stock image was added.
+- The current source was checked for removal of section-specific CSS selectors, preservation of all 17 capability records, semantic list structure, responsive Tailwind composition and reduced-motion handling.
+
+**Runtime verification remains outstanding:** no local repository checkout/build was available during this pass, and the previously noted Vercel free-tier deployment API limit may still block a preview build. Do not treat source inspection as a successful production build.
+
 ### 4.9 UI primitives — full-width animated bento specimen sheet
 
 **Purpose:** make the six supported shadcn primitives feel tangible and crafted while keeping the section explanatory rather than turning it into a second setup wizard.
