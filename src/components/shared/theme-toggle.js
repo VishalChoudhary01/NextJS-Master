@@ -1,42 +1,41 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { WiMoonAltWaxingCrescent4 } from "react-icons/wi";
+import { IoSunny } from "react-icons/io5";
 import { SunMoon } from "lucide-react";
 import { useTheme } from "@/lib/theme/theme-provider";
 
-function SolidThemeGlyph({ isDark }) {
-  if (isDark) {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19">
-        <path
-          fill="currentColor"
-          d="M19.28 14.63A8.34 8.34 0 0 1 9.37 4.72a8.72 8.72 0 1 0 9.91 9.91Z"
-        />
-      </svg>
-    );
-  }
-
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19">
-      <circle cx="12" cy="12" r="4.2" fill="currentColor" />
-      <rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" />
-      <rect x="11" y="18.5" width="2" height="4" rx="1" fill="currentColor" />
-      <rect x="18.5" y="11" width="4" height="2" rx="1" fill="currentColor" />
-      <rect x="1.5" y="11" width="4" height="2" rx="1" fill="currentColor" />
-      <rect x="17.05" y="3.55" width="2" height="4" rx="1" transform="rotate(45 18.05 5.55)" fill="currentColor" />
-      <rect x="4.95" y="16.45" width="2" height="4" rx="1" transform="rotate(45 5.95 18.45)" fill="currentColor" />
-      <rect x="16.45" y="17.05" width="4" height="2" rx="1" transform="rotate(45 18.45 18.05)" fill="currentColor" />
-      <rect x="3.55" y="4.95" width="4" height="2" rx="1" transform="rotate(45 5.55 5.95)" fill="currentColor" />
-    </svg>
-  );
-}
+const iconVariants = {
+  enter: (direction) => ({
+    opacity: 0,
+    x: direction * 16,
+    scale: 0.82,
+    rotate: direction * 7,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    rotate: 0,
+  },
+  exit: (direction) => ({
+    opacity: 0,
+    x: direction * 16,
+    scale: 0.86,
+    rotate: direction * 4,
+  }),
+};
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const activeTransitionRef = useRef(null);
   const appliedThemeRef = useRef(resolvedTheme ?? null);
+  const [travelDirection, setTravelDirection] = useState(
+    resolvedTheme === "dark" ? 1 : -1,
+  );
 
   useLayoutEffect(() => {
     if (resolvedTheme) appliedThemeRef.current = resolvedTheme;
@@ -51,6 +50,10 @@ export function ThemeToggle() {
       appliedThemeRef.current ??
       (root.classList.contains("dark") ? "dark" : "light");
     const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+    // The sun and moon enter from the direction of travel. Keep this intent
+    // in sync with the destination even when the user clicks rapidly.
+    setTravelDirection(nextTheme === "dark" ? -1 : 1);
 
     // Record the latest intent immediately so a rapid follow-up click never
     // replays an outdated destination theme.
@@ -90,8 +93,8 @@ export function ThemeToggle() {
           return root.animate(
             {
               clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
+                \`circle(0px at \${x}px \${y}px)\`,
+                \`circle(\${endRadius}px at \${x}px \${y}px)\`,
               ],
             },
             {
@@ -139,20 +142,50 @@ export function ThemeToggle() {
             : "Switch to dark mode"
           : "Switch theme"
       }
-      className="inline-flex size-9 items-center justify-center rounded-[3px] text-foreground/80 transition-colors duration-150 hover:bg-surface hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="group inline-flex size-10 shrink-0 items-center justify-center bg-transparent p-0 text-brand-primary transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {isResolved ? (
-        <motion.span
-          key={isDark ? "moon" : "sun"}
-          initial={prefersReducedMotion ? false : { opacity: 0, rotate: -12, scale: 0.9 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex"
+        <AnimatePresence
+          initial={false}
+          mode="sync"
+          custom={travelDirection}
         >
-          <SolidThemeGlyph isDark={isDark} />
-        </motion.span>
+          <motion.span
+            key={isDark ? "moon" : "sun"}
+            custom={travelDirection}
+            variants={iconVariants}
+            initial={prefersReducedMotion ? false : "enter"}
+            animate="center"
+            exit={prefersReducedMotion ? { opacity: 0 } : "exit"}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0.01 }
+                : {
+                    type: "spring",
+                    stiffness: 390,
+                    damping: 34,
+                    mass: 0.72,
+                  }
+            }
+            className="inline-flex items-center justify-center will-change-transform"
+          >
+            {isDark ? (
+              <WiMoonAltWaxingCrescent4
+                size={25}
+                aria-hidden="true"
+                focusable="false"
+              />
+            ) : (
+              <IoSunny
+                size={23}
+                aria-hidden="true"
+                focusable="false"
+              />
+            )}
+          </motion.span>
+        </AnimatePresence>
       ) : (
-        <SunMoon size={19} strokeWidth={1.8} aria-hidden="true" />
+        <SunMoon size={20} strokeWidth={1.8} aria-hidden="true" />
       )}
     </button>
   );
