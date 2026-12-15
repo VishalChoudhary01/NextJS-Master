@@ -418,6 +418,7 @@ export function GeneratorPreview() {
 
     return () => {
       stopped = true;
+      hasPlayedRef.current = false;
       timers.forEach((resolve, timer) => {
         window.clearTimeout(timer);
         resolve();
