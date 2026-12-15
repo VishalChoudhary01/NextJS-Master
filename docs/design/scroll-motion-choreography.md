@@ -129,21 +129,53 @@ The landing page has four kinds of section behavior:
 
 **Pass conditions:** header never jumps, anchor targets are not hidden below it, mobile menu is keyboard operable, and the scroll-state change does not cause text reflow.
 
-### 4.2 Hero — deliberate opening, no background distraction
+### 4.2 Hero — a self-running CLI recording
 
-**Purpose:** make the terminal the product proof and establish the page's visual authority.
+**Purpose:** make the terminal feel like a continuous, believable CLI session rather than a sequence of independently animated text fragments.
 
-- Preserve the asymmetric copy + large terminal composition. The terminal must remain the largest visual object.
-- Beat 1: eyebrow and headline enter together with a small opacity/translate reveal. Beat 2: supporting copy and actions follow with a short stagger. Beat 3: terminal enters separately after the copy has established context.
-- Keep the terminal's typed transcript as the only ongoing hero motion. Its viewport height stays fixed; only its internal content scrolls.
+**Opening composition**
+- Preserve the asymmetric copy + large terminal composition. The terminal remains the largest visual object.
+- Beat 1: eyebrow and headline enter together. Beat 2: supporting copy and actions follow. Beat 3: terminal enters as a separate, settled surface.
+- The terminal playback begins once when its viewport first enters the reading area. Returning to the hero does not restart, rewind or scrub the session.
 - Do not place a photograph, abstract artifact, Three.js canvas or parallax object behind the terminal.
-- The terminal's replay/reset/pause/choice behavior remains independent of page scrolling. Scroll must never change the selected CLI option.
 
-**Trigger:** once on first page entry, not every time the hero returns to the viewport.
+**Playback sequence**
+1. Start with a quiet shell prompt and a short pause.
+2. Reveal `npx nextjs-master-setup@latest` left-to-right on one stable baseline. Reserve the complete command's inline width before revealing it, so neither the terminal nor its surrounding layout shifts.
+3. Present the project name and setup questions as terminal prompts. Show actual option rows for project type, language, package manager, styling, code quality and React Compiler.
+4. Move one terminal selection marker between options with a restrained spring settle. Confirm the chosen value, then keep it visible in the transcript.
+5. Show optional integrations as a multi-select list. The selector advances through the list and the configured choices receive their check state; skipped integrations remain unchecked.
+6. Group architecture generation, package installation and validation into short output batches. Avoid one React update per output line and do not invent percentage progress.
+7. Type `cd my-next-app` and `npm run dev`, then show the Next.js ready output. Hold the completed session briefly before a quiet replay handoff.
 
-**Reduced motion:** render the complete transcript immediately in a readable static state. Do not make the visitor wait for a typing timer.
+**Motion implementation**
+- Drive typed text with a Motion value and a clipping reveal. Do not update React state once per character.
+- Keep the command text on a fixed monospace baseline. The caret follows the reveal position; it does not rise, scale, blur or spring between glyphs.
+- Use a separate Motion selector for option movement. Keep output-line reveals grouped and short, with a small stagger.
+- The terminal viewport retains a fixed height. Page scroll never changes playback time, active option or selection state.
 
-**Pass conditions:** no hero layout shift, terminal content is legible in both themes, no horizontal page overflow, and all terminal actions remain usable during and after scrolling.
+**Scroll ownership**
+- Automatic following happens only after a completed command, prompt/selection or output group—not during text reveal or selector movement.
+- Use smooth internal scrolling at those checkpoints. Do not write `scrollTop` on each character or React render.
+- When a visitor scrolls manually inside the terminal, suspend auto-follow. Resume only after the visitor returns near the bottom.
+- Page scrolling down or up must not pause, accelerate, rewind, restart or scrub the self-running session.
+
+**Timing and finish**
+- Target a complete playback of roughly 18–22 seconds, including the final ready-state hold.
+- Typing uses a consistent natural pace with slightly longer pauses at command boundaries; option movement settles in approximately 170–220ms.
+- Repeated playback may restart only after the completed state has remained visible. The handoff should be brief and quiet, never a sudden content jump.
+
+**Reduced motion**
+- Render the complete, confirmed transcript immediately. Do not start timers, typing, selector movement, animated output reveals or automatic scrolling.
+- Preserve all questions, selected/unselected choices, commands and final validation output as readable text.
+
+**Pass conditions**
+- No character-by-character React state updates and no visible typing jitter.
+- Text stays on one baseline and the caret tracks the reveal without changing line layout.
+- Option selection is visibly distinct from text typing and settles smoothly on the chosen row.
+- Terminal auto-scroll occurs at interaction/output checkpoints only; manual scrolling is respected.
+- Page scroll never changes session timing or choice state.
+- The terminal remains readable in both themes and at mobile widths, with no horizontal page overflow.
 
 ### 4.3 npm trust strip — deliberate stillness
 
