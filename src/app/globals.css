@@ -1282,14 +1282,84 @@ html.theme-transitioning body main * {
   position: absolute;
   z-index: 0;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
+  isolation: isolate;
+}
+
+.shadcn-specimen-art::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
   background-image: url("/brand/artwork/shadcn-bento-texture.svg");
   background-position: center;
-  background-repeat: no-repeat;
   background-size: cover;
-  opacity: 0.46;
+  content: "";
+  opacity: 0.34;
   mix-blend-mode: multiply;
-  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+.shadcn-specimen-art span {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  filter: grayscale(1) sepia(0.18) saturate(0.72) contrast(0.92);
+  opacity: 0.44;
+  mix-blend-mode: multiply;
+  transform: translateZ(0);
+}
+
+.shadcn-specimen-art [data-artwork="one"] {
+  top: -5%;
+  left: -7%;
+  width: 42%;
+  height: 70%;
+  background-image: url("https://images.unsplash.com/photo-1594922234647-4ade6282c369?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 80%);
+  mask-image: linear-gradient(135deg, #000 0%, #000 58%, transparent 100%);
+}
+
+.shadcn-specimen-art [data-artwork="two"] {
+  top: -10%;
+  right: -8%;
+  width: 48%;
+  height: 66%;
+  background-image: url("https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  clip-path: polygon(15% 0, 100% 0, 100% 88%, 0 100%);
+  mask-image: linear-gradient(225deg, #000 0%, #000 60%, transparent 100%);
+}
+
+.shadcn-specimen-art [data-artwork="three"] {
+  bottom: -18%;
+  left: 12%;
+  width: 34%;
+  height: 56%;
+  background-image: url("https://images.unsplash.com/photo-1454117096348-e4abbeba002c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  clip-path: polygon(0 12%, 92% 0, 100% 100%, 0 100%);
+  mask-image: linear-gradient(0deg, #000 0%, #000 64%, transparent 100%);
+}
+
+.shadcn-specimen-art [data-artwork="four"] {
+  right: -5%;
+  bottom: -20%;
+  width: 42%;
+  height: 62%;
+  background-image: url("https://images.unsplash.com/photo-1613679169453-ef00f3730ed4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  clip-path: polygon(8% 0, 100% 18%, 100% 100%, 0 100%);
+  mask-image: linear-gradient(0deg, #000 0%, #000 56%, transparent 100%);
+}
+
+.shadcn-specimen-art [data-artwork="five"] {
+  top: 22%;
+  left: 38%;
+  width: 24%;
+  height: 43%;
+  background-image: url("https://images.unsplash.com/photo-1520758594221-872948699332?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  opacity: 0.2;
+  clip-path: polygon(0 0, 100% 12%, 88% 100%, 12% 88%);
+  mask-image: radial-gradient(ellipse, #000 0%, transparent 78%);
 }
 
 .dark .shadcn-specimen-scene {
@@ -1298,10 +1368,20 @@ html.theme-transitioning body main * {
     var(--surface);
 }
 
-.dark .shadcn-specimen-art {
-  opacity: 0.14;
+.dark .shadcn-specimen-art::after {
+  opacity: 0.23;
   filter: invert(1) sepia(0.12) saturate(0.72);
   mix-blend-mode: screen;
+}
+
+.dark .shadcn-specimen-art span {
+  filter: grayscale(1) sepia(0.24) saturate(0.62) brightness(0.54) contrast(1.08);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+.dark .shadcn-specimen-art [data-artwork="five"] {
+  opacity: 0.25;
 }
 
 .shadcn-bento__eligibility {
