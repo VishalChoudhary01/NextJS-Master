@@ -170,7 +170,8 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
               <motion.span
                 whileHover={prefersReduced ? undefined : { x: 3, y: -3 }}
                 transition={{ duration: 0.22, ease: revealEase }}
-                className="ml-1 shrink-0 text-[#9F998B] transition-colors group-hover:text-[#EBC45D]"
+                whileHover={prefersReduced ? undefined : { x: 3, y: -3, color: "#EBC45D" }}
+                className="ml-1 shrink-0 text-[#9F998B]"
               >
                 <ArrowUpRight size={15} aria-hidden="true" />
               </motion.span>
