@@ -1243,34 +1243,6 @@ html.theme-transitioning body main * {
   opacity: 0.88;
 }
 
-/* Product example scene: branching file-tree geometry and path markers. */
-.project-examples-scene {
-  isolation: isolate;
-}
-
-.project-examples-art {
-  position: absolute;
-  z-index: 0;
-  top: 4%;
-  right: -7%;
-  width: min(66%, 900px);
-  height: 92%;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at 72% 24%, color-mix(in srgb, var(--brand-primary) 18%, transparent) 0 2px, transparent 3px),
-    radial-gradient(circle at 86% 54%, color-mix(in srgb, var(--border-strong) 48%, transparent) 0 2px, transparent 3px),
-    linear-gradient(90deg, transparent 0 15%, color-mix(in srgb, var(--border-strong) 52%, transparent) 15.1% 15.2%, transparent 15.3%),
-    linear-gradient(0deg, transparent 0 32%, color-mix(in srgb, var(--border) 54%, transparent) 32.1% 32.25%, transparent 32.4%),
-    repeating-linear-gradient(0deg, transparent 0 30px, color-mix(in srgb, var(--border) 42%, transparent) 30px 31px);
-  background-size: 100% 100%;
-  opacity: 0.72;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 100%);
-}
-
-.dark .project-examples-art {
-  opacity: 0.88;
-}
-
 /* The real recording gets a terminal-like coordinate bed without a mock overlay. */
 .proof-terminal-art {
   position: absolute;
@@ -1321,15 +1293,6 @@ html.theme-transitioning body main * {
   .hero-section-scene::before {
     mask-image: linear-gradient(180deg, #000 0%, transparent 64%);
     opacity: 0.52;
-  }
-
-  .project-examples-art {
-    top: 0;
-    right: -35%;
-    width: 120%;
-    height: 48%;
-    opacity: 0.68;
-    mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
   }
 
   .validation-blueprint-art {
