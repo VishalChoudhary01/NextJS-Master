@@ -73,7 +73,9 @@ The hero terminal is the page's single CLI presentation. It is an accessible, il
 - Keep each section's example grounded in the versioned generator snapshot. If a page uses an example branch, label it as an illustrative supported path rather than claiming it was generated during the visit.
 - Where an explanatory panel changes, reserve a stable content region and animate only the content inside it. Do not create layout jumps.
 
-This removes the duplicate configurator feeling while keeping the terminal, project examples, output mapping and supported UI story.### 0.5 Progress and icon motion are two coordinated states
+This removes the duplicate configurator feeling while keeping the terminal, project examples, output mapping and supported UI story.
+
+### 0.5 Progress and icon motion are two coordinated states
 
 Do not repeat stepper designs across the page. The two progress sections have different purposes, but **both must visibly animate the icon for the active step and retain hover/focus playback**.
 
