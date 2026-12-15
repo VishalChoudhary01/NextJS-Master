@@ -60,7 +60,7 @@ function AnimatedTextLine({ prefix, text, typingClip, cursorX }) {
     <div className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]">
       <span className="shrink-0 select-none text-[#A8B0B8]">{prefix}</span>
       <span className="relative inline-flex min-w-0 whitespace-pre">
-        <motion.span style={{ clipPath: typingClip }}>{text}</motion.span>
+        <motion.span className="inline-block" style={{ clipPath: typingClip }}>{text}</motion.span>
         <motion.span
           aria-hidden="true"
           className="absolute left-0 top-[3px] h-[0.9em] w-[0.42em] bg-[#E2D9BF]"
