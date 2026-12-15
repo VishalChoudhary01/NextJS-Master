@@ -174,8 +174,8 @@ function ChoiceBlock({
         <span className="mr-2 text-[#A8B0B8]">↳</span>
         {active
           ? isMulti
-            ? "Press Enter to confirm selections"
-            : "Press Enter to confirm"
+            ? "Confirming selected sections…"
+            : "Confirming selected answer…"
           : isMulti
             ? event.selectedIndices.length + " choices confirmed"
             : "Selected: " + event.options[finalIndex]}
