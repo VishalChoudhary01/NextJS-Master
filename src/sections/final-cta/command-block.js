@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
 import { AlertCircle, Copy, RotateCcw } from "lucide-react";
 import { installCommand } from "./final-cta.data";
 
 const springEase = [0.22, 1, 0.36, 1];
+
+function getCommandTokens(command) {
+  return command.match(/\\s+|[^\\s]+/g) || [command];
+}
 
 export function CommandBlock() {
   const prefersReduced = Boolean(useReducedMotion());
@@ -24,18 +28,54 @@ export function CommandBlock() {
     };
   }, []);
 
+  async function resetCopyArtwork(duration = 0.16) {
+    await Promise.all([
+      animate(".cta-clipboard", { opacity: 0, scale: 0.82 }, { duration }),
+      animate(".cta-clipboard-outline", { pathLength: 0, opacity: 0 }, { duration }),
+      animate(".cta-clipboard-cap", { pathLength: 0, opacity: 0 }, { duration }),
+      animate(".cta-clipboard-check", { pathLength: 0, opacity: 0 }, { duration }),
+      animate(".cta-copy-payload", { opacity: 0, x: 0, y: 0, scale: 1 }, { duration }),
+      animate(".cta-copy-selection", { opacity: 0, scaleX: 0 }, { duration }),
+      animate(".cta-copy-trace", { pathLength: 0, opacity: 0 }, { duration }),
+    ]);
+  }
+
   function scheduleCopyReset() {
     if (resetTimerRef.current) {
       window.clearTimeout(resetTimerRef.current);
     }
 
-    resetTimerRef.current = window.setTimeout(() => {
+    resetTimerRef.current = window.setTimeout(async () => {
+      await resetCopyArtwork(prefersReduced ? 0 : 0.2);
       setCopyState("idle");
-      animate(".cta-copy-payload", { opacity: 0, x: 0, y: 0, scale: 1 }, { duration: 0.16 });
-      animate(".cta-copy-selection", { opacity: 0, scaleX: 0 }, { duration: 0.16 });
-      animate(".cta-copy-trace", { pathLength: 0, opacity: 0 }, { duration: 0.16 });
       resetTimerRef.current = null;
-    }, 1650);
+    }, 1750);
+  }
+
+  async function drawClipboardConfirmation() {
+    await Promise.all([
+      animate(
+        ".cta-clipboard",
+        { opacity: [0, 1], scale: [0.78, 1.08, 1] },
+        { duration: prefersReduced ? 0 : 0.34, ease: springEase },
+      ),
+      animate(
+        ".cta-clipboard-outline",
+        { pathLength: [0, 1], opacity: [0, 1] },
+        { duration: prefersReduced ? 0 : 0.42, ease: springEase },
+      ),
+      animate(
+        ".cta-clipboard-cap",
+        { pathLength: [0, 1], opacity: [0, 1] },
+        { duration: prefersReduced ? 0 : 0.26, delay: prefersReduced ? 0 : 0.12, ease: springEase },
+      ),
+    ]);
+
+    await animate(
+      ".cta-clipboard-check",
+      { pathLength: [0, 1], opacity: [0, 1] },
+      { duration: prefersReduced ? 0 : 0.28, ease: springEase },
+    );
   }
 
   async function handleCopy() {
@@ -47,6 +87,7 @@ export function CommandBlock() {
     }
 
     copyBusyRef.current = true;
+    void resetCopyArtwork(0);
     setCopyState("copying");
 
     try {
@@ -62,6 +103,8 @@ export function CommandBlock() {
     }
 
     if (prefersReduced) {
+      setCopyState("settling");
+      await drawClipboardConfirmation();
       setCopyState("copied");
       scheduleCopyReset();
       copyBusyRef.current = false;
@@ -79,35 +122,58 @@ export function CommandBlock() {
       ? targetRect.top + targetRect.height / 2 - (payloadRect.top + payloadRect.height / 2)
       : 0;
 
-    setCopyState("animating");
+    setCopyState("transferring");
 
     try {
-      await animate(
-        ".cta-copy-selection",
-        { opacity: [0, 0.88, 0], scaleX: [0, 1, 1] },
-        { duration: 0.72, ease: springEase },
-      );
+      await Promise.all([
+        animate(
+          "[data-copy-target]",
+          {
+            scale: [1, 0.91, 1],
+            borderColor: ["#49453B", "#EBC45D", "#625C4E"],
+            boxShadow: [
+              "0 4px 14px rgba(0,0,0,0.22)",
+              "0 0 0 3px rgba(235,196,93,0.12)",
+              "0 4px 14px rgba(0,0,0,0.22)",
+            ],
+          },
+          { duration: 0.34, ease: springEase },
+        ),
+        animate(
+          ".cta-copy-selection",
+          { opacity: [0, 0.82, 0], scaleX: [0, 1, 1] },
+          { duration: 0.58, ease: springEase },
+        ),
+      ]);
 
       await Promise.all([
         animate(
           ".cta-copy-payload",
           {
             opacity: [0, 1, 1, 0],
-            x: [0, targetX * 0.34, targetX * 0.76, targetX],
-            y: [0, targetY - 12, targetY - 7, targetY],
-            scale: [1, 0.9, 0.62, 0.24],
+            x: [0, targetX * 0.32, targetX * 0.78, targetX],
+            y: [0, targetY - 16, targetY - 8, targetY],
+            scale: [1, 0.94, 0.56, 0.18],
           },
-          { duration: 0.94, ease: springEase },
+          { duration: 0.86, ease: springEase },
         ),
         animate(
           ".cta-copy-trace",
-          { pathLength: [0, 1], opacity: [0, 0.42, 0] },
-          { duration: 0.94, ease: springEase },
+          { pathLength: [0, 1], opacity: [0, 0.48, 0] },
+          { duration: 0.86, ease: springEase },
         ),
       ]);
+
+      setCopyState("settling");
+      await drawClipboardConfirmation();
+      await animate(
+        "[data-copy-target]",
+        { scale: [1, 1.08, 1] },
+        { duration: 0.24, ease: springEase },
+      );
     } catch {
-      // Clipboard success is authoritative; an animation interruption must not
-      // turn a successful copy into a reported failure.
+      // Clipboard success is authoritative; interrupted decorative motion
+      // must not turn a successful copy into a reported failure.
     }
 
     setCopyState("copied");
@@ -116,9 +182,18 @@ export function CommandBlock() {
   }
 
   const commandCharacters = Array.from(installCommand);
+  const commandTokens = getCommandTokens(installCommand);
   const revealComplete = prefersReduced || hasRevealed;
-  const busy = copyState === "copying" || copyState === "animating";
-  const clipboardVisible = copyState === "animating" || copyState === "copied";
+  const busy = ["copying", "transferring", "settling"].includes(copyState);
+  const clipboardVisible = copyState === "settling" || copyState === "copied";
+  const statusMessage =
+    copyState === "copied"
+      ? "Command copied. Paste it into your terminal."
+      : copyState === "failed"
+        ? "Clipboard unavailable. Select the command above to copy it manually."
+        : busy
+          ? "Copying the install command…"
+          : "Run this in your project directory. Nothing executes in this page.";
 
   return (
     <motion.div
@@ -131,16 +206,35 @@ export function CommandBlock() {
       className="relative w-full min-w-0"
     >
       <div className="relative overflow-hidden rounded-[5px] border border-[#625C4E]/80 bg-[#10100E]/95 shadow-[0_30px_90px_-44px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.055)]">
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scaleX: 0 }}
+          animate={revealComplete ? { opacity: 1, scaleX: 1 } : { opacity: 0, scaleX: 0 }}
+          transition={{ duration: prefersReduced ? 0 : 0.86, delay: prefersReduced ? 0 : 0.12, ease: springEase }}
+          className="absolute inset-x-0 top-0 z-20 h-px origin-left bg-[linear-gradient(90deg,transparent,rgba(235,196,93,0.75),rgba(195,154,67,0.18),transparent)]"
+        />
+
         <div className="flex items-center justify-between gap-3 border-b border-[#39372D] bg-[#191811] px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="size-2 rounded-full bg-[#625C4E]" />
-              <span className="size-2 rounded-full bg-[#8F8060]" />
-              <span className="size-2 rounded-full bg-[#A17A27]" />
+              {[0, 1, 2].map((dot) => (
+                <motion.span
+                  key={dot}
+                  initial={prefersReduced ? false : { opacity: 0, scale: 0.5, y: -3 }}
+                  animate={revealComplete ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.5, y: -3 }}
+                  transition={{ duration: prefersReduced ? 0 : 0.24, delay: prefersReduced ? 0 : 0.12 + dot * 0.065, ease: springEase }}
+                  className={`size-2 rounded-full ${dot === 0 ? "bg-[#625C4E]" : dot === 1 ? "bg-[#8F8060]" : "bg-[#A17A27]"}`}
+                />
+              ))}
             </div>
-            <span className="truncate font-mono text-[10px] uppercase tracking-[0.15em] text-[#9F998B]">
+            <motion.span
+              initial={prefersReduced ? false : { opacity: 0, x: -5 }}
+              animate={revealComplete ? { opacity: 1, x: 0 } : { opacity: 0, x: -5 }}
+              transition={{ duration: prefersReduced ? 0 : 0.35, delay: prefersReduced ? 0 : 0.22, ease: springEase }}
+              className="truncate font-mono text-[10px] uppercase tracking-[0.15em] text-[#9F998B]"
+            >
               install · local shell
-            </span>
+            </motion.span>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -150,11 +244,12 @@ export function CommandBlock() {
             <motion.button
               type="button"
               onClick={() => setRevealKey((current) => current + 1)}
-              whileHover={prefersReduced ? undefined : { color: "#EBC45D", rotate: -18 }}
+              disabled={busy}
+              whileHover={prefersReduced ? undefined : { color: "#EBC45D", rotate: -12 }}
               whileTap={prefersReduced ? undefined : { scale: 0.9 }}
               aria-label="Replay command reveal"
               title="Replay command reveal"
-              className="inline-flex size-7 items-center justify-center rounded-[3px] text-[#8F897C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D]"
+              className="inline-flex size-7 items-center justify-center rounded-[3px] text-[#8F897C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] disabled:cursor-not-allowed"
             >
               <RotateCcw size={13} aria-hidden="true" />
             </motion.button>
@@ -165,7 +260,7 @@ export function CommandBlock() {
           <motion.span
             aria-hidden="true"
             initial={{ opacity: 0, scaleX: 0 }}
-            className="cta-copy-selection pointer-events-none absolute inset-y-0 left-0 z-10 w-full origin-left bg-[linear-gradient(90deg,rgba(195,154,67,0.02),rgba(235,196,93,0.16),rgba(195,154,67,0.02))]"
+            className="cta-copy-selection pointer-events-none absolute inset-y-0 left-0 z-10 w-full origin-left bg-[linear-gradient(90deg,rgba(195,154,67,0.02),rgba(235,196,93,0.17),rgba(195,154,67,0.02))]"
           />
           <svg
             viewBox="0 0 1000 80"
@@ -185,38 +280,56 @@ export function CommandBlock() {
             />
           </svg>
 
-          <span className="relative z-0 shrink-0 font-mono text-[13px] text-[#EBC45D] sm:text-[14px]" aria-hidden="true">
+          <motion.span
+            initial={prefersReduced ? false : { opacity: 0, x: -5 }}
+            animate={revealComplete ? { opacity: 1, x: 0 } : { opacity: 0, x: -5 }}
+            transition={{ duration: prefersReduced ? 0 : 0.34, delay: prefersReduced ? 0 : 0.18, ease: springEase }}
+            className="relative z-0 shrink-0 font-mono text-[13px] text-[#EBC45D] sm:text-[14px]"
+            aria-hidden="true"
+          >
             $
-          </span>
+          </motion.span>
 
           <div className="relative z-0 min-w-0 flex-1 overflow-x-auto [scrollbar-color:#514C3D_#191811] [scrollbar-width:thin]">
-            <code
-              aria-label={installCommand}
-              className="block min-w-max select-all whitespace-nowrap font-mono text-[11px] font-medium tracking-[-0.025em] text-[#F2F0E9] sm:text-[13px]"
-            >
-              <span className="sr-only">{installCommand}</span>
+            <code className="block min-w-max select-all whitespace-nowrap font-mono text-[11px] font-medium tracking-[-0.025em] text-[#F2F0E9] sm:text-[13px]">
+              <span className="sr-only select-none">{installCommand}</span>
               <span key={revealKey} aria-hidden="true" className="relative inline-block whitespace-pre">
-                {commandCharacters.map((character, index) => (
-                  <motion.span
-                    key={index}
-                    initial={prefersReduced ? false : { opacity: 0, y: -8, filter: "blur(3px)" }}
-                    animate={revealComplete
-                      ? { opacity: 1, y: 0, filter: "blur(0px)" }
-                      : { opacity: 0, y: -8, filter: "blur(3px)" }}
-                    transition={prefersReduced
-                      ? { duration: 0 }
-                      : {
-                          type: "spring",
-                          stiffness: 440,
-                          damping: 30,
-                          mass: 0.38,
-                          delay: index * 0.026,
-                        }}
-                    className="inline-block"
-                  >
-                    {character}
-                  </motion.span>
-                ))}
+                {commandTokens.map((token, tokenIndex) => {
+                  if (/^\\s+$/.test(token)) {
+                    return (
+                      <span key={`space-${tokenIndex}`} className="inline-block">
+                        {"\u00a0".repeat(token.length)}
+                      </span>
+                    );
+                  }
+
+                  return (
+                    <span key={`token-${tokenIndex}`} className="inline-block">
+                      {Array.from(token).map((character, characterIndex) => (
+                        <motion.span
+                          key={characterIndex}
+                          initial={prefersReduced ? false : { opacity: 0, y: -8, filter: "blur(3px)" }}
+                          animate={revealComplete
+                            ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                            : { opacity: 0, y: -8, filter: "blur(3px)" }}
+                          transition={prefersReduced
+                            ? { duration: 0 }
+                            : {
+                                type: "spring",
+                                stiffness: 460,
+                                damping: 29,
+                                mass: 0.34,
+                                delay: tokenIndex * 0.085 + characterIndex * 0.019,
+                              }}
+                          className="inline-block"
+                        >
+                          {character}
+                        </motion.span>
+                      ))}
+                    </span>
+                  );
+                })}
+
                 <motion.span
                   initial={prefersReduced ? false : { opacity: 0, x: 0 }}
                   animate={revealComplete
@@ -224,7 +337,7 @@ export function CommandBlock() {
                     : { opacity: 0, x: 0 }}
                   transition={prefersReduced
                     ? { duration: 0 }
-                    : { duration: 0.98, delay: 0.02, ease: springEase }}
+                    : { duration: 1.02, delay: 0.04, ease: springEase }}
                   className="absolute left-0 top-[2px] h-[1.05em] w-px bg-[#EBC45D]"
                 />
               </span>
@@ -244,9 +357,14 @@ export function CommandBlock() {
             type="button"
             onClick={handleCopy}
             disabled={busy}
-            whileHover={!prefersReduced && !busy ? { scale: 1.06, color: "#EBC45D" } : undefined}
-            whileTap={!prefersReduced && !busy ? { scale: 0.9 } : undefined}
-            aria-label={copyState === "copied" ? "Command copied" : "Copy install command"}
+            whileHover={!prefersReduced && !busy ? { scale: 1.045, color: "#EBC45D" } : undefined}
+            aria-label={
+              copyState === "copied"
+                ? "Command copied"
+                : copyState === "failed"
+                  ? "Copy failed. Select the command manually."
+                  : "Copy install command"
+            }
             data-copy-target
             className="relative z-30 inline-flex size-9 shrink-0 items-center justify-center rounded-[3px] border border-[#49453B] bg-[#1C1B17] text-[#B6B1A4] shadow-[0_4px_14px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] disabled:cursor-wait"
           >
@@ -262,10 +380,8 @@ export function CommandBlock() {
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
-              initial={false}
-              animate={{ opacity: clipboardVisible ? 1 : 0, scale: clipboardVisible ? 1 : 0.82 }}
-              transition={{ duration: prefersReduced ? 0 : 0.18, ease: springEase }}
-              className="pointer-events-none absolute inset-0 m-auto size-[15px]"
+              initial={{ opacity: 0, scale: 0.82 }}
+              className="cta-clipboard pointer-events-none absolute inset-0 m-auto size-[15px]"
             >
               <motion.path
                 className="cta-clipboard-outline"
@@ -275,21 +391,14 @@ export function CommandBlock() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: clipboardVisible ? 1 : 0, opacity: clipboardVisible ? 1 : 0 }}
-                transition={{
-                  duration: prefersReduced ? 0 : clipboardVisible ? 0.64 : 0.18,
-                  delay: !prefersReduced && clipboardVisible ? 0.27 : 0,
-                  ease: springEase,
-                }}
               />
               <motion.path
+                className="cta-clipboard-cap"
                 d="M9 4.5h6a1.5 1.5 0 0 1 1.5 1.5v1H7.5V6A1.5 1.5 0 0 1 9 4.5Z"
                 stroke="#EBC45D"
                 strokeWidth="1.5"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: clipboardVisible ? 1 : 0, opacity: clipboardVisible ? 1 : 0 }}
-                transition={{ duration: prefersReduced ? 0 : clipboardVisible ? 0.24 : 0.14, delay: prefersReduced ? 0 : clipboardVisible ? 0.08 : 0 }}
               />
               <motion.path
                 className="cta-clipboard-check"
@@ -299,14 +408,6 @@ export function CommandBlock() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{
-                  pathLength: copyState === "copied" ? 1 : 0,
-                  opacity: copyState === "copied" ? 1 : 0,
-                }}
-                transition={{
-                  duration: prefersReduced ? 0 : copyState === "copied" ? 0.3 : 0.14,
-                  ease: springEase,
-                }}
               />
             </motion.svg>
           </motion.button>
@@ -322,16 +423,23 @@ export function CommandBlock() {
         </div>
       </div>
 
-      <div className="mt-3 flex min-h-6 flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p aria-live="polite" className="max-w-[390px] text-[10px] leading-5 text-[#9F998B]">
-          {copyState === "copied"
-            ? "Command copied. Paste it into your terminal."
-            : copyState === "failed"
-              ? "Clipboard unavailable. Select the command above to copy it manually."
-              : copyState === "copying" || copyState === "animating"
-                ? "Copying the install command…"
-                : "Run this in your project directory. Nothing executes in this page."}
-        </p>
+      <div
+        aria-live="polite"
+        aria-atomic="true"
+        className="mt-3 min-h-6"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p
+            key={statusMessage}
+            initial={prefersReduced ? false : { opacity: 0, y: 5, filter: "blur(2px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -4, filter: "blur(2px)" }}
+            transition={{ duration: prefersReduced ? 0 : 0.22, ease: springEase }}
+            className="max-w-[390px] text-[10px] leading-5 text-[#9F998B]"
+          >
+            {statusMessage}
+          </motion.p>
+        </AnimatePresence>
       </div>
     </motion.div>
   );
