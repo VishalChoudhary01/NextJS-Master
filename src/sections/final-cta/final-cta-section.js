@@ -52,7 +52,10 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
             initial={prefersReduced ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ staggerChildren: 0.12, delayChildren: 0.04 }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.12, delayChildren: 0.04 } },
+            }}
             className="relative z-10 max-w-[560px]"
           >
             <motion.div
