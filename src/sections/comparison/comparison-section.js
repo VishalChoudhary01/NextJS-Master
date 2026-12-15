@@ -89,7 +89,7 @@ export function ComparisonSection() {
             title="Typical manual setup"
             description="A general starter is useful, but its foundation still needs to be adapted to your project."
             steps={manualSteps}
-            className="sm:pr-9 lg:pr-14"
+            className="comparison-panel comparison-panel--manual sm:pr-9 lg:pr-14"
           />
 
           <ComparisonCard
@@ -98,7 +98,7 @@ export function ComparisonSection() {
             description="Your project decisions guide what gets selected, generated and checked."
             steps={productSteps}
             accent
-            className="sm:border-l sm:border-l-border sm:pl-9 lg:pl-14"
+            className="comparison-panel comparison-panel--structured sm:border-l sm:border-l-border sm:pl-9 lg:pl-14"
           />
         </motion.div>
 

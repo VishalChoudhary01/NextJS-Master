@@ -723,6 +723,102 @@ html.theme-transitioning body main * {
 }
 
 
+
+/* Distinct editorial backdrops for the two setup approaches. */
+.comparison-panel {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.comparison-panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1.25rem -0.75rem -0.75rem;
+  content: "";
+  pointer-events: none;
+  opacity: 0.78;
+  mask-image: linear-gradient(180deg, #000 0%, #000 64%, transparent 100%);
+}
+
+.comparison-panel--manual::before {
+  background:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--brand-primary) 11%, transparent), transparent 58%),
+    repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--border) 40%, transparent) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, color-mix(in srgb, var(--border) 28%, transparent) 27px 28px);
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 78%, transparent 100%),
+    linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.comparison-panel--structured::before {
+  background:
+    radial-gradient(ellipse at 86% 12%, color-mix(in srgb, var(--brand-primary) 13%, transparent), transparent 55%),
+    repeating-linear-gradient(135deg, transparent 0 30px, color-mix(in srgb, var(--border-strong) 32%, transparent) 30px 31px),
+    linear-gradient(90deg, transparent 0 18%, color-mix(in srgb, var(--border) 38%, transparent) 18.1% 18.25%, transparent 18.4%),
+    linear-gradient(0deg, transparent 0 70%, color-mix(in srgb, var(--border) 30%, transparent) 70.1% 70.25%, transparent 70.4%);
+  mask-image: linear-gradient(270deg, #000 0%, #000 72%, transparent 100%);
+}
+
+.output-map-art {
+  position: absolute;
+  z-index: 0;
+  top: -5%;
+  right: -8%;
+  width: min(62%, 900px);
+  height: 112%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 78% 28%, color-mix(in srgb, var(--brand-primary) 13%, transparent), transparent 58%),
+    linear-gradient(135deg, transparent 0 42%, color-mix(in srgb, var(--border-strong) 28%, transparent) 42.1% 42.25%, transparent 42.4%),
+    linear-gradient(45deg, transparent 0 62%, color-mix(in srgb, var(--border) 34%, transparent) 62.1% 62.25%, transparent 62.4%),
+    repeating-linear-gradient(0deg, transparent 0 34px, color-mix(in srgb, var(--border) 22%, transparent) 34px 35px);
+  background-repeat: no-repeat;
+  opacity: 0.48;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 100%);
+}
+
+.dark .problem-art-layer {
+  opacity: 0.28;
+  mix-blend-mode: normal;
+}
+
+.dark .comparison-panel--manual::before,
+.dark .comparison-panel--structured::before,
+.dark .output-map-art {
+  opacity: 0.28;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 767px) {
+  .comparison-panel::before {
+    inset: -0.5rem -0.5rem -0.4rem;
+    opacity: 0.55;
+  }
+
+  .comparison-panel--manual::before {
+    mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 100%);
+  }
+
+  .comparison-panel--structured::before {
+    mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 100%);
+  }
+
+  .output-map-art {
+    top: 0;
+    right: -42%;
+    width: 118%;
+    height: 82%;
+    opacity: 0.24;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+  }
+
+  .dark .output-map-art {
+    opacity: 0.14;
+  }
+}
+
 /* The manual setup sequence uses a quiet, traceable step treatment. */
 .problem-art-layer {
   position: absolute;
