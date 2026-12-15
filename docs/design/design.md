@@ -1596,3 +1596,36 @@ Images are selected for their subject meaning. Do not substitute a generic house
 - No image-backed left visual stage, full-width SVG map, random shape field, parallax, tabs or second configurator remains.
 
 Implementation and motion details are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8.
+
+
+---
+
+## 15 December 2026 — Capability story implementation revision
+
+The capability library is implemented as a responsive five-chapter reading scene. This revision supersedes earlier capability-library layout notes where they conflict.
+
+### Desktop (1280px and wider, viewport height 760px or greater)
+- Use one shared, pinned image viewport on the right. All five chapter-specific photographs are layered inside this viewport with identical sizing and crop behavior.
+- Crossfade the active photograph over approximately 580ms. The active chapter is derived from the chapter reading zone; do not attach a separate moving image to each desktop chapter.
+- Five frosted-glass content panels move through the same reading plane and overlap sequentially. Their individual chapter wrappers provide bounded sticky behavior so the stack reverses correctly when scrolling upward.
+- Keep the left reading-progress rail pinned only for the duration of the capability story.
+- Progress rings sit on discrete nodes. Draw connector segments only between nodes; never use one uninterrupted line behind transparent circle centers.
+- The active node has a solid brass background with a contrasting number and outer progress stroke. Previous chapters keep a complete brass ring; upcoming chapters remain unfilled.
+- The shared scene is behind the glass panel. Use 92% raised-surface opacity in light mode and 95% in dark mode with a 24px blur. Keep all chapter copy and output paths on the glass plane.
+
+### Tablet (768–1279px)
+- Use a horizontal, sticky five-chapter navigator below the page header.
+- Render chapter-specific imagery at the top of each chapter reading plane. The image remains a supporting scene, not a background below paragraphs.
+- Chapters use normal flow; disable the desktop stacked sticky cards and shared image viewport.
+
+### Mobile (below 768px)
+- Remove sticky navigation and the shared image viewport.
+- Show a compact five-segment chapter indicator, current chapter label and the filled active chapter ring beside each chapter heading.
+- Place the chapter-specific image above its frosted content panel. Keep the complete descriptions and generated output in normal flow.
+
+### Content and motion constraints
+- Preserve all 17 capability choices, their full descriptions, effect labels and generated output strings.
+- Preserve Inputs → Resolve → Write and the four concrete cause/effect examples. Present the three phases as a compact three-column editorial sequence, not a second pinned rail.
+- Image transitions use opacity and a restrained 1.025-to-1 scale settle only. No horizontal image movement, parallax, viewport breakout or decorative pattern.
+- The chapter observer must update when scrolling in either direction. The connector segments and chapter rings use scroll-linked motion values; React state changes only when the active chapter changes.
+- At short desktop viewport heights, disable stacked sticky cards to keep all copy reachable without an inner scroll trap.

@@ -636,3 +636,29 @@ The motion redesign is complete only when:
 8. Vercel reports the final code commit as READY and a human has reviewed the actual preview at desktop, tablet and mobile.
 
 **Do not call the work finished because the page builds.** A successful build verifies compilation; the visual motion and sticky acceptance checks require a real browser review.
+
+
+---
+
+## 15 December 2026 — Capability story: shared scene and bounded stack
+
+The five capability chapters now use one persistent image stage on desktop rather than five independent desktop backgrounds.
+
+- The image stage occupies the right reading column and remains sticky for the duration of the chapter sequence. Five preloaded images share the same viewport and crossfade from the active chapter state.
+- Each chapter has a bounded track wrapper and a sticky foreground glass panel. The wrapper boundary releases the panel before the next panel takes the reading position, so the composition reverses correctly when scrolling upward.
+- The left progress rail is independently sticky within the capability-story parent. Its five rings are separate nodes with explicit line segments between them. No line is drawn through any ring.
+- The active ring uses a brass-filled disc with a contrasting index. The animated outer stroke shows chapter reading progress; completed and upcoming states stay visually distinct.
+- Use the central reading zone (rootMargin -46% 0px -46% 0px) to update the active chapter in both scroll directions.
+- Tablet uses horizontal chapter navigation and normal-flow image/content panels. Mobile uses an inline progress strip and a ring beside each chapter heading.
+- The three-stage Inputs → Resolve → Write explanation is a compact editorial sequence, not another sticky step rail.
+- Reduced-motion mode disables image scale/crossfade timing and animated progress changes while retaining all chapter content and clear static states.
+- On desktop viewports shorter than 760px, release all pinned/sticky capability elements and return to normal flow.
+
+**Pass conditions**
+1. The image stays in one fixed reading viewport while desktop chapters move through it.
+2. All five image subjects crossfade without a blank frame or layout shift.
+3. The active chapter ring has a brass-filled center and a contrasting number.
+4. Connector segments stop before and after each circle; no connector crosses a circle.
+5. Scrolling upward restores the preceding chapter and its image.
+6. Tablet and mobile do not inherit the desktop sticky stack.
+7. Long text and generated output remain reachable in both themes without horizontal overflow or a nested scroll trap.

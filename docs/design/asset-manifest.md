@@ -85,3 +85,20 @@ The current environment can commit source and documentation through the GitHub i
 - No global opacity wash that makes an image disappear in either theme.
 - No stock photo behind the hero terminal, real CLI recording, actual output preview or footer.
 - Use visual variety through image composition, meaningful patterns and section-specific artwork, not by placing a new bordered card in every section.
+
+
+---
+
+## Capability chapter imagery — shared desktop scene
+
+The following free stock assets are reused by the shared desktop image stage and by each chapter's normal-flow image on tablet/mobile. All five image layers use one viewport and consistent crop sizing on desktop.
+
+| Chapter | Subject and reason | Source |
+|---|---|---|
+| Build | Close architectural construction detail; represents the project's structural foundation and source setup. | Unsplash: https://unsplash.com/photos/a-close-up-of-a-building-made-of-concrete-blocks-j4t4CpMuRdQ |
+| State & data | Organized server/network patch cables; represents connected client and server data paths. | Pexels: https://www.pexels.com/photo/panel-cables-on-panel-patch-server-4330787/ |
+| Experience | Flowing abstract white form; represents motion, transitions and interaction behavior. | Pexels: https://www.pexels.com/photo/white-digital-image-in-close-up-shot-9841363/ |
+| Forms | Person completing a paper form; directly represents input capture and validation. | Pexels: https://www.pexels.com/photo/a-person-filling-up-a-form-on-a-clipboard-6169648/ |
+| UI | Physical interface control on a minimal wall; represents interface primitives and deliberate controls. | Pexels: https://www.pexels.com/photo/industrial-light-switch-on-minimalist-wall-38101249/ |
+
+The component uses the image URLs and crop positions in capabilityVisuals within src/sections/what-shapes-output/what-shapes-output-section.js. Do not add generated art or unrelated architectural imagery to these chapter scenes. Keep the same assets until there is a clear subject-specific improvement.

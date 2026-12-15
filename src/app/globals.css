@@ -1359,7 +1359,7 @@ html.theme-transitioning body main * {
 
 
 
-/* Capability story: pinned step progress beside an image-backed frosted chapter plane. */
+/* Capability story: a pinned progress spine and one shared image stage. */
 .capability-library {
   position: relative;
   isolation: isolate;
@@ -1375,7 +1375,8 @@ html.theme-transitioning body main * {
   z-index: -1;
   inset: 0;
   border-block: 1px solid color-mix(in srgb, var(--border-strong) 48%, transparent);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--background) 55%, var(--surface) 100%);
+  background:
+    linear-gradient(180deg, var(--surface) 0%, var(--background) 54%, var(--surface) 100%);
   pointer-events: none;
 }
 
@@ -1406,15 +1407,16 @@ html.theme-transitioning body main * {
 
 .capability-library__layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
+  grid-template-columns: minmax(260px, 0.68fr) minmax(0, 1.32fr);
   align-items: stretch;
-  gap: clamp(1.5rem, 3.2vw, 3.5rem);
+  gap: clamp(2rem, 4vw, 4.5rem);
   width: 100%;
   min-width: 0;
-  padding-top: clamp(1.75rem, 3vw, 2.75rem);
+  padding-top: clamp(2rem, 3.2vw, 3rem);
 }
 
 .capability-library__progress-column,
+.capability-library__visual-column,
 .capability-library__chapters {
   min-width: 0;
 }
@@ -1426,56 +1428,42 @@ html.theme-transitioning body main * {
 
 .capability-library__progress-sticky {
   position: sticky;
-  top: 112px;
+  top: 108px;
   min-width: 0;
-  padding: 0.25rem 0 1.5rem;
+  padding: 0.35rem 0 1.5rem;
+}
+
+.capability-library__progress-intro {
+  max-width: 290px;
 }
 
 .capability-library__progress-list {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1.45rem;
+  align-items: stretch;
+  gap: 0;
   margin: 2.25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.capability-library__progress-track,
-.capability-library__progress-fill {
-  position: absolute;
-  z-index: 0;
-  top: 19px;
-  bottom: 19px;
-  left: 19px;
-  display: block;
-  width: 1px;
-  pointer-events: none;
-}
-
-.capability-library__progress-track {
-  background: var(--border-strong);
-}
-
-.capability-library__progress-fill {
-  background: var(--brand-primary);
-  transform-origin: top center;
-}
-
 .capability-library__progress-step {
-  position: relative;
-  z-index: 1;
   display: flex;
   min-width: 0;
-  align-items: center;
-  gap: 0.9rem;
   min-height: 48px;
+  align-items: center;
+  gap: 0.95rem;
   color: var(--muted);
   transition: color 240ms ease;
 }
 
 .capability-library__progress-step[data-active="true"] {
   color: var(--foreground);
+}
+
+.capability-library__progress-step-copy {
+  min-width: 0;
+  flex: 1;
 }
 
 .capability-library__progress-step-label {
@@ -1495,30 +1483,45 @@ html.theme-transitioning body main * {
   text-transform: uppercase;
 }
 
-.capability-library__progress-step-state {
-  width: 5px;
-  height: 5px;
-  flex: 0 0 5px;
-  margin-left: auto;
-  border-radius: 50%;
-  background: transparent;
-  transition: background 240ms ease, box-shadow 240ms ease;
+.capability-library__progress-segment {
+  position: relative;
+  width: 44px;
+  height: 27px;
+  flex: 0 0 44px;
+  margin: 0;
+  padding: 0;
 }
 
-.capability-library__progress-step[data-active="true"] .capability-library__progress-step-state {
+.capability-library__progress-segment-track,
+.capability-library__progress-segment-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  display: block;
+  width: 1px;
+  pointer-events: none;
+}
+
+.capability-library__progress-segment-track {
+  background: var(--border-strong);
+}
+
+.capability-library__progress-segment-fill {
   background: var(--brand-primary);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 12%, transparent);
+  transform-origin: top center;
 }
 
 .capability-library__progress-current {
   display: grid;
   gap: 5px;
-  margin-top: 2.5rem;
+  margin-top: 2.15rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
 
-.capability-library__progress-current span {
+.capability-library__progress-current span,
+.capability-library__mobile-progress-copy span {
   color: var(--muted);
   font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 8px;
@@ -1527,21 +1530,48 @@ html.theme-transitioning body main * {
   text-transform: uppercase;
 }
 
-.capability-library__progress-current strong {
+.capability-library__progress-current strong,
+.capability-library__mobile-progress-copy strong {
   color: var(--foreground);
   font-size: 13px;
   font-weight: 600;
 }
 
+.capability-library__mobile-progress {
+  display: none;
+}
+
 .capability-library__progress-ring {
   position: relative;
   display: inline-flex;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
   align-items: center;
   justify-content: center;
+  overflow: visible;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--muted);
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.capability-library__progress-ring[data-status="complete"] {
+  border-color: var(--brand-primary);
+  background: var(--surface-raised);
   color: var(--foreground);
+}
+
+.capability-library__progress-ring[data-status="active"] {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
+  color: var(--brand-primary-foreground);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 13%, transparent);
 }
 
 .capability-library__progress-ring svg {
@@ -1553,19 +1583,27 @@ html.theme-transitioning body main * {
   transform: rotate(-90deg);
 }
 
-.capability-library__progress-track,
-.capability-library__progress-fill {
+.capability-library__progress-ring-track,
+.capability-library__progress-ring-fill {
   fill: none;
   stroke-width: 1.55;
 }
 
-.capability-library__progress-track {
+.capability-library__progress-ring-track {
   stroke: var(--border-strong);
 }
 
-.capability-library__progress-fill {
+.capability-library__progress-ring-fill {
   stroke: var(--brand-primary);
   stroke-linecap: round;
+}
+
+.capability-library__progress-ring[data-status="active"] .capability-library__progress-ring-track {
+  stroke: color-mix(in srgb, var(--brand-primary-foreground) 34%, transparent);
+}
+
+.capability-library__progress-ring[data-status="active"] .capability-library__progress-ring-fill {
+  stroke: var(--brand-primary-foreground);
 }
 
 .capability-library__progress-ring > span {
@@ -1577,65 +1615,87 @@ html.theme-transitioning body main * {
   font-variant-numeric: tabular-nums;
 }
 
-.capability-library__chapters {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+.capability-library__visual-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  isolation: isolate;
 }
 
-.capability-library__category {
-  position: relative;
-  display: flex;
+.capability-library__scene-stage,
+.capability-library__chapters {
+  grid-area: 1 / 1;
   min-width: 0;
-  min-height: 64svh;
-  align-items: center;
-  padding: 9px;
+}
+
+.capability-library__scene-stage {
+  position: sticky;
+  top: 108px;
+  z-index: 0;
+  align-self: start;
+  height: min(72svh, 680px);
+  overflow: hidden;
   border: 1px solid var(--border-strong);
   border-radius: 4px;
-  isolation: isolate;
-  scroll-margin-top: 112px;
-}
-
-.capability-library__chapter-backdrop {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
   background: var(--surface);
+  pointer-events: none;
 }
 
-.capability-library__chapter-backdrop::after {
+.capability-library__scene-image {
   position: absolute;
   inset: 0;
-  content: "";
-  pointer-events: none;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--background) 10%, transparent), transparent 52%),
-    color-mix(in srgb, var(--background) 12%, transparent);
-}
-
-.capability-library__chapter-image {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 64svh;
   object-fit: cover;
-  filter: saturate(0.62) sepia(0.13) contrast(0.98) brightness(1.04);
-  will-change: opacity;
+  filter: saturate(0.58) sepia(0.1) contrast(0.98) brightness(1.05);
+  will-change: opacity, transform;
 }
 
-.capability-library__category[data-active="false"] .capability-library__chapter-image {
-  filter: saturate(0.48) sepia(0.1) contrast(0.94) brightness(1.1);
+.dark .capability-library__scene-image {
+  filter: grayscale(0.16) sepia(0.12) saturate(0.52) contrast(1.02) brightness(0.76);
 }
 
-.dark .capability-library__chapter-image {
-  filter: grayscale(0.24) sepia(0.16) saturate(0.48) contrast(1.02) brightness(0.74);
+.capability-library__scene-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--background) 10%, transparent), transparent 58%),
+    color-mix(in srgb, var(--background) 9%, transparent);
 }
 
-.dark .capability-library__category[data-active="false"] .capability-library__chapter-image {
-  filter: grayscale(0.32) sepia(0.13) saturate(0.42) contrast(0.98) brightness(0.68);
+.dark .capability-library__scene-wash {
+  background: color-mix(in srgb, var(--background) 18%, transparent);
+}
+
+.capability-library__chapters {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.capability-library__chapter-track {
+  position: relative;
+  min-width: 0;
+  min-height: 94svh;
+  scroll-margin-top: 116px;
+}
+
+.capability-library__category {
+  position: sticky;
+  top: 108px;
+  display: flex;
+  min-width: 0;
+  min-height: min(72svh, 680px);
+  align-items: center;
+  padding: clamp(0.6rem, 1.2vw, 1rem);
+  isolation: isolate;
+}
+
+.capability-library__chapter-image-mobile {
+  display: none;
 }
 
 .capability-library__glass-panel {
@@ -1644,19 +1704,28 @@ html.theme-transitioning body main * {
   width: 100%;
   min-width: 0;
   margin: auto;
-  padding: clamp(1.25rem, 2.3vw, 2rem);
-  border: 1px solid color-mix(in srgb, var(--border-strong) 82%, transparent);
+  padding: clamp(1.25rem, 2vw, 1.85rem);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 84%, transparent);
   border-radius: 3px;
-  background: color-mix(in srgb, var(--surface-raised) 90%, transparent);
-  box-shadow: 0 18px 54px -42px rgba(20, 19, 15, 0.42);
-  -webkit-backdrop-filter: blur(22px) saturate(1.06);
-  backdrop-filter: blur(22px) saturate(1.06);
+  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  box-shadow: 0 22px 60px -42px rgba(20, 19, 15, 0.48);
+  -webkit-backdrop-filter: blur(24px) saturate(1.04);
+  backdrop-filter: blur(24px) saturate(1.04);
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease,
+    background-color 260ms ease;
 }
 
 .dark .capability-library__glass-panel {
-  background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
-  border-color: color-mix(in srgb, var(--border-strong) 82%, transparent);
-  box-shadow: 0 24px 64px -42px rgba(0, 0, 0, 0.68);
+  border-color: color-mix(in srgb, var(--border-strong) 86%, transparent);
+  background: color-mix(in srgb, var(--surface-raised) 95%, transparent);
+  box-shadow: 0 24px 64px -42px rgba(0, 0, 0, 0.7);
+}
+
+.capability-library__category[data-active="false"] .capability-library__glass-panel {
+  opacity: 0.56;
+  transform: translateY(-8px) scale(0.992);
 }
 
 .capability-library__chapter-heading {
@@ -1677,7 +1746,7 @@ html.theme-transitioning body main * {
 
 .capability-library__item {
   min-width: 0;
-  padding: 0.85rem 0;
+  padding: 0.7rem 0;
   border-top: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
 }
 
@@ -1687,10 +1756,10 @@ html.theme-transitioning body main * {
 
 .capability-library__output {
   min-width: 0;
-  padding: 0.55rem 0.65rem;
+  padding: 0.5rem 0.6rem;
   border-left: 2px solid color-mix(in srgb, var(--brand-primary) 52%, var(--border));
   border-radius: 2px;
-  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
   overflow-wrap: anywhere;
 }
 
@@ -1705,63 +1774,159 @@ html.theme-transitioning body main * {
   border-top: 1px solid var(--border-strong);
 }
 
-@media (min-width: 1024px) {
-  .capability-library__category {
-    min-height: 68svh;
-  }
-
-  .capability-library__chapter-image {
-    min-height: 68svh;
-  }
-}
-
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .capability-library__layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 1.5rem;
   }
 
   .capability-library__progress-column {
+    z-index: 20;
+  }
+
+  .capability-library__progress-sticky {
+    position: sticky;
+    top: 84px;
+    padding: 0.8rem 1rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--surface-raised) 95%, transparent);
+    box-shadow: 0 12px 28px -24px rgba(20, 19, 15, 0.45);
+    -webkit-backdrop-filter: blur(20px) saturate(1.04);
+    backdrop-filter: blur(20px) saturate(1.04);
+  }
+
+  .dark .capability-library__progress-sticky {
+    background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+  }
+
+  .capability-library__progress-intro,
+  .capability-library__progress-current {
     display: none;
   }
 
+  .capability-library__progress-list {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+    margin: 0;
+  }
+
+  .capability-library__progress-step {
+    flex: 0 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .capability-library__progress-ring {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .capability-library__progress-step-copy {
+    max-width: 112px;
+  }
+
+  .capability-library__progress-step-label {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+
+  .capability-library__progress-step-count {
+    display: none;
+  }
+
+  .capability-library__progress-segment {
+    width: auto;
+    height: 38px;
+    flex: 1 1 auto;
+    margin-inline: 0.25rem;
+  }
+
+  .capability-library__progress-segment-track,
+  .capability-library__progress-segment-fill {
+    top: 19px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 1px;
+  }
+
+  .capability-library__progress-segment-fill {
+    transform-origin: left center;
+  }
+
+  .capability-library__visual-column {
+    display: block;
+  }
+
+  .capability-library__scene-stage {
+    display: none;
+  }
+
+  .capability-library__chapter-track {
+    min-height: 0;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .capability-library__chapter-track:last-child {
+    margin-bottom: 0;
+  }
+
   .capability-library__category {
+    position: relative;
+    top: auto;
     min-height: 0;
     align-items: stretch;
-    padding: 7px;
+    padding: 0;
+  }
+
+  .capability-library__category[data-active="false"] .capability-library__glass-panel {
+    opacity: 1;
+    transform: none;
+  }
+
+  .capability-library__chapter-image-mobile {
+    position: relative;
+    z-index: 0;
+    display: block;
+    height: clamp(190px, 29vw, 300px);
+    margin: 0 1rem -2rem;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    background: var(--surface);
   }
 
   .capability-library__chapter-image {
-    min-height: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.56) sepia(0.09) brightness(1.05);
+  }
+
+  .dark .capability-library__chapter-image {
+    filter: grayscale(0.18) sepia(0.12) saturate(0.5) brightness(0.76);
+  }
+
+  .capability-library__glass-panel {
+    width: calc(100% - 2rem);
+    margin: 0 auto;
+    padding: clamp(1.2rem, 3vw, 1.65rem);
+    background: color-mix(in srgb, var(--surface-raised) 95%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.03);
+    backdrop-filter: blur(22px) saturate(1.03);
   }
 
   .capability-library__chapter-heading .capability-library__progress-ring {
     display: inline-flex;
-  }
-
-  .capability-library__glass-panel {
-    background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
-    padding: clamp(1rem, 3vw, 1.5rem);
-  }
-
-  .capability-library__chapter-backdrop {
-    background: var(--surface-raised);
-  }
-
-  .capability-library__category {
-    margin-bottom: 1.5rem;
-  }
-
-  .capability-library__category:last-child {
-    margin-bottom: 0;
-  }
-
-  .capability-library__chapter-image {
-    filter: saturate(0.5) sepia(0.1) brightness(1.12);
-  }
-
-  .dark .capability-library__chapter-image {
-    filter: grayscale(0.28) sepia(0.14) saturate(0.42) brightness(0.72);
   }
 }
 
@@ -1781,29 +1946,126 @@ html.theme-transitioning body main * {
     border-left: 0;
   }
 
-  .capability-library__category {
-    padding: 5px;
+  .capability-library__progress-sticky {
+    position: relative;
+    top: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .capability-library__progress-list,
+  .capability-library__progress-intro,
+  .capability-library__progress-current {
+    display: none;
+  }
+
+  .capability-library__mobile-progress {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.15rem 0 0.5rem;
+  }
+
+  .capability-library__mobile-progress-copy {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .capability-library__mobile-progress-bars {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .capability-library__mobile-progress-bars span {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--border-strong);
+  }
+
+  .capability-library__mobile-progress-bars span[data-status="complete"],
+  .capability-library__mobile-progress-bars span[data-status="active"] {
+    background: var(--brand-primary);
+  }
+
+  .capability-library__chapter-image-mobile {
+    height: 166px;
+    margin: 0 0.5rem -1.4rem;
   }
 
   .capability-library__glass-panel {
+    width: calc(100% - 1rem);
     padding: 1rem;
+    background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
   }
 
   .capability-library__chapter-heading {
     gap: 0.7rem;
   }
 
+  .capability-library__chapter-heading .capability-library__progress-ring {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
   .capability-library__item {
-    padding: 0.75rem 0;
+    padding: 0.72rem 0;
+  }
+
+  .capability-library__footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-height: 759px) and (min-width: 1280px) {
+  .capability-library__progress-sticky {
+    position: relative;
+    top: auto;
+  }
+
+  .capability-library__scene-stage {
+    position: relative;
+    top: auto;
+    height: 420px;
+  }
+
+  .capability-library__chapter-track {
+    min-height: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .capability-library__category {
+    position: relative;
+    top: auto;
+    min-height: 0;
+  }
+
+  .capability-library__chapter-image-mobile {
+    display: block;
+    height: 180px;
+    margin: 0 1rem -1.5rem;
+  }
+
+  .capability-library__chapter-heading .capability-library__progress-ring {
+    display: inline-flex;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .capability-library__progress-ring,
   .capability-library__progress-step,
-  .capability-library__progress-step-state {
+  .capability-library__glass-panel {
     transition: none;
   }
 
+  .capability-library__scene-image,
   .capability-library__chapter-image {
     will-change: auto;
   }

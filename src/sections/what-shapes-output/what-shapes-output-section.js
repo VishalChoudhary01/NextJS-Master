@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Container } from "@/components/common/container";
 import { categories } from "@/sections/capabilities/capabilities.data";
@@ -128,31 +128,47 @@ const capabilityVisuals = {
   },
 };
 
-function CapabilityProgressRing({ index, progress, prefersReduced }) {
+function CapabilityProgressRing({
+  index,
+  progress,
+  status,
+  prefersReduced,
+}) {
+  const dashOffset =
+    status === "complete" ? 0 : status === "upcoming" || prefersReduced ? 1 : progress;
+
   return (
     <span
       className="capability-library__progress-ring"
+      data-status={status}
       role="img"
-      aria-label={`Chapter ${String(index + 1).padStart(2, "0")} reading progress`}
+      aria-label={
+        "Chapter " +
+        String(index + 1).padStart(2, "0") +
+        " " +
+        (status === "complete"
+          ? "complete"
+          : status === "active"
+            ? "in progress"
+            : "upcoming")
+      }
     >
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <circle
-          className="capability-library__progress-track"
+          className="capability-library__progress-ring-track"
           cx="20"
           cy="20"
           r="17"
           pathLength="1"
         />
         <motion.circle
-          className="capability-library__progress-fill"
+          className="capability-library__progress-ring-fill"
           cx="20"
           cy="20"
           r="17"
           pathLength="1"
           strokeDasharray="1 1"
-          style={{
-            strokeDashoffset: prefersReduced ? 1 : progress,
-          }}
+          style={{ strokeDashoffset: dashOffset }}
         />
       </svg>
       <span>{String(index + 1).padStart(2, "0")}</span>
@@ -164,14 +180,17 @@ function CapabilityProgressStep({
   category,
   index,
   active,
+  activeIndex,
   chapterRef,
   prefersReduced,
 }) {
   const { scrollYProgress } = useScroll({
     target: chapterRef,
-    offset: ["start 0.82", "end 0.22"],
+    offset: ["start 0.82", "end 0.18"],
   });
   const ringProgress = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  const status =
+    index < activeIndex ? "complete" : index === activeIndex ? "active" : "upcoming";
 
   return (
     <li
@@ -182,9 +201,10 @@ function CapabilityProgressStep({
       <CapabilityProgressRing
         index={index}
         progress={ringProgress}
+        status={status}
         prefersReduced={prefersReduced}
       />
-      <div className="min-w-0 flex-1">
+      <div className="capability-library__progress-step-copy">
         <p className="capability-library__progress-step-label">
           {category.label}
         </p>
@@ -192,9 +212,29 @@ function CapabilityProgressStep({
           {String(category.items.length).padStart(2, "0")} choices
         </p>
       </div>
-      <span
-        className="capability-library__progress-step-state"
-        aria-hidden="true"
+    </li>
+  );
+}
+
+function CapabilityProgressSegment({
+  index,
+  total,
+  storyProgress,
+  prefersReduced,
+}) {
+  const start = index / (total - 1);
+  const end = (index + 1) / (total - 1);
+  const fillProgress = useTransform(storyProgress, [start, end], [0, 1]);
+
+  return (
+    <li className="capability-library__progress-segment" aria-hidden="true">
+      <span className="capability-library__progress-segment-track" />
+      <motion.span
+        className="capability-library__progress-segment-fill"
+        style={{
+          scaleY: prefersReduced ? 0 : fillProgress,
+          scaleX: prefersReduced ? 0 : fillProgress,
+        }}
       />
     </li>
   );
@@ -203,110 +243,102 @@ function CapabilityProgressStep({
 function CapabilityCategory({
   category,
   index,
+  activeIndex,
   prefersReduced,
   story,
-  active,
   chapterRef,
 }) {
   const { scrollYProgress } = useScroll({
     target: chapterRef,
-    offset: ["start 0.82", "end 0.22"],
+    offset: ["start 0.82", "end 0.18"],
   });
   const ringProgress = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  const status =
+    index < activeIndex ? "complete" : index === activeIndex ? "active" : "upcoming";
+  const active = index === activeIndex;
 
   return (
-    <motion.article
+    <div
       ref={chapterRef}
       data-capability-chapter={category.id}
       data-active={active ? "true" : "false"}
-      initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
-      className="capability-library__category min-w-0"
+      className="capability-library__chapter-track"
     >
-      <div className="capability-library__chapter-backdrop" aria-hidden="true">
-        <motion.img
-          className="capability-library__chapter-image"
-          data-scene={story.id}
-          src={story.image}
-          alt=""
-          loading={index === 0 ? "eager" : "lazy"}
-          decoding="async"
-          style={{ objectPosition: story.imagePosition }}
-          initial={false}
-          animate={{ opacity: active ? 1 : 0.72 }}
-          transition={{
-            duration: prefersReduced ? 0 : 0.6,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        />
-      </div>
-
-      <div className="capability-library__glass-panel">
-        <div className="capability-library__chapter-heading">
-          <CapabilityProgressRing
-            index={index}
-            progress={ringProgress}
-            prefersReduced={prefersReduced}
+      <motion.article
+        data-active={active ? "true" : "false"}
+        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+        className="capability-library__category min-w-0"
+        style={{ zIndex: index + 2 }}
+      >
+        <div className="capability-library__chapter-image-mobile" aria-hidden="true">
+          <img
+            className="capability-library__chapter-image"
+            src={story.image}
+            alt=""
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
+            style={{ objectPosition: story.imagePosition }}
           />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-                Chapter {String(index + 1).padStart(2, "0")}
-              </p>
-              <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
-                {String(category.items.length).padStart(2, "0")} choices
-              </span>
-            </div>
-            <h4
-              id={`capability-${category.id}-heading`}
-              className="mt-1.5 text-[clamp(1.22rem,1.8vw,1.65rem)] font-semibold leading-[1.16] tracking-[-0.035em] text-foreground"
-            >
-              {story.heading}
-            </h4>
-            <p className="mt-2 max-w-[620px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
-              {category.summary}
-            </p>
-          </div>
         </div>
 
-        <ul className="capability-library__items mt-5">
-          {category.items.map((item, itemIndex) => (
-            <CapabilityItem key={item.name} item={item} index={itemIndex} />
-          ))}
-        </ul>
-      </div>
-    </motion.article>
+        <div className="capability-library__glass-panel">
+          <div className="capability-library__chapter-heading">
+            <CapabilityProgressRing
+              index={index}
+              progress={ringProgress}
+              status={status}
+              prefersReduced={prefersReduced}
+            />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+                  Chapter {String(index + 1).padStart(2, "0")}
+                </p>
+                <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                  {String(category.items.length).padStart(2, "0")} choices
+                </span>
+              </div>
+              <h4
+                id={"capability-" + category.id + "-heading"}
+                className="mt-1.5 text-[clamp(1.22rem,1.8vw,1.65rem)] font-semibold leading-[1.16] tracking-[-0.035em] text-foreground"
+              >
+                {story.heading}
+              </h4>
+              <p className="mt-2 max-w-[620px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
+                {category.summary}
+              </p>
+            </div>
+          </div>
+
+          <ul className="capability-library__items mt-5">
+            {category.items.map((item, itemIndex) => (
+              <CapabilityItem key={item.name} item={item} index={itemIndex} />
+            ))}
+          </ul>
+        </div>
+      </motion.article>
+    </div>
   );
 }
 
 export function WhatShapesOutputSection() {
   const prefersReduced = useReducedMotion();
-  const [activeStage, setActiveStage] = useState(0);
   const [activeCapability, setActiveCapability] = useState("build");
-  const storyRef = useRef(null);
   const capabilityStoryRef = useRef(null);
+  const capabilityChaptersRef = useRef(null);
   const capabilityChapterRefs = useRef(
     categories.map(() => ({ current: null })),
   );
-  const { scrollYProgress } = useScroll({
-    target: storyRef,
-    offset: ["start start", "end end"],
-  });
-  const connectorProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const { scrollYProgress: capabilityProgress } = useScroll({
-    target: capabilityStoryRef,
-    offset: ["start start", "end end"],
+    target: capabilityChaptersRef,
+    offset: ["start 72%", "end 32%"],
   });
-  const capabilityConnectorProgress = useTransform(
-    capabilityProgress,
-    [0, 1],
-    [0, 1],
-  );
 
   useEffect(() => {
-    const story = capabilityStoryRef.current;
+    const story = capabilityChaptersRef.current;
     if (!story || typeof IntersectionObserver === "undefined") return undefined;
 
     const chapters = story.querySelectorAll("[data-capability-chapter]");
@@ -323,8 +355,8 @@ export function WhatShapesOutputSection() {
       },
       {
         root: null,
-        rootMargin: "-44% 0px -44% 0px",
-        threshold: [0, 0.01],
+        rootMargin: "-46% 0px -46% 0px",
+        threshold: [0, 0.01, 0.08],
       },
     );
 
@@ -332,7 +364,11 @@ export function WhatShapesOutputSection() {
     return () => observer.disconnect();
   }, []);
 
-  const activeVisual = capabilityVisuals[activeCapability] || capabilityVisuals.build;
+  const activeIndex = Math.max(
+    0,
+    categories.findIndex((category) => category.id === activeCapability),
+  );
+  const activeCategory = categories[activeIndex] || categories[0];
 
   return (
     <section
@@ -360,122 +396,50 @@ export function WhatShapesOutputSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.22fr)] lg:gap-16">
-          <aside
-            className="output-pinned-rail hidden min-w-0 lg:block"
-            aria-label="Pinned overview of the three output stages"
-          >
-            <div className="output-pinned-rail__sticky sticky top-[100px]">
-              <div
-                className="relative overflow-hidden rounded-[4px] border border-border bg-surface-raised p-7"
-                style={{ minHeight: "min(66vh, 560px)", maxHeight: "calc(100vh - 128px)" }}
-              >
-                <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
-                  Architecture trace / 01—03
+        <div className="mt-12 grid border-y border-border-strong lg:grid-cols-3">
+          {outputStages.map((stage, index) => (
+            <motion.article
+              key={stage.number}
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.46, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className={
+                "min-w-0 py-8 lg:px-7 lg:py-9 " +
+                (index > 0 ? "border-t border-border lg:border-l lg:border-t-0" : "")
+              }
+            >
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-brand-primary">
+                  {stage.number}
+                </span>
+                <span className="h-px w-8 bg-brand-primary/60" aria-hidden="true" />
+                <p className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted">
+                  {stage.label}
                 </p>
-                <h3 className="mt-3 max-w-[260px] text-[21px] font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-                  From project choices to source files.
-                </h3>
-                <p className="mt-2 max-w-[270px] text-[11px] leading-[1.7] text-muted">
-                  The map stays in view while each part of the process moves through the reading
-                  area.
-                </p>
-
-                <div className="relative mt-9 flex flex-col gap-8">
-                  <span
-                    className="absolute bottom-4 left-[17px] top-4 w-px bg-border"
-                    aria-hidden="true"
-                  />
-                  <motion.span
-                    aria-hidden="true"
-                    className="absolute bottom-4 left-[17px] top-4 w-px origin-top bg-brand-primary"
-                    style={{ scaleY: prefersReduced ? 1 : connectorProgress }}
-                  />
-
-                  {outputStages.map((stage, index) => (
-                    <div key={stage.number} className="relative flex items-start gap-4">
-                      <span
-                        aria-current={activeStage === index ? "step" : undefined}
-                        className={
-                          "relative z-10 flex size-[35px] shrink-0 items-center justify-center rounded-full border font-mono text-[10px] font-semibold transition-colors duration-300 " +
-                          (activeStage === index
-                            ? "border-brand-primary bg-brand-primary text-brand-primary-foreground"
-                            : "border-border-strong bg-surface-raised text-muted")
-                        }
-                      >
-                        {stage.number}
-                      </span>
-                      <div className="min-w-0 pt-0.5">
-                        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-muted">
-                          {stage.number} / {stage.label}
-                        </p>
-                        <p className="mt-1 text-[13px] font-semibold text-foreground">
-                          {stage.label === "Inputs"
-                            ? "Project requirements"
-                            : stage.label === "Resolve"
-                              ? "Dependency plan"
-                              : "Generated architecture"}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="absolute inset-x-7 bottom-7 border-t border-border pt-4">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.13em] text-muted">
-                    Reading now
-                  </p>
-                  <p className="mt-1 text-[12px] font-medium text-foreground" aria-live="polite">
-                    {outputStages[activeStage].label}
-                  </p>
-                </div>
               </div>
-            </div>
-          </aside>
 
-          <div ref={storyRef} className="min-w-0">
-            {outputStages.map((stage, index) => (
-              <motion.article
-                key={stage.number}
-                initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.28 }}
-                onViewportEnter={() => setActiveStage(index)}
-                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-h-0 flex-col justify-center border-t border-border-strong py-11 first:border-t-0 lg:min-h-[60vh] lg:py-14"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-brand-primary">
-                    {stage.number}
-                  </span>
-                  <span className="h-px w-8 bg-brand-primary/60" aria-hidden="true" />
-                  <p className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted">
-                    {stage.label}
-                  </p>
-                </div>
+              <h3 className="mt-4 max-w-[420px] text-[clamp(1.25rem,1.8vw,1.65rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-foreground">
+                {stage.title}
+              </h3>
+              <p className="mt-3 max-w-[460px] text-[11px] leading-[1.8] text-muted sm:text-[12px]">
+                {stage.description}
+              </p>
 
-                <h3 className="mt-5 max-w-[560px] text-[clamp(1.45rem,2.35vw,2rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-foreground">
-                  {stage.title}
-                </h3>
-                <p className="mt-4 max-w-[560px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
-                  {stage.description}
-                </p>
-
-                <div className="mt-8 grid gap-x-7 gap-y-5 sm:grid-cols-2">
-                  {stage.details.map((detail) => (
-                    <div key={detail.label} className="min-w-0 border-l border-border-strong pl-4">
-                      <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
-                        {detail.label}
-                      </p>
-                      <p className="mt-1.5 text-[11px] leading-[1.7] text-foreground/85">
-                        {detail.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
-          </div>
+              <div className="mt-6 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {stage.details.map((detail) => (
+                  <div key={detail.label} className="min-w-0 border-l border-border-strong pl-3.5">
+                    <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+                      {detail.label}
+                    </p>
+                    <p className="mt-1.5 text-[10px] leading-[1.7] text-foreground/85">
+                      {detail.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.article>
+          ))}
         </div>
 
         <motion.div
@@ -575,59 +539,116 @@ export function WhatShapesOutputSection() {
               aria-label="Capability reading progress"
             >
               <div className="capability-library__progress-sticky">
-                <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
-                  Reading progress
-                </p>
-                <h4 className="mt-3 max-w-[230px] text-[19px] font-semibold leading-[1.2] tracking-[-0.035em] text-foreground">
-                  Five steps. One considered foundation.
-                </h4>
-                <p className="mt-2 max-w-[250px] text-[11px] leading-[1.7] text-muted">
-                  Scroll through each capability group to see what it adds to the generated project.
-                </p>
+                <div className="capability-library__progress-intro">
+                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                    Reading progress
+                  </p>
+                  <h4 className="mt-3 max-w-[250px] text-[19px] font-semibold leading-[1.2] tracking-[-0.035em] text-foreground">
+                    Five steps. One considered foundation.
+                  </h4>
+                  <p className="mt-2 max-w-[260px] text-[11px] leading-[1.7] text-muted">
+                    Move through each capability group to see how it shapes the generated project.
+                  </p>
+                </div>
 
                 <ol className="capability-library__progress-list">
-                  <span className="capability-library__progress-track" aria-hidden="true" />
-                  <motion.span
-                    className="capability-library__progress-fill"
-                    aria-hidden="true"
-                    style={{
-                      scaleY: prefersReduced ? 0 : capabilityConnectorProgress,
-                    }}
-                  />
                   {categories.map((category, index) => (
-                    <CapabilityProgressStep
-                      key={category.id}
-                      category={category}
-                      index={index}
-                      active={activeCapability === category.id}
-                      chapterRef={capabilityChapterRefs.current[index]}
-                      prefersReduced={prefersReduced}
-                    />
+                    <Fragment key={category.id}>
+                      <CapabilityProgressStep
+                        category={category}
+                        index={index}
+                        active={activeIndex === index}
+                        activeIndex={activeIndex}
+                        chapterRef={capabilityChapterRefs.current[index]}
+                        prefersReduced={prefersReduced}
+                      />
+                      {index < categories.length - 1 && (
+                        <CapabilityProgressSegment
+                          index={index}
+                          total={categories.length}
+                          storyProgress={capabilityProgress}
+                          prefersReduced={prefersReduced}
+                        />
+                      )}
+                    </Fragment>
                   ))}
                 </ol>
 
                 <div className="capability-library__progress-current" aria-live="polite">
                   <span>Currently exploring</span>
-                  <strong>
-                    {categories.find((category) => category.id === activeCapability)?.label ||
-                      categories[0].label}
-                  </strong>
+                  <strong>{activeCategory.label}</strong>
+                </div>
+
+                <div className="capability-library__mobile-progress" aria-hidden="true">
+                  <div className="capability-library__mobile-progress-copy">
+                    <span>Chapter {String(activeIndex + 1).padStart(2, "0")} / 05</span>
+                    <strong>{activeCategory.label}</strong>
+                  </div>
+                  <div className="capability-library__mobile-progress-bars">
+                    {categories.map((category, index) => (
+                      <span
+                        key={category.id}
+                        data-status={
+                          index < activeIndex
+                            ? "complete"
+                            : index === activeIndex
+                              ? "active"
+                              : "upcoming"
+                        }
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </aside>
 
-            <div className="capability-library__chapters">
-              {categories.map((category, index) => (
-                <CapabilityCategory
-                  key={category.id}
-                  category={category}
-                  index={index}
-                  story={capabilityVisuals[category.id]}
-                  active={activeCapability === category.id}
-                  chapterRef={capabilityChapterRefs.current[index]}
-                  prefersReduced={prefersReduced}
-                />
-              ))}
+            <div className="capability-library__visual-column">
+              <div className="capability-library__scene-stage" aria-hidden="true">
+                {categories.map((category, index) => {
+                  const story = capabilityVisuals[category.id];
+                  const active = activeIndex === index;
+
+                  return (
+                    <motion.img
+                      key={story.id}
+                      className="capability-library__scene-image"
+                      src={story.image}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority={index === 0 ? "high" : "auto"}
+                      style={{ objectPosition: story.imagePosition }}
+                      initial={false}
+                      animate={{
+                        opacity: active ? 1 : 0,
+                        scale: active ? 1 : 1.025,
+                      }}
+                      transition={{
+                        duration: prefersReduced ? 0 : 0.58,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    />
+                  );
+                })}
+                <div className="capability-library__scene-wash" />
+              </div>
+
+              <div
+                ref={capabilityChaptersRef}
+                className="capability-library__chapters"
+              >
+                {categories.map((category, index) => (
+                  <CapabilityCategory
+                    key={category.id}
+                    category={category}
+                    index={index}
+                    activeIndex={activeIndex}
+                    story={capabilityVisuals[category.id]}
+                    chapterRef={capabilityChapterRefs.current[index]}
+                    prefersReduced={prefersReduced}
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
