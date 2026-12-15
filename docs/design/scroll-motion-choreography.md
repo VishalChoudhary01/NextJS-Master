@@ -72,6 +72,14 @@ A section must not combine a sticky panel, a progressing connector, image parall
 
 Primary easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Use linear mapping only for scroll-linked progress. Keep opacity changes subtle; do not dim readable copy while it is in its active reading region.
 
+
+### Shared CTA interaction contract
+
+- **Solid:** a single Motion-driven diagonal highlight sweep on hover/focus, a 1px lift and a small trailing-icon nudge. The brass gradient remains theme-token driven and does not animate between unrelated hues.
+- **Outline:** a Motion SVG perimeter trace draws once on hover/focus while a low-opacity brass wash passes across the surface. Keep the outline visibly secondary.
+- Both variants use the same 140–200ms feedback rhythm, 4px radius and visible focus ring. No CSS keyframes, custom button stylesheet, particle burst, continuous glow or bounce.
+- Under reduced motion, keep the button fully styled and functional but render the decorative sweep/trace and lift in their resting state.
+
 ### 2.5 Reduced motion is a designed state
 
 When `prefers-reduced-motion: reduce` is enabled:
@@ -803,7 +811,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 - [ ] Comparison copy sits on its separate opaque glass plane, never on top of image detail.
 - [ ] CSS fallback remains attractive if a photo request fails.
 - [ ] Crop and focal point are correct at 1440, 1280, 1024, 768, 390 and 360px.
-- [ ] Text contrast is acceptable in light and dark themes.
+- [ ] Text contrast is acceptable in light and dark themes. Shared solid/outline CTAs are checked in page light, page dark and the local dark-section scope.
 - [ ] Images do not become full-bleed wallpaper or obscure the diagram/copy.
 - [ ] No unapproved stock photography appears in other sections.
 
