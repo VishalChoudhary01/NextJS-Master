@@ -26,7 +26,6 @@ export function ValidationStep({ step, index, prefersReduced }) {
           <Icon
             ref={iconRef}
             size={17}
-            color="currentColor"
             duration={0.7}
             isAnimated={!prefersReduced}
             aria-hidden="true"
