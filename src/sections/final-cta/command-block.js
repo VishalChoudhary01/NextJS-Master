@@ -31,8 +31,7 @@ export function CommandBlock() {
 
     resetTimerRef.current = window.setTimeout(() => {
       setCopyState("idle");
-      animate(".cta-clipboard-outline", { pathLength: 0, opacity: 0 }, { duration: 0.16 });
-      animate(".cta-clipboard-check", { pathLength: 0, opacity: 0 }, { duration: 0.16 });
+      animate(".cta-copy-payload", { opacity: 0, x: 0, y: 0, scale: 1 }, { duration: 0.16 });
       animate(".cta-copy-selection", { opacity: 0, scaleX: 0 }, { duration: 0.16 });
       resetTimerRef.current = null;
     }, 1650);
@@ -83,28 +82,15 @@ export function CommandBlock() {
         { duration: 0.72, ease: springEase },
       );
 
-      await Promise.all([
-        animate(
-          ".cta-copy-payload",
-          {
-            opacity: [0, 1, 1, 0],
-            x: [0, targetX * 0.34, targetX * 0.76, targetX],
-            y: [0, targetY - 12, targetY - 7, targetY],
-            scale: [1, 0.9, 0.62, 0.24],
-          },
-          { duration: 0.94, ease: springEase },
-        ),
-        animate(
-          ".cta-clipboard-outline",
-          { pathLength: [0, 1], opacity: [0, 1] },
-          { duration: 0.64, delay: 0.27, ease: springEase },
-        ),
-      ]);
-
       await animate(
-        ".cta-clipboard-check",
-        { pathLength: [0, 1], opacity: [0, 1] },
-        { duration: 0.3, ease: springEase },
+        ".cta-copy-payload",
+        {
+          opacity: [0, 1, 1, 0],
+          x: [0, targetX * 0.34, targetX * 0.76, targetX],
+          y: [0, targetY - 12, targetY - 7, targetY],
+          scale: [1, 0.9, 0.62, 0.24],
+        },
+        { duration: 0.94, ease: springEase },
       );
     } catch {
       // Clipboard success is authoritative; an animation interruption must not
@@ -208,7 +194,7 @@ export function CommandBlock() {
                     : { opacity: 0, x: 0 }}
                   transition={prefersReduced
                     ? { duration: 0 }
-                    : { duration: 0.72, delay: 0.74, ease: springEase }}
+                    : { duration: 0.98, delay: 0.02, ease: springEase }}
                   className="absolute left-0 top-[2px] h-[1.05em] w-px bg-[#EBC45D]"
                 />
               </span>
@@ -259,6 +245,12 @@ export function CommandBlock() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: clipboardVisible ? 1 : 0, opacity: clipboardVisible ? 1 : 0 }}
+                transition={{
+                  duration: prefersReduced ? 0 : clipboardVisible ? 0.64 : 0.18,
+                  delay: !prefersReduced && clipboardVisible ? 0.27 : 0,
+                  ease: springEase,
+                }}
               />
               <motion.path
                 d="M9 4.5h6a1.5 1.5 0 0 1 1.5 1.5v1H7.5V6A1.5 1.5 0 0 1 9 4.5Z"
@@ -267,7 +259,7 @@ export function CommandBlock() {
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: clipboardVisible ? 1 : 0, opacity: clipboardVisible ? 1 : 0 }}
-                transition={{ duration: prefersReduced ? 0 : 0.24, delay: prefersReduced ? 0 : 0.08 }}
+                transition={{ duration: prefersReduced ? 0 : clipboardVisible ? 0.24 : 0.14, delay: prefersReduced ? 0 : clipboardVisible ? 0.08 : 0 }}
               />
               <motion.path
                 className="cta-clipboard-check"
@@ -277,6 +269,14 @@ export function CommandBlock() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
+                animate={{
+                  pathLength: copyState === "copied" ? 1 : 0,
+                  opacity: copyState === "copied" ? 1 : 0,
+                }}
+                transition={{
+                  duration: prefersReduced ? 0 : copyState === "copied" ? 0.3 : 0.14,
+                  ease: springEase,
+                }}
               />
             </motion.svg>
           </motion.button>
