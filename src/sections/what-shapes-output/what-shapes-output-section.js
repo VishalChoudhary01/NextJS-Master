@@ -62,7 +62,7 @@ const capabilityCount = categories.reduce(
 function CapabilityItem({ item, index }) {
   return (
     <li className="capability-library__item">
-      <div className="grid min-w-0 gap-2.5 sm:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] sm:gap-4">
+      <div className="grid min-w-0 gap-2.5 lg:grid-cols-[minmax(0,1.08fr)_minmax(180px,0.92fr)] lg:gap-4">
         <div className="min-w-0">
           <div className="flex items-start gap-2.5">
             <span className="mt-[2px] shrink-0 font-mono text-[9px] tabular-nums text-brand-primary/80">
