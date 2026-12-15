@@ -667,3 +667,28 @@ The five capability chapters now use one persistent image stage on desktop rathe
 ### Stacking refinement
 - On desktop, subsequent chapter tracks overlap the preceding track by 12svh. Later chapter panels receive higher stacking order, producing a deliberate card-over-card handoff.
 - Keep inactive glass panels fully opaque. Do not fade the text plane; the photograph is atmospheric and must never compete with reading contrast.
+
+
+---
+
+## 15 December 2026 — Capability reading scene: single pinned panel
+
+The capability section no longer stacks five independent sticky content panels. The final structure is one sticky stage controlled by a separate scroll sequence.
+
+- Desktop left progress rail and right image/content stage remain sticky at the same top offset.
+- Five invisible trigger zones establish the vertical scroll duration. The active trigger changes the shared image layers and the one visible frosted content panel.
+- All five images are preloaded and share the same stage dimensions/crop. Crossfade duration is approximately 580ms, with only a subtle 1.018-to-1 scale settle.
+- The active glass panel changes with a short opacity/8–10px reveal. Do not animate layout dimensions or overlap two readable content panels.
+- Progress nodes are distinct circles. Four explicit connector segments stop at the circle boundaries. The active circle receives a solid brass fill; the SVG ring uses a contrasting stroke.
+- Tablet uses sticky horizontal progress navigation and five normal-flow image/content chapters. Mobile removes sticky behavior and uses a compact position strip plus per-chapter image and ring.
+- At desktop heights below 760px, switch to the responsive normal-flow treatment.
+- Keep reduced-motion mode readable: no image scale/crossfade timing and no scroll-linked motion; the active chapter and all content remain available.
+
+**Pass conditions**
+1. Exactly one chapter content panel is visible in the desktop sticky scene.
+2. The right image viewport never moves with an individual chapter.
+3. Chapter image and content change together on downward and upward scrolling.
+4. The left progress rail stays pinned for the full trigger sequence and releases at its end.
+5. No connector crosses a ring; the active ring has a solid brass center and readable number.
+6. No hidden content, nested scroll region, horizontal overflow or faded inactive text.
+7. Tablet/mobile render every complete chapter in normal document flow.

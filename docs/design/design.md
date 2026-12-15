@@ -1634,3 +1634,37 @@ The capability library is implemented as a responsive five-chapter reading scene
 ### Stacking refinement
 - Consecutive desktop chapter tracks overlap by 12svh. The later panel has the higher stacking layer and enters over the preceding fully opaque glass panel.
 - Inactive glass panels remain opaque; do not fade their copy and allow the image to show through text. The image crossfade remains independent underneath the content stack.
+
+
+---
+
+## 15 December 2026 — Capability reading scene: single pinned panel
+
+This is the authoritative capability-library layout. It replaces the prior implementation that used five independently sticky chapter cards.
+
+### Desktop (1280px+ and viewport height 760px+)
+- Two-column reading composition: pinned progress rail at left; one pinned image/content stage at right.
+- The right stage owns one shared image viewport. Five chapter-specific images are layered in that viewport and crossfade as the active chapter changes.
+- Exactly one frosted-glass capability panel is mounted in the stage at a time. Its heading, summary, five/three/etc. capability rows and generated output change with the active chapter. Do not stack five sticky cards.
+- A separate sequence of five equal-height, non-visible chapter trigger zones supplies scroll length and drives the active chapter. It has no content of its own.
+- The progress rail and right stage are siblings in the same tall grid row. Each sticky element has the same top offset and stays pinned only while the trigger sequence exists.
+- Five circular progress nodes are joined by four dedicated connector segments. The segments never pass through the ring centres. The active node has a filled brass surface and a contrasting number; its SVG outer ring fills during the current chapter.
+- Use a 92% raised surface opacity and 24px blur in light mode; 95% in dark mode. Keep image grading calm and retain strong text contrast.
+
+### Tablet (768–1279px) and short-height landscape desktop
+- Disable the desktop sticky stage and hidden trigger sequence.
+- Show a sticky horizontal five-chapter navigator with compact filled/unfilled circles and a separate five-part progress line.
+- Render all five actual chapter panels in normal document flow, with the matching chapter photograph above and behind the lower glass-panel edge.
+
+### Mobile (below 768px)
+- No sticky navigation, sticky scene or stacked panels.
+- Show only the current chapter label and five-part compact progress strip.
+- Keep the chapter ring beside its heading, with a brass-filled active center.
+- Render one image followed by its own frosted panel for each chapter.
+
+### Motion and content
+- Desktop active state uses an IntersectionObserver reading zone and works in both scroll directions.
+- Image crossfade: 580ms, opacity plus a restrained scale settle. Content panel change: short opacity/vertical entrance; no layout-wide movement.
+- At all sizes, preserve all 17 options, full descriptions, effect labels and output paths.
+- Inputs → Resolve → Write remains a compact three-column explanation above the library; it does not add a second pinned rail.
+- No individual chapter panels are sticky on their own. Do not use 100vw breakout, parallax or nested scroll containers.
