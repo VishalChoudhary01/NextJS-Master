@@ -7,6 +7,7 @@ import {
   useInView,
   useMotionValue,
   useReducedMotion,
+  useSpring,
   useTransform,
 } from "motion/react";
 import { terminalSequence, terminalStaticLines } from "./terminal-commands";
@@ -28,17 +29,16 @@ const outputGroupVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.055,
+      staggerChildren: 0.045,
     },
   },
 };
 
 const outputLineVariants = {
-  hidden: { opacity: 0, y: 3 },
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.2, ease: easeOut },
+    transition: { duration: 0.18, ease: easeOut },
   },
 };
 
@@ -55,19 +55,29 @@ const statusLabels = {
   replaying: "replay",
 };
 
-function AnimatedTextLine({ prefix, text, typingClip, cursorX }) {
+function TextValue({ text, active, typingClip, cursorX }) {
   return (
-    <div className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]">
-      <span className="shrink-0 select-none text-[#A8B0B8]">{prefix}</span>
-      <span className="relative inline-flex min-w-0 whitespace-pre">
-        <motion.span className="inline-block" style={{ clipPath: typingClip }}>{text}</motion.span>
-        <motion.span
-          aria-hidden="true"
-          className="absolute left-0 top-[3px] h-[0.9em] w-[0.42em] bg-[#E2D9BF]"
-          style={{ x: cursorX }}
-        />
-      </span>
-    </div>
+    <span className="relative inline-block min-w-0 whitespace-pre">
+      {active ? (
+        <>
+          <motion.span
+            className="inline-block whitespace-pre"
+            style={{ clipPath: typingClip }}
+          >
+            {text}
+          </motion.span>
+          <motion.span
+            aria-hidden="true"
+            className="absolute left-0 top-[3px] h-[0.9em] w-[0.42em] bg-[#E2D9BF]"
+            style={{ x: cursorX }}
+            animate={{ opacity: [1, 0, 1] }}
+            transition={{ duration: 0.96, ease: "linear", repeat: Infinity }}
+          />
+        </>
+      ) : (
+        text
+      )}
+    </span>
   );
 }
 
@@ -80,7 +90,10 @@ function OutputGroup({ event, reduced }) {
     return (
       <div className="space-y-0">
         {lines.map((line, index) => (
-          <div className={className + " " + (toneClasses[line.tone] || toneClasses.muted)} key={event.id + "-" + index}>
+          <div
+            className={className + " " + (toneClasses[line.tone] || toneClasses.muted)}
+            key={event.id + "-" + index}
+          >
             {line.text || " "}
           </div>
         ))}
@@ -113,7 +126,6 @@ function ChoiceBlock({
   active = false,
   activeIndex,
   activeSelections = [],
-  reduced = false,
 }) {
   const isMulti = event.type === "multi-choice";
   const finalIndex = event.selectedIndex ?? 0;
@@ -129,16 +141,16 @@ function ChoiceBlock({
       </div>
 
       <div className="relative mt-1 pl-1">
-        {active && !reduced ? (
+        {active ? (
           <motion.div
             aria-hidden="true"
             className="absolute left-0 right-0 top-0 h-5 border border-[#B9974B]/30 bg-[#B9974B]/[0.09]"
             animate={{ y: cursorIndex * rowHeight }}
             transition={{
               type: "spring",
-              stiffness: 390,
+              stiffness: 360,
               damping: 34,
-              mass: 0.48,
+              mass: 0.5,
             }}
           />
         ) : null}
@@ -170,7 +182,7 @@ function ChoiceBlock({
         })}
       </div>
 
-      <div className="mt-1 pl-1 text-[#858B93]">
+      <div className="mt-1 min-h-4 pl-1 text-[#858B93]">
         <span className="mr-2 text-[#A8B0B8]">↳</span>
         {active
           ? isMulti
@@ -184,33 +196,67 @@ function ChoiceBlock({
   );
 }
 
-function TerminalEvent({ event, reduced }) {
+function TerminalEvent({
+  event,
+  reduced,
+  activeText,
+  activeChoice,
+  activeChoiceIndex,
+  activeSelections,
+  typingClip,
+  cursorX,
+}) {
   if (event.type === "command") {
+    const isTyping = activeText?.id === event.id;
+
     return (
       <div className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]">
         <span className="shrink-0 select-none text-[#A8B0B8]">$</span>
-        <span className="min-w-0 whitespace-pre-wrap break-all">{event.command}</span>
+        <span className="min-w-0 whitespace-pre-wrap break-words">
+          <TextValue
+            text={event.command}
+            active={isTyping}
+            typingClip={typingClip}
+            cursorX={cursorX}
+          />
+        </span>
       </div>
     );
   }
 
   if (event.type === "input") {
+    const isTyping = activeText?.id === event.id;
+
     return (
       <div className="font-mono text-[10px] leading-[1.75] sm:text-[11px] xl:text-[11.5px]">
         <div className="text-[#8DB9C8]">
           <span className="mr-2 text-[#C2A15A]">◇</span>
           {event.question}
         </div>
-        <div className="flex items-start gap-2 text-[#E3E6E8]">
-          <span className="text-[#A8B0B8]">│</span>
-          <span className="whitespace-pre-wrap break-words">{event.value}</span>
+        <div className="flex min-w-0 items-start gap-2 text-[#E3E6E8]">
+          <span className="shrink-0 text-[#A8B0B8]">│</span>
+          <span className="min-w-0 whitespace-pre-wrap break-words">
+            <TextValue
+              text={event.value}
+              active={isTyping}
+              typingClip={typingClip}
+              cursorX={cursorX}
+            />
+          </span>
         </div>
       </div>
     );
   }
 
   if (event.type === "choice" || event.type === "multi-choice") {
-    return <ChoiceBlock event={event} reduced={reduced} />;
+    return (
+      <ChoiceBlock
+        event={event}
+        active={activeChoice?.id === event.id}
+        activeIndex={activeChoiceIndex}
+        activeSelections={activeSelections}
+      />
+    );
   }
 
   return <OutputGroup event={event} reduced={reduced} />;
@@ -245,10 +291,26 @@ export function GeneratorPreview() {
     ([progress, length]) => `${progress * length}ch`,
   );
 
+  const scrollTarget = useMotionValue(0);
+  const smoothScrollTop = useSpring(scrollTarget, {
+    stiffness: 150,
+    damping: 32,
+    mass: 0.9,
+    restDelta: 0.5,
+  });
+
   const isInView = useInView(viewportRef, {
     once: true,
     amount: 0.14,
   });
+
+  useEffect(() => {
+    return smoothScrollTop.on("change", (top) => {
+      const viewport = viewportRef.current;
+      if (!viewport || !shouldFollowRef.current) return;
+      viewport.scrollTop = top;
+    });
+  }, [smoothScrollTop]);
 
   useEffect(() => {
     if (!scrollRevision || isReduced || showStaticTranscript) return;
@@ -256,17 +318,9 @@ export function GeneratorPreview() {
     const viewport = viewportRef.current;
     if (!viewport || !shouldFollowRef.current) return;
 
-    const distanceFromBottom =
-      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
-
-    if (distanceFromBottom < 8) return;
-
     autoScrollRef.current = true;
-    viewport.scrollTo({
-      top: viewport.scrollHeight,
-      behavior: "smooth",
-    });
-  }, [scrollRevision, isReduced, showStaticTranscript]);
+    scrollTarget.set(viewport.scrollHeight);
+  }, [scrollRevision, isReduced, scrollTarget, showStaticTranscript]);
 
   useEffect(() => {
     if (isReduced) {
@@ -306,6 +360,10 @@ export function GeneratorPreview() {
         setActiveChoice(null);
         setActiveSelections([]);
         setPhase("starting");
+        scrollTarget.jump(0);
+        smoothScrollTop.jump(0);
+        if (viewportRef.current) viewportRef.current.scrollTop = 0;
+
         await wait(1000);
         if (stopped) return;
 
@@ -319,10 +377,9 @@ export function GeneratorPreview() {
 
             typingProgress.set(0);
             typingLength.set(value.length);
+            setHistory((previous) => [...previous, event]);
             setActiveText({
               id: event.id,
-              type: event.type,
-              question: event.question,
               prefix,
               text: value,
             });
@@ -340,7 +397,6 @@ export function GeneratorPreview() {
             typingControlsRef.current = null;
             if (stopped) return;
 
-            setHistory((previous) => [...previous, event]);
             setActiveText(null);
             await wait(event.hold ?? 180);
             if (stopped) return;
@@ -349,6 +405,7 @@ export function GeneratorPreview() {
 
           if (event.type === "choice" || event.type === "multi-choice") {
             const startingIndex = event.startIndex ?? 0;
+            setHistory((previous) => [...previous, event]);
             setActiveChoice(event);
             setActiveChoiceIndex(startingIndex);
             setActiveSelections([]);
@@ -382,7 +439,6 @@ export function GeneratorPreview() {
             await wait(event.confirmDelay ?? 260);
             if (stopped) return;
 
-            setHistory((previous) => [...previous, event]);
             setActiveChoice(null);
             setActiveSelections([]);
             await wait(event.hold ?? 180);
@@ -430,12 +486,20 @@ export function GeneratorPreview() {
   }, [
     isInView,
     isReduced,
+    scrollTarget,
+    smoothScrollTop,
     typingLength,
     typingProgress,
   ]);
 
   function markManualScrollIntent() {
+    const viewport = viewportRef.current;
+    shouldFollowRef.current = false;
     autoScrollRef.current = false;
+
+    if (!viewport) return;
+    scrollTarget.jump(viewport.scrollTop);
+    smoothScrollTop.jump(viewport.scrollTop);
   }
 
   function handleViewportScroll() {
@@ -446,14 +510,16 @@ export function GeneratorPreview() {
       viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
 
     if (autoScrollRef.current) {
-      if (distanceFromBottom < 24) {
-        autoScrollRef.current = false;
-        shouldFollowRef.current = true;
-      }
+      if (distanceFromBottom < 24) autoScrollRef.current = false;
       return;
     }
 
     shouldFollowRef.current = distanceFromBottom < 36;
+
+    if (shouldFollowRef.current) {
+      scrollTarget.set(viewport.scrollHeight);
+      autoScrollRef.current = true;
+    }
   }
 
   const isStatic = isReduced || showStaticTranscript;
@@ -517,46 +583,18 @@ export function GeneratorPreview() {
         >
           <div className="space-y-[5px]">
             {visibleHistory.map((event) => (
-              <TerminalEvent key={event.id} event={event} reduced={isStatic} />
-            ))}
-
-            {!isStatic && activeText ? (
-              <div className="space-y-0.5">
-                {activeText.type === "input" ? (
-                  <div className="font-mono text-[10px] leading-[1.75] text-[#8DB9C8] sm:text-[11px]">
-                    <span className="mr-2 text-[#C2A15A]">◇</span>
-                    {activeText.question}
-                  </div>
-                ) : null}
-                <AnimatedTextLine
-                  prefix={activeText.prefix}
-                  text={activeText.text}
-                  typingClip={typingClip}
-                  cursorX={cursorX}
-                />
-              </div>
-            ) : null}
-
-            {!isStatic && activeChoice ? (
-              <ChoiceBlock
-                event={activeChoice}
-                active
-                activeIndex={activeChoiceIndex}
+              <TerminalEvent
+                key={event.id}
+                event={event}
+                reduced={isStatic}
+                activeText={!isStatic && activeText?.id === event.id ? activeText : null}
+                activeChoice={!isStatic && activeChoice?.id === event.id ? activeChoice : null}
+                activeChoiceIndex={activeChoiceIndex}
                 activeSelections={activeSelections}
+                typingClip={typingClip}
+                cursorX={cursorX}
               />
-            ) : null}
-
-            {!isStatic && (phase === "standby" || phase === "starting") && !activeText && !activeChoice ? (
-              <div className="flex items-center gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px]">
-                <span className="text-[#A8B0B8]">$</span>
-                <motion.span
-                  aria-hidden="true"
-                  className="inline-block h-[0.9em] w-[0.42em] bg-[#E2D9BF]"
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{ duration: 0.96, ease: "linear", repeat: Infinity }}
-                />
-              </div>
-            ) : null}
+            ))}
           </div>
         </div>
 
