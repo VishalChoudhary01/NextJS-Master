@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" width="860" height="240" role="img" aria-labelledby="title desc">
   <title id="title">NextJS Master</title>
-  <desc id="desc">The stepped brass N symbol beside the two-line NextJS Master wordmark.</desc>
+  <desc id="desc">The stepped brass N symbol beside the two-line NextJS Master wordmark, with Master in a brass gradient.</desc>
   <defs>
     <linearGradient id="horizontal-main" x1="18" y1="20" x2="106" y2="106" gradientUnits="userSpaceOnUse">
       <stop stop-color="#EBC45D"/><stop offset="1" stop-color="#C39A43"/>
@@ -8,14 +8,20 @@
     <linearGradient id="horizontal-secondary" x1="38" y1="20" x2="88" y2="108" gradientUnits="userSpaceOnUse">
       <stop stop-color="#C39A43"/><stop offset="1" stop-color="#EBC45D"/>
     </linearGradient>
+    <linearGradient id="master-wordmark" x1="132" y1="80" x2="270" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EBC45D"/>
+      <stop offset="1" stop-color="#C39A43"/>
+    </linearGradient>
   </defs>
-  <g><path d="M14 40 C14 30 24 24 33 29 L108 72.5 V101 L14 56.2 Z" fill="url(#horizontal-main)"/>
-  <path d="M14 53 L31 63 L31 101 L14 111 Z" fill="url(#horizontal-main)"/>
-  <path d="M37 66 L54 76 L54 107 L37 97 Z" fill="url(#horizontal-secondary)"/>
-  <path d="M72 28.5 L86 20 L86 49 L72 41.5 Z" fill="url(#horizontal-secondary)"/>
-  <path d="M91 14 L108 4.5 V63 L91 53 Z" fill="url(#horizontal-main)"/></g>
+  <g>
+    <path d="M14 40 C14 30 24 24 33 29 L108 72.5 V101 L14 56.2 Z" fill="url(#horizontal-main)"/>
+    <path d="M14 53 L31 63 L31 101 L14 111 Z" fill="url(#horizontal-main)"/>
+    <path d="M37 66 L54 76 L54 107 L37 97 Z" fill="url(#horizontal-secondary)"/>
+    <path d="M72 28.5 L86 20 L86 49 L72 41.5 Z" fill="url(#horizontal-secondary)"/>
+    <path d="M91 14 L108 4.5 V63 L91 53 Z" fill="url(#horizontal-main)"/>
+  </g>
   <g font-family="Instrument Sans, Inter, Arial, sans-serif" font-weight="760" letter-spacing="-1.7">
     <text x="132" y="54" font-size="42" fill="#F2F0E9">NextJS</text>
-    <text x="132" y="96" font-size="42" fill="#EBC45D">Master</text>
+    <text x="132" y="96" font-size="42" fill="url(#master-wordmark)">Master</text>
   </g>
 </svg>

@@ -9,6 +9,12 @@ const dimensions = {
   large: { image: 50, top: "text-[20px]", bottom: "text-[22px]" },
 };
 
+const masterGradient =
+  "bg-gradient-to-r from-[#765300] to-[#A17A27] dark:from-[#EBC45D] dark:to-[#C39A43] bg-clip-text text-transparent";
+
+const inverseMasterGradient =
+  "bg-gradient-to-r from-[#EBC45D] to-[#C39A43] bg-clip-text text-transparent";
+
 export function Logo({ size = "default", className = "", inverse = false }) {
   const prefersReducedMotion = useReducedMotion();
   const scale = dimensions[size] || dimensions.default;
@@ -56,7 +62,7 @@ export function Logo({ size = "default", className = "", inverse = false }) {
         <span className={scale.top + " font-bold " + (inverse ? "text-[#F2F0E9]" : "text-[#191A1D] dark:text-[#F2F0E9]")}>
           NextJS
         </span>
-        <span className={scale.bottom + " mt-[2px] font-extrabold " + (inverse ? "text-[#EBC45D]" : "text-[#765300] dark:text-[#EBC45D]")}>
+        <span className={scale.bottom + " mt-[2px] font-extrabold " + (inverse ? inverseMasterGradient : masterGradient)}>
           Master
         </span>
       </span>
