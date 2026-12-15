@@ -658,33 +658,7 @@ html.theme-transitioning body main * {
   background: #514C3D;
 }
 
-.cli-terminal__cursor {
-  display: inline-block;
-  width: 6px;
-  height: 12px;
-  margin-left: 2px;
-  vertical-align: -2px;
-  background: #E2D9BF;
-  animation: cli-terminal-cursor 980ms step-end infinite;
-}
-
-.cli-terminal__status-dot {
-  animation: cli-terminal-status 1.8s ease-in-out infinite;
-}
-
-@keyframes cli-terminal-cursor {
-  0%, 48% { opacity: 1; }
-  49%, 100% { opacity: 0; }
-}
-
-@keyframes cli-terminal-status {
-  0%, 100% { opacity: 0.62; }
-  50% { opacity: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cli-terminal__cursor,
-  .cli-terminal__status-dot,
   .wizard-progress-panel[data-active="true"] {
     animation: none;
   }
