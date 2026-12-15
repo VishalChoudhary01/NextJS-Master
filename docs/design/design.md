@@ -695,7 +695,7 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 - Reveal the heading once with a short opacity/6px settle.
 - Reveal the execution-path workspace as one composition; step content follows with a restrained 45–60ms stagger.
 - Reveal the conditional-gate rows and recovery rows once in reading order. Movement stays within 4–6px with short opacity transitions.
-- Use the installed `@animateicons/react/lucide` icons for the four execution moments. Their path-level hover animation is a small affordance, not a status signal; disable it when reduced motion is requested. No animated checkmarks, spinner, shimmer, percentage counter, progress fill, terminal typing, fake build output, automatic “passed” state or scroll-scrub.
+- Use the installed `@animateicons/react/lucide` icons for the four execution moments. Hovering anywhere on an execution moment triggers its icon's path-level animation through `useIconHover`; the icon does not autoplay on reveal and is disabled when reduced motion is requested. No animated checkmarks, spinner, shimmer, percentage counter, progress fill, terminal typing, fake build output, automatic “passed” state or scroll-scrub.
 - Reduced motion renders every item immediately with no stagger or movement.
 
 **Implementation status — 15 December 2026**
@@ -703,7 +703,7 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 - The seamless micro-speckle asset is committed at `public/brand/artwork/validation-paper-grain.svg`; it contains only irregular, low-contrast circles and no directional or geometric marks.
 - `validation-section.js` applies the static grain and diffuse radial falloff through Tailwind utilities. `globals.css` no longer contains the validation blueprint artwork rules.
 - `validation-pipeline.js` now presents the four audited execution moments, the always-on production build, conditional checks, the three recovery outcomes and the separate promotion rule inside one opaque workspace.
-- `validation-step.js` uses the project's installed AnimateIcons Lucide package for path-level hover motion; animation is disabled when reduced motion is requested.
+- `validation-step.js` uses the project's installed AnimateIcons Lucide package and `useIconHover` so the whole execution moment triggers its path-level hover motion; animation is disabled when reduced motion is requested.
 
 **Truthfulness and implementation constraints**
 
