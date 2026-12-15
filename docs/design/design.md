@@ -1469,3 +1469,20 @@ Do not begin a section implementation until its image source, desktop layout, mo
 - [ ] Reduced-motion users receive the full information without autoplay, parallax or long entrance transitions.
 - [ ] Existing SEO, PWA/service worker, metadata, npm stats, real CLI video and chapter navigation remain intact.
 - [ ] No component implementation was changed during the planning/documentation pass; implementation begins only against this approved map.
+
+
+---
+
+## 25. Scroll motion and sticky-scene authority — 15 December 2026
+
+The page-wide motion plan has been reworked because the earlier implementation used too many similar small fade-and-rise reveals. The next motion implementation must not add effects section by section without an interaction model.
+
+**The implementation-ready specification is now [scroll-motion-choreography.md](./scroll-motion-choreography.md).** It is the authority for:
+- The page-wide motion budget and which sections intentionally remain still.
+- Section-specific scroll triggers, entrance behavior, parallax ranges and reduced-motion behavior.
+- The one desktop sticky narrative in **Behind the generator**, including sticky containment constraints and mobile fallback.
+- Reader-driven progress in **The work before the work**, diagram connector reveals and image placement.
+- Pexels image choices, exact direct CDN URLs, crop purpose and delivery fallback.
+- Source-file mapping, phased implementation order, QA checklist and definition of done.
+
+This section supersedes any conflicting *motion behavior* in §§7, 16 and 18–24. It does not supersede the audited CLI behavior, the approved page order, the brand tokens or product-accuracy constraints. Do not interpret this revision as permission to add animation to every section. The npm trust strip, Real configurations, UI primitives, CLI recording and footer are intentionally quiet.

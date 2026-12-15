@@ -1,46 +1,58 @@
 # Landing page asset manifest
 
-This file records the visual assets that support the page story. Keep the page selective: visual layers should clarify the narrative, not become wallpaper.
+**Revision:** 15 December 2026  
+**Source of truth:** [design.md](./design.md) and [scroll-motion-choreography.md](./scroll-motion-choreography.md)
 
-## Section map
+The landing page uses a selective image system. Four free Pexels photographs support three sections. The images are atmospheric layers, never a replacement for actual product content. All source pages below expose a Pexels “Free” / “Free to use” photo license.
 
-The local photos listed below are **selected candidates, not yet downloaded**. They must be self-hosted under `public/images/sections/` before any implementation references them. The rest of the page uses original project artwork or actual product evidence.
+## Approved image map
 
-| Section | Local asset / status | Role and placement | Motion |
-|---|---|---|---|
-| Hero | None | The live-looking, semantic DOM terminal is the hero's product visual. | Copy/terminal reveal only; no image behind the terminal. |
-| npm trust strip | None | Actual npm identity and server-fetched package facts. | Short reveal only. |
-| The work before the work | Planned: `work-before-work.webp` from Pexels [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/). Not downloaded yet. | Masked right-side background behind the four-step sequence; warm paper/brass overlay protects copy. Replaces rough `setup-paper-layers.svg` and `setup-planes.svg` treatment. | Section-scroll drift ±18px; active-step trace remains linked to scroll. |
-| Two approaches | Planned: `two-approaches-manual.webp` from Pexels [Printed Designs and Drawings over the Work Table — Tima Miroshnichenko](https://www.pexels.com/photo/printed-designs-and-drawings-over-the-work-table-6614747/) and `two-approaches-structured.webp` from Pexels [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/). Not downloaded yet. | One image backdrop per comparison half: manual paper/planning versus ordered architectural geometry. Use strong theme-aware masks and matched composition; avoid photo cards. | One-time stagger; very slight image drift (8–12px) on entry, no loop. |
-| Behind the generator | `public/brand/artwork/workflow-layers.svg` | Existing project-owned architectural-layer vector behind the three-phase rail. | Section-scroll drift ±24px. Rail auto-plays once; active marker border traces once and active icon animates. |
-| Real configurations | None | Actual DOM file-tree/architecture previews and source-backed project examples. | One-time reveal only; no selector form. |
-| What shapes the output | Planned: `output-modular-model.webp` from Pexels [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/). Not downloaded yet. | Masked right-side image layer behind the static cause/effect architecture map; no photo-only content panel. | Section-scroll drift ±16px; map connectors reveal once. |
-| UI primitives | None | Actual DOM specimens of the six supported shadcn primitives. | One-time reveal only. |
-| Real CLI recording | Existing `public/video/nextjs-master-setup.mp4` and `public/images/webp/thumbnail/nextjs-master-setup - Trim - frame at 0m1s.webp`. | Actual recording and poster; no extra stock media or decorative frame. | Native video controls, no autoplay/parallax. |
-| Validated output and reliability | None | Real pipeline diagram and failure/recovery explanation. | One-time reveal; no fake operation progress. |
-| Final CTA | `public/brand/artwork/hero-framework.svg` | Existing project-owned vector artwork behind CTA content only. | Existing parallax: desktop ±28px, mobile ±14px. |
-| Footer | None | Continuous Carbon/Ink surface. | No parallax. |
+| Section | File | Source and creator | Purpose and crop | Delivery |
+|---|---|---|---|---|
+| The work before the work | \`work-before-work.webp\` | [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/) | Wide planning/paper atmosphere behind the manual setup timeline. Anchor the crop toward the right; mask toward the text side. | Pexels CDN live URL approved; local optimized copy preferred. |
+| Two approaches — conventional | \`two-approaches-manual.webp\` | [Notebook Beside the Iphone on Table — picjumbo.com](https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/) | Wireframe notebook and phone convey hand-built/manual planning. Crop to keep the wireframe dominant. | Pexels CDN live URL approved; local optimized copy preferred. |
+| Two approaches — structured | \`two-approaches-structured.webp\` | [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/) | Geometric facade communicates a coherent system. Use a wide crop; grayscale/soft warm grade can align with Ink & Brass. | Pexels CDN live URL approved; local optimized copy preferred. |
+| What shapes the output | \`output-modular-model.webp\` | [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) | Architectural model/grid detail supports the output-map metaphor. Place away from labels and code. | Pexels CDN live URL approved; local optimized copy preferred. |
 
-## Third-party image sources and download record
+## Direct free image URLs
 
-Pexels source pages were reviewed on **15 December 2026**. Their individual photo pages identify these candidates as free to use. The Pexels license permits website/app use and modification without requiring attribution; attribution is appreciated. Do not imply photographer/brand endorsement and do not redistribute the unmodified images as stock assets. License: https://www.pexels.com/license/.
+The following are direct Pexels CDN image URLs from the selected photo pages. They may be used as live sources when a binary image cannot be transferred into the repository.
 
-| Planned local filename | Source page / creator | Planned role | Download status |
-|---|---|---|---|
-| `work-before-work.webp` | [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/) | Editorial blueprints/paper atmosphere behind the manual-setup sequence. | Selected; pending download and responsive crop review. |
-| `two-approaches-manual.webp` | [Printed Designs and Drawings over the Work Table — Tima Miroshnichenko](https://www.pexels.com/photo/printed-designs-and-drawings-over-the-work-table-6614747/) | Conventional/manual comparison half. | Selected; pending download and responsive crop review. |
-| `two-approaches-structured.webp` | [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/) | Choose-first/structured comparison half. | Selected; pending download and responsive crop review. |
-| `output-modular-model.webp` | [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) | Modular architecture/output explanation. | Selected; pending download and responsive crop review. |
+| File | Live URL |
+|---|---|
+| \`work-before-work.webp\` | https://images.pexels.com/photos/5476052/pexels-photo-5476052.jpeg?auto=compress&cs=tinysrgb&w=1800 |
+| \`two-approaches-manual.webp\` | https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1600 |
+| \`two-approaches-structured.webp\` | https://images.pexels.com/photos/3038740/pexels-photo-3038740.jpeg?auto=compress&cs=tinysrgb&w=1600 |
+| \`output-modular-model.webp\` | https://images.pexels.com/photos/13727724/pexels-photo-13727724.jpeg?auto=compress&cs=tinysrgb&w=1600 |
 
-For each downloaded asset, record the actual retrieval date, creator, source page, license, original dimensions and final optimized dimensions. Download the original from the Pexels source page, create a compressed WebP/AVIF version locally and never hotlink the production page. The selected assets must be checked for readable negative space at 1440, 1024, 768, 390 and 360px widths before being accepted.
+## License and use notes
 
-The old Pexels beige-wall candidate is no longer part of the plan. The new photos are intended as subtle masked layers that reinforce the product story, not as full-bleed wallpaper.
+- Pexels states that its photos can be used for personal and commercial projects, including websites and apps, without mandatory attribution. Attribution is appreciated.
+- Photos may be modified. Do not imply endorsement by a depicted person/brand and do not redistribute unmodified photos as stock assets.
+- License: https://www.pexels.com/license/
+- Help center: https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-for-a-commercial-project
+- Each source page should remain linked from this manifest even if the asset is self-hosted later.
 
-## Quality rules
+## Delivery and optimization
 
-- Keep decorative artwork pointer-inert and hidden from assistive technology.
-- Use a contrast mask so content remains first.
-- Use responsive crops and compressed local formats for raster assets.
-- Use only Motion scroll transforms; do not update React state on every scroll event.
-- Under reduced motion, stop decorative parallax and autoplay sequences.
-- Do not add an image to every section. Preserve whitespace and vary section composition intentionally.
+Preferred production delivery:
+1. Download the original from the photo's Pexels page.
+2. Store the optimized image under \`public/images/sections/\`.
+3. Preserve the original source URL and creator in this manifest.
+4. Produce AVIF/WebP variants sized for the rendered crop, not just a huge full-resolution download.
+5. Set explicit aspect ratio/dimensions to avoid layout shift.
+6. Lazy-load below-the-fold images and use async decoding.
+7. Keep a CSS background gradient/pattern fallback in case the image request fails.
+8. Use decorative empty alt text and \`aria-hidden="true"\`; all meaningful labels remain in HTML.
+
+Live CDN use is an approved implementation fallback, not the preferred long-term storage strategy. Do not use random mirrors, generated URL IDs or unverified image hosts. If a live URL fails at runtime, replace it with a downloaded local file or choose another verified Pexels source. No broken or blank image region may ship.
+
+## Image placement rules
+
+- Use exactly these four photo roles. Do not add stock images to the hero, npm strip, Behind the generator, Real configurations, UI primitives, CLI recording, Validated output, Final CTA or footer.
+- Hero terminal remains unobstructed.
+- All decorative images remain pointer-inert, below text and diagrams, and covered by theme-aware contrast masks.
+- Avoid repeating the same photo across sections.
+- Desktop and mobile crops must be checked at 1440, 1280, 1024, 768, 390 and 360px.
+- The structured facade may use a restrained grayscale/warm treatment; do not introduce a new accent color from the photograph.
+- If the photograph fights the content, reduce opacity or remove it. The image must never be more important than the product story.
