@@ -9,98 +9,221 @@ import { examples, generatorSnapshot } from "./project-examples.data";
 const primaryExample = examples[0];
 const supportingExamples = examples.slice(1);
 
+const primaryTreePathOrder = [
+  "src/app/layout.tsx",
+  "src/app/page.tsx",
+  "src/app/providers.tsx",
+  "src/components/shared/navbar.tsx",
+  "src/lib/motion/variants.ts",
+  "src/lib/lenis/lenis-provider.tsx",
+  "src/sections/hero/index.tsx",
+  "src/sections/features/index.tsx",
+  "src/sections/cta/index.tsx",
+];
+
+const supportingPathOrder = {
+  website: [
+    "src/app/about/page.jsx",
+    "src/app/contact/page.jsx",
+    "src/config/site.js",
+  ],
+  dashboard: [
+    "src/app/(dashboard)/layout.tsx",
+    "src/app/(dashboard)/overview/page.tsx",
+    "src/store/store.ts",
+  ],
+};
+
+const sectionNames = ["Hero", "Features", "CTA"];
+const sharedSelectionNames = [
+  "Navbar",
+  "Motion",
+  "Lenis",
+  "Theme",
+  "React Icons",
+  "React Compiler",
+  "tailwind-merge",
+];
+
+function SupportingExample({ example, index, prefersReduced }) {
+  const selectedPaths = (supportingPathOrder[example.id] ?? []).filter((path) =>
+    example.paths.includes(path),
+  );
+  const selectedPages = example.selections.filter((item) =>
+    ["About", "Contact", "Overview", "Users", "Settings"].includes(item),
+  );
+  const additionalSelections = example.selections.filter(
+    (item) => !selectedPages.includes(item) && item !== example.styling,
+  );
+  const isWebsite = example.id === "website";
+  const summary = isWebsite
+    ? "Separate App Router routes for About and Contact, with a shared Navbar."
+    : "A grouped dashboard layout with dedicated Overview, Users and Settings routes.";
+
+  return (
+    <motion.article
+      initial={prefersReduced ? false : { opacity: 0, y: 7 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{
+        duration: 0.36,
+        ease: [0.22, 1, 0.36, 1],
+        delay: prefersReduced ? 0 : index * 0.06,
+      }}
+      className={
+        "min-w-0 py-5 sm:py-6 " +
+        (index === 0
+          ? "md:pr-7 lg:pr-9"
+          : "border-t border-border/70 md:border-t-0 md:border-l md:pl-7 lg:pl-9")
+      }
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
+          {example.label}
+        </p>
+        <span className="text-[10px] text-muted">{example.type}</span>
+      </div>
+
+      <p className="mt-2 max-w-[440px] text-[12px] leading-[1.7] text-foreground/85 sm:text-[13px]">
+        {summary}
+      </p>
+
+      <p className="mt-2 text-[10px] leading-relaxed text-muted">
+        {example.language} <span aria-hidden="true">·</span> {example.styling}{" "}
+        <span aria-hidden="true">·</span> {example.quality}
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
+        <span className="font-medium text-foreground">
+          {isWebsite ? "Pages" : "Features"}:
+        </span>
+        <span className="text-muted">{selectedPages.join(" · ")}</span>
+      </div>
+
+      <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
+        <span className="font-medium text-foreground">Also selected:</span>
+        <span className="text-muted">{additionalSelections.join(" · ")}</span>
+      </div>
+
+      <p className="mt-3 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[9px] leading-[1.7] text-muted/75">
+        {selectedPaths.map((path, pathIndex) => (
+          <span key={path}>
+            {path}
+            {pathIndex < selectedPaths.length - 1 ? (
+              <span aria-hidden="true"> · </span>
+            ) : null}
+          </span>
+        ))}
+      </p>
+    </motion.article>
+  );
+}
+
 export function ProjectExamplesSection() {
   const prefersReduced = useReducedMotion();
+  const primaryTreePaths = primaryTreePathOrder.filter((path) =>
+    primaryExample.paths.includes(path),
+  );
+  const selectedSections = primaryExample.selections.filter((item) =>
+    sectionNames.includes(item),
+  );
+  const additionalSelections = primaryExample.selections.filter((item) =>
+    sharedSelectionNames.includes(item),
+  );
 
   return (
     <section
       aria-labelledby="examples-heading"
-      className="project-examples-scene relative isolate overflow-hidden bg-background py-14 sm:py-16 md:py-20 lg:py-24"
+      className="bg-background py-16 sm:py-18 lg:py-22"
     >
-      <div aria-hidden="true" className="project-examples-art" />
-      <Container className="relative z-10">
+      <Container>
         <ExamplesHeader prefersReduced={prefersReduced} />
 
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
-            className="min-w-0"
-          >
-            <p className="mb-3 font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-brand-primary">
-              {primaryExample.type}
-            </p>
-            <h3 className="max-w-[520px] text-[clamp(1.45rem,2.5vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.045em] text-foreground">
-              {primaryExample.headline}
-            </h3>
-            <p className="mt-4 max-w-[510px] text-[13px] leading-[1.8] text-muted sm:text-sm">
-              {primaryExample.description}
-            </p>
-
-            <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 border-y border-border/60 py-5">
-              <div><p className="text-[9px] font-medium uppercase tracking-[0.15em] text-muted/65">Language</p><p className="mt-1.5 text-[12px] font-medium text-foreground">{primaryExample.language}</p></div>
-              <div><p className="text-[9px] font-medium uppercase tracking-[0.15em] text-muted/65">Styling</p><p className="mt-1.5 text-[12px] font-medium text-foreground">{primaryExample.styling}</p></div>
-              <div><p className="text-[9px] font-medium uppercase tracking-[0.15em] text-muted/65">Code quality</p><p className="mt-1.5 text-[12px] font-medium text-foreground">{primaryExample.quality}</p></div>
-              <div><p className="text-[9px] font-medium uppercase tracking-[0.15em] text-muted/65">Structure</p><p className="mt-1.5 text-[12px] font-medium text-foreground">{primaryExample.structureLabel}</p></div>
-            </div>
-
-            <div className="mt-6">
-              <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.15em] text-muted/65">Selected sections and capabilities</p>
-              <div className="flex flex-wrap gap-x-3 gap-y-2">
-                {primaryExample.selections.map((item) => <span key={item} className="border-b border-border/70 pb-1 text-[10px] text-foreground/80">{item}</span>)}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden rounded-[4px] border border-border/75 bg-surface-raised"
+        >
+          <div className="grid min-w-0 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+            <div className="min-w-0 p-5 sm:p-7 lg:p-8">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                  Primary example
+                </span>
+                <span className="text-[10px] text-muted">
+                  {primaryExample.type}
+                </span>
               </div>
+
+              <h3 className="mt-3 max-w-[430px] text-[clamp(1.35rem,2.1vw,1.9rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-foreground">
+                {primaryExample.headline}
+              </h3>
+
+              <p className="mt-3 max-w-[440px] text-[12px] leading-[1.75] text-muted sm:text-[13px]">
+                Hero, Features and CTA are generated as separate sections, then
+                imported into the root page.
+              </p>
+
+              <p className="mt-5 border-y border-border/65 py-3 text-[10px] font-medium leading-relaxed text-foreground/85 sm:text-[11px]">
+                {primaryExample.language}
+                <span className="px-2 text-muted/65" aria-hidden="true">
+                  ·
+                </span>
+                {primaryExample.styling}
+                <span className="px-2 text-muted/65" aria-hidden="true">
+                  ·
+                </span>
+                {primaryExample.quality}
+              </p>
+
+              <div className="mt-4">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/75">
+                  Sections
+                </p>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-foreground/85">
+                  {selectedSections.join(" · ")}
+                </p>
+              </div>
+
+              <div className="mt-3">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/75">
+                  Also selected
+                </p>
+                <p className="mt-1.5 max-w-[440px] text-[11px] leading-[1.8] text-muted">
+                  {additionalSelections.join(" · ")}
+                </p>
+              </div>
+
+              <p className="mt-5 text-[9px] leading-relaxed text-muted/65">
+                Representative configuration from NextJS Master Setup v
+                {generatorSnapshot.packageVersion}.
+              </p>
             </div>
 
-            <p className="mt-7 text-[10px] leading-relaxed text-muted/70">
-              Representative configuration from NextJS Master Setup v{generatorSnapshot.packageVersion}; available choices can be changed in the CLI.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: prefersReduced ? 0 : 0.06 }}
-            className="min-w-0"
-          >
-            <FolderPreview example={primaryExample} prefersReduced={prefersReduced} />
-          </motion.div>
-        </div>
-
-        <div className="mt-12 border-t border-border-strong">
-          <div className="grid gap-0 md:grid-cols-2 md:divide-x md:divide-border">
-            {supportingExamples.map((example, index) => (
-              <motion.article
-                key={example.id}
-                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.24 }}
-                transition={{ duration: 0.4, delay: prefersReduced ? 0 : index * 0.06 }}
-                className={index === 0 ? "min-w-0 py-6 md:pr-9" : "min-w-0 border-t border-border py-6 md:border-t-0 md:pl-9"}
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">{example.label}</p>
-                  <span className="text-[9px] text-muted">{example.type}</span>
-                </div>
-                <h3 className="mt-2 text-[16px] font-semibold tracking-[-0.025em] text-foreground">{example.headline}</h3>
-                <p className="mt-2 max-w-[520px] text-[11px] leading-[1.75] text-muted">{example.description}</p>
-                <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-border/70 pt-3 sm:grid-cols-3">
-                  <div><p className="text-[8px] font-medium uppercase tracking-[0.12em] text-muted/65">Language</p><p className="mt-1 text-[10px] text-foreground">{example.language}</p></div>
-                  <div><p className="text-[8px] font-medium uppercase tracking-[0.12em] text-muted/65">Styling</p><p className="mt-1 text-[10px] text-foreground">{example.styling}</p></div>
-                  <div><p className="text-[8px] font-medium uppercase tracking-[0.12em] text-muted/65">Quality</p><p className="mt-1 text-[10px] text-foreground">{example.quality}</p></div>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1.5">
-                  {example.selections.map((item) => <span key={item} className="text-[9px] text-muted">{item}</span>)}
-                </div>
-                <p className="mt-3 font-mono text-[9px] leading-relaxed text-muted/65">
-                  {example.paths.filter((path) => path.startsWith("src/app/")).slice(0, 3).join(" · ")}
-                </p>
-              </motion.article>
-            ))}
+            <div className="min-w-0 border-t border-border/70 bg-background/35 p-5 sm:p-7 lg:border-l lg:border-t-0 lg:p-8">
+              <FolderPreview
+                example={primaryExample}
+                paths={primaryTreePaths}
+                prefersReduced={prefersReduced}
+              />
+            </div>
           </div>
-        </div>
+
+          <div className="border-t border-border/75 px-5 sm:px-7 lg:px-8">
+            <div className="grid gap-0 md:grid-cols-2">
+              {supportingExamples.map((example, index) => (
+                <SupportingExample
+                  key={example.id}
+                  example={example}
+                  index={index}
+                  prefersReduced={prefersReduced}
+                />
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </Container>
     </section>
   );
