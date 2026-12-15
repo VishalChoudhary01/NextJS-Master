@@ -130,7 +130,7 @@ The landing page has four kinds of section behavior:
 | 09 | UI primitives | The full-width textured section and six-piece bento enter as one composition | 55–70ms tile stagger; Button press/settle, Card layer assembly, Input focus-border preview, Label/control pairing, Separator center-outward draw, Skeleton two-pass shimmer while visible | No | No |
 | 10 | Real CLI recording | Video/player enters as one static media unit | One-time Motion opacity reveal for diffuse Carbon/Antique Brass monitor ambience behind the video column; chapter highlight follows actual video time | No | No |
 | 11 | Validated output and reliability | Four grouped execution moments reveal as one factual composition | Static full-bleed micro-speckle grain and diffuse tonal falloff; conditional gates and three recovery scenarios reveal in reading order; static promotion rule closes the section | No | No |
-| 12 | Final CTA | Two headline lines, the official npm package lockup and shell panel reveal in sequence; command glyphs settle by token | Six framework faces assemble with staggered anchor points and circular traces; clipboard transfer is sequenced as selection → payload flight → clipboard draw/check | No | Yes, spring-smoothed vertical artwork drift of ±14px only; no movement on command or copy content |
+| 12 | Final CTA | Two headline lines, the official npm package lockup and shell panel reveal in sequence; command glyphs settle by token | Three offset architectural planes settle into alignment; open risers draw in sequence; a fine brass signal travels continuously across the structure and connection points breathe subtly. Clipboard transfer remains selection → payload flight → clipboard draw/check. | No | Yes, spring-smoothed vertical artwork drift of ±14px only; no movement on command or copy content |
 | 13 | Footer | One coordinated viewport-triggered closing reveal | Footer-only architectural linework draws; brand, navigation groups, divider and metadata settle in sequence. All motion stops when the scene completes. | No | No |
 
 **Rhythm check:** do not allow three consecutive sections to use the same entrance direction, same layout split and same motion trigger. Still sections are intentional pauses between animated scenes.
@@ -571,36 +571,37 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 - No motion suggests a live build or a guaranteed cleanup.
 - The entire section is readable in light/dark themes and at desktop, tablet and mobile widths.
 
-### 4.12 Final CTA — kinetic command scene
+### 4.12 Final CTA — Foundation Flow
 
-**Status: implemented on `feature/abstract-brass-brand-identity`.** The CTA uses Tailwind CSS v4 JSX utilities for static styling and Motion for all animated behavior. The final npm package lockup reuses the official `SiNpm` icon; the framework, headline, command tokens and clipboard transfer use sequenced Motion animations. The old CTA artwork selectors have been removed from `globals.css`.
+**Status: implemented on `feature/abstract-brass-brand-identity`.** The CTA uses Tailwind CSS v4 JSX utilities for layout and atmosphere, with Motion SVG artwork. The previous six-piece hexagonal framework and central circular traces are retired. The command panel, real clipboard interaction, npm package link, version and download data remain unchanged.
 
-**Purpose:** make the final action feel tangible: visitors see the exact install command assemble, then see a clear, physically legible copy transfer.
+**Purpose:** make the final action feel like a foundation coming together: separate structural layers become one coherent, ready-to-configure starting point.
 
 - Keep CTA and footer on one continuous Carbon/Ink surface. The footer begins below one fine divider and stays still.
-- Use an asymmetric desktop split: editorial message and npm context at left; one substantial shell-command panel at right. Stack in that order on tablet/mobile.
-- Build the npm context as one clickable package lockup: the official `SiNpm` mark from `react-icons/si` in npm red (`#CB3837`), `nextjs-master-setup`, optional version and optional last-seven-days downloads. Reuse the already supplied server data and the existing npm URL; do not add a second fetch or statistics card.
-- The background uses a Motion SVG interpretation of the existing six-piece `hero-framework.svg` geometry. On first viewport entry, the six faces draw and settle in grouped stagger; six small anchor nodes resolve at their joins, then the inner/outer contours and central circular traces complete the assembly. Keep every part low-contrast and static after the one-time composition.
-- Keep the pattern low-opacity and background-only. It runs once, then holds still. A subtle vertical section parallax may remain on the artwork only (target roughly ±14–18px desktop and ±6–8px mobile). Do not add an infinite spin, orbiting particles, looping glow, pointer tracking or a second photo.
-- Do not use Three.js/WebGL. This is a flat vector motif; Motion SVG path drawing and HTML transforms are enough. Avoid adding a 3D dependency or managing a WebGL context for an effect that has no real depth requirement.
-- The command panel is a real shell-preview composition, not an IDE mockup: restrained terminal chrome, a `bash` label, prompt gutter, the canonical `npx nextjs-master-setup@latest` command, caret and dedicated copy control. Never fabricate command output, installation progress or a successful run.
-- On first entry, reveal the window chrome and prompt first. Then animate whitespace-separated command tokens; glyphs enter from slightly above the baseline, sharpen and settle with a short spring stagger. Pause briefly between tokens so the shell command reads in meaningful chunks. This is not a conventional horizontal typewriter.
-- The caret follows the insertion point, then rests at the final position and stops blinking after a brief finish cue. The command remains fully readable and selectable after the animation.
-- Provide a small accessible replay control in the window chrome. The automatic reveal plays once per page visit; replay restarts only the command reveal and never represents an actual install.
-- The copy action is a separate, real interaction. Call the browser clipboard API from the user gesture. Only after it resolves successfully should the Motion timeline:
-  1. Press the control in slightly while a warm selection highlight sweeps across the command.
-  2. Lift a translucent command duplicate, compress it into a payload strip and send it along a curved SVG trace to the copy control's measured on-screen position.
-  3. Only after arrival, draw the clipboard outline and top clip, then draw the confirmation check last.
-  4. Hold the copied state briefly and return to ready.
-- The original command never moves, disappears or becomes unselectable during copy. The travelling strip is a visual duplicate only. Keep success/failure copy feedback in one polite live region and prevent overlapping copy timelines from repeated activation.
-- If clipboard access fails, skip the success timeline and show the manual-selection fallback. Do not display a checkmark or “Copied” state on failure.
-- Use Motion's scoped timeline/animation controls and allow cleanup on unmount. Use inline SVG paths for the framework draw and copy-transfer trace.
-- **Tailwind CSS v4 + Motion only:** all static section/panel styling (layout, spacing, typography, surfaces, borders, gradients, masks and responsive rules) must use Tailwind utilities directly in JSX. Every animated property and sequence (SVG paths, glyphs, caret, parallax, transfer and icon state) must use Motion. No CTA selectors in `globals.css`, CSS Modules, new stylesheets, `<style>` blocks, custom keyframes, CSS animation declarations or CSS transition declarations. Static gradients may use Tailwind arbitrary-value classes; dynamic SVG and transform values must use Motion props/controls.
-- Implemented: removed the old CTA-only `.cta-art-layer` and `.cta-art-layer-mobile` rules from `globals.css`; no replacement custom CSS was added.
-- Reduced motion shows the final complete command and static framework immediately. The actual copy action remains available; after the clipboard result, switch the text state without the transfer animation.
-- Mobile keeps the command viewport internally scrollable, the copy control fixed at the row edge and the transfer animation within the panel. The page itself must not overflow horizontally. Do not use sticky positioning at short viewport heights.
+- Keep the asymmetric desktop split: editorial message and npm context at left; one substantial shell-command panel at right. Stack in that order on tablet/mobile.
+- Keep the npm context as one clickable package lockup using the official `SiNpm` mark in npm red (`#CB3837`), `nextjs-master-setup`, optional version and optional last-seven-days downloads. Reuse the supplied data and current npm URL; do not add another fetch or statistics card.
+- Replace the hexagonal framework with `FoundationFlowArtwork`: three offset, open architectural planes linked by partial structural risers. The planes are asymmetric, layered and deliberately open-ended; do not create a closed badge, centered monogram, hexagon, cube, orbit or ring.
+- On first viewport entry, the three planes settle in a short stagger, the structural risers draw in reading order, and the connection points resolve. A single fine brass signal then travels along the foundation route on a quiet 10.5-second repeat. Anchor points breathe at different offsets; the structure itself remains essentially still.
+- Keep the artwork atmospheric and behind content. A broad local brass falloff may illuminate the right side, but no high-contrast glow, excessive metallic gradient or visual obstruction is allowed. The shell panel remains the foreground focus.
+- The existing spring-smoothed artwork drift may remain at approximately ±14px. Do not scroll-scrub the signal, animate command content from scroll, add pointer tracking or introduce a spinner-like loop.
+- Preserve the clipboard selection → payload flight → clipboard draw/check sequence and its real success/failure states.
+- At tablet/mobile widths, scale and crop the artwork toward the outer edge, reduce its opacity and retain normal-flow content. Never let the artwork create horizontal overflow or sit behind readable copy with enough contrast to compete.
 
-**Pass conditions:** full command visible/selectable, animated glyphs settle without the typewriter look, the background assembles once and then rests, clipboard transfer is visually clear, success is tied to the real browser result, failure is honest, keyboard/reduced-motion paths are complete, and the footer runs its own separate one-time architectural close before settling.
+**Reduced motion**
+- Render all planes, risers, route and anchors in their fully assembled static state.
+- Disable the continuous travelling signal, pulsing nodes and artwork parallax.
+- Keep the command, copy action and confirmation state fully functional.
+
+**Pass conditions**
+1. No CTA reference to the retired hexagonal framework, six-piece geometry or circular orbit traces remains.
+2. The art reads as three offset architectural planes connected by open risers, not a logo or closed badge.
+3. Entrance is one-time; only the subtle signal and anchor breathing repeat.
+4. Motion remains behind the existing CTA copy and command panel.
+5. Clipboard behavior, npm destination, package version and download data are unchanged.
+6. Reduced motion leaves a complete static illustration and preserves all interactions.
+7. Desktop, tablet and mobile have no horizontal overflow or obscured copy.
+
+---
 
 ### 4.13 Footer — an architectural close
 

@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SiNpm } from "react-icons/si";
 import { Container } from "@/components/common/container";
 import { CommandBlock } from "./command-block";
-import { FrameworkAssembly } from "./framework-assembly";
+import { FoundationFlowArtwork } from "./foundation-flow-artwork";
 
 const revealEase = [0.22, 1, 0.36, 1];
 
@@ -39,11 +39,11 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
     >
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 top-[-12%] z-0 h-[430px] w-[430px] opacity-55 sm:-right-16 sm:top-[-18%] sm:h-[580px] sm:w-[580px] lg:right-[-3%] lg:top-[-21%] lg:h-[700px] lg:w-[700px]"
+        className="pointer-events-none absolute -right-64 top-[-4%] z-0 h-[430px] w-[680px] opacity-55 sm:-right-52 sm:top-[-9%] sm:h-[590px] sm:w-[900px] lg:-right-[7%] lg:top-[-14%] lg:h-[790px] lg:w-[1120px]"
         style={{ y: prefersReduced ? 0 : artworkY }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_58%_48%,rgba(195,154,67,0.13),transparent_62%)]" />
-        <FrameworkAssembly prefersReduced={prefersReduced} />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_47%,rgba(195,154,67,0.12),transparent_66%)]" />
+        <FoundationFlowArtwork prefersReduced={prefersReduced} />
       </motion.div>
 
       <Container className="relative z-10">
