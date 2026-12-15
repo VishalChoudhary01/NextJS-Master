@@ -279,7 +279,7 @@ export function GeneratorPreview() {
 
     hasPlayedRef.current = true;
     let stopped = false;
-    const timers = new Set();
+    const timers = new Map();
 
     const wait = (duration) =>
       new Promise((resolve) => {
@@ -287,7 +287,7 @@ export function GeneratorPreview() {
           timers.delete(timer);
           resolve();
         }, duration);
-        timers.add(timer);
+        timers.set(timer, resolve);
       });
 
     const publishCheckpoint = () => {
@@ -418,7 +418,10 @@ export function GeneratorPreview() {
 
     return () => {
       stopped = true;
-      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.forEach((resolve, timer) => {
+        window.clearTimeout(timer);
+        resolve();
+      });
       timers.clear();
       typingControlsRef.current?.stop();
       typingControlsRef.current = null;
@@ -481,14 +484,14 @@ export function GeneratorPreview() {
               aria-hidden="true"
               className="size-[6px] rounded-full bg-[#A8C69E]"
               animate={
-                isReduced || phase === "complete" || phase === "standby"
+                isStatic || phase === "complete" || phase === "standby"
                   ? { opacity: 1 }
                   : { opacity: [0.5, 1, 0.5] }
               }
               transition={{
                 duration: 1.35,
                 ease: "easeInOut",
-                repeat: isReduced || phase === "complete" || phase === "standby" ? 0 : Infinity,
+                repeat: isStatic || phase === "complete" || phase === "standby" ? 0 : Infinity,
               }}
             />
             <span>{statusLabel}</span>
