@@ -51,7 +51,7 @@ const sampleMappings = [
   {
     input: "Motion selected or omitted",
     output:
-      "Selected: motion, lib/motion/* and the reveal integration. Omitted: no Motion dependency or Motion-specific files.",
+      "Selected: motion, lib/motion/* and components/motion/reveal. Omitted: no Motion dependency or Motion-specific files.",
   },
   {
     input: "JavaScript or TypeScript",
@@ -342,7 +342,7 @@ function CapabilityBackground({ activeIndex, prefersReduced }) {
 
   return (
     <div
-      className="pointer-events-none sticky top-[88px] z-0 col-start-1 row-start-1 h-[min(58svh,28rem)] w-full self-start min-[768px]:top-[82px] min-[768px]:h-[clamp(26rem,66svh,40rem)] min-[1200px]:top-[108px] min-[1200px]:h-[clamp(32.5rem,72svh,47.5rem)]"
+      className="pointer-events-none sticky top-[88px] z-0 col-start-1 row-start-1 h-[min(58svh,28rem)] w-full self-start min-[768px]:top-[82px] min-[768px]:h-[clamp(26rem,66svh,40rem)] min-[1200px]:top-[108px] min-[1200px]:h-[clamp(32.5rem,72svh,47.5rem)] [@media(max-height:699px)]:relative [@media(max-height:699px)]:top-auto"
       aria-hidden="true"
     >
       <div className="isolate relative size-full overflow-hidden rounded-[3px] border border-border-strong/80 bg-surface-raised">
@@ -670,7 +670,7 @@ export function WhatShapesOutputSection() {
               className="relative min-w-0"
               aria-label="Capability chapter navigation"
             >
-              <div className="sticky top-[88px] h-[min(62svh,34rem)] min-w-0 min-[768px]:top-[82px] min-[768px]:h-[clamp(26rem,66svh,40rem)] min-[1200px]:top-[108px] min-[1200px]:h-[clamp(32.5rem,72svh,47.5rem)]">
+              <div className="sticky top-[88px] h-[clamp(16.25rem,62svh,34rem)] min-w-0 [@media(max-height:699px)]:relative [@media(max-height:699px)]:top-auto min-[768px]:top-[82px] min-[768px]:h-[clamp(26rem,66svh,40rem)] min-[1200px]:top-[108px] min-[1200px]:h-[clamp(32.5rem,72svh,47.5rem)]">
                 <ol className="m-0 flex h-full list-none flex-col items-stretch justify-between gap-0 p-0">
                   {categories.map((category, index) => (
                     <Fragment key={category.id}>
