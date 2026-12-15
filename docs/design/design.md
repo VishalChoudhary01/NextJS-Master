@@ -1811,21 +1811,14 @@ grid-template-areas:
 
 ### Full-width photographic texture
 
-- Use the five supplied Unsplash references as a layered, full-bleed image composition in the section background. Keep the original CDN sources; do not download/rehost or place separate photos inside the six specimen tiles.
-- Spread the crops around the section's outer field: broad upper-left and upper-right planes, quieter lower-left and lower-right fragments, and one low-emphasis centre detail. Use irregular clip-path edges and soft masks so the image crops read as one continuous architectural/textural atmosphere rather than five rectangular thumbnails.
-- Apply grayscale with a restrained warm/brass tint in light theme. In dark theme, lower brightness and shift the monochrome image detail toward muted pale brass. Preserve image contrast enough that the texture is visibly present; do not reduce the artwork to a barely perceptible watermark.
-- Keep every tile surface theme-aware and slightly translucent (about 93–95% surface mix) with backdrop saturation, so a restrained amount of the background texture can be seen through while labels, examples and source paths stay readable.
-- Retain the local public/brand/artwork/shadcn-bento-texture.svg as a secondary drafting/registration overlay above the photos, not as the only visible artwork. This SVG is not a replacement for the photographic layers.
-- Keep the art layer static, pointer-inert and aria-hidden, behind the centered content container. Do not animate the background, add parallax, or put raw imagery directly beneath code paths or labels.
-- On mobile, simplify the collage by hiding the centre detail and lowering the number of visible image planes; retain enough opacity that the section still has a visible backdrop in both themes.
-
-**Supplied image sources**
-
-1. https://images.unsplash.com/photo-1594922234647-4ade6282c369?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-2. https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-3. https://images.unsplash.com/photo-1454117096348-e4abbeba002c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-4. https://images.unsplash.com/photo-1613679169453-ef00f3730ed4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
-5. https://images.unsplash.com/photo-1520758594221-872948699332?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+- Use **one** selected Unsplash reference as the single full-bleed image across the section. The other four supplied URLs are alternatives only and must not be composed into a collage.
+- Selected source: `https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=1600&auto=format&fit=crop&q=75&ixlib=rb-4.1.0`.
+- Use one continuous crop with `cover` sizing and a deliberate centre position. Do not split the source into separate planes, duplicate it in multiple positions, or create a five-image collage.
+- Apply grayscale with a restrained warm/brass tint in light theme. In dark theme, lower brightness and shift the monochrome detail toward muted pale brass. Keep the source visible as a recognisable atmospheric image, not a barely perceptible watermark.
+- Retain the local `public/brand/artwork/shadcn-bento-texture.svg` as a fine secondary drafting/registration overlay over the selected photograph. It must not compete with the image or read as another photo layer.
+- Keep the image and SVG layer static, pointer-inert and `aria-hidden`, behind the centered content container. Do not animate the background or add parallax.
+- Use lightly translucent, theme-aware tile surfaces (about 90% surface mix in light theme and 92% in dark theme) with restrained backdrop saturation. The image should show through at the tile edges and in the interstitial space, while labels, examples and source paths stay readable.
+- On mobile, retain the same single image, adjust only its crop/position and reduce visual strength slightly.
 
 ### Six component motion studies
 
