@@ -1103,8 +1103,8 @@ The hero does not use a background artifact. The headline, short explanation, wo
 
 Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` (viewBox 640 × 600) **only** in the final CTA. Although the filename contains “hero”, it is not a hero asset and must never be placed behind the hero terminal.
 
-- Render it as the CTA's L1 decorative background layer, right-aligned and vertically centered (Y = 50%), at `width: min(58%, 700px)` on desktop.
-- Keep the existing contain crop, low-opacity brass treatment (about 0.12 desktop / 0.07 mobile) and a left-to-right mask that protects the heading and command.
+- Render the six-part framework as inline Motion SVG paths inside the CTA's L1 decorative background layer. Keep it right-aligned, vertically centered and no wider than 700px on desktop; use a smaller crop at mobile widths.
+- Keep the brass treatment low-opacity and behind the right-side shell panel, with a restrained Tailwind radial falloff. The shell panel remains an opaque, high-contrast surface; no CSS mask selector or new bitmap is required.
 - Keep all CTA text and the command at L3 above the artwork. The artwork is pointer-inert and aria-hidden.
 - Apply the final CTA's own decorative framework parallax here: as the CTA crosses the viewport, map section scroll progress from 0 → 1 to Y = +14px → 0 → -14px with Motion spring smoothing. No scale, rotation, cursor response or looping motion. Reduced motion fixes Y at 0.
 
