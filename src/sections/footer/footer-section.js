@@ -1,7 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/common/container";
 import { FooterBrand } from "./footer-brand";
 import { FooterNav } from "./footer-nav";
@@ -66,6 +65,7 @@ export function FooterSection() {
             <FooterNav
               variants={footerRevealVariants}
               className="md:col-span-2 md:row-start-2 lg:col-span-1 lg:col-start-2 lg:row-start-1"
+              prefersReduced={prefersReducedMotion ?? false}
             />
           </div>
 
