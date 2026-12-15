@@ -19,8 +19,14 @@ export function ValidationStep({ step, index, prefersReduced }) {
         <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-brand-primary">
           {step.number}
         </span>
-        <span className="flex size-8 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground">
-          <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
+        <span className="flex size-8 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground transition-colors duration-200 hover:border-brand-primary/50 hover:text-brand-primary">
+          <Icon
+            size={17}
+            color="currentColor"
+            duration={0.7}
+            isAnimated={!prefersReduced}
+            aria-hidden="true"
+          />
         </span>
       </div>
 
