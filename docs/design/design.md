@@ -1966,3 +1966,47 @@ grid-template-areas:
 - Light/dark surface treatment is coherent; no purple, green, pink, neon, high-contrast grid or glass effect is introduced.
 - The section remains still after its entrance except for the bounded two-pass Skeleton shimmer while visible.
 
+## 30. What shapes the output — content-rich reading scene revision
+
+**Status: planning specification only.** This revision defines the next implementation pass; the current React component and styling have not been changed. It supersedes the earlier conflicting layout directions in §§28–29 and the older capability-library notes. The source-of-truth rules and approved image meanings remain unchanged.
+
+The section keeps three connected content layers:
+
+1. **Decision path — Inputs → Resolve → Write.** Keep the existing three-stage idea, but make the editorial sequence more informative and easier to read. Each stage needs a strong number/label, a concise title, one explanatory paragraph and four useful detail rows. The stages remain a normal-flow three-column sequence on wide screens and stack in reading order on narrow screens. They do not receive a second sticky rail.
+2. **Concrete consequences.** Strengthen the current four examples into a two-column choice-to-output ledger: Motion selected/omitted; JavaScript/TypeScript; React Hook Form + Zod conditional resolver; Tailwind CSS v4/Global CSS and shadcn eligibility. Keep the rows static, factual and grounded in the existing CLI snapshot.
+3. **Capability architecture.** Keep the five source-backed categories and all 17 choices. The existing two-column reading scene remains: a transparent vertical chapter rail on the left and a shared right-side image layer behind the scrolling frosted chapter panels. Do not add a separate image column, duplicate photos inside every panel, overlapping sticky cards or a second configuration UI.
+
+### Content requirements
+
+- Preserve the five groups exactly: Build (5), State & data (3), Experience (3), Forms (2), and UI (4).
+- Preserve every capability name, full detail, effect label and generated output from `src/sections/capabilities/capabilities.data.js`.
+- Increase the readability of the option descriptions and output metadata. The existing 10px descriptions and 9px output values are too small for the main explanatory content; reserve tiny mono text for eyebrow labels and indices.
+- Keep the real conditional relationships explicit: the Zod resolver requires both React Hook Form and Zod; shadcn/ui follows the Tailwind CSS v4 path; utilities remain conditional on their supported path; unselected optional integrations stay omitted.
+- Avoid repeated marketing sentences between the main introduction, stage descriptions and category summaries. Every block should add a different piece of evidence.
+
+### Visual and motion requirements
+
+- Use a plain theme-aware page surface. The architecture trace and chapter image are the section's visual structure; no grid wallpaper, diagonal gradient, random geometric pattern or full-width stock image is needed.
+- The right-side shared image stage must stay pinned behind the scrolling frosted panels and change to the active chapter's semantically matched image. Keep the five existing photo subjects and URLs.
+- Increase the foreground glass opacity to approximately 92% in light mode and 95% in dark mode. Retain a fine border, restrained blur and 3–4px radius. Text and package paths must remain easy to read.
+- Keep the left progress rail transparent. Five square markers retain their numbers; the active marker draws one clockwise rectangular brass border trace. The connector uses four separate segments and never passes through the marker faces.
+- The active category is selected by a single central reading-zone observer in both scroll directions. Its state drives the progress rail, the right image and the image index together.
+- Use a 580–650ms image opacity transition with a restrained 1.025-to-1 scale settle. Reveal headings, the stage sequence, cause/effect rows and chapter panels in bounded one-time groups. Do not animate copy opacity with scroll progress.
+- No autoplay, timer, scroll snap, parallax, typewriter effect, fake build/install status or animated percentage.
+
+### Responsive behavior
+
+- Desktop: retain the two-column capability scene with a sticky left rail and a shared sticky image stage behind normal-flow chapter panels.
+- Tablet: keep the vertical chapter rail and right reading scene; reduce dimensions and preserve readable labels and glass opacity. Release sticky elements when the viewport is too short.
+- Mobile: keep a narrow vertical marker rail beside the normal-flow chapter panels; category names remain visible in the panel. Use a shorter shared image viewport and a stronger opaque foreground surface. Do not switch to a horizontal carousel.
+- The three Inputs → Resolve → Write stages stack in order on mobile. No content is hidden behind sticky elements or placed inside nested scroll containers.
+
+### Implementation boundary and acceptance
+
+- Use Tailwind CSS v4 utilities in JSX for all section-specific styling. Remove the `.capability-library*` presentation rules from `src/app/globals.css`; keep only global tokens and genuinely shared base rules there.
+- Use the existing `motion/react` dependency and reduced-motion preference. No new library or generated image asset is required.
+- Under reduced motion, every line of content remains visible, the active marker uses a static state, and image/entrance transitions are removed.
+- Verify both themes and 1440, 1280, 1199, 1024, 768, 390 and 360px widths, plus a short desktop viewport.
+- Pass only when the section is more legible and information-rich without becoming a repeated card grid, all 17 records are intact, the active image follows the correct chapter, and no sticky layer causes clipping or horizontal overflow.
+
+The detailed implementation and motion contract is in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8. The chapter photo sources and semantics remain listed in [asset-manifest.md](./asset-manifest.md).
