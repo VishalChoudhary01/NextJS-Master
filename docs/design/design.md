@@ -486,7 +486,7 @@ Keep the generator's process explanation compact and distinct from the interacti
 - The connector fills toward each newly active phase.
 - The active square number marker receives a restrained rotating brass border segment.
 - As a phase completes in this **illustrative explainer only**, its number transitions to a checkmark without changing marker dimensions.
-- Animate the phase icon only while its phase is active; keep future and completed icons calm.
+- Animate the phase icon only while its phase is active. Trigger `startAnimation()` on phase entry and `stopAnimation()` on phase exit using the AnimateIcons ref API; keep future and completed icons calm.
 - Completed, active and future states must remain distinguishable in both themes.
 - Mobile changes the connector to a vertical rail and keeps every label readable.
 - Add the visible qualifier “Illustrative sequence — not a live CLI run.” Do not use percentages, terminal-success language or a fabricated build result.
