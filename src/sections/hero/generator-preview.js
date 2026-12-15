@@ -170,14 +170,16 @@ function ChoiceBlock({
         })}
       </div>
 
-      {!active ? (
-        <div className="mt-1 pl-1 text-[#858B93]">
-          <span className="mr-2 text-[#A8B0B8]">↳</span>
-          {isMulti
-            ? event.selectedIndices.length + " integrations selected"
+      <div className="mt-1 pl-1 text-[#858B93]">
+        <span className="mr-2 text-[#A8B0B8]">↳</span>
+        {active
+          ? isMulti
+            ? "Press Enter to confirm selections"
+            : "Press Enter to confirm"
+          : isMulti
+            ? event.selectedIndices.length + " choices confirmed"
             : "Selected: " + event.options[finalIndex]}
-        </div>
-      ) : null}
+      </div>
     </div>
   );
 }
@@ -340,7 +342,6 @@ export function GeneratorPreview() {
 
             setHistory((previous) => [...previous, event]);
             setActiveText(null);
-            publishCheckpoint();
             await wait(event.hold ?? 180);
             if (stopped) return;
             continue;
@@ -384,7 +385,6 @@ export function GeneratorPreview() {
             setHistory((previous) => [...previous, event]);
             setActiveChoice(null);
             setActiveSelections([]);
-            publishCheckpoint();
             await wait(event.hold ?? 180);
             if (stopped) return;
             continue;
