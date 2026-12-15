@@ -1194,7 +1194,7 @@ This is the implementation map for the entire page. It supersedes older one-sect
 | 06. Behind the generator | Explain Define the project → Generate in staging → Validate and promote. Use one connected rail with open editorial columns, not three standalone cards. | Keep the project-owned `workflow-layers.svg` as the single vector pattern, masked to the right/background. Do not use another stock photograph here. | One-time sequence. Connector fills phase by phase. Active square's brass outline draws around its perimeter once—not a spinning 360° ring. Completed number becomes a check. Active icon plays automatically and also on hover/focus. Keep the active animation while the phase is active; stop only when inactive and not hovered/focused. Pattern parallax ±24px. | Desktop: horizontal three-column rail with connector centered on marker. Tablet: preserve three columns only when marker/labels fit; otherwise transition to vertical rail. Mobile: vertical rail, full-width text and connector positioned consistently beside markers. |
 | 07. Real configurations | Show real Landing Page, Website and Dashboard structures as evidence of the generator's range. Prefer one large primary example with two compact supporting examples rather than three matching cards. | No stock image. Use the real semantic file-tree/output preview and example data, not screenshots of generic dashboards. | A calm one-time reveal. No selector form, no tabbed option cards and no progress animation. If one example is expanded, keep the layout stable and reveal its details within a reserved region. | Desktop: asymmetric editorial layout; one primary file-tree preview on the left/center, two supporting configuration summaries in a vertical rail. Tablet: primary example then two side-by-side summaries. Mobile: primary example followed by two compact stacked examples; file paths wrap safely. |
 | 08. What shapes the output | Combine Conditional Generation and Capabilities into one explanatory section. Explain the route from project type/language/styling/capability choices to packages, providers, configuration and generated files. Use one large cause/effect map and static conditional examples (for example Motion selected/not selected) grounded in the CLI snapshot. No editable fields or duplicated option groups. | Use [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) as a locally hosted right-side image layer at `public/images/sections/output-modular-model.webp`. Overlay or pair it with an original, restrained dependency-to-file mapping diagram. Use a gradient/mask to protect labels and code. | Static diagram with staged line/connector reveal. Individual dependency/file nodes can reveal once, but do not animate fake installation, green checks or execution progress. Photo drifts ±16px with scroll. No repeated active stepper. | Desktop: text/cause column left, architectural output map and image layer right. Tablet: map follows copy and image shifts behind the map's outer edge. Mobile: crop image as a top or side atmosphere; present input → resolver → output as a clean vertical sequence, not a tiny horizontal graph. |
-| 09. UI primitives | Retain Tailwind CSS v4 eligibility, initial Button + Card selection, shared config/dependencies, six real previews and source/dependency mappings. | No stock image. Quiet brass/graphite perimeter geometry frames a near-opaque configuration rail and two-column specimen workspace; each preview uses an inset surface. No pattern beneath text or paths. | One-time composition reveal with a short specimen stagger. No tabs, fake Save action, sticky panel or scroll scrub. Static under reduced motion. | Desktop: configuration rail left, two-column specimens right. Tablet: configuration above two-column specimens. Mobile: configuration first, then one-column specimens with comfortable preview height and no horizontal scrolling. |
+| 09. UI primitives | A full-width textured section with a compact eligibility strip and one asymmetrical six-tile bento. Showcase Button, Card, Input, Label, Separator and Skeleton as component specimens; keep source/dependency facts in a compact footer rather than a left configuration rail. | A product-owned architectural-paper texture spans the entire viewport width behind the centered content container. Use a local SVG/CSS artwork layer with broad abstract shadow planes, fine paper grain and sparse registration geometry. Keep every specimen on a solid theme-aware raised surface; no texture directly beneath component previews or source text. No stock photo. | Reveal the bento as one composition with a 55–70ms tile stagger. Give each specimen a distinct purposeful micro-animation: Button press/settle, Card content-layer assembly, Input focus-border preview, Label/control pairing reveal, Separator center-outward draw, Skeleton shimmer (two sweeps only while visible). No fake save action, tab inspector, sticky panel, parallax or infinite card loops. | Desktop: four-column bento with Card spanning 2×2, Button and Input in the top-right cells, Separator spanning the next two cells, then Label + wide Skeleton. Tablet: two columns with the Card and Skeleton spanning the width. Mobile: one column in semantic reading order; allow each preview to grow naturally and keep every control/path readable. |
 | 10. Real CLI recording | The real Watch experience: one 16:9 video, native controls and source-backed chapter navigation. | The existing MP4 and poster are the only media. No additional stock image, mock terminal overlay, decorative frame or parallax. | No autoplay. Poster-first, `preload="none"`; chapter seeks and active chapter follow real video time. No completion checkmarks or progress rail. | Desktop: large player with chapter rail beside it. Tablet/mobile: player first, compact chapter navigation below. Maintain full 16:9 content and generous tap targets. |
 | 11. Validated output and reliability | Merge the validation pipeline and failure/recovery explanation into one section. Main area explains staging, selected package install + verification, integrity checks, production build and conditional quality gates. Adjacent area explains cleanup, cancellation and preserving validated staging after a failed final move. | No stock image. Use a clean, purpose-built process diagram and open editorial rows. Do not use a dashboard/card grid. | Reveal the factual pipeline once. Never animate nodes to fake success, show a percentage, or present a live build result. No active check animation. | Desktop: pipeline left/center and failure handling in a narrower side column. Tablet: pipeline first, failure handling beneath. Mobile: vertical process order with clear spacing; the quality-gate conditions remain readable and are not hidden in hover. |
 | 12. Final CTA | Focused closing action: headline, supporting copy, canonical install command, copy feedback, npm link and grounded stats. Keep this as one clear action rather than another terminal. | Keep `hero-framework.svg` as the CTA-only brand artwork; low-opacity right-side crop and contrast mask. No extra image download. | One-time content reveal. Vertical image parallax +28px → 0 → -28px desktop, ±14px mobile. Copy feedback is announced. Reduced motion fixes art at 0. | Desktop: copy/command left with open image area right. Tablet: reduce artwork and keep command readable. Mobile: image becomes a low-opacity crop behind open space, never beneath the command text. |
@@ -1784,4 +1784,68 @@ This is the current capability navigator marker behavior and supersedes earlier 
 - Completed markers keep a quiet brass-tinted border and number; upcoming markers remain neutral. The vertical connector remains the actual scroll-linked progress indicator and reverses naturally when scrolling upward.
 - Under reduced motion, render the active perimeter in its completed static state without animating it.
 - Keep the marker size and its alignment unchanged across desktop, tablet and mobile. Do not change the pinned rail, the normal-flow chapter content, or the shared image-behind-panels behavior.
+
+
+---
+
+## 15 December 2026 — UI primitives full-width bento revision
+
+This revision supersedes the earlier two-column configuration-rail/specimen-workspace composition and the prior instruction that UI primitives should remain entirely still. The section becomes a full-width visual specimen scene; it remains product evidence, not a second setup wizard.
+
+### Composition
+
+- Keep the `section` full-bleed from viewport edge to viewport edge. The decorative texture belongs to the section, not the max-width content container. Keep the heading, eligibility strip, bento and technical footer aligned to the shared page container.
+- Remove the tall left-side ConfigurationRail from the composition. Replace it with a compact eligibility line directly below the heading: `Tailwind CSS v4 only` · `Optional at setup` · `Button + Card selected by default` · `06 supported primitives`.
+- Use one asymmetrical four-column desktop grid with these explicit areas:
+
+```css
+grid-template-areas:
+  "card card button input"
+  "card card separator separator"
+  "label skeleton skeleton skeleton";
+```
+
+- Card is the anchor specimen and spans two columns and two rows. Button and Input occupy compact top-right specimens. Separator spans the two cells below them. Label and the wide Skeleton specimen complete the final row. Preserve this hierarchy rather than equalizing all six tiles.
+- At tablet widths, move to two columns: Card full width; Button + Input; Label + Separator; Skeleton full width. At mobile, stack all six in natural reading order with full-width specimens, comfortable preview height and no horizontal scrolling.
+- Each tile is a specimen surface, not another nested dashboard card. Use the shared 4px radius, fine border, restrained elevation and theme-aware raised surface. Keep the visible primitive sample as the focal point; descriptions and source labels are secondary.
+
+### Full-width texture
+
+- Create a dedicated local artwork layer at `public/brand/artwork/shadcn-bento-texture.svg`. This is planned artwork, not an existing file yet.
+- The artwork combines warm paper-grain texture, broad abstract architectural shadow planes and sparse registration/drafting lines. It must read as a tactile section atmosphere at a glance, not a dense grid, topographic map or repeated wallpaper.
+- Stretch the artwork across the full section width (`inset: 0`), behind the centered content container. Use a section-level surface gradient as fallback; no external image URL or stock photo is required.
+- Light theme: warm Paper surface with restrained graphite/antique-brass detail. Dark theme: Carbon/Ink surface with muted pale-brass and border details. Keep contrast stable by leaving every bento tile opaque enough to protect its component preview.
+- The texture is static, pointer-inert, `aria-hidden`, and masked more softly behind the heading/metadata. Do not animate the background, add parallax, or place linework behind code paths or labels.
+
+### Six component motion studies
+
+| Primitive | Preview behavior | Motion specification |
+|---|---|---|
+| Button | Primary and secondary variants remain visible together. | A single restrained press-and-release settle on the primary sample as its tile enters; its arrow/affordance may nudge on hover/focus. No simulated save, success or navigation result. |
+| Card | Show the actual composed Card anatomy: header, title/body and footer. | Reveal the internal content layers in a short 60–80ms stagger. Keep the surface itself still; no fake network loading state. |
+| Input | Show a labelled, read-only example field with a clear value/placeholder. | Briefly trace the focus-border preview once, then leave the field in a stable resting state. Do not auto-type or force keyboard focus. |
+| Label | Show a semantic Label visibly associated with its matching control. | Reveal the label first, then its field/helper line after a short delay to make the association legible. Do not use a misleading floating-label interaction. |
+| Separator | Show settings rows divided by horizontal rules. | Draw the active divider from its centre toward both ends once; surrounding rows remain static. |
+| Skeleton | Show avatar, text and media placeholders. | A soft highlight travels across the skeleton surfaces for two sweeps while the specimen is in view, then stops. Under reduced motion it remains a static placeholder. |
+
+- The bento reveal is one composed entrance with a 55–70ms tile stagger. The component-specific motion begins only after the section is in view; it must not create six simultaneous attention-grabbing loops.
+- Use the existing Motion stack. Keep all preview content in normal DOM; do not render text or component shapes into canvas.
+- Reduced motion shows the complete layout and final specimen states immediately. Disable all one-shot movement and skeleton shimmer. No content may wait for animation or hydration to become visible.
+
+### Preserve generator accuracy
+
+- Keep all six existing primitive IDs, descriptions, source paths and export names from `shadcn.data.js`.
+- Keep the Tailwind CSS v4 eligibility and initial Button + Card selection explicit.
+- Move shared configuration/dependency facts into a compact full-width technical footer beneath the bento: `components.json`, `src/lib/utils.ts / .js`, `src/components/ui/index.ts / .js`, shared `clsx` + `tailwind-merge`, plus conditional Button and Separator dependencies.
+- Keep the explanation that Card, Input, Label and Skeleton add no component-specific runtime package.
+- Do not turn the bento into a selectable inspector, a second interactive wizard or a false live generator. Previews are illustrative DOM specimens only.
+
+### QA acceptance
+
+- At 1440px, 1280px, 1024px, 768px, 390px and 360px the texture spans the viewport, but content remains aligned and readable.
+- Desktop shows a clear 2×2 Card anchor and five supporting specimens with no equal-card repetition or awkward empty grid cells.
+- Tablet becomes a clean two-column arrangement; mobile becomes one column without clipping, compressed previews or horizontal overflow.
+- All six previews remain identifiable with motion disabled. Every animation is brief, purposeful and limited to its own specimen.
+- Light/dark surface treatment is coherent; no purple, green, pink, neon, high-contrast grid or glass effect is introduced.
+- The section remains still after its entrance except for the bounded two-pass Skeleton shimmer while visible.
 
