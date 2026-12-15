@@ -52,51 +52,71 @@ export function ThemeToggle() {
       (root.classList.contains("dark") ? "dark" : "light");
     const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
-    // Keep the requested destination current even if another click arrives
-    // before an in-flight View Transition has finished its update callback.
+    // Record the latest intent immediately so a rapid follow-up click never
+    // replays an outdated destination theme.
     appliedThemeRef.current = nextTheme;
 
     if (
       prefersReducedMotion ||
-      typeof document.startViewTransition !== "function"
+      typeof document.startViewTransition !== "function" ||
+      typeof root.animate !== "function"
     ) {
       setTheme(nextTheme);
       return;
     }
 
     const bounds = event.currentTarget.getBoundingClientRect();
-    root.style.setProperty(
-      "--theme-reveal-x",
-      `${bounds.left + bounds.width / 2}px`,
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const farthestCorner = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
     );
-    root.style.setProperty(
-      "--theme-reveal-y",
-      `${bounds.top + bounds.height / 2}px`,
-    );
+    const endRadius = Math.ceil(farthestCorner + 2);
 
     try {
       const transition = document.startViewTransition(() => {
-        // Read the latest intent so rapid repeated clicks cannot apply a stale
-        // theme after a newer request has already been made.
         setTheme(appliedThemeRef.current ?? nextTheme);
       });
 
       activeTransitionRef.current = transition;
 
+      // Animate the incoming snapshot only after the browser has created its
+      // pseudo-element tree. The outgoing theme remains fully visible below it.
+      void transition.ready
+        .then(() => {
+          if (activeTransitionRef.current !== transition) return;
+
+          return root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 560,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+              fill: "both",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        })
+        .catch(() => {
+          // A skipped transition still leaves the synchronously updated theme
+          // in place; no timer or delayed palette fallback is required.
+        });
+
       const cleanup = () => {
-        if (activeTransitionRef.current !== transition) return;
-        activeTransitionRef.current = null;
-        root.style.removeProperty("--theme-reveal-x");
-        root.style.removeProperty("--theme-reveal-y");
+        if (activeTransitionRef.current === transition) {
+          activeTransitionRef.current = null;
+        }
       };
 
       void transition.finished.then(cleanup, cleanup);
     } catch {
-      // Unsupported or interrupted View Transitions fall back to an immediate
-      // palette update. The theme itself never waits for the animation.
+      // The theme state is more important than the optional reveal.
       setTheme(appliedThemeRef.current ?? nextTheme);
-      root.style.removeProperty("--theme-reveal-x");
-      root.style.removeProperty("--theme-reveal-y");
     }
   }
 
