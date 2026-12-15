@@ -297,8 +297,8 @@ export function CommandBlock() {
                 {commandTokens.map((token, tokenIndex) => {
                   if (/^\s+$/.test(token)) {
                     return (
-                      <span key={`space-${tokenIndex}`} className="inline-block">
-                        {"\u00a0".repeat(token.length)}
+                      <span key={`space-${tokenIndex}`} className="inline-block whitespace-pre">
+                        {token}
                       </span>
                     );
                   }
