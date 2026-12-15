@@ -1,59 +1,283 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { terminalCommands, terminalStaticLines } from "./terminal-commands";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
+import { terminalSequence, terminalStaticLines } from "./terminal-commands";
+
+const easeOut = [0.22, 1, 0.36, 1];
 
 const toneClasses = {
-  prompt: "text-[#7CB6CF]",
+  prompt: "text-[#8DB9C8]",
   answer: "text-[#E3E6E8]",
-  info: "text-[#80B5C8]",
+  info: "text-[#9ABED0]",
   package: "text-[#B7C0C7]",
   step: "text-[#C3C8CE]",
-  success: "text-[#91BD9C]",
+  success: "text-[#A8C69E]",
   strong: "font-semibold text-[#F0F1F2]",
   muted: "text-[#858B93]",
 };
 
-function TerminalLine({ line, reduced = false }) {
-  const className =
-    "whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.75] sm:text-[11px] xl:text-[11.5px] " +
-    (toneClasses[line.tone] || toneClasses.muted);
+const outputGroupVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.055,
+    },
+  },
+};
 
-  if (reduced) return <div className={className}>{line.text}</div>;
+const outputLineVariants = {
+  hidden: { opacity: 0, y: 3 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.2, ease: easeOut },
+  },
+};
+
+const statusLabels = {
+  standby: "standby",
+  starting: "starting",
+  typing: "typing",
+  configuring: "configuring",
+  generating: "generating",
+  installing: "installing",
+  validating: "validating",
+  "starting-server": "starting",
+  complete: "ready",
+  replaying: "replay",
+};
+
+function AnimatedTextLine({ prefix, text, typingClip, cursorX }) {
+  return (
+    <div className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]">
+      <span className="shrink-0 select-none text-[#A8B0B8]">{prefix}</span>
+      <span className="relative inline-flex min-w-0 whitespace-pre">
+        <motion.span style={{ clipPath: typingClip }}>{text}</motion.span>
+        <motion.span
+          aria-hidden="true"
+          className="absolute left-0 top-[3px] h-[0.9em] w-[0.42em] bg-[#E2D9BF]"
+          style={{ x: cursorX }}
+        />
+      </span>
+    </div>
+  );
+}
+
+function OutputGroup({ event, reduced }) {
+  const lines = event.lines || [];
+  const className =
+    "whitespace-pre-wrap break-words font-mono text-[10px] leading-[1.75] sm:text-[11px] xl:text-[11.5px]";
+
+  if (reduced) {
+    return (
+      <div className="space-y-0">
+        {lines.map((line, index) => (
+          <div className={className + " " + (toneClasses[line.tone] || toneClasses.muted)} key={event.id + "-" + index}>
+            {line.text || " "}
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 3 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+      variants={outputGroupVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-0"
     >
-      {line.text}
+      {lines.map((line, index) => (
+        <motion.div
+          key={event.id + "-" + index}
+          variants={outputLineVariants}
+          className={className + " " + (toneClasses[line.tone] || toneClasses.muted)}
+        >
+          {line.text || " "}
+        </motion.div>
+      ))}
     </motion.div>
   );
 }
 
+function ChoiceBlock({
+  event,
+  active = false,
+  activeIndex,
+  activeSelections = [],
+  reduced = false,
+}) {
+  const isMulti = event.type === "multi-choice";
+  const finalIndex = event.selectedIndex ?? 0;
+  const selectedIndices = active ? activeSelections : event.selectedIndices || [];
+  const cursorIndex = active ? activeIndex : finalIndex;
+  const rowHeight = 20;
+
+  return (
+    <div className="font-mono text-[10px] leading-[1.55] sm:text-[11px] xl:text-[11.5px]">
+      <div className="text-[#8DB9C8]">
+        <span className="mr-2 text-[#C2A15A]">◇</span>
+        {event.question}
+      </div>
+
+      <div className="relative mt-1 pl-1">
+        {active && !reduced ? (
+          <motion.div
+            aria-hidden="true"
+            className="absolute left-0 right-0 top-0 h-5 border border-[#B9974B]/30 bg-[#B9974B]/[0.09]"
+            animate={{ y: cursorIndex * rowHeight }}
+            transition={{
+              type: "spring",
+              stiffness: 390,
+              damping: 34,
+              mass: 0.48,
+            }}
+          />
+        ) : null}
+
+        {event.options.map((option, index) => {
+          const selected = isMulti
+            ? selectedIndices.includes(index)
+            : index === (active ? event.selectedIndex : finalIndex);
+          const focused = index === cursorIndex;
+
+          return (
+            <div
+              key={option}
+              className={
+                "relative z-[1] flex h-5 items-center gap-2 px-1 " +
+                (active && focused
+                  ? "text-[#F0E5C8]"
+                  : selected
+                    ? "text-[#C9B47E]"
+                    : "text-[#A6ADB3]")
+              }
+            >
+              <span className="inline-flex w-[24px] shrink-0 justify-start text-[#A8B0B8]">
+                {isMulti ? (selected ? "[x]" : "[ ]") : focused ? "›" : "○"}
+              </span>
+              <span className="min-w-0 truncate">{option}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {!active ? (
+        <div className="mt-1 pl-1 text-[#858B93]">
+          <span className="mr-2 text-[#A8B0B8]">↳</span>
+          {isMulti
+            ? event.selectedIndices.length + " integrations selected"
+            : "Selected: " + event.options[finalIndex]}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function TerminalEvent({ event, reduced }) {
+  if (event.type === "command") {
+    return (
+      <div className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]">
+        <span className="shrink-0 select-none text-[#A8B0B8]">$</span>
+        <span className="min-w-0 whitespace-pre-wrap break-all">{event.command}</span>
+      </div>
+    );
+  }
+
+  if (event.type === "input") {
+    return (
+      <div className="font-mono text-[10px] leading-[1.75] sm:text-[11px] xl:text-[11.5px]">
+        <div className="text-[#8DB9C8]">
+          <span className="mr-2 text-[#C2A15A]">◇</span>
+          {event.question}
+        </div>
+        <div className="flex items-start gap-2 text-[#E3E6E8]">
+          <span className="text-[#A8B0B8]">│</span>
+          <span className="whitespace-pre-wrap break-words">{event.value}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (event.type === "choice" || event.type === "multi-choice") {
+    return <ChoiceBlock event={event} reduced={reduced} />;
+  }
+
+  return <OutputGroup event={event} reduced={reduced} />;
+}
+
 export function GeneratorPreview() {
   const prefersReducedMotion = useReducedMotion();
+  const isReduced = Boolean(prefersReducedMotion);
   const [history, setHistory] = useState([]);
-  const [activeCommand, setActiveCommand] = useState(null);
-  const [phase, setPhase] = useState("starting");
+  const [activeText, setActiveText] = useState(null);
+  const [activeChoice, setActiveChoice] = useState(null);
+  const [activeChoiceIndex, setActiveChoiceIndex] = useState(0);
+  const [activeSelections, setActiveSelections] = useState([]);
+  const [phase, setPhase] = useState("standby");
+  const [scrollRevision, setScrollRevision] = useState(0);
+
   const viewportRef = useRef(null);
   const shouldFollowRef = useRef(true);
-  const cycleRef = useRef(0);
+  const autoScrollRef = useRef(false);
+  const hasPlayedRef = useRef(false);
+  const typingControlsRef = useRef(null);
+
+  const typingProgress = useMotionValue(0);
+  const typingLength = useMotionValue(0);
+  const typingClip = useTransform(
+    typingProgress,
+    (progress) => `inset(0 ${100 - progress * 100}% 0 0)`,
+  );
+  const cursorX = useTransform(
+    [typingProgress, typingLength],
+    ([progress, length]) => `${progress * length}ch`,
+  );
+
+  const isInView = useInView(viewportRef, {
+    once: true,
+    amount: 0.14,
+  });
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (!scrollRevision || isReduced) return;
+
+    const viewport = viewportRef.current;
+    if (!viewport || !shouldFollowRef.current) return;
+
+    const distanceFromBottom =
+      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+
+    if (distanceFromBottom < 8) return;
+
+    autoScrollRef.current = true;
+    viewport.scrollTo({
+      top: viewport.scrollHeight,
+      behavior: "smooth",
+    });
+  }, [scrollRevision, isReduced]);
+
+  useEffect(() => {
+    if (isReduced) {
+      setHistory(terminalStaticLines);
+      setActiveText(null);
+      setActiveChoice(null);
+      setPhase("complete");
       shouldFollowRef.current = false;
-      const timer = window.setTimeout(() => {
-        setHistory(terminalStaticLines);
-        setActiveCommand(null);
-        setPhase("paused");
-      }, 0);
-      return () => window.clearTimeout(timer);
+      return undefined;
     }
 
+    if (!isInView || hasPlayedRef.current) return undefined;
+
+    hasPlayedRef.current = true;
     let stopped = false;
     const timers = new Set();
 
@@ -66,97 +290,171 @@ export function GeneratorPreview() {
         timers.add(timer);
       });
 
-    async function playSequence() {
-      while (!stopped) {
-        const cycle = cycleRef.current + 1;
-        cycleRef.current = cycle;
-        setHistory([]);
-        setActiveCommand(null);
-        setPhase("running");
+    const publishCheckpoint = () => {
+      setScrollRevision((revision) => revision + 1);
+    };
 
+    async function playSession() {
+      let cycle = 0;
+
+      while (!stopped) {
+        cycle += 1;
+        setHistory([]);
+        setActiveText(null);
+        setActiveChoice(null);
+        setActiveSelections([]);
+        setPhase("starting");
         await wait(520);
         if (stopped) return;
 
-        for (let commandIndex = 0; commandIndex < terminalCommands.length; commandIndex += 1) {
-          const entry = terminalCommands[commandIndex];
-          let typed = "";
+        for (const event of terminalSequence) {
+          if (stopped) return;
+          setPhase(event.phase);
 
-          setPhase("typing");
-          setActiveCommand({ text: "", commandIndex });
+          if (event.type === "command" || event.type === "input") {
+            const value = event.type === "command" ? event.command : event.value;
+            const prefix = event.type === "command" ? "$" : "│";
 
-          for (let characterIndex = 0; characterIndex < entry.command.length; characterIndex += 1) {
-            const character = entry.command[characterIndex];
-            const typingDelay =
-              entry.typingSpeed + (character === " " ? 18 : character === "/" ? 12 : 0);
+            typingProgress.set(0);
+            typingLength.set(value.length);
+            setActiveText({
+              id: event.id,
+              type: event.type,
+              question: event.question,
+              prefix,
+              text: value,
+            });
+            publishCheckpoint();
 
-            await wait(typingDelay);
+            await wait(90);
             if (stopped) return;
 
-            typed += character;
-            setActiveCommand({ text: typed, commandIndex });
-          }
-
-          setHistory((previous) => [
-            ...previous,
-            {
-              id: "cycle-" + cycle + "-command-" + commandIndex,
-              type: "command",
-              text: entry.command,
-            },
-          ]);
-          setActiveCommand(null);
-          setPhase("output");
-
-          for (let lineIndex = 0; lineIndex < entry.output.length; lineIndex += 1) {
-            const outputLine = entry.output[lineIndex];
-            await wait(outputLine.delay ?? 105);
+            const controls = animate(typingProgress, 1, {
+              duration: event.duration,
+              ease: "linear",
+            });
+            typingControlsRef.current = controls;
+            await controls.finished;
+            typingControlsRef.current = null;
             if (stopped) return;
 
-            setHistory((previous) => [
-              ...previous,
-              {
-                ...outputLine,
-                id: "cycle-" + cycle + "-output-" + commandIndex + "-" + lineIndex,
-                type: "output",
-              },
-            ]);
+            setHistory((previous) => [...previous, event]);
+            setActiveText(null);
+            publishCheckpoint();
+            await wait(event.hold ?? 180);
+            if (stopped) return;
+            continue;
           }
 
-          setPhase("pause");
-          await wait(entry.pauseAfter ?? 460);
+          if (event.type === "choice" || event.type === "multi-choice") {
+            const startingIndex = event.startIndex ?? 0;
+            setActiveChoice(event);
+            setActiveChoiceIndex(startingIndex);
+            setActiveSelections([]);
+            publishCheckpoint();
+            await wait(220);
+            if (stopped) return;
+
+            if (event.type === "multi-choice") {
+              for (let index = 0; index < event.options.length; index += 1) {
+                setActiveChoiceIndex(index);
+
+                if (event.selectedIndices.includes(index)) {
+                  setActiveSelections((previous) => [...previous, index]);
+                }
+
+                await wait(event.scanDuration ?? 100);
+                if (stopped) return;
+              }
+            } else {
+              const direction = event.selectedIndex >= startingIndex ? 1 : -1;
+              let currentIndex = startingIndex;
+
+              while (currentIndex !== event.selectedIndex) {
+                await wait(event.stepDuration ?? 180);
+                if (stopped) return;
+                currentIndex += direction;
+                setActiveChoiceIndex(currentIndex);
+              }
+            }
+
+            await wait(260);
+            if (stopped) return;
+
+            setHistory((previous) => [...previous, event]);
+            setActiveChoice(null);
+            setActiveSelections([]);
+            publishCheckpoint();
+            await wait(event.hold ?? 180);
+            if (stopped) return;
+            continue;
+          }
+
+          setHistory((previous) => [...previous, event]);
+          publishCheckpoint();
+          await wait(event.hold ?? 320);
           if (stopped) return;
         }
 
         setPhase("complete");
-        await wait(1900);
+        await wait(1450);
+        if (stopped) return;
+
+        setHistory([
+          {
+            id: "replay-" + cycle,
+            type: "output",
+            lines: [{ text: "↻  Replaying the CLI session...", tone: "muted" }],
+          },
+        ]);
+        setPhase("replaying");
+        publishCheckpoint();
+        await wait(700);
+        if (stopped) return;
       }
     }
 
-    playSequence();
+    playSession();
 
     return () => {
       stopped = true;
       timers.forEach((timer) => window.clearTimeout(timer));
       timers.clear();
+      typingControlsRef.current?.stop();
+      typingControlsRef.current = null;
     };
-  }, [prefersReducedMotion]);
+  }, [
+    isInView,
+    isReduced,
+    typingLength,
+    typingProgress,
+  ]);
 
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport || !shouldFollowRef.current) return;
-    viewport.scrollTop = viewport.scrollHeight;
-  }, [history, activeCommand]);
+  function markManualScrollIntent() {
+    autoScrollRef.current = false;
+  }
 
   function handleViewportScroll() {
     const viewport = viewportRef.current;
     if (!viewport) return;
+
     const distanceFromBottom =
       viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+
+    if (autoScrollRef.current) {
+      if (distanceFromBottom < 24) {
+        autoScrollRef.current = false;
+        shouldFollowRef.current = true;
+      }
+      return;
+    }
+
     shouldFollowRef.current = distanceFromBottom < 36;
   }
 
-  const isReduced = Boolean(prefersReducedMotion);
-  const isStatic = isReduced || phase === "paused";
+  const isStatic = isReduced;
+  const statusLabel = isStatic ? "static" : statusLabels[phase] || "running";
+  const visibleHistory = isStatic ? terminalStaticLines : history;
 
   return (
     <div className="relative w-full min-w-0">
@@ -179,62 +477,80 @@ export function GeneratorPreview() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#81878E] sm:text-[9px]">
-            <span
+            <motion.span
               aria-hidden="true"
-              className={
-                "size-[6px] rounded-full " +
-                (phase === "complete" || isStatic ? "bg-[#91BD9C]" : "bg-[#91BD9C] cli-terminal__status-dot")
+              className="size-[6px] rounded-full bg-[#A8C69E]"
+              animate={
+                isReduced || phase === "complete" || phase === "standby"
+                  ? { opacity: 1 }
+                  : { opacity: [0.5, 1, 0.5] }
               }
+              transition={{
+                duration: 1.35,
+                ease: "easeInOut",
+                repeat: isReduced || phase === "complete" || phase === "standby" ? 0 : Infinity,
+              }}
             />
-            <span>{isStatic ? "static" : phase === "complete" ? "ready" : "running"}</span>
+            <span>{statusLabel}</span>
           </div>
         </div>
 
         <div
           ref={viewportRef}
+          tabIndex={0}
           onScroll={handleViewportScroll}
+          onWheel={markManualScrollIntent}
+          onTouchStart={markManualScrollIntent}
+          onPointerDown={markManualScrollIntent}
+          onKeyDown={(event) => {
+            if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+              markManualScrollIntent();
+            }
+          }}
+          aria-label="Scrollable terminal transcript"
           className="cli-terminal__viewport h-[390px] overflow-y-auto px-4 py-4.5 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px]"
           aria-live="off"
         >
-          <div className="space-y-[2px]">
-            {(isStatic ? terminalStaticLines : history).map((line) => {
-              if (line.type === "command") {
-                return (
-                  <motion.div
-                    key={line.id}
-                    initial={isReduced ? false : { opacity: 0, y: 3 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.16 }}
-                    className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]"
-                  >
-                    <span className="shrink-0 select-none text-[#A8B0B8]">$</span>
-                    <span className="min-w-0 whitespace-pre-wrap break-all">{line.text}</span>
-                  </motion.div>
-                );
-              }
-              return <TerminalLine key={line.id} line={line} reduced={isReduced} />;
-            })}
+          <div className="space-y-[5px]">
+            {visibleHistory.map((event) => (
+              <TerminalEvent key={event.id} event={event} reduced={isStatic} />
+            ))}
 
-            {!isStatic && activeCommand ? (
-              <div className="flex min-w-0 items-start gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px] xl:text-[11.5px]">
-                <span className="shrink-0 select-none text-[#A8B0B8]">$</span>
-                <span className="min-w-0 whitespace-pre-wrap break-all">
-                  {activeCommand.text}
-                  <span className="cli-terminal__cursor" aria-hidden="true" />
-                </span>
+            {activeText ? (
+              <div className="space-y-0.5">
+                {activeText.type === "input" ? (
+                  <div className="font-mono text-[10px] leading-[1.75] text-[#8DB9C8] sm:text-[11px]">
+                    <span className="mr-2 text-[#C2A15A]">◇</span>
+                    {activeText.question}
+                  </div>
+                ) : null}
+                <AnimatedTextLine
+                  prefix={activeText.prefix}
+                  text={activeText.text}
+                  typingClip={typingClip}
+                  cursorX={cursorX}
+                />
               </div>
             ) : null}
 
-            {!isStatic && !activeCommand && phase !== "complete" ? (
+            {activeChoice ? (
+              <ChoiceBlock
+                event={activeChoice}
+                active
+                activeIndex={activeChoiceIndex}
+                activeSelections={activeSelections}
+              />
+            ) : null}
+
+            {!isStatic && phase === "standby" && !activeText && !activeChoice ? (
               <div className="flex items-center gap-2 font-mono text-[10px] leading-[1.75] text-[#F0F1F2] sm:text-[11px]">
                 <span className="text-[#A8B0B8]">$</span>
-                <span className="cli-terminal__cursor" aria-hidden="true" />
-              </div>
-            ) : null}
-
-            {!isStatic && phase === "complete" ? (
-              <div className="font-mono text-[9px] leading-[1.8] text-[#858B93]">
-                Session replay restarting…
+                <motion.span
+                  aria-hidden="true"
+                  className="inline-block h-[0.9em] w-[0.42em] bg-[#E2D9BF]"
+                  animate={{ opacity: [1, 0, 1] }}
+                  transition={{ duration: 0.96, ease: "linear", repeat: Infinity }}
+                />
               </div>
             ) : null}
           </div>
@@ -245,7 +561,7 @@ export function GeneratorPreview() {
             NextJS Master Setup
           </span>
           <span className="font-mono text-[8px] text-[#777E86] sm:text-[9px]">
-            Illustrative CLI replay
+            Illustrative CLI session
           </span>
         </div>
       </div>
