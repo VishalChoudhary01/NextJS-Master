@@ -5,36 +5,31 @@ export function ValidationStep({ step, index, prefersReduced }) {
 
   return (
     <motion.article
-      custom={index}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={{
-        hidden: { opacity: 0, y: 8 },
-        visible: (position) => ({
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: 0.42,
-            delay: prefersReduced ? 0 : position * 0.055,
-            ease: [0.22, 1, 0.36, 1],
-          },
-        }),
+      initial={prefersReduced ? false : { opacity: 0, y: 5 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.34,
+        delay: prefersReduced ? 0 : index * 0.05,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-border/70 py-5 first:pt-4 last:border-b-0 sm:grid-cols-[2.75rem_minmax(0,1fr)] sm:gap-4"
+      className="min-w-0 bg-surface-raised p-5 sm:p-6 lg:p-7"
     >
-      <span className="mt-0.5 flex size-9 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground sm:size-10">
-        <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
-      </span>
-
-      <div className="min-w-0">
-        <h3 className="text-[14px] font-semibold leading-5 text-foreground sm:text-[15px]">
-          {step.label}
-        </h3>
-        <p className="mt-1.5 max-w-2xl text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
-          {step.note}
-        </p>
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-brand-primary">
+          {step.number}
+        </span>
+        <span className="flex size-8 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground">
+          <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
+        </span>
       </div>
+
+      <h4 className="max-w-[15rem] text-[15px] font-semibold leading-[1.35] tracking-[-0.02em] text-foreground sm:text-[16px]">
+        {step.label}
+      </h4>
+      <p className="mt-2.5 max-w-[25rem] text-[12px] leading-[1.75] text-muted-foreground sm:text-[13px]">
+        {step.note}
+      </p>
     </motion.article>
   );
 }
