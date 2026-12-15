@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Container } from "@/components/common/container";
 import { categories } from "@/sections/capabilities/capabilities.data";
@@ -54,15 +54,6 @@ const sampleMappings = [
   { input: "Global CSS selected", output: "Global stylesheet; no Tailwind or shadcn path" },
 ];
 
-const capabilityColumns = [
-  ["build", "state"],
-  ["experience", "forms", "ui"],
-].map((ids) =>
-  ids
-    .map((id) => categories.find((category) => category.id === id))
-    .filter(Boolean),
-);
-
 const capabilityCount = categories.reduce(
   (total, category) => total + category.items.length,
   0,
@@ -99,38 +90,131 @@ function CapabilityItem({ item, index }) {
   );
 }
 
-function CapabilityCategory({ category, index, prefersReduced }) {
+const capabilityVisuals = {
+  build: {
+    id: "build",
+    heading: "A foundation built from deliberate choices.",
+    caption: "The project starts with a stable base: language, styling and the tooling that shapes the source.",
+    image: "https://images.unsplash.com/photo-1680700688903-99102eaa0dcf?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+    imagePosition: "center 48%",
+  },
+  state: {
+    id: "state",
+    heading: "Separate stores. Connected data.",
+    caption: "Client state and server data have different jobs, with a clear path between them.",
+    image: "https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    imagePosition: "center 52%",
+  },
+  experience: {
+    id: "experience",
+    heading: "Behavior that moves with the product.",
+    caption: "Motion, scrolling and theme support shape how an interface feels without forcing every project to carry them.",
+    image: "https://images.pexels.com/photos/9841363/pexels-photo-9841363.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    imagePosition: "center 50%",
+  },
+  forms: {
+    id: "forms",
+    heading: "A clear path from input to validation.",
+    caption: "Form state and schema rules stay independent until a project needs them to work together.",
+    image: "https://images.pexels.com/photos/6169648/pexels-photo-6169648.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    imagePosition: "center 48%",
+  },
+  ui: {
+    id: "ui",
+    heading: "Small interface parts. A coherent system.",
+    caption: "Primitives, controls and icon libraries give the interface a consistent vocabulary.",
+    image: "https://images.pexels.com/photos/38101249/pexels-photo-38101249/free-photo-of-industrial-light-switch-on-minimalist-wall.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    imagePosition: "center 50%",
+  },
+};
+
+function CapabilityProgressRing({ index, progress, prefersReduced }) {
+  return (
+    <span
+      className="capability-library__progress-ring"
+      aria-label={`Reading progress for chapter ${String(index + 1).padStart(2, "0")}`}
+    >
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle
+          className="capability-library__progress-track"
+          cx="20"
+          cy="20"
+          r="17"
+          pathLength="1"
+        />
+        <motion.circle
+          className="capability-library__progress-fill"
+          cx="20"
+          cy="20"
+          r="17"
+          pathLength="1"
+          strokeDasharray="1 1"
+          transform="rotate(-90 20 20)"
+          style={{ strokeDashoffset: prefersReduced ? 1 : progress }}
+        />
+      </svg>
+      <span>{String(index + 1).padStart(2, "0")}</span>
+    </span>
+  );
+}
+
+function CapabilityCategory({ category, index, prefersReduced, story, active }) {
+  const categoryRef = useRef(null);
+  const { scrollYProgress: chapterProgress } = useScroll({
+    target: categoryRef,
+    offset: ["start 0.82", "end 0.22"],
+  });
+  const ringProgress = useTransform(chapterProgress, [0, 1], [1, 0]);
+
   return (
     <motion.article
+      ref={categoryRef}
+      data-capability-chapter={category.id}
+      data-active={active ? "true" : "false"}
       initial={prefersReduced ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: 0.46,
-        delay: (index % 2) * 0.055,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
       className="capability-library__category min-w-0"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="font-mono text-[9px] font-semibold tabular-nums text-brand-primary">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h4 className="text-[14px] font-semibold tracking-[-0.015em] text-foreground">
-            {category.label}
-          </h4>
-        </div>
-        <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
-          {String(category.items.length).padStart(2, "0")} choices
-        </span>
+      <div className="capability-library__mobile-visual" aria-hidden="true">
+        <img
+          src={story.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: story.imagePosition }}
+        />
       </div>
 
-      <p className="mt-2 max-w-[520px] text-[10.5px] leading-[1.7] text-muted">
-        {category.summary}
-      </p>
+      <div className="capability-library__chapter-heading">
+        <CapabilityProgressRing
+          index={index}
+          progress={ringProgress}
+          prefersReduced={prefersReduced}
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+              Chapter {String(index + 1).padStart(2, "0")}
+            </p>
+            <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+              {String(category.items.length).padStart(2, "0")} choices
+            </span>
+          </div>
+          <h4
+            id={`capability-${category.id}-heading`}
+            className="mt-1.5 text-[clamp(1.22rem,1.8vw,1.65rem)] font-semibold leading-[1.16] tracking-[-0.035em] text-foreground"
+          >
+            {story.heading}
+          </h4>
+          <p className="mt-2 max-w-[620px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
+            {category.summary}
+          </p>
+        </div>
+      </div>
 
-      <ul className="mt-3.5">
+      <ul className="capability-library__items mt-5">
         {category.items.map((item, itemIndex) => (
           <CapabilityItem key={item.name} item={item} index={itemIndex} />
         ))}
@@ -142,12 +226,43 @@ function CapabilityCategory({ category, index, prefersReduced }) {
 export function WhatShapesOutputSection() {
   const prefersReduced = useReducedMotion();
   const [activeStage, setActiveStage] = useState(0);
+  const [activeCapability, setActiveCapability] = useState("build");
   const storyRef = useRef(null);
+  const capabilityStoryRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: storyRef,
     offset: ["start start", "end end"],
   });
   const connectorProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  useEffect(() => {
+    const story = capabilityStoryRef.current;
+    if (!story || typeof IntersectionObserver === "undefined") return undefined;
+
+    const chapters = story.querySelectorAll("[data-capability-chapter]");
+    if (!chapters.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        const chapterId = current?.target?.dataset?.capabilityChapter;
+        if (chapterId) setActiveCapability(chapterId);
+      },
+      {
+        root: null,
+        rootMargin: "-40% 0px -40% 0px",
+        threshold: [0, 0.1, 0.25, 0.5],
+      },
+    );
+
+    chapters.forEach((chapter) => observer.observe(chapter));
+    return () => observer.disconnect();
+  }, []);
+
+  const activeVisual = capabilityVisuals[activeCapability] || capabilityVisuals.build;
 
   return (
     <section
@@ -339,159 +454,115 @@ export function WhatShapesOutputSection() {
           aria-labelledby="capability-library-heading"
           className="capability-library mt-14 sm:mt-16"
         >
-          <div className="capability-library__art" aria-hidden="true">
-            <svg viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
-              <g fill="none" stroke="var(--border-strong)" strokeWidth="1.15" strokeLinecap="square">
-                <path d="M150 309 H172 V457 H232" />
-                <path d="M150 383 H172" />
-                <path d="M150 457 H232" />
-                <path d="M150 531 H172" />
-                <path d="M150 605 H172 V457" />
-                <path d="M172 309 V605" strokeOpacity=".52" />
-                <path d="M1268 300 V640" strokeOpacity=".62" />
-                <path d="M1268 320 H1288 M1268 386 H1288 M1268 452 H1288 M1268 518 H1288 M1268 584 H1288" />
-              </g>
-
-              <g fill="var(--surface-raised)" fillOpacity=".74" stroke="var(--border-strong)" strokeWidth="1">
-                <rect x="26" y="288" width="124" height="42" rx="2" />
-                <rect x="26" y="362" width="124" height="42" rx="2" />
-                <rect x="26" y="436" width="124" height="42" rx="2" />
-                <rect x="26" y="510" width="124" height="42" rx="2" />
-                <rect x="26" y="584" width="124" height="42" rx="2" />
-              </g>
-
-              <g fill="var(--muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="8.5" letterSpacing=".7">
-                <text x="36" y="313">01</text>
-                <text x="36" y="387">02</text>
-                <text x="36" y="461">03</text>
-                <text x="36" y="535">04</text>
-                <text x="36" y="609">05</text>
-                <text x="60" y="313">BUILD</text>
-                <text x="60" y="387">STATE</text>
-                <text x="60" y="461">EXPERIENCE</text>
-                <text x="60" y="535">FORMS</text>
-                <text x="60" y="609">UI</text>
-                <text x="26" y="264" fontSize="8" letterSpacing="1.4">CAPABILITY INPUTS</text>
-              </g>
-
-              <g fill="var(--brand-primary)">
-                <rect x="137" y="304" width="5" height="10" />
-                <rect x="137" y="378" width="5" height="10" />
-                <rect x="137" y="452" width="5" height="10" />
-                <rect x="137" y="526" width="5" height="10" />
-                <rect x="137" y="600" width="5" height="10" />
-                <circle cx="172" cy="457" r="3.5" />
-                <circle cx="1268" cy="452" r="3.5" />
-              </g>
-
-              <g>
-                <rect x="1288" y="282" width="128" height="358" rx="2" fill="var(--surface-raised)" fillOpacity=".8" stroke="var(--border-strong)" />
-                <path d="M1288 312 H1416" stroke="var(--border-strong)" strokeWidth="1" />
-                <text x="1300" y="302" fill="var(--brand-primary)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="7.5" letterSpacing=".8">GENERATED OUTPUT</text>
-
-                <g fill="var(--muted)" fontFamily="var(--font-ibm-plex-mono), monospace" fontSize="8.1">
-                  <text x="1316" y="337">package.json</text>
-                  <text x="1316" y="403">src / app</text>
-                  <text x="1316" y="469">components</text>
-                  <text x="1316" y="535">providers</text>
-                  <text x="1316" y="601">config</text>
-                </g>
-                <g fill="none" stroke="var(--border-strong)" strokeWidth="1">
-                  <path d="M1301 329 h8 v8 h-8 z M1305 329 v-3 h8" />
-                  <path d="M1301 395 h8 v8 h-8 z M1305 395 v-3 h8" />
-                  <path d="M1301 461 h8 v8 h-8 z M1305 461 v-3 h8" />
-                  <path d="M1301 527 h8 v8 h-8 z M1305 527 v-3 h8" />
-                  <path d="M1301 593 h8 v8 h-8 z M1305 593 v-3 h8" />
-                  <path d="M1288 320 H1278 M1288 386 H1278 M1288 452 H1278 M1288 518 H1278 M1288 584 H1278" strokeOpacity=".7" />
-                </g>
-                <g fill="var(--brand-primary)" fillOpacity=".92">
-                  <rect x="1404" y="328" width="4" height="4" />
-                  <rect x="1404" y="394" width="4" height="4" />
-                  <rect x="1404" y="460" width="4" height="4" />
-                  <rect x="1404" y="526" width="4" height="4" />
-                  <rect x="1404" y="592" width="4" height="4" />
-                </g>
-              </g>
-            </svg>
+          <div className="capability-library__intro">
+            <div className="min-w-0">
+              <p className="mb-3 flex items-center gap-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                <span className="h-px w-5 bg-brand-primary/75" aria-hidden="true" />
+                Capability architecture / five chapters
+              </p>
+              <h3
+                id="capability-library-heading"
+                className="max-w-[720px] text-[clamp(1.55rem,2.6vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-foreground"
+              >
+                Choose what the project needs. Leave the rest out.
+              </h3>
+              <p className="mt-3 max-w-[700px] text-[11px] leading-[1.8] text-muted sm:text-[12px]">
+                Follow five capability stories, from the project foundation to the interface.
+                Every option maps to its dependency, configuration or generated source output;
+                nothing is treated as enabled by default.
+              </p>
+            </div>
+            <div className="capability-library__totals" aria-label="Capability catalogue totals">
+              <div>
+                <p className="font-mono text-[20px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
+                  {String(categories.length).padStart(2, "0")}
+                </p>
+                <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                  Chapters
+                </p>
+              </div>
+              <span aria-hidden="true" />
+              <div>
+                <p className="font-mono text-[20px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
+                  {String(capabilityCount).padStart(2, "0")}
+                </p>
+                <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                  Choices
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="capability-library__surface relative">
-            <header className="grid gap-5 border-b border-border px-5 py-6 sm:px-7 sm:py-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-9 lg:py-9">
-              <div className="min-w-0">
-                <p className="mb-3 flex items-center gap-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
-                  <span className="h-px w-5 bg-brand-primary/75" aria-hidden="true" />
-                  Capability architecture / catalogue
-                </p>
-                <h3
-                  id="capability-library-heading"
-                  className="max-w-[650px] text-[clamp(1.55rem,2.6vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-foreground"
-                >
-                  Choose what the project needs. Leave the rest out.
-                </h3>
-                <p className="mt-3 max-w-[620px] text-[11px] leading-[1.8] text-muted sm:text-[12px]">
-                  Five groups organize the supported capabilities. Every option maps to its
-                  dependency, configuration or generated source output; none is presented as a
-                  bundle enabled by default.
-                </p>
-              </div>
 
-              <div className="flex items-center gap-5 border-t border-border pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                <div>
-                  <p className="font-mono text-[20px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
-                    {String(categories.length).padStart(2, "0")}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
-                    Groups
-                  </p>
-                </div>
-                <span className="h-8 w-px bg-border" aria-hidden="true" />
-                <div>
-                  <p className="font-mono text-[20px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
-                    {String(capabilityCount).padStart(2, "0")}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
-                    Choices
-                  </p>
-                </div>
+          <div ref={capabilityStoryRef} className="capability-library__layout">
+            <aside className="capability-library__visual-column" aria-label="Chapter visual">
+              <div className="capability-library__visual-sticky">
+                <figure className="capability-library__visual">
+                  <div className="capability-library__visual-frame">
+                    {Object.values(capabilityVisuals).map((visual) => (
+                      <motion.img
+                        key={visual.id}
+                        className="capability-library__visual-image"
+                        data-scene={visual.id}
+                        src={visual.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading={visual.id === "build" ? "eager" : "lazy"}
+                        decoding="async"
+                        fetchPriority={visual.id === "build" ? "high" : "auto"}
+                        style={{ objectPosition: visual.imagePosition }}
+                        initial={{ opacity: visual.id === "build" ? 1 : 0 }}
+                        animate={{
+                          opacity: activeCapability === visual.id ? 1 : 0,
+                        }}
+                        transition={{
+                          duration: prefersReduced ? 0 : 0.48,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <figcaption className="capability-library__visual-caption">
+                    <p className="font-mono text-[8px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+                      Active chapter / {String(categories.findIndex((category) => category.id === activeCapability) + 1).padStart(2, "0")} of 05
+                    </p>
+                    <h4 className="mt-2 text-[18px] font-semibold leading-[1.2] tracking-[-0.03em] text-foreground">
+                      {activeVisual.heading}
+                    </h4>
+                    <p className="mt-2 text-[11px] leading-[1.7] text-muted">
+                      {activeVisual.caption}
+                    </p>
+                  </figcaption>
+                </figure>
               </div>
-            </header>
+            </aside>
 
-            <div className="grid min-w-0 gap-8 px-5 py-2 sm:px-7 lg:grid-cols-2 lg:gap-0 lg:px-9">
-              {capabilityColumns.map((column, columnIndex) => (
-                <div
-                  key={columnIndex === 0 ? "foundation-and-state" : "experience-and-interface"}
-                  className={
-                    "min-w-0 space-y-7 py-5 sm:space-y-8 sm:py-7 " +
-                    (columnIndex === 1
-                      ? "border-t border-border lg:border-l lg:border-t-0 lg:pl-8"
-                      : "lg:pr-8")
-                  }
-                >
-                  {column.map((category, categoryIndex) => (
-                    <CapabilityCategory
-                      key={category.id}
-                      category={category}
-                      index={columnIndex === 0 ? categoryIndex : categoryIndex + 2}
-                      prefersReduced={prefersReduced}
-                    />
-                  ))}
-                </div>
+            <div className="capability-library__chapters">
+              {categories.map((category, index) => (
+                <CapabilityCategory
+                  key={category.id}
+                  category={category}
+                  index={index}
+                  story={capabilityVisuals[category.id]}
+                  active={activeCapability === category.id}
+                  prefersReduced={prefersReduced}
+                />
               ))}
             </div>
-
-            <footer className="flex flex-wrap items-start justify-between gap-3 border-t border-border bg-surface/70 px-5 py-4 sm:px-7 lg:px-9">
-              <p className="max-w-[720px] text-[10px] leading-[1.7] text-muted">
-                Capability support is conditional. The selected project foundation determines
-                which packages, providers and source paths are included in the generated output.
-              </p>
-              <a
-                href="#explore-wizard"
-                className="inline-flex min-h-8 shrink-0 items-center gap-1.5 text-[10px] font-medium text-brand-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-              >
-                Explore the wizard
-                <span aria-hidden="true">↗</span>
-              </a>
-            </footer>
           </div>
+
+          <footer className="capability-library__footer">
+            <p className="max-w-[760px] text-[10px] leading-[1.7] text-muted">
+              Capability support is conditional. The selected project foundation determines
+              which packages, providers and source paths are included in the generated output.
+            </p>
+            <a
+              href="#explore-wizard"
+              className="inline-flex min-h-8 shrink-0 items-center gap-1.5 text-[10px] font-medium text-brand-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            >
+              Explore the wizard
+              <span aria-hidden="true">↗</span>
+            </a>
+          </footer>
         </section>
       </Container>
     </section>
