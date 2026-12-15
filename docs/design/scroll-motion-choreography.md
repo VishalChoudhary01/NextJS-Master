@@ -201,50 +201,48 @@ The landing page has four kinds of section behavior:
 - Reduced motion renders the full static sequence and performs no automatic animation.
 - No completion checkmarks appear.
 
-### 4.5 Two approaches — isolated visual windows and glass content planes
+### 4.5 Two approaches — imagery behind a frosted information plane
 
-**Purpose:** communicate the difference between manual setup and choice-first generation without placing noisy visual material under explanatory copy.
+**Purpose:** communicate the difference between manual setup and choice-first generation while allowing the visual material to remain present behind the copy without competing with it.
 
 **Layer order (back to front)**
-1. Section surface: a quiet warm/neutral base with a small radial light field and fine section texture.
-2. Visual window: a dedicated image/pattern frame with its own border, fixed responsive height and crop. It contains no heading or body copy.
-3. Glass information plane: a separate foreground plane overlaps only the bottom edge of the visual window by 20–26px. Use an 88–92% theme-surface fill, backdrop blur, fine border and a small brass top-edge accent. Keep radius at 4px.
-4. Content: eyebrow, title, explanation and six ordered steps stay inside the glass plane. Their contrast must not depend on the image below.
+1. Section surface: a quiet warm/neutral base with a small radial light field.
+2. Full comparison visual: the manual file/configuration collage or the structured geometric facade fills the complete article, including the area behind the information plane.
+3. Frosted information plane: inset from the article edge with a 72–78% theme-raised surface mix, 24px backdrop blur, restrained saturation, fine border and a small brass top-edge accent. Keep radius at 4px.
+4. Content: eyebrow, title, explanation and all six ordered steps remain on the frosted plane. Foreground text uses theme tokens and never relies on the image for contrast.
 
 **Visual distinction**
-- Manual side: an original dark file/configuration collage. Use offset file outlines, code-window fragments, diff-like line groups and a few restrained brass coordinates. It represents fragmented setup work; it is not a screenshot.
+- Manual side: an original dark file/configuration collage. Use offset file outlines, code-window fragments, diff-like line groups and a few restrained brass details. It represents fragmented setup work; it is not a screenshot.
 - Choice-first side: one high-contrast Unsplash geometric architectural facade. Its repeated concrete modules are a visual metaphor for consistent structure.
-- Both visual windows share the same height, crop ratio and baseline. Their images have equal visual weight.
-- No full image overlays, text-on-image labels, large badges or additional card grid.
+- Keep the image/pattern visible around the glass edge and softly visible through the blurred surface. It must not become a noisy wallpaper or obscure reading.
+- Do not add separate image captions, large badges or another card grid.
 
 **Scroll motion**
 - Each article enters once when it reaches approximately 18% viewport visibility.
 - Manual visual reveals from left to right; structured visual reveals from right to left. The clip reveal lasts 740ms and settles once.
-- The glass plane lifts 16px into position after the visual reveal begins, with a 120ms delay.
+- The frosted plane lifts 16px into position after the reveal begins, with a 120ms delay.
 - The six ordered rows stagger at 55ms. Do not animate individual words.
-- Use native document scroll with `whileInView` / Intersection Observer. No scroll-scrubbed image, sticky panel, parallax or automatic replay on scroll reversal.
+- Use native document scroll with `whileInView` / Intersection Observer. No scroll-scrubbed comparison imagery, sticky panel, parallax or automatic replay on scroll reversal.
 
 **Responsive**
-- At desktop/tablet, keep the two sides side-by-side only while each retains readable line lengths.
-- At mobile, stack manual before choice-first. Each visual uses a 168px crop and its glass plane overlaps by 20px.
-- Keep image and glass plane inside the article. Nothing may spill horizontally or collide with the adjacent comparison.
+- Keep the two sides side-by-side only while each retains readable line lengths.
+- At mobile, stack manual before choice-first. The visual remains full-bleed behind its glass plane; use a slightly tighter 8px article inset and 16px panel padding.
+- Keep the image and glass plane inside the article. Nothing may spill horizontally or collide with the adjacent comparison.
 - For reduced motion, show the complete visual and glass plane immediately, with no clip reveal, lift or stagger.
 
 **Pass conditions**
-- No image or pattern appears directly behind heading, description or step rows.
-- Both visual windows have matching height and aligned edges.
-- Glass surface retains at least 88% theme-surface mix; copy remains readable over all image regions.
+- The photo/pattern is visibly present behind the frosted content plane, not only in a narrow strip above it.
+- Glass surface remains translucent while the 24px blur and theme-aware fill keep every heading, description and step row readable in light and dark themes.
 - Manual side reads as fragmented setup; structured side reads as coherent repeated architecture.
-- The two media reveals originate from opposite edges and run once only.
+- The two visual reveals originate from opposite edges and run once only.
 - Down-scroll and up-scroll do not scrub, reverse or replay the reveal.
-- 4px radius, fine borders and restrained glass treatment remain consistent in light and dark themes.
-- Mobile ordering is manual then choice-first, with no horizontal overflow or column collision.
+- 4px radius and fine borders remain consistent; mobile ordering is manual then choice-first with no horizontal overflow.
 
 ### 4.6 Behind the generator — the one sticky narrative scene
 
 **Purpose:** explain Define → Generate in staging → Validate and promote as a scroll narrative rather than another static three-column row.
 
-This is the only section that gets a sticky explanatory panel. It must earn that behavior by keeping a concise phase index visible while the visitor reads the three longer phase descriptions.
+This is the first of two pinned explanatory scenes. It keeps a concise phase index visible while the visitor reads the three longer phase descriptions; the second is the Inputs → Resolve → Write scene in §4.8.
 
 **Desktop composition (≥ 1024px)**
 - Put the section header first.
@@ -288,28 +286,36 @@ This is the only section that gets a sticky explanatory panel. It must earn that
 
 **Pass conditions:** the primary example is visually dominant; tree text stays readable; file rows do not shift the surrounding layout; content works without JavaScript animation.
 
-### 4.8 What shapes the output — diagram-led cause and effect
+### 4.8 What shapes the output — pinned architecture trace
 
-**Purpose:** make the relationship between selected project choices and generated architecture tangible.
+**Purpose:** make the relationship between selected project choices and generated architecture tangible without placing a decorative pattern or photograph behind explanatory content.
 
 **Composition**
-- Use the modular building/model photograph as a masked depth layer on the map side.
-- Keep the content structure explicit: Inputs → Resolve dependencies/providers → Write the selected architecture.
-- The visual map is an original DOM/SVG diagram grounded in the generator snapshot. Do not turn it into another configurator or form.
-- Keep labels and output paths on solid/quiet surfaces or under a strong contrast mask.
+- Keep the section on a quiet, theme-aware solid surface. Remove the large background grid, radial artwork and modular-building photograph; none of those layers may sit behind the copy.
+- After the section heading, use a two-column desktop scene: a compact architecture rail on the left and three reading stages on the right.
+- The left rail remains pinned beneath the site header while the right-side stages pass through the reading area. It contains three numbered nodes — Inputs, Resolve and Write — with one connected vertical path and a small current-stage label.
+- The right side contains three distinct editorial stage blocks. Keep the stages concise and use compact, clearly labelled detail rows rather than forcing all content into one oversized viewport card.
+- Below the pinned scene, retain the consequence mappings and the complete supported-capability index as separate scroll-reveal groups. Preserve every category, item description, effect label and generated output path from the capability data.
 
-**Primary motion: connector path draw**
-- Draw the primary SVG connector once as the section enters. If the page uses scroll progress for the line, bind it to the section's own range and clamp the effect to a single path; do not make nodes jump as the scroll value changes.
-- Reveal nodes in the same order as the data flow: inputs first, resolver second, generated output third.
-- Use no success green, progress percentage, spinner, fake install state or completion check. This explains a dependency decision; it does not simulate running the CLI.
-- All map labels remain present in the DOM and readable at all times. Motion changes only their emphasis/connector visibility.
+**Scroll behavior**
+- Bind the connector fill to the scene's own scroll progress with `useScroll` / `useTransform`. It progresses from the first stage to the final stage as the right-side reading area moves through the viewport and reverses naturally on upward scroll.
+- The currently read stage highlights its matching numbered node when the stage enters the central reading area. Keep the nodes numbered; do not turn them into completion checks or imply that a CLI process is running.
+- Reveal each stage once with restrained opacity and vertical movement. The consequence mappings and capability groups reveal once as their regions enter view.
+- No timer, auto-advance, scroll snapping, fake build state, percentage counter, success color or typewriter effect.
+- Do not add background parallax; the pinned diagram and active connector are the only moving visual in this section.
 
-**Supporting motion: background depth**
-- Desktop image drift: 10–14px maximum.
-- Mobile: no parallax. Place the image as a shallow side/top crop before or behind the diagram with a dark/light theme mask.
-- Avoid a second sticky panel in this section. The sticky narrative is reserved for Behind the generator.
+**Sticky safety and responsive behavior**
+- At desktop (≥ 1024px), use `position: sticky` with a top offset below the fixed header. The pinned rail must release naturally at the end of the three-stage scene.
+- Do not apply `overflow: hidden`, `overflow: auto`, transforms or containment that changes the sticky containing block to the section, container or any ancestor of the rail.
+- At tablet and mobile (< 1024px), disable sticky positioning and hide the desktop rail. Keep the three stage blocks in normal document flow, with their stage number and label visible. Do not compress the three stages into columns.
+- Under reduced motion, the connector is shown in its completed static state, entrance transitions are removed and the rail is not sticky.
 
-**Pass conditions:** the relationship is understandable if the SVG animation is disabled; labels never overlap the photo; the path does not restart on small scroll oscillations; the same output map is visible in both themes.
+**Pass conditions**
+- No background art, grid or photograph interferes with light-theme copy.
+- The left trace stays visible while the reader moves through the three right-side stages, then releases at the scene end.
+- Connector fill follows down-scroll and reverses on up-scroll; the highlighted stage follows the reader in both directions.
+- All mappings and all supported capability details remain present, readable and accessible without animation.
+- Mobile and reduced-motion layouts use normal flow with no pinned content or horizontal overflow.
 
 ### 4.9 UI primitives — composed specimen sheet
 
@@ -375,7 +381,7 @@ The selected images are all from Pexels photo pages that identify the items as f
 | `work-before-work.webp` | [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/) | Manual planning atmosphere | Wide crop; right 42–48% of the section; mask heavily toward the text side | [Pexels CDN](https://images.pexels.com/photos/5476052/pexels-photo-5476052.jpeg?auto=compress&cs=tinysrgb&w=1800) |
 | `two-approaches-manual.webp` | [Notebook Beside the Iphone on Table — picjumbo.com](https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/) | Conventional approach / UI wireframing | Wide, focus on notebook/wireframe; keep phone as secondary context | [Pexels CDN](https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1600) |
 | `two-approaches-structured.webp` | [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/) | Structured approach / repeatable architecture | Wide geometric crop; use grayscale or restrained warm treatment to align with Ink & Brass | [Pexels CDN](https://images.pexels.com/photos/3038740/pexels-photo-3038740.jpeg?auto=compress&cs=tinysrgb&w=1600) |
-| `output-modular-model.webp` | [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) | Architecture/output map depth | Wide crop to show modular form; position away from diagram labels | [Pexels CDN](https://images.pexels.com/photos/13727724/pexels-photo-13727724.jpeg?auto=compress&cs=tinysrgb&w=1600) |
+
 
 ### Delivery rule for this implementation
 

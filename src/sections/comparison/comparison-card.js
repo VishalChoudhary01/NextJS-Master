@@ -8,7 +8,7 @@ const sceneReveal = {
     clipPath: direction === "left"
       ? "inset(0 100% 0 0)"
       : "inset(0 0 0 100%)",
-    scale: 1.045,
+    scale: 1.035,
   }),
   visible: {
     clipPath: "inset(0 0 0 0)",
@@ -49,7 +49,6 @@ export function ComparisonCard({
   steps,
   visualKind,
   revealFrom,
-  sceneIndex,
   accent = false,
   prefersReduced = false,
   className = "",
@@ -59,28 +58,24 @@ export function ComparisonCard({
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.18 }}
-      className={`comparison-panel comparison-panel--${visualKind} min-w-0 ${className}`}
+      className={"comparison-panel comparison-panel--" + visualKind + " min-w-0 " + className}
     >
       <motion.div
         aria-hidden="true"
         custom={revealFrom}
         variants={sceneReveal}
-        className={`comparison-visual comparison-visual--${visualKind}`}
-      >
-        <span className="comparison-visual__index">{sceneIndex} / {visualKind === "manual" ? "MANUAL ROUTE" : "CHOICE-FIRST"}</span>
-        <span className="comparison-visual__coordinate comparison-visual__coordinate--top">FOUNDATION / 0{sceneIndex}</span>
-        <span className="comparison-visual__coordinate comparison-visual__coordinate--bottom">NEXTJS MASTER</span>
-      </motion.div>
+        className={"comparison-visual comparison-visual--" + visualKind}
+      />
 
       <motion.div
         variants={panelReveal}
-        className={`comparison-glass-panel ${accent ? "comparison-glass-panel--accent" : ""}`}
+        className={"comparison-glass-panel" + (accent ? " comparison-glass-panel--accent" : "")}
       >
         <div className="comparison-panel__header">
-          <p className={`comparison-panel__eyebrow ${accent ? "text-brand-primary" : ""}`}>
+          <p className={"comparison-panel__eyebrow" + (accent ? " text-brand-primary" : "")}>
             {eyebrow}
           </p>
-          <h3 className={`comparison-panel__title ${accent ? "comparison-panel__title--accent" : ""}`}>
+          <h3 className={"comparison-panel__title" + (accent ? " comparison-panel__title--accent" : "")}>
             {title}
           </h3>
           <p className="comparison-panel__description">{description}</p>

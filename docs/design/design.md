@@ -1417,7 +1417,7 @@ In addition to the global responsive/accessibility checklist, explicitly inspect
 - Comparison image masks and side-by-side alignment; stack order and image crops on mobile.
 - Workflow rail connector alignment, one-pass perimeter draw, active icon autoplay plus hover/focus behavior in horizontal and vertical modes.
 - Real-configuration file tree and paths without clipping, with no repeated selector/tab controls.
-- What-shapes-output cause/effect labels and image crop at tablet/mobile widths.
+- What-shapes-output pinned Inputs → Resolve → Write rail, reverse-scroll tracking, stage reveals and the unadorned light-theme reading surface.
 - UI specimen legibility and useful tap targets without tiny form controls.
 - Video 16:9 ratio and chapter tap targets.
 - Combined validation/reliability diagram readable as one source-backed section.
@@ -1480,7 +1480,7 @@ The page-wide motion plan has been reworked because the earlier implementation u
 **The implementation-ready specification is now [scroll-motion-choreography.md](./scroll-motion-choreography.md).** It is the authority for:
 - The page-wide motion budget and which sections intentionally remain still.
 - Section-specific scroll triggers, entrance behavior, parallax ranges and reduced-motion behavior.
-- The one desktop sticky narrative in **Behind the generator**, including sticky containment constraints and mobile fallback.
+- The desktop sticky narratives in **Behind the generator** and **What shapes the output**, including sticky containment constraints and mobile/reduced-motion fallbacks.
 - Reader-driven progress in **The work before the work**, diagram connector reveals and image placement.
 - Pexels image choices, exact direct CDN URLs, crop purpose and delivery fallback.
 - Source-file mapping, phased implementation order, QA checklist and definition of done.
@@ -1508,15 +1508,28 @@ This revision does not authorize generic imagery across every section. Hero term
 
 ---
 
-## 27. Two approaches — separate media and readable glass planes
+## 27. Two approaches — full-scene frosted glass composition
 
-The comparison is not two text columns with photography painted behind the copy. Its composition is now explicitly layered:
+The comparison uses one continuous visual scene per side. Its image/pattern remains behind the copy, but a frosted information plane separates the text from the detail:
 
-- Each side has a dedicated media window above its copy. No heading, description or step text sits inside the image frame.
-- The manual side uses a dark, original file/configuration collage built from CSS layers. The choice-first side uses a verified, high-contrast Unsplash geometric facade photograph.
-- A distinct frosted information plane overlaps only the lower image edge. The panel uses an 88–92% theme surface mix, backdrop blur, a fine border and 4px radius. All explanatory copy stays inside this readable plane.
-- Manual media reveals left-to-right; structured media reveals right-to-left. Each visual reveals once on first viewport entry. The glass plane lifts by 16px, then the six step rows stagger at 55ms.
-- Native scrolling remains in control. The section is not sticky and its image is not scrubbed by scroll position. Reduced motion renders both compositions immediately.
-- The implementation and QA acceptance criteria are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.5; the exact image source and theme/crop rules are in [asset-manifest.md](./asset-manifest.md).
+- Each article's full area is backed by its own visual: the manual file/configuration collage or the structured geometric facade photo.
+- A translucent information plane sits inset within the article, covering the heading, description and all six evidence rows. It uses a 72–78% theme-raised surface mix, 24px backdrop blur, a fine border and 4px radius.
+- The image remains visible around the glass edge and softly through the blurred surface. The plane must stay sufficiently opaque and blurred for readable copy in both light and dark themes.
+- Manual media reveals left-to-right; structured media reveals right-to-left. The glass plane lifts by 16px, then the six rows stagger at 55ms. Each side reveals once and never scrubs with scroll.
+- The section is not pinned. Reduced motion renders the complete composition immediately.
 
-This replaces the previous approach of using the image/pattern as a broad background layer behind the text.
+The implementation and QA criteria are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.5; the image source and crop/theme rules remain in [asset-manifest.md](./asset-manifest.md).
+
+---
+
+## 28. What shapes the output — pinned architecture trace
+
+The section now presents its cause/effect story as a desktop scroll scene rather than a dense diagram over decorative artwork:
+
+- Remove the background grid/radial artwork and the modular-building photo. The section uses a quiet solid surface so no pattern competes with the light-theme copy.
+- On desktop, pin a compact numbered Inputs → Resolve → Write rail below the fixed header while three concise stage blocks scroll through the adjacent reading column.
+- Bind the connector fill to the section's own scroll progress. Highlight the current stage as it enters the reading area; reverse both states naturally on upward scrolling. Keep numbered nodes, not completion checkmarks.
+- Show the consequence mappings and complete capability index below the pinned scene as separate scroll-reveal groups. Preserve every capability detail and output path.
+- At tablet/mobile and for reduced-motion users, turn off sticky positioning and retain the full stage sequence in normal reading order. All information must remain available without motion.
+
+The exact interaction, sticky-safety constraints and QA pass conditions are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8.
