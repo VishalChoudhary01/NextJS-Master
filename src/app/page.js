@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getNpmStats } from "@/lib/npm/downloads";
 import {
   Navbar,
@@ -21,14 +22,28 @@ export const pageMetadata = {
     "Choose a project shape and the capabilities it needs. Generate a focused Next.js foundation with selected dependencies, architecture and validation.",
 };
 
-export default async function Home() {
-  const { downloads, version } = await getNpmStats();
+async function NpmActivityWithStats({ statsPromise }) {
+  const { downloads, version } = await statsPromise;
+  return <NpmActivitySection npmVersion={version} downloadCount={downloads} />;
+}
+
+async function FinalCtaWithStats({ statsPromise }) {
+  const { downloads, version } = await statsPromise;
+  return <FinalCtaSection npmVersion={version} downloadCount={downloads} />;
+}
+
+export default function Home() {
+  // Start the npm request immediately, but let the page and brand intro stream
+  // without waiting for this optional social-proof data.
+  const statsPromise = getNpmStats();
 
   return (
     <>
-      <Navbar npmVersion={version} />
-      <HeroSection downloadCount={downloads} npmVersion={version} />
-      <NpmActivitySection npmVersion={version} downloadCount={downloads} />
+      <Navbar />
+      <HeroSection />
+      <Suspense fallback={<NpmActivitySection />}>
+        <NpmActivityWithStats statsPromise={statsPromise} />
+      </Suspense>
       <ProblemSection />
       <ComparisonSection />
       <WorkflowSection />
@@ -37,7 +52,9 @@ export default async function Home() {
       <ShadcnSection />
       <ProofSection />
       <ValidationSection />
-      <FinalCtaSection npmVersion={version} downloadCount={downloads} />
+      <Suspense fallback={<FinalCtaSection npmVersion={null} downloadCount={null} />}>
+        <FinalCtaWithStats statsPromise={statsPromise} />
+      </Suspense>
       <FooterSection />
     </>
   );

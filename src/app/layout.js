@@ -2,6 +2,7 @@ import "./globals.css";
 import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { ThemeProvider } from "@/lib/theme/theme-provider";
 import { Providers } from "./providers";
+import { BrandIntroProvider } from "@/components/shared/brand-intro-provider";
 import { ServiceWorkerRegister } from "@/components/shared/sw-register";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/config/site";
@@ -65,7 +66,9 @@ export default function RootLayout({ children }) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme storageKey="theme">
           <Providers>
             <ServiceWorkerRegister />
-            <main id="main-content">{children}</main>
+            <BrandIntroProvider>
+              <main id="main-content">{children}</main>
+            </BrandIntroProvider>
           </Providers>
         </ThemeProvider>
       </body>

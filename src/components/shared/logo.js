@@ -10,15 +10,22 @@ const dimensions = {
   large: { image: 42, text: "text-[19px]" },
 };
 
-export function Logo({ size = "default", className = "", inverse = false }) {
+export function Logo({ size = "default", className = "", inverse = false, layoutId }) {
   const prefersReducedMotion = useReducedMotion();
   const scale = dimensions[size] || dimensions.default;
 
   return (
     <motion.div
+      layoutId={layoutId}
       initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.28,
+        ease: [0.22, 1, 0.36, 1],
+        ...(layoutId
+          ? { layout: { type: "spring", stiffness: 250, damping: 28, mass: 0.82 } }
+          : {}),
+      }}
       className={"flex w-max shrink-0 items-center gap-2.5 whitespace-nowrap " + className}
       role="img"
       aria-label="NextJS Master"

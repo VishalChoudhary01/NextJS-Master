@@ -3,12 +3,15 @@
 import { motion, useReducedMotion } from "motion/react";
 import { HeroContent } from "./hero-content";
 import { GeneratorPreview } from "./generator-preview";
+import { useBrandIntro } from "@/components/shared/brand-intro-provider";
 
 const heroEase = [0.22, 1, 0.36, 1];
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = Boolean(prefersReducedMotion);
+  const { introComplete } = useBrandIntro();
+  const heroReady = introComplete || reduceMotion;
 
   return (
     <section
@@ -22,10 +25,14 @@ export function HeroSection() {
 
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.992 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          animate={
+            heroReady
+              ? { opacity: 1, y: 0, scale: 1 }
+              : { opacity: 0, y: 18, scale: 0.992 }
+          }
           transition={{
             duration: 0.84,
-            delay: 0.22,
+            delay: heroReady && !reduceMotion ? 0.26 : 0,
             ease: heroEase,
           }}
           className="relative min-w-0 w-full"

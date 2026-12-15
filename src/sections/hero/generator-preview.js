@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "motion/react";
 import { terminalSequence, terminalStaticLines } from "./terminal-commands";
+import { useBrandIntro } from "@/components/shared/brand-intro-provider";
 
 const easeOut = [0.22, 1, 0.36, 1];
 
@@ -264,6 +265,7 @@ function TerminalEvent({
 
 export function GeneratorPreview() {
   const prefersReducedMotion = useReducedMotion();
+  const { introComplete } = useBrandIntro();
   const isReduced = Boolean(prefersReducedMotion);
   const [history, setHistory] = useState([]);
   const [showStaticTranscript, setShowStaticTranscript] = useState(false);
@@ -329,7 +331,9 @@ export function GeneratorPreview() {
       return () => window.clearTimeout(timer);
     }
 
-    if (!isInView || hasPlayedRef.current) return undefined;
+    // The viewport can intersect while the intro curtain still covers it.
+    // Start the terminal only after the hero preview has actually been revealed.
+    if (!introComplete || !isInView || hasPlayedRef.current) return undefined;
 
     hasPlayedRef.current = true;
     let stopped = false;
@@ -484,6 +488,7 @@ export function GeneratorPreview() {
       typingControlsRef.current = null;
     };
   }, [
+    introComplete,
     isInView,
     isReduced,
     scrollTarget,

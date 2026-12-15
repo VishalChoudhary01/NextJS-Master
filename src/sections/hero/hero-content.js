@@ -5,6 +5,7 @@ import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { motion } from "motion/react";
 import { Button } from "@/components/common/button";
 import { BrandGradientText } from "@/components/shared/brand-gradient-text";
+import { useBrandIntro } from "@/components/shared/brand-intro-provider";
 
 const contentEase = [0.22, 1, 0.36, 1];
 
@@ -31,11 +32,14 @@ const itemVariants = {
 };
 
 export function HeroContent({ prefersReduced }) {
+  const { introComplete } = useBrandIntro();
+  const heroReady = introComplete || prefersReduced;
+
   return (
     <motion.div
       variants={contentVariants}
       initial={prefersReduced ? false : "hidden"}
-      animate="visible"
+      animate={heroReady ? "visible" : "hidden"}
       className="w-full max-w-[650px]"
     >
       <motion.div variants={itemVariants} className="flex items-center gap-3">
