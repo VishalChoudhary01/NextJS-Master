@@ -14,29 +14,39 @@ const stageVariants = {
   },
 };
 
-function WorkflowPhaseIcon({ Icon, active, prefersReduced }) {
+function WorkflowPhaseIcon({ Icon, title, active, prefersReduced }) {
   const iconRef = useRef(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const shouldAnimate = !prefersReduced && (active || hovered || focused);
 
   useEffect(() => {
     const icon = iconRef.current;
 
     if (!icon) return undefined;
 
-    if (active && !prefersReduced) {
+    if (shouldAnimate) {
       icon.startAnimation?.();
     } else {
       icon.stopAnimation?.();
     }
 
     return () => icon.stopAnimation?.();
-  }, [active, prefersReduced]);
+  }, [shouldAnimate]);
 
   return (
-    <Icon
-      ref={iconRef}
-      size={18}
-      color="currentColor"
-    />
+    <span
+      role="img"
+      aria-label={title + " phase icon"}
+      tabIndex={0}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      className="workflow-phase-icon"
+    >
+      <Icon ref={iconRef} size={18} color="currentColor" />
+    </span>
   );
 }
 
@@ -185,53 +195,49 @@ export function WorkflowProgress({ prefersReduced }) {
           viewport={{ once: true, amount: 0.18 }}
           className="relative grid grid-cols-1 gap-y-7 md:grid-cols-3 md:gap-x-7 md:gap-y-0 xl:gap-x-12"
         >
-        {workflow.map((stage, index) => {
-          const Icon = stage.icon;
-          const complete = !prefersReduced && activeIndex > index;
-          const active = !prefersReduced && activeIndex === index;
+          {workflow.map((stage, index) => {
+            const Icon = stage.icon;
+            const complete = !prefersReduced && activeIndex > index;
+            const active = !prefersReduced && activeIndex === index;
 
-          return (
-            <motion.li
-              key={stage.id}
-              variants={stageVariants}
-              className="workflow-progress-item relative z-10 flex min-w-0 items-start gap-4 md:flex-col md:items-center md:gap-5 md:text-center"
-            >
-              <ProgressMarker
-                stage={stage}
-                active={active}
-                complete={complete}
-              />
+            return (
+              <motion.li
+                key={stage.id}
+                variants={stageVariants}
+                className="workflow-progress-item relative z-10 flex min-w-0 items-start gap-4 md:flex-col md:items-center md:gap-5 md:text-center"
+              >
+                <ProgressMarker stage={stage} active={active} complete={complete} />
 
-              <div className="min-w-0 pt-0.5 md:max-w-[340px] md:pt-0">
-                <div className="mb-2 flex items-center gap-2 md:justify-center">
-                  <span
-                    className={
-                      "inline-flex shrink-0 items-center justify-center text-muted transition-colors duration-300 " +
-                      (active ? "text-brand-primary" : "")
-                    }
-                    aria-hidden="true"
-                  >
-                    <WorkflowPhaseIcon
-                      Icon={Icon}
-                      active={active}
-                      prefersReduced={prefersReduced}
-                    />
-                  </span>
-                  <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted/65">
-                    {stage.category}
-                  </span>
+                <div className="min-w-0 pt-0.5 md:max-w-[340px] md:pt-0">
+                  <div className="mb-2 flex items-center gap-2 md:justify-center">
+                    <span
+                      className={
+                        "inline-flex shrink-0 items-center justify-center text-muted transition-colors duration-300 " +
+                        (active ? "text-brand-primary" : "")
+                      }
+                    >
+                      <WorkflowPhaseIcon
+                        Icon={Icon}
+                        title={stage.label}
+                        active={active}
+                        prefersReduced={prefersReduced}
+                      />
+                    </span>
+                    <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted/65">
+                      {stage.category}
+                    </span>
+                  </div>
+
+                  <h3 className="text-[14px] font-semibold tracking-[-0.025em] text-foreground sm:text-[15px]">
+                    {stage.label}
+                  </h3>
+                  <p className="mt-2 max-w-[520px] text-[11px] leading-[1.75] text-muted sm:text-xs md:mx-auto">
+                    {stage.detail}
+                  </p>
                 </div>
-
-                <h3 className="text-[14px] font-semibold tracking-[-0.025em] text-foreground sm:text-[15px]">
-                  {stage.label}
-                </h3>
-                <p className="mt-2 max-w-[520px] text-[11px] leading-[1.75] text-muted sm:text-xs md:mx-auto">
-                  {stage.detail}
-                </p>
-              </div>
-            </motion.li>
-          );
-        })}
+              </motion.li>
+            );
+          })}
         </motion.ol>
       </div>
     </div>

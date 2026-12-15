@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { SunMoon } from "lucide-react";
 import { useTheme } from "next-themes";
 
 function SolidThemeGlyph({ isDark }) {
   if (isDark) {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19">
-        <path fill="currentColor" d="M19.28 14.63A8.34 8.34 0 0 1 9.37 4.72a8.72 8.72 0 1 0 9.91 9.91Z" />
+        <path
+          fill="currentColor"
+          d="M19.28 14.63A8.34 8.34 0 0 1 9.37 4.72a8.72 8.72 0 1 0 9.91 9.91Z"
+        />
       </svg>
     );
   }
@@ -30,94 +34,49 @@ function SolidThemeGlyph({ isDark }) {
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const transitionRef = useRef(null);
-  const appliedThemeRef = useRef(resolvedTheme);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const transitionTimerRef = useRef(null);
+  const appliedThemeRef = useRef(resolvedTheme || "light");
 
   useEffect(() => {
     if (resolvedTheme) appliedThemeRef.current = resolvedTheme;
   }, [resolvedTheme]);
 
-  useEffect(
-    () => () => {
-      const active = transitionRef.current;
-      if (active?.timer) window.clearTimeout(active.timer);
-      if (active?.onEnd && document.body) {
-        document.body.removeEventListener("transitionend", active.onEnd);
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) {
+        window.clearTimeout(transitionTimerRef.current);
       }
       document.documentElement.classList.remove("theme-transitioning");
-    },
-    []
-  );
+    };
+  }, []);
 
-  if (!mounted || !resolvedTheme) {
-    return (
-      <button
-        type="button"
-        aria-label="Theme preference"
-        disabled
-        className="inline-flex size-9 items-center justify-center rounded-[3px]"
-      />
-    );
-  }
-
+  const isResolved = resolvedTheme === "light" || resolvedTheme === "dark";
   const isDark = resolvedTheme === "dark";
 
   function toggleTheme() {
-    const currentTheme = appliedThemeRef.current || resolvedTheme;
+    const currentTheme = appliedThemeRef.current || resolvedTheme || "light";
     const nextTheme = currentTheme === "dark" ? "light" : "dark";
-    appliedThemeRef.current = nextTheme;
     const root = document.documentElement;
-    const body = document.body;
-    const previous = transitionRef.current;
 
-    if (previous?.timer) window.clearTimeout(previous.timer);
-    if (previous?.onEnd) body.removeEventListener("transitionend", previous.onEnd);
+    // next-themes owns the .light/.dark classes and persistence. This class
+    // only enables transitions before next-themes applies the new class.
+    if (transitionTimerRef.current) {
+      window.clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
 
     if (prefersReducedMotion) {
       root.classList.remove("theme-transitioning");
-      root.classList.remove("light", "dark");
-      root.classList.add(nextTheme);
-      root.style.colorScheme = nextTheme;
-      transitionRef.current = null;
-      setTheme(nextTheme);
-      return;
+    } else {
+      root.classList.add("theme-transitioning");
+      transitionTimerRef.current = window.setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+        transitionTimerRef.current = null;
+      }, 340);
     }
 
-    root.classList.add("theme-transitioning");
-    root.classList.remove("light", "dark");
-    root.classList.add(nextTheme);
-    root.style.colorScheme = nextTheme;
-
-    const finishTransition = () => {
-      if (transitionRef.current?.finish !== finishTransition) return;
-      const active = transitionRef.current;
-      if (active.timer) window.clearTimeout(active.timer);
-      body.removeEventListener("transitionend", active.onEnd);
-      root.classList.remove("theme-transitioning");
-      transitionRef.current = null;
-    };
-
-    const handleTransitionEnd = (event) => {
-      if (event.target === body && event.propertyName === "background-color") {
-        finishTransition();
-      }
-    };
-
-    body.addEventListener("transitionend", handleTransitionEnd);
-    const timer = window.setTimeout(finishTransition, 380);
-
-    transitionRef.current = {
-      timer,
-      onEnd: handleTransitionEnd,
-      finish: finishTransition,
-    };
-
+    appliedThemeRef.current = nextTheme;
     setTheme(nextTheme);
   }
 
@@ -125,23 +84,47 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      aria-pressed={isDark}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={
+        isResolved
+          ? isDark
+            ? "Switch to light mode"
+            : "Switch to dark mode"
+          : "Switch theme"
+      }
+      aria-pressed={isResolved ? isDark : undefined}
+      title={
+        isResolved
+          ? isDark
+            ? "Switch to light mode"
+            : "Switch to dark mode"
+          : "Switch theme"
+      }
       className="inline-flex size-9 items-center justify-center rounded-[3px] text-foreground/80 transition-colors duration-150 hover:bg-surface hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={isDark ? "sun" : "moon"}
-          initial={prefersReducedMotion ? false : { opacity: 0, rotate: -12, scale: 0.92 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={prefersReducedMotion ? undefined : { opacity: 0, rotate: 12, scale: 0.92 }}
-          transition={{ duration: 0.17, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex"
-        >
-          <SolidThemeGlyph isDark={isDark} />
-        </motion.span>
-      </AnimatePresence>
+      {isResolved ? (
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={isDark ? "sun" : "moon"}
+            initial={
+              prefersReducedMotion
+                ? false
+                : { opacity: 0, rotate: -12, scale: 0.92 }
+            }
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={
+              prefersReducedMotion
+                ? undefined
+                : { opacity: 0, rotate: 12, scale: 0.92 }
+            }
+            transition={{ duration: 0.17, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex"
+          >
+            <SolidThemeGlyph isDark={isDark} />
+          </motion.span>
+        </AnimatePresence>
+      ) : (
+        <SunMoon size={19} strokeWidth={1.8} aria-hidden="true" />
+      )}
     </button>
   );
 }

@@ -315,28 +315,15 @@ samp {
 }
 
 /*
- * Animate theme-aware surfaces and semantic content only. Motion transforms,
- * terminal typing and ordinary component micro-interactions remain independent.
+ * The theme class is applied by next-themes. This temporary class only turns
+ * on the palette transition before that class changes. It never transitions
+ * layout, transform, opacity or the live terminal/video content.
  */
 html.theme-transitioning body,
-html.theme-transitioning main > header,
-html.theme-transitioning main > section,
-html.theme-transitioning main > footer,
-html.theme-transitioning main :is(h1, h2, h3, h4, h5, h6, p, a, button, label, span, svg),
-html.theme-transitioning main [data-theme-transition],
-html.theme-transitioning main [class*="bg-background"],
-html.theme-transitioning main [class*="bg-surface"],
-html.theme-transitioning main [class*="bg-card"],
-html.theme-transitioning main [class*="bg-secondary"],
-html.theme-transitioning main [class*="text-foreground"],
-html.theme-transitioning main [class*="text-muted"],
-html.theme-transitioning main [class*="text-brand-primary"],
-html.theme-transitioning main [class*="border-border"],
-html.theme-transitioning main .ui-button,
-html.theme-transitioning main .wizard-option,
-html.theme-transitioning main .wizard-progress-panel {
+html.theme-transitioning body main,
+html.theme-transitioning body main * {
   transition-property: background-color, color, border-color, outline-color, box-shadow, fill, stroke;
-  transition-duration: 260ms;
+  transition-duration: 280ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -370,6 +357,10 @@ html.theme-transitioning main .wizard-progress-panel {
 
   .wizard-progress-panel[data-active="true"] {
     animation: none;
+  }
+
+  .problem-step-marker[data-active="true"] {
+    box-shadow: none;
   }
 }
 
@@ -732,7 +723,7 @@ html.theme-transitioning main .wizard-progress-panel {
 }
 
 
-/* Section-specific architectural layers — restrained and scroll-driven. */
+/* The manual setup sequence uses a quiet, traceable step treatment. */
 .problem-art-layer {
   position: absolute;
   z-index: 0;
@@ -742,13 +733,51 @@ html.theme-transitioning main .wizard-progress-panel {
   height: 118%;
   pointer-events: none;
   background-image:
-    url("/brand/artwork/setup-paper-layers.svg"),
-    url("/brand/artwork/setup-planes.svg");
-  background-repeat: no-repeat, no-repeat;
-  background-position: right center, right 10% center;
-  background-size: 92% auto, 58% auto;
-  opacity: 0.25;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
+    radial-gradient(ellipse at 82% 38%, color-mix(in srgb, var(--brand-primary) 10%, transparent), transparent 58%),
+    linear-gradient(135deg, transparent 0 58%, color-mix(in srgb, var(--border) 35%, transparent) 58.1% 58.25%, transparent 58.4%),
+    linear-gradient(45deg, transparent 0 66%, color-mix(in srgb, var(--border) 26%, transparent) 66.1% 66.25%, transparent 66.4%);
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.42;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 32%, #000 100%);
+}
+
+.problem-step-marker {
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(20, 19, 15, 0.025);
+}
+
+.problem-step-marker[data-active="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 50%, var(--border));
+  color: var(--brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 7%, transparent);
+}
+
+.problem-step-outline {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--brand-primary);
+  pointer-events: none;
+}
+
+.problem-step-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  outline: none;
+}
+
+.problem-step-icon:focus-visible,
+.workflow-phase-icon:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 4px;
 }
 
 .dark .problem-art-layer {
@@ -881,12 +910,11 @@ html.theme-transitioning main .wizard-progress-panel {
 @media (max-width: 767px) {
   .problem-art-layer {
     top: 2%;
-    right: -42%;
-    width: 118%;
+    right: -36%;
+    width: 116%;
     height: 100%;
-    opacity: 0.11;
-    background-size: 112% auto, 76% auto;
-    background-position: right center, right 8% center;
+    opacity: 0.19;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
   }
 
   .workflow-art-layer {
