@@ -108,7 +108,7 @@ The landing page has four kinds of section behavior:
 | 09 | UI primitives | The full-width textured section and six-piece bento enter as one composition | 55–70ms tile stagger; Button press/settle, Card layer assembly, Input focus-border preview, Label/control pairing, Separator center-outward draw, Skeleton two-pass shimmer while visible | No | No |
 | 10 | Real CLI recording | Video/player enters as one static media unit | One-time Motion opacity reveal for diffuse Carbon/Antique Brass monitor ambience behind the video column; chapter highlight follows actual video time | No | No |
 | 11 | Validated output and reliability | Four grouped execution moments reveal as one factual composition | Static full-bleed micro-speckle grain and diffuse tonal falloff; conditional gates and three recovery scenarios reveal in reading order; static promotion rule closes the section | No | No |
-| 12 | Final CTA | Editorial copy and shell panel reveal once; command glyphs drop from above and settle in place | Six framework faces draw and assemble once; copy success triggers a measured curved payload transfer into an animated clipboard mark | No | Yes, spring-smoothed vertical artwork drift of ±14px only; no movement on command or copy content |
+| 12 | Final CTA | Two headline lines, the official npm package lockup and shell panel reveal in sequence; command glyphs settle by token | Six framework faces assemble with staggered anchor points and circular traces; clipboard transfer is sequenced as selection → payload flight → clipboard draw/check | No | Yes, spring-smoothed vertical artwork drift of ±14px only; no movement on command or copy content |
 | 13 | Footer | Static close | Quiet hover/focus only | No | No |
 
 **Rhythm check:** do not allow three consecutive sections to use the same entrance direction, same layout split and same motion trigger. Still sections are intentional pauses between animated scenes.
@@ -517,25 +517,25 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 
 ### 4.12 Final CTA — kinetic command scene
 
-**Status: implemented on `feature/abstract-brass-brand-identity`.** The CTA uses Tailwind CSS v4 JSX utilities for static styling and Motion for all animated behavior. The old CTA artwork selectors have been removed from `globals.css`.
+**Status: implemented on `feature/abstract-brass-brand-identity`.** The CTA uses Tailwind CSS v4 JSX utilities for static styling and Motion for all animated behavior. The final npm package lockup reuses the official `SiNpm` icon; the framework, headline, command tokens and clipboard transfer use sequenced Motion animations. The old CTA artwork selectors have been removed from `globals.css`.
 
 **Purpose:** make the final action feel tangible: visitors see the exact install command assemble, then see a clear, physically legible copy transfer.
 
 - Keep CTA and footer on one continuous Carbon/Ink surface. The footer begins below one fine divider and stays still.
 - Use an asymmetric desktop split: editorial message and npm context at left; one substantial shell-command panel at right. Stack in that order on tablet/mobile.
-- The background uses a Motion SVG interpretation of the existing six-piece `hero-framework.svg` geometry. On first viewport entry, the separated segments draw/settle into their framework positions; two restrained circular paths then resolve around the central aperture. Stagger the six pieces in small groups rather than making a mechanical six-step count-up.
+- Build the npm context as one clickable package lockup: the official `SiNpm` mark from `react-icons/si` in npm red (`#CB3837`), `nextjs-master-setup`, optional version and optional last-seven-days downloads. Reuse the already supplied server data and the existing npm URL; do not add a second fetch or statistics card.
+- The background uses a Motion SVG interpretation of the existing six-piece `hero-framework.svg` geometry. On first viewport entry, the six faces draw and settle in grouped stagger; six small anchor nodes resolve at their joins, then the inner/outer contours and central circular traces complete the assembly. Keep every part low-contrast and static after the one-time composition.
 - Keep the pattern low-opacity and background-only. It runs once, then holds still. A subtle vertical section parallax may remain on the artwork only (target roughly ±14–18px desktop and ±6–8px mobile). Do not add an infinite spin, orbiting particles, looping glow, pointer tracking or a second photo.
 - Do not use Three.js/WebGL. This is a flat vector motif; Motion SVG path drawing and HTML transforms are enough. Avoid adding a 3D dependency or managing a WebGL context for an effect that has no real depth requirement.
 - The command panel is a real shell-preview composition, not an IDE mockup: restrained terminal chrome, a `bash` label, prompt gutter, the canonical `npx nextjs-master-setup@latest` command, caret and dedicated copy control. Never fabricate command output, installation progress or a successful run.
-- On first entry, reveal the window chrome and prompt first. Then animate semantic command tokens; glyphs enter from slightly above the baseline, sharpen and settle with a subtle spring. Stagger tightly within tokens and pause slightly between tokens. This is a falling/settling glyph assembly, not a conventional horizontal typewriter.
+- On first entry, reveal the window chrome and prompt first. Then animate whitespace-separated command tokens; glyphs enter from slightly above the baseline, sharpen and settle with a short spring stagger. Pause briefly between tokens so the shell command reads in meaningful chunks. This is not a conventional horizontal typewriter.
 - The caret follows the insertion point, then rests at the final position and stops blinking after a brief finish cue. The command remains fully readable and selectable after the animation.
 - Provide a small accessible replay control in the window chrome. The automatic reveal plays once per page visit; replay restarts only the command reveal and never represents an actual install.
 - The copy action is a separate, real interaction. Call the browser clipboard API from the user gesture. Only after it resolves successfully should the Motion timeline:
-  1. Press the control in slightly.
-  2. Sweep a warm selection highlight across the command.
-  3. Lift a translucent duplicate of the command, compress it into a short payload strip and send it along a curved SVG path to the copy control.
-  4. Draw the clipboard outline and its inner document lines, then resolve to the copied confirmation.
-  5. Hold the copied state briefly and return to ready.
+  1. Press the control in slightly while a warm selection highlight sweeps across the command.
+  2. Lift a translucent command duplicate, compress it into a payload strip and send it along a curved SVG trace to the copy control's measured on-screen position.
+  3. Only after arrival, draw the clipboard outline and top clip, then draw the confirmation check last.
+  4. Hold the copied state briefly and return to ready.
 - The original command never moves, disappears or becomes unselectable during copy. The travelling strip is a visual duplicate only. Keep success/failure copy feedback in one polite live region and prevent overlapping copy timelines from repeated activation.
 - If clipboard access fails, skip the success timeline and show the manual-selection fallback. Do not display a checkmark or “Copied” state on failure.
 - Use Motion's scoped timeline/animation controls and allow cleanup on unmount. Use inline SVG paths for the framework draw and copy-transfer trace.
@@ -545,8 +545,6 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 - Mobile keeps the command viewport internally scrollable, the copy control fixed at the row edge and the transfer animation within the panel. The page itself must not overflow horizontally. Do not use sticky positioning at short viewport heights.
 
 **Pass conditions:** full command visible/selectable, animated glyphs settle without the typewriter look, the background assembles once and then rests, clipboard transfer is visually clear, success is tied to the real browser result, failure is honest, keyboard/reduced-motion paths are complete, and the footer remains static.
-
-### 4.13 Footer — close the page quietly
 
 ### 4.13 Footer — close the page quietly
 
