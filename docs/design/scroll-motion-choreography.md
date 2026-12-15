@@ -275,17 +275,35 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 
 **Pass conditions:** sticky rail remains within its section, releases at the section end, never covers the header, active phase follows down-scroll and up-scroll, and no sticky behavior remains on mobile or reduced motion.
 
-### 4.7 Real configurations — product evidence, not another interaction
+### 4.7 Real configurations — one restrained output workspace
 
-**Purpose:** prove that the generator can produce meaningfully different project shapes.
+**Purpose:** prove that the generator supports meaningfully different project shapes while keeping a long evidence section compact and easy to scan.
 
-- Keep one dominant real file-tree/output preview and two smaller supporting configurations.
-- No tab selector, filter, carousel or wizard.
-- Reveal the primary file tree as one composition: container/edge first, then directory rows in a controlled short stagger. Avoid a typewriter effect; the hero already owns the CLI typing language.
-- Supporting examples reveal as two editorial blocks with a short stagger when their region enters view.
-- Do not animate file additions as if a real generation is running. This is an illustrative snapshot.
+**Composition**
+- Reveal the section heading and its one-sentence introduction as one group.
+- Use one unified workspace: Landing Page summary and representative file tree form the dominant desktop row; Website and Dashboard occupy a shallow two-column supporting band below.
+- Do not add interactive selectors, tabs, filters, carousels or wizard behavior.
+- The Landing Page summary retains its concise project explanation, one inline language/styling/quality row and the exact selected options. The tree remains the primary output evidence.
+- Supporting examples remain editorial summaries, not duplicate cards. Preserve the factual pages/features, stack metadata and representative paths while removing repeated prose and repeated metadata grids.
 
-**Pass conditions:** the primary example is visually dominant; tree text stays readable; file rows do not shift the surrounding layout; content works without JavaScript animation.
+**Motion**
+- Reveal the outer workspace as one composition with a short, restrained entrance.
+- Reveal the file-tree frame first, then directory groups and their rows in a short, bounded stagger. It is a static versioned snapshot; never animate rows as though the CLI is generating them.
+- Reveal the Website and Dashboard summaries together with a small stagger when the supporting band enters view.
+- Do not use typewriter motion, scroll-scrub, parallax, sticky content, automatic selection changes or animated counts.
+
+**Background and layering**
+- Use a plain, theme-aware section surface with no decorative diagonal lines, repeating grid, radial field, stock image or replacement artwork.
+- The real file hierarchy is the only branching visual. Do not add background linework behind the copy or tree.
+- Use one outer workspace surface and restrained internal dividers. Avoid nested cards and frosted/translucent layers.
+
+**Responsive and reduced motion**
+- Desktop keeps the asymmetrical summary/tree row and two-column supporting band.
+- Tablet stacks the primary summary above the tree; supporting summaries may remain side by side only when readable.
+- Mobile uses one natural column in reading order. No fixed-height tree pane, horizontal overflow or nested scroll region.
+- Under reduced motion, show the complete static workspace immediately.
+
+**Pass conditions:** the Landing Page tree is the dominant evidence; Website and Dashboard remain visible without repeating long copy; the section is materially shorter and easier to scan; no decorative background competes with the real output; every displayed fact and path matches the versioned example data.
 
 ### 4.8 What shapes the output — pinned architecture trace
 
