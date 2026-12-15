@@ -336,7 +336,7 @@ export function CommandBlock() {
                 className="relative inline-block whitespace-pre"
               >
                 {commandTokens.map((token, tokenIndex) => {
-                  if (/^\\s+$/.test(token)) {
+                  if (/^\s+$/.test(token)) {
                     characterOffset += token.length;
 
                     return (
