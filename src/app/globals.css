@@ -1359,37 +1359,40 @@ html.theme-transitioning body main * {
 
 
 
-/* Capability catalogue: theme-aware dependency-map atmosphere kept behind a
-   near-opaque reading surface. The artwork stays at the perimeter and gutter. */
+/* Capability catalogue: one deliberate architectural plane, not a field of
+   intersecting drafting lines. The broad cut stays behind the reading surface. */
 .capability-library {
-  --capability-grid: rgba(118, 83, 0, 0.13);
-  --capability-node: rgba(118, 83, 0, 0.34);
+  --capability-plane: color-mix(in srgb, var(--surface-raised) 58%, var(--surface));
+  --capability-glow: color-mix(in srgb, var(--brand-primary) 8%, transparent);
   position: relative;
   isolation: isolate;
 }
 
 .dark .capability-library {
-  --capability-grid: rgba(235, 196, 93, 0.13);
-  --capability-node: rgba(235, 196, 93, 0.38);
+  --capability-plane: color-mix(in srgb, var(--surface-raised) 48%, var(--surface));
+  --capability-glow: color-mix(in srgb, var(--brand-primary) 10%, transparent);
 }
 
 .capability-library__art {
   position: absolute;
   z-index: -1;
   inset: -1.75rem -5vw -1.5rem;
+  overflow: hidden;
   pointer-events: none;
-  opacity: 0.9;
-  background-image:
-    radial-gradient(circle at 7% 18%, var(--capability-node) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 12% 72%, var(--capability-node) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 92% 26%, var(--capability-node) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 87% 84%, var(--capability-node) 0 1.5px, transparent 2.5px),
-    linear-gradient(32deg, transparent 0 17.9%, var(--capability-grid) 18% 18.08%, transparent 18.18% 100%),
-    linear-gradient(148deg, transparent 0 41.9%, var(--capability-grid) 42% 42.08%, transparent 42.18% 100%),
-    linear-gradient(90deg, transparent 0 49.95%, var(--capability-grid) 50% 50.06%, transparent 50.12% 100%),
-    repeating-linear-gradient(0deg, var(--capability-grid) 0 1px, transparent 1px 38px),
-    repeating-linear-gradient(90deg, var(--capability-grid) 0 1px, transparent 1px 38px);
-  mask-image: linear-gradient(90deg, #000 0%, #000 8%, transparent 27%, transparent 73%, #000 92%, #000 100%);
+  background:
+    radial-gradient(ellipse at 86% 14%, var(--capability-glow), transparent 43%);
+}
+
+.capability-library__art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    138deg,
+    var(--capability-plane) 0%,
+    color-mix(in srgb, var(--capability-plane) 72%, var(--surface)) 100%
+  );
+  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .capability-library__surface {
@@ -1434,8 +1437,10 @@ html.theme-transitioning body main * {
 @media (max-width: 767px) {
   .capability-library__art {
     inset: -1rem -10vw;
-    opacity: 0.46;
-    background-size: auto;
+  }
+
+  .capability-library__art::before {
+    clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .capability-library__surface {
@@ -1445,7 +1450,8 @@ html.theme-transitioning body main * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .capability-library__art {
+  .capability-library__art,
+  .capability-library__art::before {
     transform: none !important;
   }
 }
