@@ -694,8 +694,8 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 ### Phase 5 — Validation and CTA
 - [ ] Reveal the factual pipeline connector without animating nodes into success.
 - [ ] Reveal failure/recovery rows as one group.
-- [ ] Tune CTA image movement to the agreed range.
-- [ ] Confirm CTA command remains static, selectable and independently copyable.
+- [ ] Verify CTA framework drift stays within ±14px and reduced motion fixes it at 0.
+- [ ] Confirm the full CTA command remains visible/selectable after the glyph reveal, replay works, and copy confirmation only follows a successful clipboard write.
 - [ ] Keep footer static.
 
 **Gate:** factual diagrams cannot be mistaken for real execution; CTA and footer remain one coherent close.
