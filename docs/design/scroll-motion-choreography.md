@@ -692,3 +692,18 @@ The capability section no longer stacks five independent sticky content panels. 
 5. No connector crosses a ring; the active ring has a solid brass center and readable number.
 6. No hidden content, nested scroll region, horizontal overflow or faded inactive text.
 7. Tablet/mobile render every complete chapter in normal document flow.
+
+
+---
+
+## Capability sticky-card correction — 15 December 2026
+
+The capability chapter story now uses actual CSS sticky cards rather than a shared panel controlled by hidden scroll triggers.
+
+- Five right-column cards are direct children of one tall flex column. Each card sticks at a slightly increasing top offset and layers above the previous card.
+- A normal-flow 1px sentinel before each sticky card is the active-chapter trigger. This avoids using sticky cards themselves as IntersectionObserver targets, since several pinned cards may remain intersecting at once.
+- Each sticky card includes its own relevant chapter image and frosted-glass foreground panel. Image opacity/scale transitions are tied to the active sentinel; text remains fully opaque.
+- The left progress rail pins to the same page scroll and is released at the end of the chapter stack.
+- Four short connector segments join the five circular nodes without running through their centers. The active node is filled brass; its outer progress ring advances from the shared chapter scroll value.
+- Sticky behavior is enabled at 1200px+ and 700px+ viewport height. Tablet gets a sticky horizontal navigator, while mobile receives a compact progress strip and normal-flow cards.
+- Do not place overflow clipping, transform, filter, or paint containment on the chapter stack, layout or progress-column ancestors. The card itself may clip its own background image.

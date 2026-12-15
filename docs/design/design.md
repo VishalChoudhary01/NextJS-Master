@@ -1668,3 +1668,19 @@ This is the authoritative capability-library layout. It replaces the prior imple
 - At all sizes, preserve all 17 options, full descriptions, effect labels and output paths.
 - Inputs → Resolve → Write remains a compact three-column explanation above the library; it does not add a second pinned rail.
 - No individual chapter panels are sticky on their own. Do not use 100vw breakout, parallax or nested scroll containers.
+
+
+---
+
+## Capability sticky-card correction — 15 December 2026
+
+The single shared stage was replaced after it did not produce the expected visible sticky reading behavior in the browser. The current desktop implementation uses five real sticky chapter cards as direct children of one tall, non-clipping chapter column.
+
+- The left progress rail is sticky within the full-height two-column story row.
+- Each right-side chapter card is sticky, with a per-chapter top offset so later cards enter slightly lower and layer above previous cards.
+- Every card owns its semantically matched chapter image as a full-card background. The image transitions its opacity/scale as that card becomes active; the glass foreground remains readable and opaque.
+- A normal-flow 1px sentinel before each sticky card activates the corresponding progress node. The observer must watch sentinels, not sticky cards, because pinned cards can remain intersecting simultaneously.
+- The progress connector is split into four explicit segments; the active circle is filled brass with a contrasting number and animated outer ring.
+- The desktop sticky layout begins at 1200px width and 700px height. Tablet uses a sticky horizontal navigator and normal-flow chapter cards. Mobile uses a compact chapter strip and normal-flow cards.
+- No overflow clipping, scroll container, or transform is permitted on the chapter-stack ancestors; those can change the sticky scroll container or containing block.
+- Content, choice counts, full descriptions, effect labels and generated output strings remain unchanged.
