@@ -33,11 +33,11 @@ const planeVariants = {
   },
 };
 
-export function FooterArchitectureArt() {
+export function FooterArchitectureArt({ variants, className = "" }) {
   return (
     <motion.div
-      variants={planeVariants}
-      className="w-full max-w-[390px] justify-self-end"
+      variants={variants || planeVariants}
+      className={"w-full max-w-[390px] justify-self-end " + className}
       aria-hidden="true"
     >
       <div className="mb-1 flex items-center justify-between gap-3 px-1">
@@ -53,7 +53,7 @@ export function FooterArchitectureArt() {
         viewBox="0 0 620 300"
         className="block h-auto w-full overflow-visible"
         fill="none"
-        variants={planeVariants}
+        variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
       >
         <defs>
           <linearGradient id="footer-plane-top" x1="88" y1="72" x2="528" y2="254" gradientUnits="userSpaceOnUse">
