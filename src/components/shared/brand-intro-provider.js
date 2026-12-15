@@ -75,7 +75,7 @@ function BrandIntroLoader({
   return (
     <div
       aria-hidden="true"
-      className="brand-intro-loader pointer-events-auto fixed inset-0 z-[120] overflow-hidden"
+      className="brand-intro-loader pointer-events-auto fixed inset-0 z-[120] overflow-hidden motion-reduce:hidden"
     >
       <motion.div
         className="absolute inset-0 bg-background"
