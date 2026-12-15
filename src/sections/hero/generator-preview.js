@@ -146,7 +146,7 @@ function ChoiceBlock({
         {event.options.map((option, index) => {
           const selected = isMulti
             ? selectedIndices.includes(index)
-            : index === (active ? event.selectedIndex : finalIndex);
+            : !active && index === finalIndex;
           const focused = index === cursorIndex;
 
           return (
