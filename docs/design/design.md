@@ -677,7 +677,7 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 - Add one **broad diffuse light falloff** behind the workspace as a separate Tailwind background utility layer. Keep it off-centre toward the right side of the section and use a very restrained Antique Brass tint on Paper (about 4–6% at its strongest point) and Pale Brass on Carbon/Ink (about 2–4%). It must fade smoothly with no visible ellipse edge, radial rings or hard boundary. This is ambient tonal depth, not a visible spotlight or glow object.
 - Layer order: theme-aware Paper/Carbon base; static full-bleed grain; one static diffuse light falloff; then the content container and opaque validation workspace. Texture and light layers are absolute, pointer-inert and `aria-hidden`; all meaningful information remains in semantic content.
 - Keep the heading outside the workspace with a clear left alignment and readable copy width.
-- Below the heading, use one unified validation workspace with an **execution-path band** across its full width. At desktop, show four evenly weighted columns; each step contains its index, a small static icon, a short title and its source-backed explanation. Use only restrained internal separators; no decorative connector crossing the content.
+- Below the heading, use one unified validation workspace with an **execution-path band** across its full width. At desktop, show four evenly weighted columns; each step contains its index, a small AnimateIcons Lucide icon, a short title and its source-backed explanation. Icons animate on hover only. Use only restrained internal separators; no decorative connector crossing the content.
 - Beneath the execution path, split the workspace into two editorial columns: **Conditional gates** and **Failure and recovery**. The gates side distinguishes the always-on production build from the conditional code-quality cases. The recovery side presents the three failure scenarios as concise rows with trigger and actual CLI response.
 - Put the **Promote only after validation** statement in one full-width footer band, visually connected to the workspace but clearly separated from the failure states.
 - Use one outer surface with subtle internal dividers. Do not create an individual bordered card for every step or recovery item; do not use a dashboard/card grid.
@@ -695,7 +695,7 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 - Reveal the heading once with a short opacity/6px settle.
 - Reveal the execution-path workspace as one composition; step content follows with a restrained 45–60ms stagger.
 - Reveal the conditional-gate rows and recovery rows once in reading order. Movement stays within 4–6px with short opacity transitions.
-- Keep all icons static. No animated checkmarks, spinner, shimmer, percentage counter, progress fill, terminal typing, fake build output, automatic “passed” state or scroll-scrub.
+- Use the installed `@animateicons/react/lucide` icons for the four execution moments. Their path-level hover animation is a small affordance, not a status signal; disable it when reduced motion is requested. No animated checkmarks, spinner, shimmer, percentage counter, progress fill, terminal typing, fake build output, automatic “passed” state or scroll-scrub.
 - Reduced motion renders every item immediately with no stagger or movement.
 
 **Implementation status — 15 December 2026**
@@ -703,6 +703,7 @@ The section is audited against `VishalChoudhary01/NextJS-Master-Setup`, package 
 - The seamless micro-speckle asset is committed at `public/brand/artwork/validation-paper-grain.svg`; it contains only irregular, low-contrast circles and no directional or geometric marks.
 - `validation-section.js` applies the static grain and diffuse radial falloff through Tailwind utilities. `globals.css` no longer contains the validation blueprint artwork rules.
 - `validation-pipeline.js` now presents the four audited execution moments, the always-on production build, conditional checks, the three recovery outcomes and the separate promotion rule inside one opaque workspace.
+- `validation-step.js` uses the project's installed AnimateIcons Lucide package for path-level hover motion; animation is disabled when reduced motion is requested.
 
 **Truthfulness and implementation constraints**
 
