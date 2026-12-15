@@ -432,10 +432,10 @@ This is the first of two pinned explanatory scenes. It keeps a concise phase ind
 - No connector draw, progress fill, spinner, shimmer, fake green check, percentage, terminal typewriter, scroll-scrub or automatic running/passed state.
 
 **Background and layering**
-- Use the planned product-owned `public/brand/artwork/validation-paper-grain.svg` as a full-bleed seamless micro-speckle paper texture. Its 480×480 tile contains only irregular, naturally distributed low-contrast speckles; no directional scratches, strokes, paths, grid, geometry, topographic contours or straight lines.
+- Use the implemented product-owned `public/brand/artwork/validation-paper-grain.svg` as a full-bleed seamless micro-speckle paper texture. Its committed 480×480 tile contains only irregular, naturally distributed low-contrast speckles; no directional scratches, strokes, paths, grid, geometry, topographic contours or straight lines.
 - Layer one very soft, off-centre radial light falloff behind the workspace: Antique Brass at 4–6% peak strength in light mode and Pale Brass at 2–4% in dark mode. No visible ellipse edge, hard stop, radial rings or spotlight effect.
 - The paper texture and radial falloff are static, pointer-inert background layers; neither moves with scroll nor changes with active content. Keep the outer workspace opaque so texture remains in the surrounding negative space instead of showing through text.
-- Remove `validation-blueprint-art`, `validation-blueprint-scene` and the topographic contour layer from this section. No diagonal, vertical or repeating horizontal linework remains.
+- The implementation removes `validation-blueprint-art`, `validation-blueprint-scene` and the topographic contour layer from this section. No diagonal, vertical or repeating horizontal linework remains.
 - Use a plain theme-aware Paper/Carbon base and one outer workspace surface with subtle internal separators.
 - Implement the asset background URL, repeat size, opacity, radial background utility, positioning and responsive treatment with Tailwind CSS v4 utilities in JSX. Remove validation-specific rules from `globals.css`; use Motion only for the bounded DOM reveal behavior.
 
