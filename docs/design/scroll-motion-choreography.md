@@ -2,8 +2,8 @@
 
 **Status:** Implementation-ready motion specification  
 **Revision:** 15 December 2026  
-**Repository:** \`VishalChoudhary01/NextJS-Master\`  
-**Branch:** \`feature/abstract-brass-brand-identity\`  
+**Repository:** `VishalChoudhary01/NextJS-Master`  
+**Branch:** `feature/abstract-brass-brand-identity`  
 **Parent specification:** [design.md](./design.md)  
 **Asset register:** [asset-manifest.md](./asset-manifest.md)
 
@@ -48,13 +48,13 @@ A section must not combine a sticky panel, a progressing connector, image parall
 
 ### 2.3 Performance budget
 
-- Animate only \`transform\`, \`opacity\`, SVG \`pathLength\` / stroke dash values and carefully bounded \`clip-path\` reveals.
+- Animate only `transform`, `opacity`, SVG `pathLength` / stroke dash values and carefully bounded `clip-path` reveals.
 - Do not animate width, height, grid tracks, margins, padding, top/left or layout-affecting properties during scroll.
-- Use Motion values from \`useScroll\` and \`useTransform\` for continuous movement. Do not call React state setters on every scroll frame.
-- Use \`useInView\` / Intersection Observer for discrete active-section and active-step changes.
-- Use \`viewport={{ once: true }}\` for one-time reveals. Do not replay entrance sequences whenever a visitor scrolls slightly up and down.
-- Do not use \`transition-all\`.
-- Avoid permanent \`will-change\` on every section. Apply it only to a layer that is actively transformed.
+- Use Motion values from `useScroll` and `useTransform` for continuous movement. Do not call React state setters on every scroll frame.
+- Use `useInView` / Intersection Observer for discrete active-section and active-step changes.
+- Use `viewport={{ once: true }}` for one-time reveals. Do not replay entrance sequences whenever a visitor scrolls slightly up and down.
+- Do not use `transition-all`.
+- Avoid permanent `will-change` on every section. Apply it only to a layer that is actively transformed.
 - Do not add Three.js or WebGL for these scenes. The existing product visuals, SVG paths and photographs are sufficient.
 
 ### 2.4 Timing and easing tokens
@@ -70,11 +70,11 @@ A section must not combine a sticky panel, a progressing connector, image parall
 | Hero entrance | 650–850ms | Copy first, terminal second |
 | Sticky stage change | 180–260ms | Marker / phase emphasis; do not shift the content layout |
 
-Primary easing: \`cubic-bezier(0.22, 1, 0.36, 1)\`. Use linear mapping only for scroll-linked progress. Keep opacity changes subtle; do not dim readable copy while it is in its active reading region.
+Primary easing: `cubic-bezier(0.22, 1, 0.36, 1)`. Use linear mapping only for scroll-linked progress. Keep opacity changes subtle; do not dim readable copy while it is in its active reading region.
 
 ### 2.5 Reduced motion is a designed state
 
-When \`prefers-reduced-motion: reduce\` is enabled:
+When `prefers-reduced-motion: reduce` is enabled:
 - All copy, diagrams, code, images and navigation remain visible without waiting for an animation.
 - Disable parallax, sticky storytelling, automatic sequences, path-draw playback and animated icon playback.
 - Render progress diagrams in a stable final explanatory state. This is a visual diagram, not a live operation.
@@ -122,7 +122,7 @@ The landing page has three kinds of section behavior:
 - At the top of the page, use the transparent or page-matched surface already specified by the brand tokens.
 - After the header crosses its scroll threshold, transition only the background tint, bottom border and shadow. Do not animate header height, logo size or nav position.
 - The mobile menu should enter with a short opacity + 6px vertical movement. On close, return focus to the menu trigger and preserve focus order.
-- Keep the theme control's stable first-paint icon and existing \`next-themes\` ownership. Theme switching is not part of scroll motion.
+- Keep the theme control's stable first-paint icon and existing `next-themes` ownership. Theme switching is not part of scroll motion.
 
 **Pass conditions:** header never jumps, anchor targets are not hidden below it, mobile menu is keyboard operable, and the scroll-state change does not cause text reflow.
 
@@ -163,15 +163,15 @@ The landing page has three kinds of section behavior:
 - The connector and marker remain in the foreground. The photo never covers a number, label or icon.
 
 **Primary motion: scroll-linked connector**
-- Attach \`useScroll\` to the four-step flow container, not the whole page.
+- Attach `useScroll` to the four-step flow container, not the whole page.
 - Use a section-relative range equivalent to the connector entering the middle of the viewport through the final step passing the reading zone. The line should start filling when the sequence is genuinely being read, not when the page is still far above it.
 - Map the Motion value directly to the connector's scale/clip. Do not render progress using React state on every scroll frame.
-- Use \`useMotionValueEvent\` only for step-boundary changes. Set the active stage only when the active index changes.
+- Use `useMotionValueEvent` only for step-boundary changes. Set the active stage only when the active index changes.
 - The active square receives one perimeter trace when a new stage becomes active. It must not rotate continuously.
 - The current icon plays once when its step becomes active. Hover and keyboard focus may replay it. Leaving hover must not stop an animation that is still required by the active state.
 
 **Supporting motion: background depth**
-- Use \`work-before-work.webp\` as a masked image layer on the right.
+- Use `work-before-work.webp` as a masked image layer on the right.
 - Desktop drift range: 10–12px maximum across the section's visible range.
 - The image layer moves; the text and step rail do not.
 - On mobile, remove parallax and reduce the image to a low-opacity edge crop or a shallow background area.
@@ -209,20 +209,20 @@ This is the only section that gets a sticky explanatory panel. It must earn that
 - Put the section header first.
 - Below it, use a two-column layout: a compact phase rail on the left and three narrative phase blocks on the right.
 - The left rail contains the three numbered/icon markers, a connected vertical line and the current phase label.
-- Set the rail to \`position: sticky\` with \`top: calc(var(--header-height, 68px) + 24px)\`; align it to the start of the grid. It stays visible while the three phase blocks pass.
+- Set the rail to `position: sticky` with `top: calc(var(--header-height, 68px) + 24px)`; align it to the start of the grid. It stays visible while the three phase blocks pass.
 - The right column has enough vertical room for three distinct reading moments. Give each phase block clear spacing and one short explanation, not a large bordered card.
 - Keep the existing vector artwork behind the section content as a low-opacity layer, if it adds depth after the sticky rail is present. Reduce its movement to 8–10px.
 
 **Scroll behavior**
-- The current phase is determined by the phase block entering a central reading zone (for example, an Intersection Observer root margin near \`-38% 0px -42% 0px\`). Use \`useInView\` or an equivalent observer. Do not poll scroll position in React.
+- The current phase is determined by the phase block entering a central reading zone (for example, an Intersection Observer root margin near `-38% 0px -42% 0px`). Use `useInView` or an equivalent observer. Do not poll scroll position in React.
 - The rail's active marker updates when the relevant right-side phase enters the reading zone.
 - Connector fill and the visited marker state follow the reader's direction. Scrolling upward must restore the earlier phase correctly.
 - A visited phase may transition from number to check only as a *reading-sequence cue*. It must be visually clear that this is a walkthrough of the generator, not a live execution result. Keep the section label “Illustrative overview”.
 - The active icon animates once on phase entry. Hover/focus can replay it. Do not leave it in an endless spin or loop.
-- Do not auto-advance with \`setInterval\` or a timer. Scroll is the source of truth for the active narrative phase.
+- Do not auto-advance with `setInterval` or a timer. Scroll is the source of truth for the active narrative phase.
 
 **Sticky safety**
-- Do not put \`overflow: hidden\`, \`overflow: auto\` or a transform on an ancestor that changes the sticky containing block. The current section-level \`overflow-hidden\` must be removed or replaced with a clipping strategy that does not create a scrolling ancestor (for example, isolate the artwork in an absolute clipped child).
+- Do not put `overflow: hidden`, `overflow: auto` or a transform on an ancestor that changes the sticky containing block. The current section-level `overflow-hidden` must be removed or replaced with a clipping strategy that does not create a scrolling ancestor (for example, isolate the artwork in an absolute clipped child).
 - Do not apply a transform to the sticky rail or its ancestors.
 - Give the section enough height for all three narrative blocks; sticky must release naturally at the section end.
 - Do not use CSS scroll snapping.
@@ -287,8 +287,8 @@ This is the only section that gets a sticky explanatory panel. It must earn that
 - The real recording remains the only source of claims about an actual run.
 - Do not autoplay and do not add a mock terminal overlay, fake playback timeline or scroll-scrubbed video.
 - Reveal the video and chapter rail together as one media composition. If this entrance makes the recording feel delayed, remove it entirely.
-- The active chapter follows the actual video \`currentTime\`; it is media navigation, not task progress.
-- Keep one video instance, 16:9, poster-first, native controls and \`preload="none"\`.
+- The active chapter follows the actual video `currentTime`; it is media navigation, not task progress.
+- Keep one video instance, 16:9, poster-first, native controls and `preload="none"`.
 
 **Pass conditions:** no video load/play caused by scrolling; chapter selection seeks to the supplied timestamp; native controls work; only the current chapter is highlighted.
 
@@ -308,7 +308,7 @@ This is the only section that gets a sticky explanatory panel. It must earn that
 
 - Keep CTA and footer on the continuous Carbon/Ink surface.
 - Copy reveals once. The install command remains a static selectable command with an actual copy action.
-- Retain the existing \`hero-framework.svg\` behind the right side only. Keep movement vertical and background-only.
+- Retain the existing `hero-framework.svg` behind the right side only. Keep movement vertical and background-only.
 - Current values are slightly high for the new overall motion budget. Target ±18px desktop and ±10px mobile; adjust after checking at 1440px and 390px.
 - Do not animate command text, create a faux terminal or add another stock photograph.
 - Footer begins below one fine divider and remains still.
@@ -331,16 +331,16 @@ The selected images are all from Pexels photo pages that identify the items as f
 
 | Asset | Pexels source / creator | Role | Crop and placement | Direct live image |
 |---|---|---|---|---|
-| \`work-before-work.webp\` | [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/) | Manual planning atmosphere | Wide crop; right 42–48% of the section; mask heavily toward the text side | [Pexels CDN](https://images.pexels.com/photos/5476052/pexels-photo-5476052.jpeg?auto=compress&cs=tinysrgb&w=1800) |
-| \`two-approaches-manual.webp\` | [Notebook Beside the Iphone on Table — picjumbo.com](https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/) | Conventional approach / UI wireframing | Wide, focus on notebook/wireframe; keep phone as secondary context | [Pexels CDN](https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1600) |
-| \`two-approaches-structured.webp\` | [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/) | Structured approach / repeatable architecture | Wide geometric crop; use grayscale or restrained warm treatment to align with Ink & Brass | [Pexels CDN](https://images.pexels.com/photos/3038740/pexels-photo-3038740.jpeg?auto=compress&cs=tinysrgb&w=1600) |
-| \`output-modular-model.webp\` | [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) | Architecture/output map depth | Wide crop to show modular form; position away from diagram labels | [Pexels CDN](https://images.pexels.com/photos/13727724/pexels-photo-13727724.jpeg?auto=compress&cs=tinysrgb&w=1600) |
+| `work-before-work.webp` | [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/) | Manual planning atmosphere | Wide crop; right 42–48% of the section; mask heavily toward the text side | [Pexels CDN](https://images.pexels.com/photos/5476052/pexels-photo-5476052.jpeg?auto=compress&cs=tinysrgb&w=1800) |
+| `two-approaches-manual.webp` | [Notebook Beside the Iphone on Table — picjumbo.com](https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/) | Conventional approach / UI wireframing | Wide, focus on notebook/wireframe; keep phone as secondary context | [Pexels CDN](https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1600) |
+| `two-approaches-structured.webp` | [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/) | Structured approach / repeatable architecture | Wide geometric crop; use grayscale or restrained warm treatment to align with Ink & Brass | [Pexels CDN](https://images.pexels.com/photos/3038740/pexels-photo-3038740.jpeg?auto=compress&cs=tinysrgb&w=1600) |
+| `output-modular-model.webp` | [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) | Architecture/output map depth | Wide crop to show modular form; position away from diagram labels | [Pexels CDN](https://images.pexels.com/photos/13727724/pexels-photo-13727724.jpeg?auto=compress&cs=tinysrgb&w=1600) |
 
 ### Delivery rule for this implementation
 
-1. **Preferred production form:** download each selected photo from its Pexels page, optimize to AVIF/WebP and keep it under \`public/images/sections/\`. Record retrieval date, original dimensions, optimized dimensions, creator and source page.
+1. **Preferred production form:** download each selected photo from its Pexels page, optimize to AVIF/WebP and keep it under `public/images/sections/`. Record retrieval date, original dimensions, optimized dimensions, creator and source page.
 2. **Allowed fallback:** where a binary file cannot be transferred into the repository, use the exact Pexels CDN URL above as a live image source. The URL must be kept in the asset manifest, must not be generated from a URL pattern at runtime and must not be replaced by an arbitrary third-party mirror.
-3. Use a responsive \`img\`/Next Image layer with empty alt text and \`aria-hidden="true"\` because the images are decorative. Prefer lazy loading and async decoding for below-fold images. Use the existing theme-aware gradient mask over each image.
+3. Use a responsive `img`/Next Image layer with empty alt text and `aria-hidden="true"` because the images are decorative. Prefer lazy loading and async decoding for below-fold images. Use the existing theme-aware gradient mask over each image.
 4. Provide a CSS gradient/texture fallback behind the image so network failure does not break section contrast or composition.
 5. Never use a photo as the only source of meaning. Step labels, copy, outputs and diagram data stay in the DOM.
 6. If a direct CDN image URL fails in browser testing, do not ship a broken image. Retry the source page's Free download link or replace that candidate with another verified Pexels photo and update the manifest.
@@ -370,17 +370,17 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 
 | Concern | Existing source area | Required change |
 |---|---|---|
-| Global reduced-motion and theme-safe styles | \`src/app/globals.css\` | Add only the named motion tokens and narrow scene classes; remove conflicting transition/overflow behavior |
-| Manual progress | \`src/sections/problem/problem-section.js\`, \`step-flow.js\`, \`pipeline-connector.js\`, \`step-node.js\` | Section-scoped scroll progress; active-step boundary update; icon one-shot controller |
-| Comparison scenes | \`src/sections/comparison/comparison-section.js\`, \`comparison-card.js\` | Opposite-edge image reveal; no generic card rise |
-| Sticky workflow | \`src/sections/workflow/workflow-section.js\`, \`workflow-desktop.js\`, \`workflow-mobile.js\`, \`workflow-progress.js\`, \`workflow-step.js\` | Replace timed auto-advance with section-scoped active phase observer; add sticky desktop rail; keep mobile flow normal |
-| Real configurations | \`src/sections/project-examples/project-examples-section.js\`, \`folder-preview.js\` | Staged file-tree composition reveal; preserve static data |
-| Output map | \`src/sections/what-shapes-output/what-shapes-output-section.js\` | Add path reveal and masked model image layer |
-| UI primitives | \`src/sections/shadcn/shadcn-section.js\` | Reveal groups, not every specimen |
-| Real recording | \`src/sections/proof/proof-section.js\`, \`chapter-list.js\`, shared \`CliVideo\` | Keep media lifecycle independent of scroll |
-| Validation | \`src/sections/validation/validation-section.js\`, \`validation-pipeline.js\`, \`validation-step.js\` | One diagram line reveal; no fake success animation |
-| CTA | \`src/sections/final-cta/final-cta-section.js\` | Tune parallax range and verify reduced motion |
-| Images | \`src/sections/*\` + \`public/images/sections/\` | Use only manifest-approved Pexels URLs or self-hosted assets |
+| Global reduced-motion and theme-safe styles | `src/app/globals.css` | Add only the named motion tokens and narrow scene classes; remove conflicting transition/overflow behavior |
+| Manual progress | `src/sections/problem/problem-section.js`, `step-flow.js`, `pipeline-connector.js`, `step-node.js` | Section-scoped scroll progress; active-step boundary update; icon one-shot controller |
+| Comparison scenes | `src/sections/comparison/comparison-section.js`, `comparison-card.js` | Opposite-edge image reveal; no generic card rise |
+| Sticky workflow | `src/sections/workflow/workflow-section.js`, `workflow-desktop.js`, `workflow-mobile.js`, `workflow-progress.js`, `workflow-step.js` | Replace timed auto-advance with section-scoped active phase observer; add sticky desktop rail; keep mobile flow normal |
+| Real configurations | `src/sections/project-examples/project-examples-section.js`, `folder-preview.js` | Staged file-tree composition reveal; preserve static data |
+| Output map | `src/sections/what-shapes-output/what-shapes-output-section.js` | Add path reveal and masked model image layer |
+| UI primitives | `src/sections/shadcn/shadcn-section.js` | Reveal groups, not every specimen |
+| Real recording | `src/sections/proof/proof-section.js`, `chapter-list.js`, shared `CliVideo` | Keep media lifecycle independent of scroll |
+| Validation | `src/sections/validation/validation-section.js`, `validation-pipeline.js`, `validation-step.js` | One diagram line reveal; no fake success animation |
+| CTA | `src/sections/final-cta/final-cta-section.js` | Tune parallax range and verify reduced motion |
+| Images | `src/sections/*` + `public/images/sections/` | Use only manifest-approved Pexels URLs or self-hosted assets |
 
 ### Sticky workflow implementation notes
 
@@ -393,11 +393,11 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 
 ### Scroll value implementation notes
 
-- Every section-scoped \`useScroll\` must receive a stable element ref and explicit offsets.
-- Progress lines should animate their scale on the axis aligned with the rail, with \`transform-origin: top left\` for horizontal or \`top center\` for vertical.
+- Every section-scoped `useScroll` must receive a stable element ref and explicit offsets.
+- Progress lines should animate their scale on the axis aligned with the rail, with `transform-origin: top left` for horizontal or `top center` for vertical.
 - Do not tie text opacity to scroll progress. Text should remain fully readable.
 - Use a clamped Motion transform. Do not allow extrapolated values outside the defined range.
-- When using \`useMotionValueEvent\`, compare the computed active index with the previous active index before calling state setters.
+- When using `useMotionValueEvent`, compare the computed active index with the previous active index before calling state setters.
 - Clean up observer and icon controller effects on unmount.
 
 ---
@@ -409,12 +409,12 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 - [ ] Review the current component behavior at desktop and mobile before changing the scroll system.
 - [ ] Confirm generator snapshot data still matches the CLI source. Do not change product facts during motion work.
 - [ ] Record any current section overflow, sticky blockers and scroll event/state updates.
-- [ ] Confirm the package/API version for \`@animateicons/react\` and the supported icon controller methods before wiring one-shot playback.
+- [ ] Confirm the package/API version for `@animateicons/react` and the supported icon controller methods before wiring one-shot playback.
 
 **Gate:** no code changes until each existing interaction that must be preserved is identified.
 
 ### Phase 1 — Asset delivery and composition
-- [ ] Create \`public/images/sections/\` only for assets that are actually downloaded.
+- [ ] Create `public/images/sections/` only for assets that are actually downloaded.
 - [ ] Use the four approved image source pages and direct CDN links in the manifest.
 - [ ] Confirm each image loads at the chosen width and can be cropped without hiding its subject.
 - [ ] Add dark/light contrast masks and a CSS fallback.
