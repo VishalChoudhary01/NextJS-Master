@@ -629,6 +629,23 @@ Keep these chapter times from `src/data/media.js`:
 
 If the recording changes, update the source timestamps and design content from the recording itself. Never invent timestamps.
 
+**Background direction — cinematic monitor ambience**
+
+- Remove the current terminal-coordinate wallpaper. Its repeating horizontal/vertical grid and diagonal brass trace compete with the actual recording and make this section read like a decorative terminal mock.
+- Use the existing Carbon/Ink section surface as the base. Behind the media composition, add a **soft-focus monitor ambience**: one broad, low-opacity antique-brass light bloom positioned around the large video area, a second much weaker warm-graphite haze near the lower edge, and a very soft dark vignette toward the viewport edges.
+- The light should feel like reflected monitor light in a dark studio, not a spotlight object. Use wide radial falloffs with no visible ellipse boundary, hard rings, beams, streaks, lens flares, diagonal planes, grid, coordinate marks, scanlines, text or simulated terminal UI.
+- Keep the strongest bloom behind the video column, around its outer negative space. Fade it before the chapter rail so chapter labels remain calm and high-contrast. Never place an overlay or background artwork over the video pixels.
+- Keep the palette inside Carbon, warm graphite and muted Antique Brass. Avoid saturated cyan/blue, purple, neon, green or pink.
+- Use only CSS radial gradients as Tailwind CSS v4 arbitrary background utilities in JSX. No new image, SVG, stock photo or noise asset is needed for this direction. Keep the gradient static after entry; no parallax, cursor tracking, scroll-scrub or looping glow.
+- At tablet/mobile widths, reposition the glow behind the video’s upper/central area and reduce its strength so it does not muddy the chapter list below. Keep all decorative layers full-bleed, pointer-inert and `aria-hidden`.
+
+**Styling and motion ownership**
+
+- Remove the proof-specific `.proof-terminal-art` rule from `src/app/globals.css`; move the background gradient stack into the JSX of `ProofSection` using Tailwind utilities. No replacement proof-specific CSS selectors or keyframes.
+- Keep the shared `.brand-dark-section` token scope; it is a shared Carbon theme utility, not recording-section artwork.
+- The section layout, borders, surfaces, spacing and responsive adjustments remain Tailwind CSS v4 utilities in JSX.
+- Keep one-time content entrance behavior in Motion components. The ambient layer may fade in once with the video composition (opacity only, reduced motion renders it immediately), then remains still. Do not animate the video, chapter progress, chapter timestamps or media controls.
+
 ### 4.11 Validated output and reliability — a clear path, explicit gates, honest recovery
 
 **Purpose:** show why generated output is safe to move into the requested destination, what is always checked, what depends on the chosen configuration, and what the CLI preserves when a run cannot finish.
