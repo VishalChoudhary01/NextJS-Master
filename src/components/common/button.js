@@ -88,7 +88,7 @@ function ButtonContent({ children, leadingIcon, trailingIcon, loading, variant }
         <ButtonIcon placement="leading">{leadingIcon}</ButtonIcon>
       )}
 
-      <span className="relative z-10 inline-flex items-center">{children}</span>
+      <span className="relative z-10 inline-flex items-center text-[color:var(--button-solid-foreground)]">{children}</span>
 
       {!loading ? (
         <ButtonIcon placement="trailing">{trailingIcon}</ButtonIcon>
@@ -127,7 +127,7 @@ export function Button({
 
   const variantClasses = {
     solid:
-      "border-button-solid-border bg-gradient-to-br from-button-solid-from via-button-solid-via to-button-solid-to text-button-solid-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_5px_rgba(20,19,15,0.12)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_7px_20px_var(--button-solid-shadow)]",
+      "border-button-solid-border bg-gradient-to-br from-button-solid-from via-button-solid-via to-button-solid-to text-[color:var(--button-solid-foreground)] shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_5px_rgba(20,19,15,0.12)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_7px_20px_var(--button-solid-shadow)]",
     outline:
       "border-button-outline-border bg-button-outline-background text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-brand-primary hover:shadow-[0_4px_16px_var(--button-outline-shadow)]",
   };
