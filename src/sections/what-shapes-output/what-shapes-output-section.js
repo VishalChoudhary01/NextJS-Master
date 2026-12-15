@@ -128,17 +128,7 @@ const capabilityVisuals = {
   },
 };
 
-function CapabilityProgressRing({
-  index,
-  progress,
-  prefersReduced,
-}) {
-  const ringProgress = useTransform(
-    progress,
-    [index / categories.length, (index + 1) / categories.length],
-    [1, 0],
-  );
-
+function CapabilityProgressRing({ index, progress, prefersReduced }) {
   return (
     <span
       className="capability-library__progress-ring"
@@ -174,17 +164,24 @@ function CapabilityProgressStep({
   category,
   index,
   active,
-  progress,
+  chapterRef,
   prefersReduced,
 }) {
+  const { scrollYProgress } = useScroll({
+    target: chapterRef,
+    offset: ["start 0.82", "end 0.22"],
+  });
+  const ringProgress = useTransform(scrollYProgress, [0, 1], [1, 0]);
+
   return (
     <li
       className="capability-library__progress-step"
       data-active={active ? "true" : "false"}
+      aria-current={active ? "step" : undefined}
     >
       <CapabilityProgressRing
         index={index}
-        progress={progress}
+        progress={ringProgress}
         prefersReduced={prefersReduced}
       />
       <div className="min-w-0 flex-1">
@@ -209,13 +206,17 @@ function CapabilityCategory({
   prefersReduced,
   story,
   active,
-  progress,
+  chapterRef,
 }) {
-  const categoryRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: chapterRef,
+    offset: ["start 0.82", "end 0.22"],
+  });
+  const ringProgress = useTransform(scrollYProgress, [0, 1], [1, 0]);
 
   return (
     <motion.article
-      ref={categoryRef}
+      ref={chapterRef}
       data-capability-chapter={category.id}
       data-active={active ? "true" : "false"}
       initial={prefersReduced ? false : { opacity: 0, y: 16 }}
@@ -246,7 +247,7 @@ function CapabilityCategory({
         <div className="capability-library__chapter-heading">
           <CapabilityProgressRing
             index={index}
-            progress={progress}
+            progress={ringProgress}
             prefersReduced={prefersReduced}
           />
           <div className="min-w-0 flex-1">
@@ -286,6 +287,9 @@ export function WhatShapesOutputSection() {
   const [activeCapability, setActiveCapability] = useState("build");
   const storyRef = useRef(null);
   const capabilityStoryRef = useRef(null);
+  const capabilityChapterRefs = useRef(
+    categories.map(() => ({ current: null })),
+  );
   const { scrollYProgress } = useScroll({
     target: storyRef,
     offset: ["start start", "end end"],
@@ -596,7 +600,7 @@ export function WhatShapesOutputSection() {
                       category={category}
                       index={index}
                       active={activeCapability === category.id}
-                      progress={capabilityProgress}
+                      chapterRef={capabilityChapterRefs.current[index]}
                       prefersReduced={prefersReduced}
                     />
                   ))}
@@ -620,7 +624,7 @@ export function WhatShapesOutputSection() {
                   index={index}
                   story={capabilityVisuals[category.id]}
                   active={activeCapability === category.id}
-                  progress={capabilityProgress}
+                  chapterRef={capabilityChapterRefs.current[index]}
                   prefersReduced={prefersReduced}
                 />
               ))}
