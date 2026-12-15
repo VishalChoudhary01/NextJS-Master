@@ -6,12 +6,10 @@ import {
   ComparisonSection,
   WorkflowSection,
   ProjectExamplesSection,
-  ConditionalGenerationSection,
-  CapabilitiesSection,
-  ProofSection,
+  WhatShapesOutputSection,
   ShadcnSection,
+  ProofSection,
   ValidationSection,
-  ReliabilitySection,
   FinalCtaSection,
   FooterSection,
 } from "@/sections";
@@ -20,7 +18,7 @@ import { NpmActivitySection } from "@/sections/npm-activity/npm-activity-section
 export const pageMetadata = {
   title: "Build the Next.js project you need",
   description:
-    "Choose your project type, language, styling and capabilities. Generate a focused Next.js foundation with only the architecture your choices require.",
+    "Choose a project shape and the capabilities it needs. Generate a focused Next.js foundation with selected dependencies, architecture and validation.",
 };
 
 export default async function Home() {
@@ -35,12 +33,10 @@ export default async function Home() {
       <ComparisonSection />
       <WorkflowSection />
       <ProjectExamplesSection />
-      <ConditionalGenerationSection />
-      <CapabilitiesSection />
+      <WhatShapesOutputSection />
       <ShadcnSection />
       <ProofSection />
       <ValidationSection />
-      <ReliabilitySection />
       <FinalCtaSection npmVersion={version} downloadCount={downloads} />
       <FooterSection />
     </>

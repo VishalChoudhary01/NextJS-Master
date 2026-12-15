@@ -5,9 +5,9 @@ export const navGroups = [
   {
     label: "Product",
     links: [
-      { href: "#explore-wizard", label: "Explore setup" },
+      { href: "#hero-terminal", label: "Explore the CLI" },
       { href: "#workflow-heading", label: "How it works" },
-      { href: "#capabilities-heading", label: "Capabilities" },
+      { href: "#capabilities-heading", label: "What shapes output" },
     ],
   },
   {
