@@ -91,7 +91,16 @@ function ButtonContent({ children, leadingIcon, trailingIcon, loading, variant }
         <ButtonIcon placement="leading" variant={variant}>{leadingIcon}</ButtonIcon>
       )}
 
-      <span className="relative z-10 inline-flex items-center text-[color:var(--button-solid-foreground)]">{children}</span>
+      <span
+        className={[
+          "relative z-10 inline-flex items-center",
+          variant === "solid"
+            ? "text-[color:var(--button-solid-foreground)]"
+            : "text-foreground",
+        ].join(" ")}
+      >
+        {children}
+      </span>
 
       {!loading ? (
         <ButtonIcon placement="trailing" variant={variant}>{trailingIcon}</ButtonIcon>
