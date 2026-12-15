@@ -7,6 +7,15 @@ The landing page must not read as a stack of flat, solid-color sections. Use a s
 
 ## Approved photography
 
+## Generated visual assets
+
+| Section | Asset | Source | Role and treatment | Repository destination |
+|---|---|---|---|---|
+| Capability story rail | capability-spine-architecture-bg.webp | Original generated artwork, prepared from a 1024 × 1536 image and optimized to 768 × 1152 WebP (about 16 KB). No external photographer or stock-image license. | High-key warm-ivory architectural composition with translucent planes, soft daylight and quiet brass details. Use as a portrait crop behind the left pinned progress rail only. Keep a frosted pane above it; never place chapter copy directly on the raw image. | public/images/sections/capability-spine-architecture-bg.webp |
+
+The optimized WebP is prepared for implementation in the current work session. Add it at the repository destination above when implementing the capability-story rail; do not substitute a dark blueprint/grid texture or an arbitrary stock image. Preserve the light image in light theme. In dark theme, reuse it beneath the near-opaque Ink glass pane with a restrained brightness reduction, not a high-contrast inversion.
+
+
 | Section | Asset | Creator / source | Why it belongs | Live image URL |
 |---|---|---|---|---|
 | The work before the work | `problem-ide-git.webp` | Daniil Komov, [Programming Code Editors on Computer Screen — Pexels](https://www.pexels.com/photo/programming-code-editors-on-computer-screen-34803968/) | The frame visibly shows a code editor, project files and Git branch history. It represents the actual cleanup/configuration work described in this section. This replaces the unrelated notebook-and-pen idea. | https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1800 |
@@ -23,7 +32,7 @@ The landing page must not read as a stack of flat, solid-color sections. Use a s
 | Behind the generator | Existing workflow-layers.svg plus a visible route/phase grid and brass connector. | No stock photography. The sticky phase rail is the focal point. |
 | Real configurations | Actual source-backed file-tree/output preview with a visible branching file/path pattern in the surrounding negative space. | No stock image. Never fabricate a screenshot or claim it is a live run. |
 | What shapes the output | Quiet solid surface with the pinned Inputs → Resolve → Write architecture rail. | No background grid, image or radial artwork behind copy. The consequence band follows the trace; five capability stories form a separate pinned chapter scene below it. |
-| Capability architecture stories | Five sequential chapters (Build, State & data, Experience, Forms, UI) with a pinned five-node category spine on desktop and one near-opaque chapter reading plane per category. | The connected spine is the visual map; use theme-aware paper/ink surfaces, restrained brass active state and compact source/output rows. Remove the old full-bleed lane-to-file-tree SVG. No stock image, random geometry, tabs or hidden content. |
+| Capability architecture stories | Five sequential chapters with a pinned, image-backed reading-progress rail on the left and five separate capability reading planes on the right. The rail uses one vertical progress line and five numbered circular progress rings. | Confine the high-key generated architecture image to the left rail. Protect labels with a 90–92% light / 92–95% dark frosted glass surface and 20–24px blur. Right-side content stays image-free. Rings and connector follow reader scroll progress, never generator execution. |
 | UI primitives | Original CSS-only brass/graphite registration points and connector geometry at the outer edges and negative space. Near-opaque configuration rail and specimen workspace; each real DOM sample sits on a distinct inset preview surface. | No photo or high-contrast drafting grid. Mask linework away from labels, descriptions and monospace source paths; do not turn the section into a dashboard. |
 | Real CLI recording | The recording and poster provide the visual; an Ink terminal-coordinate field frames the recording without simulating terminal output. | No background stock image, autoplay or scroll-scrubbed playback. |
 | Validated output and reliability | Blueprint-like route lines, node coordinates and technical boundary marks as an original CSS/SVG pattern. | Diagram remains factual and static except its one-time connector reveal. |

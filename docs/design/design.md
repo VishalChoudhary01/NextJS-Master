@@ -1557,37 +1557,51 @@ Use the story heading as context only. Preserve each category summary and every 
 
 ### Layered composition — back to front
 
-1. **Section field:** full-width, quiet and theme-aware. Light mode uses warm paper and restrained graphite boundaries; dark mode uses Carbon/Ink and muted graphite. Brass is reserved for the active chapter and connector points. No photo, wallpaper, radial cloud or generic repeated grid.
-2. **Capability spine:** a narrow left rail with one connected vertical path and five numbered chapter markers. Each marker includes its category label and choice count. The current chapter receives a restrained brass marker and a current-story label. The spine is the visual map; do not add unrelated floating geometry.
-3. **Chapter reading plane:** the right side contains five separate chapter blocks. Each block has a number, category label, story heading and source-backed summary. Give each chapter a near-opaque raised surface, fine border, restrained shadow and 4px radius. Do not wrap all five chapters in one oversized glass card.
-4. **Capability rows:** each chapter contains a compact vertical list. On desktop, align capability name + complete description on the left and effect label + exact output path on the right. Separate output metadata with a subtle inset surface and narrow brass-tinted rule. Use fine row dividers, not individual cards.
-5. **Negative space:** let the base field show around the spine and reading planes. Any secondary line must connect a real chapter or output relationship and must not cross text. No arbitrary diagonal shapes or random patterns.
+1. **Section field:** full-width, quiet and theme-aware. Light mode uses warm paper and restrained graphite boundaries; dark mode uses Carbon/Ink and muted graphite. Brass is reserved for the active chapter and progress indicators. No full-screen photo, wallpaper, radial cloud or generic repeated grid.
+2. **Left image window:** place the high-key architectural image only inside the left capability-spine column. It sits behind the pinned progress panel, never behind the right-hand chapter text. Keep the image as a contained vertical crop, not a full-bleed section background.
+3. **Frosted progress panel:** inset a readable glass pane over the image. Use a 4px radius, fine theme-aware border, restrained shadow and approximately 90–92% raised-surface opacity in light mode and 92–95% in dark mode, with 20–24px backdrop blur. The image should remain softly perceptible around the perimeter and through the blur, not compete with labels. All text uses normal foreground tokens; no label or number is placed directly on the raw photo.
+4. **Progress spine:** the glass pane contains one vertical reading-progress track and five numbered circular markers. The vertical line indicates overall progress through the five chapters. Each numbered marker has its own circular stroke ring for that chapter's local reading progress. Category labels and choice counts sit beside the rings.
+5. **Chapter reading plane:** the right side contains five separate chapter blocks. Each block has a number, category label, story heading and source-backed summary. Give each chapter a near-opaque raised surface, fine border, restrained shadow and 4px radius. Do not wrap all five chapters in one oversized glass card.
+6. **Capability rows:** each chapter contains a compact vertical list. On desktop, align capability name + complete description on the left and effect label + exact output path on the right. Separate output metadata with a subtle inset surface and narrow brass-tinted rule. Use fine row dividers, not individual cards.
+
+### Progress animation and meaning
+
+- Treat the animation as **reader progress**, never generator execution or task completion. Label the rail “Reading progress” or use an equivalent explanatory caption.
+- The vertical connector fills from top to bottom as the reader moves through the five chapters. It reverses naturally on upward scroll.
+- Each circular marker keeps its number visible in the center. Its outer SVG stroke ring fills as its own chapter moves through the reading zone. The active ring fills progressively; chapters already passed retain a complete brass ring; upcoming chapters remain as a quiet empty outline.
+- The vertical line and all five rings derive from the same section-scoped scroll progress, segmented by the five chapter ranges. Do not add timers, auto-advance, a percentage counter or per-frame React state updates.
+- Use a compact 32–36px ring with a 1.5–2px stroke. Keep the ring geometry crisp and restrained, not a glowing spinner. Use a neutral track and theme brass for the progressing stroke.
+- Never replace the chapter number with a checkmark. A completed ring means “read in this scroll journey”, not “generator step succeeded”.
+- The active chapter label follows the content crossing the central reading zone. It must reverse correctly when the reader scrolls upward.
 
 ### Desktop scroll story
 
-- At **1200px and wider**, keep the category spine sticky below the fixed site header while the five chapter blocks pass through the adjacent reading column. The rail stays bounded by the five-chapter parent and releases at its end.
+- At **1200px and wider**, keep the category spine sticky beneath the fixed site header while the five chapter blocks pass through the adjacent reading column. The rail stays bounded by the five-chapter parent and releases at its end.
+- Keep the image window and frosted panel together as one pinned composition. Do not allow the image to scroll independently or parallax behind the copy.
 - Each chapter has a target minimum scene height around 60–66svh. This is a minimum, not a fixed height: content expands naturally when rows wrap or the viewport is short. Never clip the Build chapter to force five choices into a viewport.
 - Keep all five labels and counts visible in the rail. It is an informational index, not a tab bar.
-- Fill the connector from this story region's own scroll progress. Set the active chapter from the block crossing the central reading zone; active marker and label reverse naturally on upward scroll.
+- Fill the connector from this story region's scroll progress. Set the active chapter from the block crossing the central reading zone; active marker and label reverse naturally on upward scroll.
 - Reveal each chapter once with a restrained opacity + 8–12px settle. Do not scrub text opacity or animate each row independently.
-- The rail is not clickable and does not auto-advance. No scroll snapping, progress percentage or second configurator.
+- The rail is not clickable and does not auto-advance. No scroll snapping or second configurator.
 - Keep the concrete consequence mappings before this scene in a separate compact band; do not repeat them inside the five chapters.
 
 ### Tablet, mobile and reduced motion
 
-- From 768px to 1199px, remove sticky positioning and keep all chapters in normal flow. Use the two-region row layout only while both sides retain comfortable widths; otherwise place effect/output below the description.
-- Below 768px, hide the desktop spine. Each chapter begins with its number, category label and story heading, followed by every capability row in normal document order. Do not replace the spine with horizontally scrolling tabs or a tiny category selector.
-- Under reduced motion, use normal flow with no pinned rail, scroll-linked connector or entrance movement.
+- From 768px to 1199px, remove sticky positioning. Keep the five chapters in normal flow. Use the two-region row layout only while both sides retain comfortable widths; otherwise place effect/output below the description. The image-backed rail becomes a compact static chapter index or is omitted; do not squeeze it into a narrow column.
+- Below 768px, hide the desktop image-backed panel. Each chapter begins with its number, category label and story heading, followed by every capability row in normal document order. Do not replace the spine with horizontally scrolling tabs or a tiny category selector.
+- Under reduced motion, use normal flow with no pinned rail, image drift, scroll-linked connector or animated ring. Show numbered markers as static outlines and keep every chapter visible.
 - At 360px and 390px, long package names and paths wrap safely. No horizontal page overflow, fixed-height text clipping or hover-only content.
 
 ### Acceptance checks
 
 - All five chapters appear in Build → State & data → Experience → Forms → UI order.
 - All 17 choices remain present with complete details, effect labels and exact output mappings.
-- Desktop chapter tracking works in both scroll directions; the spine releases at the end of its scene.
+- The vertical rail tracks the whole story; each circular marker fills only across its chapter range; both reverse on upward scroll.
+- The number remains visible inside every ring. No checkmarks, fake success states or generator-progress claims appear.
+- At desktop, the pinned image/glass composition releases at the end of the story.
+- The high-key image is confined to the left rail. The frosted surface protects every label in light and dark themes, while the right reading column remains image-free.
 - The five-choice Build chapter expands rather than clipping at a short viewport.
-- Light and dark modes preserve strong reading contrast; brass marks the active chapter without tinting the entire panel.
-- Mobile and reduced-motion users receive the same information in normal flow.
+- Mobile and reduced-motion users receive the same content in normal flow with static numbered markers.
 - No full-bleed map illustration, stock image, generic card grid, parallax, auto-advance or scroll-jacking is introduced.
 
 Implementation and motion pass conditions are in [scroll-motion-choreography.md](./scroll-motion-choreography.md) §4.8.
