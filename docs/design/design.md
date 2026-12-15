@@ -1809,13 +1809,23 @@ grid-template-areas:
 - At tablet widths, move to two columns: Card full width; Button + Input; Label + Separator; Skeleton full width. At mobile, stack all six in natural reading order with full-width specimens, comfortable preview height and no horizontal scrolling.
 - Each tile is a specimen surface, not another nested dashboard card. Use the shared 4px radius, fine border, restrained elevation and theme-aware raised surface. Keep the visible primitive sample as the focal point; descriptions and source labels are secondary.
 
-### Full-width texture
+### Full-width photographic texture
 
-- Create a dedicated local artwork layer at `public/brand/artwork/shadcn-bento-texture.svg`. This is planned artwork, not an existing file yet.
-- The artwork combines warm paper-grain texture, broad abstract architectural shadow planes and sparse registration/drafting lines. It must read as a tactile section atmosphere at a glance, not a dense grid, topographic map or repeated wallpaper.
-- Stretch the artwork across the full section width (`inset: 0`), behind the centered content container. Use a section-level surface gradient as fallback; no external image URL or stock photo is required.
-- Light theme: warm Paper surface with restrained graphite/antique-brass detail. Dark theme: Carbon/Ink surface with muted pale-brass and border details. Keep contrast stable by leaving every bento tile opaque enough to protect its component preview.
-- The texture is static, pointer-inert, `aria-hidden`, and masked more softly behind the heading/metadata. Do not animate the background, add parallax, or place linework behind code paths or labels.
+- Use the five supplied Unsplash references as a layered, full-bleed image composition in the section background. Keep the original CDN sources; do not download/rehost or place separate photos inside the six specimen tiles.
+- Spread the crops around the section's outer field: broad upper-left and upper-right planes, quieter lower-left and lower-right fragments, and one low-emphasis centre detail. Use irregular clip-path edges and soft masks so the image crops read as one continuous architectural/textural atmosphere rather than five rectangular thumbnails.
+- Apply grayscale with a restrained warm/brass tint in light theme. In dark theme, lower brightness and shift the monochrome image detail toward muted pale brass. Preserve image contrast enough that the texture is visibly present; do not reduce the artwork to a barely perceptible watermark.
+- Keep every tile surface theme-aware and slightly translucent (about 93–95% surface mix) with backdrop saturation, so a restrained amount of the background texture can be seen through while labels, examples and source paths stay readable.
+- Retain the local public/brand/artwork/shadcn-bento-texture.svg as a secondary drafting/registration overlay above the photos, not as the only visible artwork. This SVG is not a replacement for the photographic layers.
+- Keep the art layer static, pointer-inert and aria-hidden, behind the centered content container. Do not animate the background, add parallax, or put raw imagery directly beneath code paths or labels.
+- On mobile, simplify the collage by hiding the centre detail and lowering the number of visible image planes; retain enough opacity that the section still has a visible backdrop in both themes.
+
+**Supplied image sources**
+
+1. https://images.unsplash.com/photo-1594922234647-4ade6282c369?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+2. https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+3. https://images.unsplash.com/photo-1454117096348-e4abbeba002c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+4. https://images.unsplash.com/photo-1613679169453-ef00f3730ed4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
+5. https://images.unsplash.com/photo-1520758594221-872948699332?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
 
 ### Six component motion studies
 
