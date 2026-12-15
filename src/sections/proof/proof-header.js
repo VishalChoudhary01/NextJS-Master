@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 
 export function ProofHeader({ prefersReduced }) {
   return (
@@ -28,10 +29,10 @@ export function ProofHeader({ prefersReduced }) {
 
         <h2
           id="real-run-title"
-          className="max-w-2xl text-[2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[2.65rem] lg:text-[3rem]"
+          className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
           See the generator
-          <span className="text-[#EBC45D]"> at work.</span>
+          {" "}<BrandGradientText>at work.</BrandGradientText>
         </h2>
       </div>
 

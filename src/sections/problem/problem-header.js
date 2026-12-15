@@ -49,7 +49,7 @@ export function ProblemHeader({ prefersReduced }) {
       <motion.h2
         id="problem-heading"
         variants={fadeUp}
-        className="max-w-2xl text-2xl font-semibold leading-[1.16] tracking-[-0.04em] text-foreground sm:text-3xl md:text-4xl"
+        className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
       >
         A fresh app is only the starting point.
         <span className="text-muted"> The setup work comes next.</span>

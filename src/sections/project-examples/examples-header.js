@@ -39,7 +39,7 @@ export function ExamplesHeader({ prefersReduced }) {
       <motion.h2
         id="examples-heading"
         variants={fadeUp}
-        className="text-[clamp(1.8rem,3.2vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground"
+        className="text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
       >
         One generator. Three project-shaped foundations.
       </motion.h2>

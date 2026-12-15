@@ -36,7 +36,7 @@ export function WorkflowHeader({ prefersReduced }) {
         <motion.h2
           id="workflow-heading"
           variants={fadeUp}
-          className="max-w-[720px] text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground"
+          className="max-w-[720px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
           Your choices become a verified foundation.
         </motion.h2>

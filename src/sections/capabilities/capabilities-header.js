@@ -68,7 +68,7 @@ export function CapabilitiesHeader({ prefersReduced }) {
       <motion.h2
         id="capabilities-heading"
         variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
+        className="mx-auto max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
       >
         Each choice maps to a real output.
       </motion.h2>

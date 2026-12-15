@@ -28,7 +28,7 @@ export function ReliabilityHeader({ prefersReduced }) {
 
         <h2
           id="reliability-heading"
-          className="max-w-2xl text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.04em] text-foreground sm:text-[2.45rem]"
+          className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
           Incomplete output stays out of your project folder.
         </h2>

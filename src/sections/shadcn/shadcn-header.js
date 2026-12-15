@@ -9,7 +9,7 @@ export function ShadcnHeader({ prefersReduced }) {
   return <motion.div variants={stagger} initial={prefersReduced ? "visible" : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.3 }} className="mb-8 grid max-w-none gap-x-12 gap-y-4 sm:mb-10 lg:grid-cols-[minmax(0,1fr)_minmax(270px,0.72fr)] lg:items-end lg:gap-y-5">
     <motion.div variants={fadeUp} className="min-w-0">
       <p className="font-mono text-[9px] font-medium uppercase tracking-[0.17em] text-brand-primary">UI primitives / shadcn</p>
-      <h2 id="shadcn-heading" className="mt-3 max-w-[620px] text-[clamp(1.85rem,3.4vw,2.7rem)] font-semibold leading-[1.12] tracking-[-0.05em] text-foreground">A small set of primitives. Real source files.</h2>
+      <h2 id="shadcn-heading" className="mt-3 max-w-[620px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground">A small set of primitives. Real source files.</h2>
     </motion.div>
     <motion.p variants={fadeUp} className="max-w-[570px] text-[12px] leading-[1.8] text-muted sm:text-[13px] lg:justify-self-end">shadcn/ui is available only with Tailwind CSS v4. The CLI writes only the components you select, plus the shared configuration and dependencies those components actually require.</motion.p>
   </motion.div>;

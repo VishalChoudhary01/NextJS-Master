@@ -484,7 +484,7 @@ export function WhatShapesOutputSection() {
             </p>
             <h2
               id="capabilities-heading"
-              className="max-w-[740px] text-[clamp(2rem,3.7vw,3.05rem)] font-semibold leading-[1.06] tracking-[-0.052em] text-foreground"
+              className="max-w-[740px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
             >
               Your choices change what the generator writes.
             </h2>

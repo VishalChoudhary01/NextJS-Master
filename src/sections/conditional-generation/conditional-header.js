@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 
 /* ── Motion variants ─────────────────────────────────────── */
 
@@ -68,10 +69,10 @@ export function ConditionalHeader({ prefersReduced }) {
       <motion.h2
         id="conditional-heading"
         variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
+        className="mx-auto max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
       >
         Every choice has{" "}
-        <span className="text-brand-decision">a consequence.</span>
+        <BrandGradientText>a consequence.</BrandGradientText>
       </motion.h2>
 
       {/* Copy — §49 */}

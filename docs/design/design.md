@@ -348,6 +348,11 @@ Use neutral semantic status colours only where a real status is being communicat
 
 ### Typography
 
+#### Section heading scale
+
+All section-level headings (`h2`) share the Tailwind token `text-section-heading`, defined as `clamp(1.75rem, 3.05vw, 2.75rem)` (28–44px) with 1.08 line-height and -0.05em tracking. Apply this scale to every section heading except the hero `h1` and final CTA heading, which retain their dedicated display sizes. The scale is fluid across mobile, tablet and desktop so headings remain consistent without fixed breakpoint jumps. Use `BrandGradientText` only for intentional highlighted words or phrases; do not color an entire heading by default.
+
+
 - **Instrument Sans:** wordmark applications, display text, headings, body copy, navigation and controls.
 - **IBM Plex Mono:** CLI prompts, commands, file paths, version numbers, technical labels and code.
 
