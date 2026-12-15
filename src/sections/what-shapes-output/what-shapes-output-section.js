@@ -151,7 +151,7 @@ function CapabilityProgressRing({ index, progress, prefersReduced }) {
           pathLength="1"
           strokeDasharray="1 1"
           style={{
-            strokeDashoffset: prefersReduced ? 1 : ringProgress,
+            strokeDashoffset: prefersReduced ? 1 : progress,
           }}
         />
       </svg>
