@@ -67,7 +67,7 @@ export function ComparisonSection() {
       aria-labelledby="comparison-heading"
       className="comparison-section-scene relative isolate overflow-hidden bg-surface py-14 sm:py-16 md:py-20 lg:py-24"
     >
-      <Container>
+      <Container className="relative z-10">
         <ComparisonHeader prefersReduced={prefersReduced} />
 
         <div className="grid gap-10 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-border/70">
