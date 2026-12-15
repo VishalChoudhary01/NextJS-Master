@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { SiNpm } from "react-icons/si";
 import { Container } from "@/components/common/container";
 import { CommandBlock } from "./command-block";
 import { FrameworkAssembly } from "./framework-assembly";
@@ -25,7 +26,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
   });
 
   const formattedDownloads =
-    typeof downloadCount === "number"
+    typeof downloadCount === "number" && Number.isFinite(downloadCount)
       ? new Intl.NumberFormat("en-US").format(downloadCount)
       : null;
 
@@ -48,71 +49,136 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
       <Container className="relative z-10">
         <div className="grid items-center gap-10 pb-16 sm:gap-12 sm:pb-20 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 lg:pb-24">
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={prefersReduced ? false : "hidden"}
+            whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.58, ease: revealEase }}
+            transition={{ staggerChildren: 0.12, delayChildren: 0.04 }}
             className="relative z-10 max-w-[560px]"
           >
-            <div className="mb-5 flex items-center gap-3">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, x: -8 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.42, ease: revealEase } },
+              }}
+              className="mb-5 flex items-center gap-3"
+            >
               <span className="h-px w-7 bg-[#C39A43]" aria-hidden="true" />
               <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#EBC45D]">
                 Start building
               </span>
-            </div>
+            </motion.div>
 
             <h2
               id="cta-heading"
               className="max-w-[560px] text-[clamp(2.45rem,5.1vw,4.35rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-[#F2F0E9]"
             >
-              Start with the project
-              <span className="text-[#EBC45D]"> you actually need.</span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  variants={{
+                    hidden: { opacity: 0, y: "108%", filter: "blur(5px)" },
+                    visible: {
+                      opacity: 1,
+                      y: "0%",
+                      filter: "blur(0px)",
+                      transition: { duration: 0.72, ease: revealEase },
+                    },
+                  }}
+                  className="inline-block"
+                >
+                  Start with the project
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  variants={{
+                    hidden: { opacity: 0, y: "108%", filter: "blur(5px)" },
+                    visible: {
+                      opacity: 1,
+                      y: "0%",
+                      filter: "blur(0px)",
+                      transition: { duration: 0.78, delay: 0.08, ease: revealEase },
+                    },
+                  }}
+                  className="inline-block text-[#EBC45D]"
+                >
+                  you actually need.
+                </motion.span>
+              </span>
             </h2>
 
-            <p className="mt-5 max-w-[490px] text-[14px] leading-[1.85] text-[#B6B1A4] sm:text-[15px]">
+            <motion.p
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.52, ease: revealEase } },
+              }}
+              className="mt-5 max-w-[490px] text-[14px] leading-[1.85] text-[#B6B1A4] sm:text-[15px]"
+            >
               Choose your stack, capabilities and structure. Generate a focused
               Next.js foundation, then spend your time building what makes the
               project yours.
-            </p>
+            </motion.p>
 
             <motion.a
               href="https://www.npmjs.com/package/nextjs-master-setup"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={prefersReduced ? undefined : { x: 3, color: "#F2D98E" }}
-              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="mt-7 inline-flex items-center gap-2 border-b border-[#8F7138]/70 pb-1.5 text-[12px] font-medium text-[#EBC45D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D]"
+              aria-label="View nextjs-master-setup on npm (opens in a new tab)"
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: revealEase } },
+              }}
+              whileHover={prefersReduced ? undefined : { x: 3 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.99 }}
+              className="group mt-8 inline-flex max-w-full items-center gap-3 border-l border-[#625C4E] py-1 pl-4 pr-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D]"
             >
-              View the package on npm
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </motion.a>
+              <motion.span
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.72, rotate: -9 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ type: "spring", stiffness: 220, damping: 18, delay: prefersReduced ? 0 : 0.22 }}
+                className="grid size-10 shrink-0 place-items-center"
+              >
+                <SiNpm size={35} className="text-[#CB3837]" aria-hidden="true" />
+              </motion.span>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] text-[#8F897C]">
-              <span className="inline-flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-[#9CC6A3]" aria-hidden="true" />
-                Published on npm
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="truncate text-[12px] font-semibold tracking-[-0.015em] text-[#F2F0E9]">
+                    nextjs-master-setup
+                  </span>
+                  {npmVersion ? (
+                    <span className="font-mono text-[10px] tabular-nums text-[#9F998B]">
+                      v{npmVersion}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] leading-relaxed text-[#9F998B]">
+                  <span>Published on npm</span>
+                  {formattedDownloads !== null ? (
+                    <>
+                      <span className="text-[#625C4E]" aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums text-[#C9B991]">{formattedDownloads}</span>
+                      <span>downloads · last 7 days</span>
+                    </>
+                  ) : null}
+                </span>
               </span>
-              {npmVersion ? (
-                <>
-                  <span className="text-[#625C4E]" aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">v{npmVersion}</span>
-                </>
-              ) : null}
-              {formattedDownloads !== null ? (
-                <>
-                  <span className="text-[#625C4E]" aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{formattedDownloads}</span>
-                  <span>downloads in the last 7 days</span>
-                </>
-              ) : null}
-            </div>
+
+              <motion.span
+                whileHover={prefersReduced ? undefined : { x: 3, y: -3 }}
+                transition={{ duration: 0.22, ease: revealEase }}
+                className="ml-1 shrink-0 text-[#9F998B] transition-colors group-hover:text-[#EBC45D]"
+              >
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </motion.span>
+            </motion.a>
           </motion.div>
 
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.985 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 22, scale: 0.975, filter: "blur(5px)" }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             viewport={{ once: true, amount: 0.24 }}
-            transition={{ duration: 0.72, delay: prefersReduced ? 0 : 0.1, ease: revealEase }}
+            transition={{ duration: 0.82, delay: prefersReduced ? 0 : 0.14, ease: revealEase }}
             className="relative z-10 min-w-0 lg:pl-1"
           >
             <CommandBlock />
