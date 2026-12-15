@@ -1097,13 +1097,13 @@ Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` 
 | What shapes the output | Planned Pexels source: `output-modular-model.webp` (pending download). | Masked image behind the static dependency-to-file explanation. | Scroll drift ±16px; connectors reveal once. |
 | UI primitives | None | Actual DOM specimen components. | One-time reveal only. |
 | CLI proof | Existing MP4 and its poster. | The recording is the proof visual, not a decorative background. | Native controls, no autoplay/parallax. |
-| Validated output and reliability | None | Actual pipeline/failure diagram and open explanatory rows. | Static factual information; no fake completion. |
+| Validated output and reliability | Planned `public/brand/artwork/validation-paper-grain.svg` (not created yet), plus a Tailwind radial light utility. | Full-bleed, low-contrast irregular paper speckles and one diffuse brass-toned light falloff behind an opaque source-backed workspace. No photo, grid, contour, diagonal/vertical/horizontal linework or diagram artwork. | Background remains static. The factual workspace reveals once; no fake completion. |
 | Final CTA | `public/brand/artwork/hero-framework.svg`. | CTA-only decorative art, behind open space and protected by a contrast mask. | Existing ±28px desktop / ±14px mobile parallax. |
 | Footer | None | Continuous Carbon/Ink surface. | No parallax. |
 
 Use imagery only when it explains or strengthens a specific part of the product story. Prefer a section-specific, self-hosted image or a project-owned vector pattern over generic developer/laptop stock photography. Keep source page, creator, license, retrieval date and any required attribution in `docs/design/asset-manifest.md` before shipping a third-party image. Never hotlink a stock image in production.
 
-Do not reintroduce the generic hero dot grid or the subtle full-section grids used by the conditional-generation and validation sections. Prefer whitespace, purposeful architectural linework and actual diagrams over decorative wallpaper.
+Do not reintroduce the generic hero dot grid or full-section line/grid fields. The only approved fine-grain exception is the non-directional paper-speckle texture documented for Validated output and reliability; it contains no lines, grid or diagram marks. Prefer whitespace and actual product evidence over decorative wallpaper.
 
 ## 15. Hero composition, layers and interaction
 
