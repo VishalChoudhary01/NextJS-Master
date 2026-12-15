@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  animate,
   motion,
   useInView,
+  useMotionValue,
   useMotionValueEvent,
-  useScroll,
-  useSpring,
+  useTransform,
 } from "motion/react";
 import {
   PackageXIcon,
@@ -97,41 +98,69 @@ function CleanupStepIcon({ Icon, title, active, prefersReduced }) {
 
 export function StepFlow({ prefersReduced }) {
   const flowRef = useRef(null);
-  const isInView = useInView(flowRef, { once: true, amount: 0.24 });
+  const isInView = useInView(flowRef, { once: true, amount: 0.18 });
   const [activeIndex, setActiveIndex] = useState(-1);
-  const { scrollYProgress } = useScroll({
-    target: flowRef,
-    offset: ["start 0.82", "end 0.42"],
-  });
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const activeIndexRef = useRef(-1);
+  const previousProgressRef = useRef(0);
+  const progress = useMotionValue(0);
+  const progressOpacity = useTransform(
+    progress,
+    [0, 0.035, 0.94, 1],
+    [0, 1, 1, 0],
+  );
 
-  // Update state only when the active stage boundary changes, not on every
-  // scroll frame. The animated connector itself stays tied to the motion value.
+  // Start once the section enters view, then keep cycling independent of scroll.
+  // The connector fades out at the loop boundary so its reset is not visible.
+  useEffect(() => {
+    if (prefersReduced) {
+      progress.set(0);
+      activeIndexRef.current = -1;
+      previousProgressRef.current = 0;
+      setActiveIndex(-1);
+      return undefined;
+    }
+
+    if (!isInView) return undefined;
+
+    activeIndexRef.current = 0;
+    previousProgressRef.current = 0;
+    setActiveIndex(0);
+
+    const playback = animate(progress, [0, 1], {
+      duration: 10.4,
+      ease: "linear",
+      repeat: Infinity,
+      repeatType: "loop",
+    });
+
+    return () => playback.stop();
+  }, [isInView, prefersReduced, progress]);
+
+  // Update React only when the active step changes, never on every animation frame.
   useMotionValueEvent(progress, "change", (latest) => {
     if (prefersReduced) return;
+
+    const wrapped = latest < previousProgressRef.current - 0.5;
+    previousProgressRef.current = latest;
+
+    if (wrapped) {
+      if (activeIndexRef.current !== 0) {
+        activeIndexRef.current = 0;
+        setActiveIndex(0);
+      }
+      return;
+    }
 
     const nextIndex = Math.min(
       cleanupSteps.length - 1,
       Math.max(0, Math.floor(latest * cleanupSteps.length)),
     );
 
-    setActiveIndex((current) => (current === nextIndex ? current : nextIndex));
+    if (nextIndex === activeIndexRef.current) return;
+
+    activeIndexRef.current = nextIndex;
+    setActiveIndex(nextIndex);
   });
-
-  useEffect(() => {
-    if (prefersReduced) {
-      setActiveIndex(-1);
-      return;
-    }
-
-    if (isInView) {
-      setActiveIndex((current) => (current < 0 ? 0 : current));
-    }
-  }, [isInView, prefersReduced]);
 
   return (
     <motion.ol
@@ -150,7 +179,7 @@ export function StepFlow({ prefersReduced }) {
       >
         <motion.span
           className="absolute inset-0 origin-top bg-brand-primary"
-          style={{ scaleY: prefersReduced ? 0 : progress }}
+          style={{ scaleY: prefersReduced ? 0 : progress, opacity: prefersReduced ? 0 : progressOpacity }}
         />
       </span>
       <span
@@ -159,7 +188,7 @@ export function StepFlow({ prefersReduced }) {
       >
         <motion.span
           className="absolute inset-0 origin-left bg-brand-primary"
-          style={{ scaleX: prefersReduced ? 0 : progress }}
+          style={{ scaleX: prefersReduced ? 0 : progress, opacity: prefersReduced ? 0 : progressOpacity }}
         />
       </span>
 

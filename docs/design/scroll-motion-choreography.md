@@ -22,7 +22,7 @@ The current implementation has motion, but not enough *variation in the way the 
 5. The images were selected in an earlier pass but were not downloaded, and the CSS textures temporarily filled the empty visual areas. Those textures should not be mistaken for the intended final art direction.
 6. The implementation has no page-wide motion budget. As a result, effects can be added section by section without a rule for how much movement is appropriate or how adjacent sections should contrast.
 
-**Design decision:** the page will not make every section move. It will use a deliberate mix of static editorial sections, one scroll-linked manual process, one sticky three-phase narrative, two diagram-led reveals and a small number of photographic depth layers. This creates rhythm by changing composition and scroll behavior—not by increasing animation everywhere.
+**Design decision:** the page will not make every section move. It will use a deliberate mix of static editorial sections, one self-running manual process, one sticky three-phase narrative, two diagram-led reveals and a small number of photographic depth layers. This creates rhythm by changing composition and scroll behavior—not by increasing animation everywhere.
 
 ## 2. Motion principles and hard limits
 
@@ -86,18 +86,19 @@ When `prefers-reduced-motion: reduce` is enabled:
 
 ## 3. Page-wide scroll choreography
 
-The landing page has three kinds of section behavior:
+The landing page has four kinds of section behavior:
 
-- **Still editorial scenes:** npm trust strip, Real configurations, UI primitives, CLI recording and footer. Their value comes from typography, evidence and composition—not animation.
-- **Scroll-aware scenes:** The work before the work, Behind the generator, What shapes the output and Validated output. Their visuals respond to where the reader is in the explanation.
-- **Depth scenes:** The work before the work, Two approaches, What shapes the output and Final CTA. Their images add atmosphere, but must remain behind content.
+- **Still editorial scenes:** npm trust strip, Real configurations, UI primitives, CLI recording and footer. Their value comes from typography, evidence and composition—not generic entrance effects.
+- **Auto-running scene:** The work before the work runs its own four-step loop after first entry. Scroll position never controls its progress or active stage.
+- **Scroll-aware scenes:** Behind the generator, What shapes the output and Validated output use viewport entry to update a sticky narrative or reveal a factual diagram. They do not use a scroll scrub for the manual setup sequence.
+- **Depth scenes:** The work before the work and Two approaches use contextual photography/patterns; other scenes use product-owned diagrams and SVG artwork. Images stay visible and contrast-masked rather than being faded into wallpaper.
 
 | Order | Section | Primary behavior | Supporting behavior | Sticky? | Parallax? |
 |---:|---|---|---|---|---|
 | 01 | Header | Sticky navigation surface changes after scroll threshold | Mobile menu enters/exits | Header only | No |
 | 02 | Hero | Copy and terminal enter as two separate beats; terminal runs its own bounded transcript | Small action/step-rail reveal | No | No |
 | 03 | npm trust strip | Remains still and readable | None | No | No |
-| 04 | The work before the work | Four-step connector fills with the reader's section progress | Active step marker/icon responds once | No | Yes, 10–12px |
+| 04 | The work before the work | Four-step connector runs a continuous 10.4-second auto-loop after first viewport entry | Active icon and marker advance through the four stages; a soft invisible reset restarts the loop | No | No |
 | 05 | Two approaches | The two image scenes reveal from opposite edges | Supporting evidence rows enter as one group | No | No |
 | 06 | Behind the generator | Sticky phase rail tracks three narrative blocks as they enter the reading zone | One-time icon playback and marker/check transition | **Yes, desktop only** | Existing SVG layer: 8–10px |
 | 07 | Real configurations | Primary file-tree visual reveals in a controlled sequence | Two supporting configuration summaries stagger once | No | No |
@@ -152,33 +153,52 @@ The landing page has three kinds of section behavior:
 
 **Pass conditions:** values remain readable when data is unavailable; no count-up animation; mobile wraps naturally without truncating the package name.
 
-### 4.4 The work before the work — reader-driven manual process
+### 4.4 The work before the work — continuous automatic setup sequence
 
-**Purpose:** let the visitor feel the sequence of manual cleanup before feature work begins.
+**Purpose:** make the four repetitive setup chores feel like a connected cycle the product can take off the developer's plate.
 
 **Composition**
-- The section heading and short context remain aligned to the left.
-- The four stages form one connected sequence, not four independent card shells.
-- A photograph occupies the right-side atmosphere on desktop. Place a strong gradient/mask between photograph and text.
-- The connector and marker remain in the foreground. The photo never covers a number, label or icon.
+- Keep the section heading and explanatory copy on the left.
+- The four stages form one connected horizontal rail on desktop and one vertical rail on mobile. Do not wrap each stage in a separate card.
+- Use a real development-environment photograph: source files, a code editor and Git branch history. It directly communicates the work being described; do not use notebook/pen or generic desk photography.
+- The image is a visible right-side scene, not a barely visible decorative wash. Use a gradient only where copy needs protection. Keep the four step labels and marker foreground clear.
 
-**Primary motion: scroll-linked connector**
-- Attach `useScroll` to the four-step flow container, not the whole page.
-- Use a section-relative range equivalent to the connector entering the middle of the viewport through the final step passing the reading zone. The line should start filling when the sequence is genuinely being read, not when the page is still far above it.
-- Map the Motion value directly to the connector's scale/clip. Do not render progress using React state on every scroll frame.
-- Use `useMotionValueEvent` only for step-boundary changes. Set the active stage only when the active index changes.
-- The active square receives one perimeter trace when a new stage becomes active. It must not rotate continuously.
-- The current icon plays once when its step becomes active. Hover and keyboard focus may replay it. Leaving hover must not stop an animation that is still required by the active state.
+**Primary motion: autonomous four-step loop**
+- Start the sequence when the flow first enters the viewport. This first-entry check is only a start trigger; it must not determine progress.
+- After starting, the animation runs continuously and repeats without requiring scroll movement. Scrolling down, scrolling up or leaving the section must not change its phase.
+- Animate one shared Motion value from 0 to 1 over **10.4 seconds** with linear timing and infinite repetition.
+- Divide the line into four equal phase ranges. The active stage changes at 25%, 50%, 75% and the loop boundary. Update React state only when the active index crosses one of those four boundaries.
+- Fill the connector horizontally on desktop and vertically on mobile. Fade its opacity at the loop boundary so the reset from 100% to 0% is not visible as a flash or backward sweep.
+- While a step is active, its icon plays its AnimateIcons animation and its brass perimeter traces once. When the next step activates, stop the previous icon and activate the next. Hover and keyboard focus may replay the focused icon, but must not fight the current auto-active state.
+- On loop restart, step 01 becomes active again and the same four-stage sequence repeats. Do not convert numbers to checkmarks; this is an explanatory cycle, not task completion.
 
-**Supporting motion: background depth**
-- Use `work-before-work.webp` as a masked image layer on the right.
-- Desktop drift range: 10–12px maximum across the section's visible range.
-- The image layer moves; the text and step rail do not.
-- On mobile, remove parallax and reduce the image to a low-opacity edge crop or a shallow background area.
+**Timing and interaction**
+- One full cycle: 10.4 seconds (about 2.6 seconds per stage).
+- Do not add a second timer, setInterval, scrollYProgress or per-frame React state updates.
+- Keep the loop running after first entry; do not restart it when the visitor re-enters the section.
+- If the component unmounts, stop the Motion controls and clean up the icon controller.
 
-**Meaning rule:** this is a reading-progress cue, not task completion. Do not turn the number into a checkmark or claim the visitor has completed manual setup.
+**Supporting visual**
+- Keep the contextual IDE/Git image fixed in place. No scroll parallax on this section.
+- Light theme: preserve image detail and neutralize strong screen color toward grayscale; use an ivory gradient at the text edge, not a global opacity reduction.
+- Dark theme: keep the photo legible with restrained brightness/contrast tuning. Do not fade the image to a dim ghost.
+- On mobile, use a deliberately selected crop at the upper/right edge; keep the headline and flow labels on a solid enough scrim.
 
-**Pass conditions:** active stage follows actual viewport progress; scrolling backwards reverses the connector and active state correctly; no checkmarks appear; all four stages remain understandable with reduced motion.
+**Reduced motion**
+- Disable the autonomous loop and all automatic icon/marker playback.
+- Show the four-step connector and every stage in a stable, complete reading layout, with no active-step claim or completion checkmarks.
+- Hover/focus remains keyboard accessible but must not autoplay when reduced motion is requested.
+
+**Meaning rule:** this is an illustrative repeating sequence of common setup chores. It is not a task tracker and does not represent the visitor's actual work.
+
+**Pass conditions**
+- The connector starts after first viewport entry and continues changing even when the page is not scrolling.
+- Scrolling upward/downward does not speed, pause, rewind or scrub the sequence.
+- Each stage receives an approximately equal active interval and the cycle returns to step 01 without a visible flash.
+- The active icon and outline respond in the correct order on every cycle.
+- The mobile connector runs vertically with the same phase order.
+- Reduced motion renders the full static sequence and performs no automatic animation.
+- No completion checkmarks appear.
 
 ### 4.5 Two approaches — contrasting visual scenes
 
@@ -371,7 +391,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 | Concern | Existing source area | Required change |
 |---|---|---|
 | Global reduced-motion and theme-safe styles | `src/app/globals.css` | Add only the named motion tokens and narrow scene classes; remove conflicting transition/overflow behavior |
-| Manual progress | `src/sections/problem/problem-section.js`, `step-flow.js`, `pipeline-connector.js`, `step-node.js` | Section-scoped scroll progress; active-step boundary update; icon one-shot controller |
+| Manual progress | `src/sections/problem/problem-section.js`, `step-flow.js`, `pipeline-connector.js`, `step-node.js` | Autonomous Motion-value loop; four active-stage boundaries; one-shot icon/outline; reduced-motion static state |
 | Comparison scenes | `src/sections/comparison/comparison-section.js`, `comparison-card.js` | Opposite-edge image reveal; no generic card rise |
 | Sticky workflow | `src/sections/workflow/workflow-section.js`, `workflow-desktop.js`, `workflow-mobile.js`, `workflow-progress.js`, `workflow-step.js` | Replace timed auto-advance with section-scoped active phase observer; add sticky desktop rail; keep mobile flow normal |
 | Real configurations | `src/sections/project-examples/project-examples-section.js`, `folder-preview.js` | Staged file-tree composition reveal; preserve static data |
@@ -424,14 +444,16 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 **Gate:** every image has a visible purpose, correct license/source record and a no-network fallback.
 
 ### Phase 2 — Manual progress and comparison scenes
-- [ ] Rework the manual process line to be section-scroll-linked.
-- [ ] Verify downward and upward scroll behavior.
-- [ ] Implement active step icon playback on activation, hover and keyboard focus.
-- [ ] Remove completion checkmarks from the manual process.
-- [ ] Implement left/right image reveal on the comparison scene.
-- [ ] Remove unnecessary generic rise animations from those two sections.
+- [ ] Replace scroll-linked manual progress with a Motion-value loop that runs 0→1 over 10.4 seconds and repeats infinitely after first viewport entry.
+- [ ] Confirm scroll position cannot scrub, pause, rewind or advance the four-step sequence.
+- [ ] Advance the active step only at the four equal progress boundaries; keep React updates out of the animation frame loop.
+- [ ] Play the active icon and draw its marker perimeter once per stage; preserve hover and keyboard-focus playback.
+- [ ] Fade the progress trace during reset so the loop wraps without a visible backward sweep.
+- [ ] Verify reduced motion shows a static sequence with no active/completed state.
+- [ ] Implement the two comparison visual treatments: manual file/config pattern and geometric architecture image.
+- [ ] Remove the notebook/pen stock image and unnecessary generic rise animations.
 
-**Gate:** progress accurately reflects reading position; the comparison reads as two distinct visual scenes without a card-grid feel.
+**Gate:** the four-stage loop repeats independently of scroll and the comparison communicates manual fragmentation versus deliberate structure.
 
 ### Phase 3 — Sticky generator narrative
 - [ ] Replace the timed auto-advance behavior with scroll-observed active phases.
@@ -487,8 +509,9 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 - [ ] There is no scroll-jacking, forced snap, auto-scroll or scroll-triggered navigation.
 
 ### Scroll behavior
-- [ ] Manual connector fill follows the section's viewport progress, not an interval.
-- [ ] Manual active stage updates only at boundaries and reverses correctly on upward scroll.
+- [ ] Manual connector fill runs autonomously after first entry and repeats on its 10.4-second cycle.
+- [ ] Manual active stage advances at four fixed animation boundaries and is unaffected by upward/downward scrolling.
+- [ ] Connector reset is visually hidden; the next cycle begins with step 01 without a flash or reversed sweep.
 - [ ] Sticky workflow rail stays within its parent section, releases at the end and does not overlap the fixed/sticky header.
 - [ ] Sticky workflow is disabled on mobile, reduced motion and short viewports where the panel cannot fit.
 - [ ] SVG connector draws once and does not repeatedly restart at small scroll oscillations.
@@ -503,7 +526,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 - [ ] Decorative photos and artwork are ignored by assistive technology.
 
 ### Images and themes
-- [ ] Every remote image loads from its approved Pexels CDN URL or a locally self-hosted equivalent.
+- [ ] Every remote image loads from its approved Pexels or Unsplash CDN URL, or a locally self-hosted equivalent.
 - [ ] CSS fallback remains attractive if a photo request fails.
 - [ ] Crop and focal point are correct at 1440, 1280, 1024, 768, 390 and 360px.
 - [ ] Text contrast is acceptable in light and dark themes.
@@ -512,7 +535,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 
 ### Engineering and performance
 - [ ] No React state update runs per scroll frame.
-- [ ] No unbounded/infinite decorative loops remain.
+- [ ] No unbounded/infinite decorative loops remain, except the explicitly approved four-step setup sequence with a 10.4-second cycle and reduced-motion shutdown.
 - [ ] No layout-affecting property is animated on scroll.
 - [ ] Sticky ancestor chain is free of unintended overflow and transform contexts.
 - [ ] No image causes content layout shift.
@@ -527,7 +550,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 The motion redesign is complete only when:
 
 1. The page no longer relies on one generic reveal pattern for every section.
-2. The manual process is genuinely scroll-linked and remains semantically honest.
+2. The manual process runs a continuous four-step loop independent of scroll and remains semantically honest.
 3. Behind the generator is a real sticky, scroll-observed narrative on desktop and a normal-flow sequence on mobile.
 4. The output map and validation pipeline explain relationships through restrained connector motion, not fake activity.
 5. Real configurations, UI primitives, CLI recording, npm strip and footer are allowed to stay mostly still.

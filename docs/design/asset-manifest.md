@@ -1,58 +1,77 @@
-# Landing page asset manifest
+# Landing page asset and visual-pattern manifest
 
 **Revision:** 15 December 2026  
-**Source of truth:** [design.md](./design.md) and [scroll-motion-choreography.md](./scroll-motion-choreography.md)
+**Source of truth:** design.md and scroll-motion-choreography.md
 
-The landing page uses a selective image system. Four free Pexels photographs support three sections. The images are atmospheric layers, never a replacement for actual product content. All source pages below expose a Pexels “Free” / “Free to use” photo license.
+The landing page must not read as a stack of flat, solid-color sections. Use a selective mix of high-quality contextual photography, original code/file patterns, architectural grids and product-owned SVG artwork. Each visual must have a clear relationship to the section's story.
 
-## Approved image map
+## Approved photography
 
-| Section | File | Source and creator | Purpose and crop | Delivery |
+| Section | Asset | Creator / source | Why it belongs | Live image URL |
 |---|---|---|---|---|
-| The work before the work | `work-before-work.webp` | [Map and Paper Sheets — Lezgin Epik](https://www.pexels.com/photo/map-and-paper-sheets-5476052/) | Wide planning/paper atmosphere behind the manual setup timeline. Anchor the crop toward the right; mask toward the text side. | Pexels CDN live URL approved; local optimized copy preferred. |
-| Two approaches — conventional | `two-approaches-manual.webp` | [Notebook Beside the Iphone on Table — picjumbo.com](https://www.pexels.com/photo/notebook-beside-the-iphone-on-table-196644/) | Wireframe notebook and phone convey hand-built/manual planning. Crop to keep the wireframe dominant. | Pexels CDN live URL approved; local optimized copy preferred. |
-| Two approaches — structured | `two-approaches-structured.webp` | [Gray Concrete Building Exterior With Geometric Design — Vlado Paunovic](https://www.pexels.com/photo/gray-concrete-building-exterior-with-geometric-design-3038740/) | Geometric facade communicates a coherent system. Use a wide crop; grayscale/soft warm grade can align with Ink & Brass. | Pexels CDN live URL approved; local optimized copy preferred. |
-| What shapes the output | `output-modular-model.webp` | [Close Up Shot of a Miniature Building — Steph](https://www.pexels.com/photo/close-up-shot-of-a-miniature-building-13727724/) | Architectural model/grid detail supports the output-map metaphor. Place away from labels and code. | Pexels CDN live URL approved; local optimized copy preferred. |
+| The work before the work | `problem-ide-git.webp` | Daniil Komov, [Programming Code Editors on Computer Screen — Pexels](https://www.pexels.com/photo/programming-code-editors-on-computer-screen-34803968/) | The frame visibly shows a code editor, project files and Git branch history. It represents the actual cleanup/configuration work described in this section. This replaces the unrelated notebook-and-pen idea. | https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1800 |
+| Two approaches — structured side | `structured-geometry.webp` | Sebastian Schuster, [Geometric pattern of circles on building facade — Unsplash](https://unsplash.com/photos/geometric-pattern-of-circles-on-building-facade-6AV1unQVqH0) | A high-contrast, repeated concrete module pattern visually communicates a deliberate, consistent system. It contrasts with the manual side's fragmented file/config pattern. | https://images.unsplash.com/photo-1563192504-36ac622196dd?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800 |
 
-## Direct free image URLs
+## Section-specific visual language
 
-The following are direct Pexels CDN image URLs from the selected photo pages. They may be used as live sources when a binary image cannot be transferred into the repository.
+| Section | Visual treatment | Usage rule |
+|---|---|---|
+| Hero | Terminal is the primary product artifact. Add a subtle coordinate/grid field and brass radial lighting around the composition, never behind terminal text. | No stock photo or decorative 3D object behind the terminal. |
+| npm trust strip | Brand mark, quiet rule and small tonal surface shift. | Keep it visually compact; do not turn it into another panel grid. |
+| The work before the work | Pexels IDE/Git photograph with a strong right-side crop and a theme-aware text scrim. The photograph stays visible; only its left edge blends into the section surface. | No notebook, pen, desk flat-lay or generic office image. No scroll parallax. |
+| Two approaches | Manual side: original CSS pattern resembling offset file tabs, diff fragments, irregular config lines and overlapping file outlines. Structured side: Unsplash geometric building modules with a matching crop and contrast mask. | These are visual metaphors, not screenshots of actual generator output. Never add more list rows or duplicate the manual cleanup story. |
+| Behind the generator | Existing workflow-layers.svg plus a visible route/phase grid and brass connector. | No stock photography. The sticky phase rail is the focal point. |
+| Real configurations | Actual source-backed file-tree/output preview; faint path/file-name texture can extend into the empty background. | No stock image. Never fabricate a screenshot or claim it is a live run. |
+| What shapes the output | Strong technical grid, module boundaries, connector geometry and brass node paths. | Keep diagram labels fully readable. No random architectural desk or model photo required. |
+| UI primitives | Drafting/specimen grid and subtle corner marks behind the real DOM samples. | Do not use an image as the main content or turn the section into a dashboard. |
+| Real CLI recording | The recording and poster provide the visual. A subtle deep-ink terminal surround is enough. | No background stock image, autoplay or scroll-scrubbed playback. |
+| Validated output and reliability | Blueprint-like path lines, stages and boundary marks as an original CSS/SVG pattern. | Diagram remains factual and static except its one-time connector reveal. |
+| Final CTA | Existing hero-framework.svg with a clear but restrained right-side presence. | Do not add another stock photo. |
+| Footer | Continuous Ink/Carbon field with a fine brass separator and minimal structural pattern. | Keep the footer still and uncluttered. |
 
-| File | Live URL |
-|---|---|
-| `work-before-work.webp` | https://images.pexels.com/photos/5476052/pexels-photo-5476052.jpeg?auto=compress&cs=tinysrgb&w=1800 |
-| `two-approaches-manual.webp` | https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1600 |
-| `two-approaches-structured.webp` | https://images.pexels.com/photos/3038740/pexels-photo-3038740.jpeg?auto=compress&cs=tinysrgb&w=1600 |
-| `output-modular-model.webp` | https://images.pexels.com/photos/13727724/pexels-photo-13727724.jpeg?auto=compress&cs=tinysrgb&w=1600 |
+## Direct source and license verification
 
-## License and use notes
+- Pexels identifies the selected IDE/Git image as a free-to-use photo, with a Free download action and creator shown on the source page: [source page](https://www.pexels.com/photo/programming-code-editors-on-computer-screen-34803968/).
+- Pexels says photos and videos are free for personal and commercial use without mandatory attribution, subject to its prohibited-use rules: [Pexels license](https://www.pexels.com/license/) and [commercial-use guidance](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project).
+- Unsplash identifies Sebastian Schuster's geometric facade photo as free to use under the Unsplash License: [source page](https://unsplash.com/photos/geometric-pattern-of-circles-on-building-facade-6AV1unQVqH0).
+- Unsplash permits free commercial and non-commercial use, subject to its restrictions: [Unsplash License](https://unsplash.com/license).
+- Preserve the creator and source page in this manifest. Do not imply endorsement by the photographer, the software shown in a photo, or any brand visible in an image. Respect identifiable people, trademarks and depicted third-party content.
 
-- Pexels states that its photos can be used for personal and commercial projects, including websites and apps, without mandatory attribution. Attribution is appreciated.
-- Photos may be modified. Do not imply endorsement by a depicted person/brand and do not redistribute unmodified photos as stock assets.
-- License: https://www.pexels.com/license/
-- Help center: https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-for-a-commercial-project
-- Each source page should remain linked from this manifest even if the asset is self-hosted later.
+## Image treatment — both themes
 
-## Delivery and optimization
+**Do not reduce the complete image layer to a low global opacity.** Use the actual image at full visibility and protect the text with local gradients and separate content surfaces.
 
-Preferred production delivery:
-1. Download the original from the photo's Pexels page.
-2. Store the optimized image under `public/images/sections/`.
-3. Preserve the original source URL and creator in this manifest.
-4. Produce AVIF/WebP variants sized for the rendered crop, not just a huge full-resolution download.
-5. Set explicit aspect ratio/dimensions to avoid layout shift.
-6. Lazy-load below-the-fold images and use async decoding.
-7. Keep a CSS background gradient/pattern fallback in case the image request fails.
-8. Use decorative empty alt text and `aria-hidden="true"`; all meaningful labels remain in HTML.
+Light theme:
+- Keep the image at full opacity with neutral/grayscale treatment and a moderate contrast lift.
+- Blend only the copy-side edge into the warm ivory section surface.
+- Leave the subject side visually clear; do not place a full translucent white veil over the photograph.
+- Use dark foreground text on the warm/neutral image areas only when contrast has been checked.
 
-Live CDN use is an approved implementation fallback, not the preferred long-term storage strategy. Do not use random mirrors, generated URL IDs or unverified image hosts. If a live URL fails at runtime, replace it with a downloaded local file or choose another verified Pexels source. No broken or blank image region may ship.
+Dark theme:
+- Keep the image at full opacity; use grayscale and a restrained brightness reduction rather than an opacity wash.
+- Use a dark Ink gradient behind the text-side edge only.
+- Preserve geometry, source-code detail and highlights. Do not let the image become a vague dark blur.
 
-## Image placement rules
+Responsive:
+- Use a deliberately selected focal point for desktop and mobile. Do not simply shrink the desktop crop.
+- Maintain a strong visible crop at 1440, 1280, 1024, 768, 390 and 360 CSS pixels.
+- Keep explicit dimensions or aspect ratio to prevent layout shift.
+- Use empty alt text and aria-hidden for background artwork; all meaning remains in headings, stage labels and diagrams.
+- Keep a CSS pattern/gradient fallback if a remote request fails.
 
-- Use exactly these four photo roles. Do not add stock images to the hero, npm strip, Behind the generator, Real configurations, UI primitives, CLI recording, Validated output, Final CTA or footer.
-- Hero terminal remains unobstructed.
-- All decorative images remain pointer-inert, below text and diagrams, and covered by theme-aware contrast masks.
-- Avoid repeating the same photo across sections.
-- Desktop and mobile crops must be checked at 1440, 1280, 1024, 768, 390 and 360px.
-- The structured facade may use a restrained grayscale/warm treatment; do not introduce a new accent color from the photograph.
-- If the photograph fights the content, reduce opacity or remove it. The image must never be more important than the product story.
+## Delivery decision
+
+The current environment can commit source and documentation through the GitHub integration, but cannot fetch arbitrary external image binaries into the repository because outbound binary download is unavailable. Therefore:
+- The two selected assets may use their exact CDN URLs as live background sources, as explicitly permitted for this project.
+- Keep those URLs explicit in CSS. Do not build URLs dynamically or use an undocumented mirror.
+- When binary transfer becomes available, download from the exact photo source pages and optimize self-hosted WebP/AVIF variants under public/images/sections/.
+- Do not claim a photo is locally self-hosted until the optimized file exists in the repository.
+- If a live source stops resolving, replace it only with another photo whose source page and license have been checked.
+
+## Non-negotiable quality rules
+
+- No notebook/pen flat-lay as a stand-in for developer setup work.
+- No random stock photo merely to fill empty space.
+- No global opacity wash that makes an image disappear in either theme.
+- No stock photo behind the hero terminal, real CLI recording, actual output preview or footer.
+- Use visual variety through image composition, meaningful patterns and section-specific artwork, not by placing a new bordered card in every section.

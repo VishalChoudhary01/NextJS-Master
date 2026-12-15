@@ -1486,3 +1486,20 @@ The page-wide motion plan has been reworked because the earlier implementation u
 - Source-file mapping, phased implementation order, QA checklist and definition of done.
 
 This section supersedes any conflicting *motion behavior* in §§7, 16 and 18–24. It does not supersede the audited CLI behavior, the approved page order, the brand tokens or product-accuracy constraints. Do not interpret this revision as permission to add animation to every section. The npm trust strip, Real configurations, UI primitives, CLI recording and footer are intentionally quiet.
+
+
+
+---
+
+## 26. Visual direction correction — autonomous process loop and contextual imagery
+
+**This revision overrides conflicting motion/image details in earlier sections of this document and in the prior asset manifest.** It is aligned with the updated code in the manual-setup section.
+
+- **The work before the work is autonomous, not scroll-scrubbed.** Its four-step connector fills continuously on a 10.4-second loop. The active icon and brass perimeter advance through the four stages and repeat. Scroll only starts the loop on first viewport entry; scroll position never determines the active stage or progress.
+- The loop restarts with a visually hidden connector reset. It never turns stage numbers into completion checkmarks. Reduced motion shows the complete static sequence and disables automatic playback.
+- Remove the earlier notebook/pen photo concept. Use the verified Pexels IDE/Git-history photograph because it directly represents source files and repository setup work.
+- Use the verified Unsplash geometric concrete-module photograph on the structured side of the comparison. Pair it with an original fragmented file/config pattern on the conventional side.
+- Use stronger section-specific image and pattern layers instead of faded wallpaper. The image itself stays visible; text contrast comes from local gradients/scrims, not low global opacity. Light and dark themes each get a deliberate treatment.
+- The complete image/pattern map, source links, direct CDN URLs, responsive crops, theme contrast and asset-delivery caveats are recorded in [asset-manifest.md](./asset-manifest.md). The detailed behavior and QA acceptance rules remain in [scroll-motion-choreography.md](./scroll-motion-choreography.md).
+
+This revision does not authorize generic imagery across every section. Hero terminal, real configurations, workflow, CLI recording and validation continue to use product-owned UI, diagrams, patterns or source evidence where stock photography would weaken the story.
