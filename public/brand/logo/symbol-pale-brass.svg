@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-labelledby="title desc">
-  <title id="title">NextJS Master symbol — pale brass</title>
-  <desc id="desc">Six independent structural modules form an open hexagonal frame around a clear central negative-space aperture.</desc>
-  <path d="M 50.63,4.87 L 88.95,26.91 L 69.79,39.36 L 50.63,27.86 Z M 89.58,27.97 L 89.58,72.03 L 70.42,59.58 L 70.42,40.42 Z M 88.95,73.09 L 50.63,95.13 L 50.63,72.14 L 69.79,60.64 Z M 49.37,95.13 L 11.05,73.09 L 30.21,60.64 L 49.37,72.14 Z M 10.42,72.03 L 10.42,27.97 L 29.58,40.42 L 29.58,59.58 Z M 11.05,26.91 L 49.37,4.87 L 49.37,27.86 L 30.21,39.36 Z" fill="none" stroke="#EBC45D" stroke-width="0"/>
-  <path d="M 50.63,4.87 L 88.95,26.91 L 69.79,39.36 L 50.63,27.86 Z" fill="#EBC45D"/>
-  <path d="M 89.58,27.97 L 89.58,72.03 L 70.42,59.58 L 70.42,40.42 Z" fill="#EBC45D"/>
-  <path d="M 88.95,73.09 L 50.63,95.13 L 50.63,72.14 L 69.79,60.64 Z" fill="#EBC45D"/>
-  <path d="M 49.37,95.13 L 11.05,73.09 L 30.21,60.64 L 49.37,72.14 Z" fill="#EBC45D"/>
-  <path d="M 10.42,72.03 L 10.42,27.97 L 29.58,40.42 L 29.58,59.58 Z" fill="#EBC45D"/>
-  <path d="M 11.05,26.91 L 49.37,4.87 L 49.37,27.86 L 30.21,39.36 Z" fill="#EBC45D"/>
+  <title id="title">NextJS Master symbol — luminous and warm brass</title>
+  <desc id="desc">A custom N assembled from two upright structural rails and a connected diagonal bridge.</desc>
+  <path d="M14 14H32V86H14Z" fill="#EBC45D"/>
+  <path d="M25 14H44L87 86H68Z" fill="#C39A43"/>
+  <path d="M70 14H88V86H70Z" fill="#EBC45D"/>
 </svg>

@@ -1,64 +1,78 @@
-# NextJS Master — Brand identity (exploration)
+# NextJS Master — Brand identity
 
-**Direction:** Abstract Open Framework · Architectural Brass  
-**Status:** Feature-branch exploration; not yet approved as the production identity.
+**Direction:** Structured N · Modular Engineering Foundations  
+**Status:** Approved production identity
 
-## Concept
+## Brand idea
 
-The symbol is an abstract open framework assembled from six independent geometric modules. The central aperture is intentional negative space. The separated parts communicate conditional assembly: selected pieces come together to form a complete project foundation. The mark is deliberately not a literal N, cube, orbit, or framework diagram.
+NextJS Master gives developers a reliable, intentional foundation for a new Next.js project. Its identity represents the moment separate structural parts become one coherent system: a clear starting framework that makes the next build easier.
+
+## Primary symbol — Structured N
+
+The mark is a custom geometric N assembled from three connected structural rails:
+
+- Two vertical rails establish the left and right boundaries of a project foundation.
+- One diagonal bridge joins them into a single, recognizable structure.
+- The two-color construction gives the diagonal a secondary material tone without adding fragile detail or visual noise.
+
+The result is an engineered monogram rather than a literal terminal, generic code symbol, cube, shield, or hexagonal badge. The joined geometry communicates modularity and a deliberate foundation while retaining a simple N silhouette.
+
+The previous six-piece open-frame mark is retired and must not be reused in new product surfaces.
 
 ## Design principles
 
-- Distinctive silhouette and clear central negative space.
-- Single-colour master artwork; no gradients, bevels, metallic texture, glow, or shadows in the core logo.
-- Keep the symbol recognizable at 16px; test 16px and 24px browser-tab rendering before production approval.
-- Use the standalone symbol for favicon, npm avatar, CLI prompt, and compact navigation.
-- Use the horizontal lockup for website navigation and repository README.
-- Treat any 3D or animated treatment as a separate expressive application. The static vector remains the source of truth.
+- Use the same geometry in every theme and logo size.
+- Keep the master symbol flat, crisp and vector-first.
+- Use no gradients, bevels, metallic texture, glow, shadows, tile, or background shape in the logo artwork.
+- Keep standalone symbol and horizontal lockup backgrounds transparent.
+- Use the symbol independently for favicons, app icons, compact navigation and repository avatars.
+- Use the horizontal lockup for README and brand-document applications.
+- Keep the silhouette bold enough to survive 16px and 24px rendering.
+- Use a single-color monochrome version when reproduction constraints require it.
+- Treat motion or expressive 3D as a separate application; the static SVG remains the source of truth.
 
-## Color palette
+## Color system
 
-| Token | Value | Intended use |
+The logo uses the two theme-aware brand accent colors. Each theme uses its own pair; do not combine the light and dark pairs in one mark.
+
+| Semantic role | Light theme | Dark theme |
 |---|---|---|
-| Antique Brass | #765300 | Primary accent on light surfaces |
-| Pale Brass | #EBC45D | Primary accent on dark surfaces |
-| Paper | #FAF8F3 | Light background |
-| Carbon | #14130F | Dark background |
-| Ink | #191A1D | Light-theme text |
-| Paper Text | #F2F0E9 | Dark-theme text |
-| Light Muted | #5C5E60 | Secondary text on Paper |
-| Dark Muted | #B6B1A4 | Secondary text on Carbon |
+| Primary rail | Antique Brass #765300 | Luminous Brass #EBC45D |
+| Diagonal bridge | Deep Brass #A17A27 | Warm Brass #C39A43 |
 
-The brand accent is intentionally restrained. Use brass for primary actions, selected states, small markers, and brand artwork—not as a background for every component.
+All logo artwork is transparent. Paper, Carbon, Ink and Paper Text remain interface surface/foreground tokens; they are not baked into the logo background. The wordmark follows the primary accent in the website header. Dark-only footer placements may use Paper Text for legibility while retaining the dark-theme brass symbol.
 
-## Typography direction
+## Typography
 
-- **Instrument Sans:** display, wordmark applications, UI, body, and navigation.
-- **IBM Plex Mono:** terminal, commands, package version, technical labels, and code.
+- **Instrument Sans:** wordmark applications, display, UI, body and navigation.
+- **IBM Plex Mono:** terminal, commands, package version, technical labels and code.
 
-The SVG wordmarks reference these font families and remain editable text. Install the chosen font families in the application. Convert text to outlines only for fixed production/print masters.
+The horizontal SVG wordmarks use Instrument Sans with sensible system fallbacks. The in-app wordmark uses the loaded Instrument Sans font.
 
 ## Asset map
 
-- public/brand/logo/logo-horizontal-light.svg — primary lockup for light surfaces.
-- public/brand/logo/logo-horizontal-dark.svg — primary lockup for dark surfaces.
-- public/brand/logo/symbol-brass.svg — brass symbol for light surfaces.
-- public/brand/logo/symbol-pale-brass.svg — pale-brass symbol for dark surfaces.
+- src/components/shared/logo.js — shared, theme-aware website logo used by navigation and footer.
+- public/brand/logo/logo-horizontal-light.svg — transparent horizontal lockup for light surfaces.
+- public/brand/logo/logo-horizontal-dark.svg — transparent horizontal lockup for dark surfaces.
+- public/brand/logo/symbol-brass.svg — two-tone symbol for light surfaces.
+- public/brand/logo/symbol-pale-brass.svg — two-tone symbol for dark surfaces.
 - public/brand/logo/symbol-ink.svg — monochrome ink symbol.
 - public/brand/logo/symbol-paper.svg — monochrome paper symbol.
-- public/brand/icons/favicon.svg — dark-background favicon.
-- public/brand/icons/favicon-light.svg — light-background favicon.
-- public/brand/icons/app-icon-*.svg — app icon lockups.
+- public/brand/icons/favicon-light.svg — transparent light-theme favicon.
+- public/brand/icons/favicon.svg — transparent dark-theme favicon.
+- public/brand/icons/app-icon-light.svg and app-icon-dark.svg — transparent theme variants for app/icon applications.
+- src/app/icons/route.js — matching PNG icon endpoint for browser, Apple touch and PWA fallbacks.
+- src/app/layout.js — theme-aware favicon declarations and generated touch icon.
+- public/manifest.json — PWA icon declarations using the new brand symbol.
 
-## Integration note
+## Integration and verification
 
-This branch adds a new brand asset namespace and does not replace the current logo files or change layout.js metadata. Once the mark is approved, update the existing logo component, favicon metadata, PWA manifest, Open Graph artwork, and README in a separate integration pass.
+The shared Logo component now uses the Structured N in light and dark themes, including the footer's inverse placement. Favicon SVGs are transparent and theme-selected through metadata; PNG fallback icons are generated from the same SVG geometry and brand colors. The old blue icon tile and generic white N have been removed from the generator route.
 
-## Review checklist
-
-- [ ] Confirm symbol recognition at 16px and 24px.
-- [ ] Test one-colour reproduction and reversed monochrome.
-- [ ] Check clear space and minimum-size rules.
-- [ ] Check all logo and control color pairs against WCAG 2.2 AA.
-- [ ] Confirm Instrument Sans and IBM Plex Mono are loaded by the app.
-- [ ] Approve before replacing the existing production logo.
+Before release, verify:
+- [ ] Inspect the mark at 16px, 24px, 32px, and 180px in actual browser/device rendering.
+- [ ] Check favicon selection in light and dark system appearance.
+- [ ] Check Apple touch and PWA installation icons.
+- [ ] Confirm transparent backgrounds on all standalone SVG assets.
+- [ ] Confirm no production page or README still links to the retired six-piece symbol.
+- [ ] Run the production build and review the generated metadata links.

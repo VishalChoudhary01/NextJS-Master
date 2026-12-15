@@ -71,22 +71,37 @@ export const metadata = {
   icons: {
     icon: [
       {
-        url: "/brand/icons/favicon-light.svg",
+        url: "/brand/icons/favicon-light.svg?v=3",
         type: "image/svg+xml",
+        sizes: "any",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/brand/icons/favicon.svg",
+        url: "/brand/icons/favicon.svg?v=3",
         type: "image/svg+xml",
+        sizes: "any",
         media: "(prefers-color-scheme: dark)",
       },
-      { url: "/images/logo/favicon.ico", sizes: "any" },
-      { url: "/images/logo/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/images/logo/favicon-32.png", sizes: "32x32", type: "image/png" },
+      {
+        url: "/icons?size=32&theme=light&v=3",
+        sizes: "32x32",
+        type: "image/png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons?size=32&theme=dark&v=3",
+        sizes: "32x32",
+        type: "image/png",
+        media: "(prefers-color-scheme: dark)",
+      },
     ],
-    shortcut: "/images/logo/favicon.ico",
+    shortcut: "/brand/icons/favicon-light.svg?v=3",
     apple: [
-      { url: "/images/logo/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      {
+        url: "/icons?size=180&theme=light&v=3",
+        sizes: "180x180",
+        type: "image/png",
+      },
     ],
   },
   manifest: "/manifest.json",

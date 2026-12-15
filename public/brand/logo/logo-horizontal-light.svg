@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 132" width="1240" height="264" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 120" width="1240" height="240" role="img" aria-labelledby="title desc">
   <title id="title">NextJS Master</title>
-  <desc id="desc">Abstract modular open-frame symbol with NextJS Master wordmark and Project Generator descriptor.</desc>
-  <g transform="translate(8 16)">
-    <path d="M 50.63,4.87 L 88.95,26.91 L 69.79,39.36 L 50.63,27.86 Z M 89.58,27.97 L 89.58,72.03 L 70.42,59.58 L 70.42,40.42 Z M 88.95,73.09 L 50.63,95.13 L 50.63,72.14 L 69.79,60.64 Z M 49.37,95.13 L 11.05,73.09 L 30.21,60.64 L 49.37,72.14 Z M 10.42,72.03 L 10.42,27.97 L 29.58,40.42 L 29.58,59.58 Z M 11.05,26.91 L 49.37,4.87 L 49.37,27.86 L 30.21,39.36 Z" fill="#765300"/>
+  <desc id="desc">A modular structural N symbol and the NextJS Master wordmark.</desc>
+  <g transform="translate(0 10)">
+    <path d="M14 14H32V86H14Z" fill="#765300"/>
+  <path d="M25 14H44L87 86H68Z" fill="#A17A27"/>
+  <path d="M70 14H88V86H70Z" fill="#765300"/>
   </g>
-  <text x="132" y="65" fill="#191A1D" font-family="Instrument Sans, Inter, Arial, sans-serif" font-size="43" font-weight="650" letter-spacing="-1.7">NextJS Master</text>
-  <text x="135" y="94" fill="#765300" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" letter-spacing="3.1">PROJECT GENERATOR</text>
+  <text x="122" y="77" fill="#765300" font-family="Instrument Sans, Inter, Arial, sans-serif" font-size="48" font-weight="650" letter-spacing="-1.8">NextJS Master</text>
 </svg>

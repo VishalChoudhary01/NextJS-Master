@@ -12,70 +12,28 @@
   "categories": ["developer tools", "utilities", "productivity"],
   "icons": [
     {
-      "src": "/brand/icons/app-icon-light.svg",
+      "src": "/brand/icons/app-icon-light.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/brand/icons/app-icon-dark.svg",
+      "src": "/brand/icons/app-icon-dark.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icons?size=72",
-      "sizes": "72x72",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons?size=96",
-      "sizes": "96x96",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons?size=128",
-      "sizes": "128x128",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons?size=144",
-      "sizes": "144x144",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons?size=152",
-      "sizes": "152x152",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons?size=192",
+      "src": "/icons?size=192&theme=light&v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons?size=192&maskable=true",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/icons?size=384",
-      "sizes": "384x384",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons?size=512",
+      "src": "/icons?size=512&theme=light&v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "/icons?size=512&maskable=true",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ],
   "shortcuts": [
