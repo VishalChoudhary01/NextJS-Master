@@ -1359,6 +1359,7 @@ The Pexels source pages above were checked during this planning pass. They ident
 - Preserve the canonical command exactly as `npx nextjs-master-setup@latest`. Keep it visible, selectable and independently copyable. The command is a shell command preview; it does not execute in the browser and must not show fake installation output or success.
 - Render a real terminal-style panel rather than an editor mockup: restrained window chrome, a clear `bash` label, prompt gutter, monospace command, command-ready caret and a dedicated copy control. Avoid invented tabs, file names, logs, package installation status or fabricated execution results.
 - Keep the npm action pointed at `https://www.npmjs.com/package/nextjs-master-setup`. Display only the version and last-seven-days download value passed from the existing server-side npm data layer; omit either value when unavailable.
+- Present that information as one compact clickable package lockup using the official `SiNpm` brand mark from the already-installed `react-icons/si` package in npm red (`#CB3837`), followed by `nextjs-master-setup`, the optional version and the optional last-seven-days download count. The entire lockup opens the real npm package page. Do not draw a substitute npm logo, add a new asset/dependency, fetch stats again or create a second statistics card.
 - Preserve the existing one-line npm destination and the exact npm statistics data source. Do not introduce guessed docs, community, GitHub or support links.
 
 #### CTA background and framework pattern
@@ -1382,7 +1383,7 @@ The Pexels source pages above were checked during this planning pass. They ident
 #### Command reveal choreography
 
 - Trigger the command reveal once when the shell panel enters the viewport. First settle the terminal chrome and prompt gutter; then assemble the exact command from semantic tokens.
-- Do not use the familiar horizontal character-by-character typewriter effect. Each glyph enters from slightly above its final baseline, sharpens from a small blur and settles with a restrained spring. Use tight character staggering within each token and a slightly longer pause between tokens so the command reads naturally.
+- Do not use the familiar horizontal character-by-character typewriter effect. Reveal the command by semantic whitespace-separated tokens; within each token, glyphs enter from slightly above their final baseline, sharpen from a small blur and settle with a restrained spring. Add a short inter-token pause so `npx` and the package identifier read as distinct command parts.
 - Keep the command on one stable line with an internal horizontal overflow treatment on narrow screens. The page itself must never overflow horizontally.
 - A slim caret follows the insertion point during the reveal, then settles at the end of the command and stops blinking after a brief finish cue. Do not add fake terminal output or imply the command has run.
 - Keep a single, complete accessible command string in the reading/accessibility tree. The animated glyph layer is decorative and hidden from assistive technology; do not expose every character as separate announcements.
@@ -1394,8 +1395,8 @@ The Pexels source pages above were checked during this planning pass. They ident
 - On success, coordinate one short visual transfer:
   1. The copy control compresses slightly and the command row receives a warm selection sweep.
   2. A translucent visual duplicate of the command lifts from its baseline, compresses into a slim payload strip and travels along a curved path toward the copy control.
-  3. The clipboard outline draws into place; its document lines settle and resolve into a small confirmation mark.
-  4. The button label transitions to “Copied” and the panel shows a concise confirmation. Return to the idle state after a short hold.
+  3. Only after the payload reaches the measured copy-button position, the clipboard outline and top clip draw into place; the confirmation check draws last.
+  4. The button icon and live status resolve to “Copied”. Hold briefly, then return to the idle copy control.
 - Keep the original command visible and selectable throughout. The transfer duplicate is visual only and must not replace or mutate the canonical command text.
 - Use a scoped Motion timeline for the coordinated selection, transfer and icon sequence. Stop/clean up the timeline on unmount and prevent rapid repeated clicks from starting overlapping sequences.
 - On clipboard failure or unavailable browser permissions, do not play the success sequence. Show a clear failure message and retain manual command selection as the fallback.
@@ -1413,7 +1414,7 @@ The Pexels source pages above were checked during this planning pass. They ident
 
 **Pass conditions:** the background motif assembles once and remains quiet; the full command is readable at every width; the glyph reveal is not a conventional typewriter; copy animation visually transfers the command into the clipboard; success is shown only after the real clipboard operation succeeds; failure remains recoverable; reduced-motion and keyboard paths remain complete.
 
-**Implementation status, 16 December 2026:** the final CTA now uses the asymmetric message/command layout, inline Motion SVG framework assembly, Motion glyph reveal, measured copy-button targeting with a curved transfer trace, and real clipboard feedback. Section styling is in Tailwind CSS v4 JSX utilities; CTA-specific CSS was removed from `globals.css`. The code preserves the existing npm stats props and package link. Source changes are committed; build verification remains separate.
+**Implementation status, 16 December 2026:** the final CTA now uses a staged two-line headline reveal, the official `SiNpm` mark and a single npm package lockup, staggered framework SVG assembly with anchor points and circular traces, token-grouped command glyph reveal, and a three-stage clipboard animation whose success follows the real clipboard result. Section styling is in Tailwind CSS v4 JSX utilities; CTA-specific CSS was removed from `globals.css`. The npm lockup reuses the existing server-provided stats props and package link. Source changes are committed; build verification remains separate.
 
 ### Validation and reliability behavior contract
 
