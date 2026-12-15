@@ -224,7 +224,7 @@ export function CommandBlock() {
             <Copy
               size={14}
               aria-hidden="true"
-              className={copyState === "failed" ? "hidden" : "block"}
+              className={!clipboardVisible && copyState !== "failed" ? "block" : "hidden"}
             />
             {copyState === "failed" ? (
               <AlertCircle size={14} className="text-[#E18A78]" aria-hidden="true" />
