@@ -88,7 +88,7 @@ When `prefers-reduced-motion: reduce` is enabled:
 
 The landing page has four kinds of section behavior:
 
-- **Still editorial scenes:** npm trust strip, Real configurations, CLI recording and footer. Their value comes from typography, evidence and composition—not generic entrance effects.
+- **Still editorial scenes:** npm trust strip, Real configurations and CLI recording. Their value comes from typography, evidence and composition—not generic entrance effects. The footer is a separate, bounded closing scene with one coordinated reveal and no movement after it settles.
 - **Designed specimen scene:** UI primitives uses one full-width Unsplash image with a local drafting overlay and six distinct, bounded component previews. The background stays still while the six previews animate once; it does not become a continuous dashboard animation.
 - **Auto-running scene:** The work before the work runs its own four-step loop after first entry. Scroll position never controls its progress or active stage.
 - **Scroll-aware scenes:** Behind the generator, What shapes the output and Validated output use viewport entry to update a sticky narrative or reveal a factual diagram. They do not use a scroll scrub for the manual setup sequence.
@@ -109,7 +109,7 @@ The landing page has four kinds of section behavior:
 | 10 | Real CLI recording | Video/player enters as one static media unit | One-time Motion opacity reveal for diffuse Carbon/Antique Brass monitor ambience behind the video column; chapter highlight follows actual video time | No | No |
 | 11 | Validated output and reliability | Four grouped execution moments reveal as one factual composition | Static full-bleed micro-speckle grain and diffuse tonal falloff; conditional gates and three recovery scenarios reveal in reading order; static promotion rule closes the section | No | No |
 | 12 | Final CTA | Two headline lines, the official npm package lockup and shell panel reveal in sequence; command glyphs settle by token | Six framework faces assemble with staggered anchor points and circular traces; clipboard transfer is sequenced as selection → payload flight → clipboard draw/check | No | Yes, spring-smoothed vertical artwork drift of ±14px only; no movement on command or copy content |
-| 13 | Footer | Static close | Quiet hover/focus only | No | No |
+| 13 | Footer | One coordinated viewport-triggered closing reveal | Footer-only architectural linework draws; brand, navigation groups, divider and metadata settle in sequence. All motion stops when the scene completes. | No | No |
 
 **Rhythm check:** do not allow three consecutive sections to use the same entrance direction, same layout split and same motion trigger. Still sections are intentional pauses between animated scenes.
 
@@ -580,11 +580,37 @@ The revised section is implemented in `src/sections/what-shapes-output/what-shap
 
 **Pass conditions:** full command visible/selectable, animated glyphs settle without the typewriter look, the background assembles once and then rests, clipboard transfer is visually clear, success is tied to the real browser result, failure is honest, keyboard/reduced-motion paths are complete, and the footer remains static.
 
-### 4.13 Footer — close the page quietly
+### 4.13 Footer — an architectural close
 
-- No parallax, staggered cards or reveal-on-every-link.
-- Keep hover/focus states short and visible. Back-to-top respects reduced motion.
-- The footer is an intentional pause after the CTA, not one more animated scene.
+**Purpose:** give the page a memorable final composition without introducing another brand mark or repeating the Final CTA artwork.
+
+**Artwork**
+- Use `src/sections/footer/footer-architecture-art.js` as a footer-only inline SVG scene. It depicts an asymmetric architectural cutaway made from offset structural planes, open edges, vertical supports, light construction traces and a few anchor nodes.
+- Treat this as environmental illustration only. It is not a logo, emblem, monogram, badge, app icon or new brand identity. Keep the shared `Logo` component unchanged.
+- Do not reuse `hero-framework.svg`, draw a centered symbol or create a closed symmetrical silhouette.
+- The illustration occupies a dedicated open area and never sits behind footer navigation. No external photo, stock artwork, grid wallpaper or CSS background pattern is added.
+
+**Composition**
+- Desktop: brand column, Product/Resources/Community navigation and artwork as three aligned zones.
+- Tablet: brand + artwork on the first row; navigation uses the row below.
+- Mobile: brand first, a shallow full-width artwork crop, two-column navigation, then the metadata row.
+- Preserve existing `footer-data.js` link destinations, MIT License details and back-to-top behavior.
+
+**Motion sequence**
+1. Trigger once when the footer scene enters the viewport; scrolling does not scrub its progress.
+2. Reveal the existing brand block with a restrained opacity/translate settle.
+3. Reveal navigation headings, then their link rows in a nested stagger. Do not animate link text character-by-character.
+4. Fade the structural planes into place while the open SVG edges draw with Motion path-length animation.
+5. Extend one fine divider horizontally, then reveal copyright/license metadata and Back to Top last.
+6. Stop completely after the reveal. No parallax, looping, cursor tracking or repeated per-link entrance.
+
+**Interaction and accessibility**
+- Links preserve their current destinations, external-link safety and visible keyboard focus.
+- Hover/focus feedback is limited to a brass underline and a slight external-arrow nudge. Disable those Motion states for reduced-motion users.
+- Reduced motion shows the entire completed artwork and footer content immediately; no line drawing or stagger waits.
+- Decorative SVG is `aria-hidden` and never participates in focus or pointer interaction.
+
+**Pass conditions:** the artwork is visibly separate from the logo; navigation is never obscured; the footer reads as one composed close; every link is preserved; the reveal occurs once and then rests; mobile does not overflow.
 
 ---
 
@@ -728,7 +754,7 @@ Do not create one generic animation wrapper and apply it to all sections. Use sm
 - [ ] Reveal failure/recovery rows as one group.
 - [ ] Verify CTA framework drift stays within ±14px and reduced motion fixes it at 0.
 - [ ] Confirm the full CTA command remains visible/selectable after the glyph reveal, replay works, and copy confirmation only follows a successful clipboard write.
-- [ ] Keep footer static.
+- [ ] Reveal the footer once: architectural linework, brand and link groups, divider, then metadata. Confirm reduced motion renders the settled state immediately.
 
 **Gate:** factual diagrams cannot be mistaken for real execution; CTA and footer remain one coherent close.
 
@@ -801,7 +827,7 @@ The motion redesign is complete only when:
 2. The manual process runs a continuous four-step loop independent of scroll and remains semantically honest.
 3. Behind the generator is a real sticky, scroll-observed narrative on desktop and a normal-flow sequence on mobile.
 4. The output map and validation pipeline explain relationships through restrained connector motion, not fake activity.
-5. Real configurations, UI primitives, CLI recording, npm strip and footer are allowed to stay mostly still.
+5. Real configurations, CLI recording and npm strip remain mostly still; the footer gets one short, non-repeating architectural close and then stays still.
 6. All four approved image roles are present using local assets or the exact approved free Pexels CDN sources, with contrast and fallback treatment.
 7. Light, dark, reduced-motion, keyboard, touch and the required viewport sizes pass.
 8. Vercel reports the final code commit as READY and a human has reviewed the actual preview at desktop, tablet and mobile.
