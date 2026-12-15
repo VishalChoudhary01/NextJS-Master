@@ -19,7 +19,7 @@ export function FooterBrand({ variants, className = "" }) {
 
       <span className="mt-1 inline-flex items-center gap-2 font-mono text-[8px] font-medium uppercase tracking-[0.18em] text-[#9B8B68]">
         <span className="size-1.5 rounded-full bg-[#A17A27]" aria-hidden="true" />
-        Built for focused foundations
+        Choose first · build with intent
       </span>
     </motion.div>
   );
