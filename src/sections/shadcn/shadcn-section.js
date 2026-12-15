@@ -236,13 +236,7 @@ export function ShadcnSection() {
   return (
     <section aria-labelledby="shadcn-heading" className="relative isolate overflow-hidden bg-surface py-14 sm:py-16 lg:py-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <img
-          src="https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=1600&auto=format&fit=crop&q=75&ixlib=rb-4.1.0"
-          alt=""
-          loading="lazy"
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-cover object-[center_46%] opacity-[0.085] grayscale sepia-[0.16] contrast-[0.9] dark:opacity-[0.065] dark:brightness-[0.72] dark:mix-blend-screen"
-        />
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1632494425431-e8b9bc198390?w=1600&auto=format&fit=crop&q=75&ixlib=rb-4.1.0')] bg-cover bg-[center_46%] opacity-[0.085] grayscale sepia-[0.16] contrast-[0.9] dark:opacity-[0.065] dark:brightness-[0.72] dark:mix-blend-screen" />
         <div className="absolute inset-0 bg-[url('/brand/artwork/shadcn-bento-texture.svg')] bg-cover bg-center opacity-[0.075] mix-blend-multiply dark:opacity-[0.055] dark:mix-blend-screen" />
       </div>
       <Container className="relative z-10">
