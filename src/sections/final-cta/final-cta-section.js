@@ -132,7 +132,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
               }}
               whileHover={prefersReduced ? undefined : { x: 3 }}
               whileTap={prefersReduced ? undefined : { scale: 0.99 }}
-              className="group mt-8 inline-flex max-w-full items-center gap-3 border-l border-[#625C4E] py-1 pl-4 pr-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D]"
+              className="mt-8 inline-flex max-w-full items-center gap-3 border-l border-[#625C4E] py-1 pl-4 pr-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D]"
             >
               <motion.span
                 initial={prefersReduced ? false : { opacity: 0, scale: 0.72, rotate: -9 }}
