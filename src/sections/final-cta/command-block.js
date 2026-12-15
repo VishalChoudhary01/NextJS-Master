@@ -8,7 +8,7 @@ import { installCommand } from "./final-cta.data";
 const springEase = [0.22, 1, 0.36, 1];
 
 function getCommandTokens(command) {
-  return command.match(/\\s+|[^\\s]+/g) || [command];
+  return command.match(/\s+|[^\s]+/g) || [command];
 }
 
 export function CommandBlock() {
@@ -295,7 +295,7 @@ export function CommandBlock() {
               <span className="sr-only select-none">{installCommand}</span>
               <span key={revealKey} aria-hidden="true" className="relative inline-block whitespace-pre">
                 {commandTokens.map((token, tokenIndex) => {
-                  if (/^\\s+$/.test(token)) {
+                  if (/^\s+$/.test(token)) {
                     return (
                       <span key={`space-${tokenIndex}`} className="inline-block">
                         {"\u00a0".repeat(token.length)}
