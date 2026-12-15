@@ -221,7 +221,6 @@ function CapabilityProgressSegment({
         className="capability-library__progress-segment-fill"
         style={{
           scaleY: prefersReduced ? 0 : segmentProgress,
-          scaleX: prefersReduced ? 0 : segmentProgress,
         }}
       />
     </li>
@@ -248,7 +247,7 @@ function CapabilityCategory({
       className="capability-library__category"
       style={{
         zIndex: index + 1,
-        "--chapter-index": index,
+        "--chapter-top": String(108 + index * 12) + "px",
       }}
     >
       <div className="capability-library__chapter-backdrop" aria-hidden="true">

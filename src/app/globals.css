@@ -1638,7 +1638,7 @@ html.theme-transitioning body main * {
 .capability-library__category {
   --chapter-index: 0;
   position: sticky;
-  top: calc(108px + (var(--chapter-index) * 12px));
+  top: var(--chapter-top, 108px);
   display: flex;
   min-width: 0;
   min-height: clamp(540px, 70svh, 700px);
