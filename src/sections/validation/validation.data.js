@@ -1,32 +1,32 @@
 import {
-  AppWindow,
-  Boxes,
-  ClipboardCheck,
-  PackageCheck,
-} from "lucide-react";
+  AppWindowIcon,
+  BoxesIcon,
+  ClipboardCheckIcon,
+  PackageCheckIcon,
+} from "@animateicons/react/lucide";
 
 export const pipelineSteps = [
   {
     number: "01",
-    icon: ClipboardCheck,
+    icon: ClipboardCheckIcon,
     label: "Preflight and stage",
     note: "Collect the selected configuration, run preflight checks, reject an existing destination, then create temporary staging under the operating system's temp directory.",
   },
   {
     number: "02",
-    icon: Boxes,
+    icon: BoxesIcon,
     label: "Generate and resolve",
     note: "Scaffold the selected Next.js application in staging, resolve the chosen packages and configuration, then write the selected architecture.",
   },
   {
     number: "03",
-    icon: PackageCheck,
+    icon: PackageCheckIcon,
     label: "Install and inspect",
     note: "Install dependencies once. Verify selected dependencies and dev dependencies, import declarations, local aliases, required and disabled files, and configuration consistency.",
   },
   {
     number: "04",
-    icon: AppWindow,
+    icon: AppWindowIcon,
     label: "Build and applicable checks",
     note: "Run a Next.js production build for every project. TypeScript and the selected code-quality path run only when their conditions apply.",
   },
