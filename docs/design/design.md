@@ -222,15 +222,16 @@ The sample answers use TypeScript, npm, Tailwind CSS v4, ESLint, React Compiler,
 The browser animation is a **demo replay**, not a shell, and never executes npm, creates files, installs packages, builds a project or starts a server. Use the real-run recording elsewhere on the page as proof of actual CLI execution. Keep the visible status/footnote clear enough that the animated replay cannot be mistaken for a live user installation.
 
 **Motion and behavior**
-- Store command text, output lines, output tone and timing in a dedicated command-data module.
-- Animate the shell command character by character, then reveal output lines in sequence.
-- Use `motion/react` already installed in the project; do not add another animation package.
-- Keep previous command and output lines in a fixed-height, internally scrollable viewport. Follow the latest output only while the visitor remains at the bottom; manual scroll-up disables auto-follow until the visitor returns to the bottom.
-- Keep a blinking cursor at the active prompt; use a single sequential async loop with cleaned-up timers so no command/output phases overlap or duplicate.
-- Pause after the final command, clear the previous cycle, and restart smoothly.
-- Reduced-motion users receive a static, readable full transcript with no autoplay or blinking cursor.
+- Store the command, ordered prompt data, available choices, selected defaults, output groups, tone and timing in the dedicated `terminal-commands.js` snapshot. Keep it aligned with the audited wizard schema and package version.
+- Reveal typed commands and project-name/section answers with a Motion value and a left-to-right clip reveal. The full monospace string reserves its width before playback; the caret follows the reveal position. Do not update React state for each character and do not animate glyphs vertically, with blur or with spring transforms.
+- Present the real CLI questions in their source order. Single-choice and Yes/No prompts use a separate moving terminal selector that settles on the selected answer. Landing sections use a multi-select list with progressive check-state reveal. These are visual replay states, not clickable browser form controls.
+- Group generation, installation and validation output into short batches with a restrained line stagger. Do not fabricate percentage progress or claim the site is actually running npm/build commands.
+- Use `motion/react` already installed in the project; do not add another animation package. Use one sequential playback loop with cleaned-up timers and stop the active Motion control on unmount.
+- Keep previous command and output groups in a fixed-height, internally scrollable viewport. Auto-follow only at command, prompt/selection and output checkpoints. It must not write scroll position during typing or selector movement. Manual scroll-up suspends auto-follow until the visitor returns near the bottom.
+- Start playback once when the terminal enters the viewport. Page scroll is independent: scrolling down/up never pauses, accelerates, rewinds, scrubs or restarts the CLI sequence. Hold the final ready state briefly, then replay with a quiet handoff.
+- Reduced-motion users receive the complete, readable transcript immediately, with no autoplay, typing, selector movement, output reveal, automatic scrolling or blinking cursor.
 - Keep every terminal character, status, command and output in regular selectable DOM. Do not use canvas or WebGL for text. The window uses a 6px radius, deep near-black Ink fill, warm low-contrast separators and a layered soft shadow; avoid a pure #000 slab, bright gold outlines or glow.
-- Keep the terminal window chrome minimal and authentic. No execute buttons, input fields, wizard navigation, option cards, form controls or progress panels.
+- Keep the terminal window chrome minimal and authentic. No execute buttons, editable answer inputs, wizard navigation, option cards, browser form controls or progress panels.
 ---
 
 ## 1. Purpose and design goals
@@ -1164,19 +1165,19 @@ Use Motion for DOM content:
 - Headline: reveal as one coherent text block, not letter-by-letter.
 - Paragraph: short fade/translate after the headline.
 - CTA row and command: follow with a small stagger.
-- Terminal: fade and move upward by a small distance; reveal prompt rows with a restrained stagger.
-- Use one viewport-triggered entry. Do not replay the entire hero entrance every time a visitor scrolls away and back.
+- Terminal: fade and move upward by a small distance as a separate entrance beat. Once settled, its own self-running CLI playback begins when the terminal viewport first enters view.
+- Use one viewport-triggered entrance and one playback start. Do not replay the entrance or restart the sequence every time a visitor scrolls away and back.
+- The command uses a smooth baseline-preserving clip reveal; option selection is a separate moving cursor; output is revealed in short groups. Page scroll never drives this internal sequence.
 - Keep the total hero entrance restrained; avoid a long cinematic wait before the visitor can use the command or CTA.
 
-The hero's terminal teaser should show a short, meaningful slice of the wizard. It is not the complete configuration experience. Provide a clear action that takes the visitor to the full interactive wizard section.
+The hero terminal shows a complete but curated illustrative pass through the real wizard prompts and output. It is not an interactive configuration form or a live shell. The separate CLI recording remains the evidence of actual execution.
 
 ### Hero interactions
 
-- Primary CTA scrolls to the command/get-started anchor.
+- Primary CTA scrolls to the hero terminal.
 - Secondary CTA scrolls to the real CLI video section.
-- Copy action copies the canonical command and changes the icon/label to a visible copied state.
-- A selected project type in the preview updates the preview state and the corresponding assembled modules.
-- No interaction should imply that a real project has been created in the browser.
+- The terminal is a visual replay: the selector moves through source-backed options and confirms the audited sample values, but visitors do not edit the configuration inside the hero.
+- Visitors configure and generate a project by running the CLI locally; no interaction should imply that a real project has been created in the browser.
 
 ## 16. Motion, Three.js and WebGL responsibilities
 
@@ -1290,7 +1291,7 @@ The generator repository remains authoritative. Update the snapshot when the CLI
 
 ### Hero transcript behavior contract
 
-Provide the command/output transcript, an accessible static transcript for reduced-motion users, a bounded internal viewport, manual-scroll-safe auto-follow and copy feedback where the canonical command is shown. Do not render previous/next prompt buttons, answer inputs or editable selection controls on the landing page. Replay is illustrative; visitors can scroll the transcript without changing generator choices.
+Provide the command/output transcript, an accessible static transcript for reduced-motion users, a bounded internal viewport and manual-scroll-safe auto-follow. Typed command/answer text is revealed with a Motion value and clip path rather than per-character React updates. Single-choice and Yes/No questions use a separate moving selector; Landing sections use the real multi-select defaults. Auto-follow occurs only at completed prompt/output checkpoints, and page scroll never controls playback. Do not render previous/next prompt buttons, answer inputs or editable selection controls on the landing page. Replay is illustrative; visitors can scroll the transcript without changing generator choices.
 
 Never invent package-registry responses, dependency counts, generated files, build success or validation success. Label illustrative output honestly and do not style it as an actual completed CLI run.
 
