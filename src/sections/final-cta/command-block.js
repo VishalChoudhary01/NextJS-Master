@@ -348,7 +348,7 @@ export function CommandBlock() {
             aria-hidden="true"
             initial={{ opacity: 0, x: 0, y: 0, scale: 1 }}
             data-copy-payload
-            className="cta-copy-payload pointer-events-none absolute left-[12%] top-[27px] z-20 max-w-[72%] overflow-hidden rounded-[2px] border border-[#EBC45D]/35 bg-[#2B2517]/95 px-2 py-1 font-mono text-[10px] text-[#F2D98E] shadow-[0_8px_25px_rgba(0,0,0,0.4)] sm:left-[13%] sm:text-[11px]"
+            className="cta-copy-payload pointer-events-none absolute left-[12%] top-[27px] z-20 max-w-[72%] overflow-hidden whitespace-nowrap rounded-[2px] border border-[#EBC45D]/35 bg-[#2B2517]/95 px-2 py-1 font-mono text-[10px] text-[#F2D98E] shadow-[0_8px_25px_rgba(0,0,0,0.4)] sm:left-[13%] sm:text-[11px]"
           >
             {installCommand}
           </motion.span>
@@ -362,7 +362,7 @@ export function CommandBlock() {
               copyState === "copied"
                 ? "Command copied"
                 : copyState === "failed"
-                  ? "Copy failed. Select the command manually."
+                  ? "Retry copying the install command"
                   : "Copy install command"
             }
             data-copy-target
