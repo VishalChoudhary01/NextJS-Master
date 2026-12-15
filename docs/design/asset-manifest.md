@@ -7,7 +7,7 @@ This file records the visual assets that support the page story. Keep the page s
 | Section | Local asset | Role | Motion |
 |---|---|---|---|
 | Hero | None | The live-looking, semantic terminal is the hero's product visual. | Copy/terminal reveal only; no image behind the terminal. |
-| The work before the work | `public/brand/artwork/setup-planes.svg` | Original, transparent vector artwork inspired by layered plan sheets. It adds material depth behind the manual-setup sequence without introducing a generic laptop photo. | Section-scroll Y drift: +24px to -24px. Reduced motion: 0px. |
+| The work before the work | `public/brand/artwork/setup-paper-layers.svg` + `public/brand/artwork/setup-planes.svg` | A more visible, original layered-paper image treatment with fine drafting geometry and brass construction marks. It sits as a masked right-side background behind the manual-setup sequence; the existing plan-line art remains as a secondary layer. | Section-scroll Y drift: +24px to -24px. Reduced motion: 0px. |
 | Two approaches | None | Editorial comparison and row rules make the contrast easier to scan. | One-time row reveal; no parallax. |
 | Behind the generator | `public/brand/artwork/workflow-layers.svg` | Original architectural-layer illustration behind the three factual phases. | Section-scroll Y drift: +32px to -32px. The separate progress rail auto-plays once and is labelled illustrative. |
 | Real configurations | None | The generated architecture/file-tree preview is the proof; do not replace it with stock dashboard imagery. | Selection changes only; no parallax. |
@@ -21,7 +21,7 @@ This file records the visual assets that support the page story. Keep the page s
 
 Unsplash and Pexels are approved sources for a standard free asset when a specific section genuinely benefits from photography. Download and self-host the optimized file under `public/images/sections/`; never hotlink the production page. Record the original photo page, creator, license, retrieval date, and any attribution requirement here. Avoid identifiable people, visible brands, and generic developer-at-a-laptop stock imagery.
 
-A Pexels candidate reviewed during this pass is [A Beige Concrete Wall by Eva Bronzini](https://www.pexels.com/photo/a-beige-concrete-wall-6944142/). The Pexels page identifies it as a free photo (4000 × 6000). It is a material-texture reference only; it has **not** been added to the production bundle. The section artwork currently ships as project-owned SVG so no third-party photo is hotlinked or misrepresented as a local download.
+The setup section uses a self-hosted, project-owned vector artwork rather than an externally hotlinked photograph. The layered-paper composition is an original SVG so it stays crisp at every crop, has no external runtime request, and can be kept at a carefully controlled contrast level. Third-party photography remains optional and must be downloaded, optimized and recorded here before it is shipped.
 
 Pexels license: https://www.pexels.com/license/
 Unsplash license: https://unsplash.com/license/

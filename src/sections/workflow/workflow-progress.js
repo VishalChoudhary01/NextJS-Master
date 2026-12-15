@@ -36,7 +36,6 @@ function WorkflowPhaseIcon({ Icon, active, prefersReduced }) {
       ref={iconRef}
       size={18}
       color="currentColor"
-      isAnimated={false}
     />
   );
 }
@@ -49,6 +48,35 @@ function ProgressMarker({ stage, active, complete }) {
       data-active={active ? "true" : "false"}
       data-complete={complete ? "true" : "false"}
     >
+      <motion.svg
+        aria-hidden="true"
+        className="workflow-progress-outline"
+        viewBox="0 0 44 44"
+        fill="none"
+      >
+        <motion.rect
+          x="0.75"
+          y="0.75"
+          width="42.5"
+          height="42.5"
+          rx="3.5"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          pathLength={1}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{
+            pathLength: active || complete ? 1 : 0,
+            opacity: active || complete ? 1 : 0,
+          }}
+          transition={{
+            pathLength: active
+              ? { duration: 1.24, ease: "linear" }
+              : { duration: 0.16, ease: "easeOut" },
+            opacity: { duration: 0.12 },
+          }}
+        />
+      </motion.svg>
       <span className="workflow-progress-marker__content">
         <AnimatePresence mode="wait" initial={false}>
           {complete ? (

@@ -484,9 +484,9 @@ Keep the generator's process explanation compact and distinct from the interacti
 - Use one connected three-phase rail, not three unrelated cards.
 - The sequence auto-plays once when it enters the viewport. It must not restart or loop as the visitor scrolls.
 - The connector fills toward each newly active phase.
-- The active square number marker receives a restrained rotating brass border segment.
+- The active square marker receives a one-pass brass outline trace: the border draws clockwise around the square during the active phase, rather than spinning as a ring. When the phase completes, the full outline remains visible.
 - As a phase completes in this **illustrative explainer only**, its number transitions to a checkmark without changing marker dimensions.
-- Animate the phase icon only while its phase is active. Trigger `startAnimation()` on phase entry and `stopAnimation()` on phase exit using the AnimateIcons ref API; keep future and completed icons calm.
+- Trigger the AnimateIcons phase icon automatically with its ref `startAnimation()` when its phase becomes active, then call `stopAnimation()` on phase exit. Do not pass `isAnimated={false}` to a controlled icon; future and completed icons remain calm.
 - Completed, active and future states must remain distinguishable in both themes.
 - Mobile changes the connector to a vertical rail and keeps every label readable.
 - Add the visible qualifier “Illustrative sequence — not a live CLI run.” Do not use percentages, terminal-success language or a fabricated build result.
@@ -1045,7 +1045,7 @@ Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` 
 - Render it as the CTA's L1 decorative background layer, right-aligned and vertically centered (Y = 50%), at `width: min(58%, 700px)` on desktop.
 - Keep the existing contain crop, low-opacity brass treatment (about 0.12 desktop / 0.07 mobile) and a left-to-right mask that protects the heading and command.
 - Keep all CTA text and the command at L3 above the artwork. The artwork is pointer-inert and aria-hidden.
-- Apply the only decorative image parallax on the page here: as the CTA crosses the viewport, map section scroll progress from 0 → 1 to Y = +28px → -28px on desktop (Y = +14px → -14px on mobile). No scale, rotation, cursor response or looping motion. Reduced motion fixes Y at 0.
+- Apply the final CTA's own decorative image parallax here: as the CTA crosses the viewport, map section scroll progress from 0 → 1 to Y = +28px → -28px on desktop (Y = +14px → -14px on mobile). No scale, rotation, cursor response or looping motion. Reduced motion fixes Y at 0.
 
 ### Asset ownership and section placement
 
@@ -1053,7 +1053,7 @@ Use the existing project-owned vector `public/brand/artwork/hero-framework.svg` 
 |---|---|---|---|
 | Hero | None | Typography, controls and the opaque terminal are the visual proof. | No image and no parallax. |
 | npm activity | None | Brand wordmark is a real icon/brand mark, not a background image. | No parallax. |
-| The work before the work | `public/brand/artwork/setup-planes.svg` (project-owned vector pattern) | Low-opacity layered-plan geometry sits behind the right side of the four-step sequence; it never obscures the copy or connector. | The artwork drifts vertically by a restrained ±24px with section scroll; the connector trace remains independently tied to the list's scroll progress. |
+| The work before the work | `public/brand/artwork/setup-paper-layers.svg` + `public/brand/artwork/setup-planes.svg` (project-owned vector image layers) | A visible editorial layered-paper image composition and fine drafting geometry sit as a masked background behind the right side of the four-step sequence; neither obscures copy or connector. | The artwork drifts vertically by a restrained ±24px with section scroll; the connector trace remains independently tied to the list's scroll progress. |
 | Comparison | None | Semantic comparison with a quiet divider and row rules; no stock-photo panel. | Reveal once on entry; no parallax. |
 | Behind the generator | `public/brand/artwork/workflow-layers.svg` (project-owned vector pattern) | Abstract stacked architecture planes sit behind the right side of the three-phase explainer. | Scroll-linked vertical parallax ±32px; a separately triggered, one-time illustrative progress sequence. |
 | Configuration / capabilities / project examples / shadcn | None | Real terminal output, dependency/file-tree views and component examples. Do not use generic laptop, code-editor or dashboard stock imagery. | No parallax. |

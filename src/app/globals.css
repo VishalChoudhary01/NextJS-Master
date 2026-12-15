@@ -741,16 +741,18 @@ html.theme-transitioning main .wizard-progress-panel {
   width: min(72%, 900px);
   height: 118%;
   pointer-events: none;
-  background-image: url("/brand/artwork/setup-planes.svg");
-  background-repeat: no-repeat;
-  background-position: center right;
-  background-size: contain;
-  opacity: 0.16;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
+  background-image:
+    url("/brand/artwork/setup-paper-layers.svg"),
+    url("/brand/artwork/setup-planes.svg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: right center, right 10% center;
+  background-size: 92% auto, 58% auto;
+  opacity: 0.25;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%);
 }
 
 .dark .problem-art-layer {
-  opacity: 0.12;
+  opacity: 0.18;
   mix-blend-mode: screen;
 }
 
@@ -824,24 +826,14 @@ html.theme-transitioning main .wizard-progress-panel {
   box-shadow: 0 1px 0 rgba(20, 19, 15, 0.025);
 }
 
-.workflow-progress-marker::before {
+.workflow-progress-outline {
   position: absolute;
   z-index: 0;
-  inset: -1px;
-  padding: 1px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 276deg,
-    var(--brand-primary) 316deg 348deg,
-    transparent 360deg
-  );
-  content: "";
-  opacity: 0;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--brand-primary);
   pointer-events: none;
 }
 
@@ -849,11 +841,6 @@ html.theme-transitioning main .wizard-progress-panel {
   border-color: color-mix(in srgb, var(--brand-primary) 48%, var(--border));
   color: var(--brand-primary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 7%, transparent);
-}
-
-.workflow-progress-marker[data-active="true"]::before {
-  opacity: 1;
-  animation: workflow-border-rotate 1.35s linear infinite;
 }
 
 .workflow-progress-marker[data-complete="true"] {
@@ -867,12 +854,6 @@ html.theme-transitioning main .wizard-progress-panel {
   z-index: 1;
   display: grid;
   place-items: center;
-}
-
-@keyframes workflow-border-rotate {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @media (min-width: 768px) {
@@ -903,7 +884,9 @@ html.theme-transitioning main .wizard-progress-panel {
     right: -42%;
     width: 118%;
     height: 100%;
-    opacity: 0.08;
+    opacity: 0.11;
+    background-size: 112% auto, 76% auto;
+    background-position: right center, right 8% center;
   }
 
   .workflow-art-layer {
@@ -920,7 +903,4 @@ html.theme-transitioning main .wizard-progress-panel {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .workflow-progress-marker[data-active="true"]::before {
-    animation: none;
-  }
 }
