@@ -20,23 +20,6 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const themeBootstrap = `(() => {
-  let theme = "system";
-  try {
-    theme = localStorage.getItem("theme") || theme;
-  } catch (error) {
-    console.error("Unable to read the saved theme preference.", error);
-  }
-  const resolvedTheme =
-    theme === "system"
-      ? matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-      : theme;
-  const root = document.documentElement;
-  root.classList.remove("light", "dark");
-  root.classList.add(resolvedTheme);
-  root.style.colorScheme = resolvedTheme;
-})();`;
-
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -129,9 +112,11 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body className={instrumentSans.variable + " " + ibmPlexMono.variable}>
         <JsonLd />
-        <Script id="theme-bootstrap" strategy="beforeInteractive">
-          {themeBootstrap}
-        </Script>
+        <Script
+          id="theme-bootstrap"
+          src="/theme-bootstrap.js"
+          strategy="beforeInteractive"
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
