@@ -1684,3 +1684,7 @@ The single shared stage was replaced after it did not produce the expected visib
 - The desktop sticky layout begins at 1200px width and 700px height. Tablet uses a sticky horizontal navigator and normal-flow chapter cards. Mobile uses a compact chapter strip and normal-flow cards.
 - No overflow clipping, scroll container, or transform is permitted on the chapter-stack ancestors; those can change the sticky scroll container or containing block.
 - Content, choice counts, full descriptions, effect labels and generated output strings remain unchanged.
+
+
+### Responsive observer correction
+The active chapter observer switches targets with the desktop breakpoint: desktop observes the 1px normal-flow sentinels preceding the sticky cards; tablet/mobile observe the visible normal-flow chapter articles. Hidden desktop sentinels must never be used to drive responsive progress state.

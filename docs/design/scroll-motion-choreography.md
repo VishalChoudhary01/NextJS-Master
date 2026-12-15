@@ -707,3 +707,7 @@ The capability chapter story now uses actual CSS sticky cards rather than a shar
 - Four short connector segments join the five circular nodes without running through their centers. The active node is filled brass; its outer progress ring advances from the shared chapter scroll value.
 - Sticky behavior is enabled at 1200px+ and 700px+ viewport height. Tablet gets a sticky horizontal navigator, while mobile receives a compact progress strip and normal-flow cards.
 - Do not place overflow clipping, transform, filter, or paint containment on the chapter stack, layout or progress-column ancestors. The card itself may clip its own background image.
+
+
+### Responsive observer correction
+On desktop, observe the normal-flow chapter sentinels rather than the pinned cards. On tablet/mobile, observe the visible chapter articles because the desktop sentinels are display:none. Reconnect the observer when the 1200px / 700px layout media query changes.

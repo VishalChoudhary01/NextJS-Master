@@ -323,30 +323,55 @@ export function WhatShapesOutputSection() {
   });
 
   useEffect(() => {
-    const stack = capabilityStackRef.current;
-    if (!stack || typeof IntersectionObserver === "undefined") return undefined;
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
 
-    const chapters = stack.querySelectorAll("[data-capability-sentinel]");
-    if (!chapters.length) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        const chapterId = current?.target?.dataset?.capabilitySentinel;
-        if (chapterId) setActiveCapability(chapterId);
-      },
-      {
-        root: null,
-        rootMargin: "-42% 0px -42% 0px",
-        threshold: [0, 0.1, 0.25, 0.5],
-      },
+    const desktopQuery = window.matchMedia(
+      "(min-width: 1200px) and (min-height: 700px)",
     );
+    let observer;
 
-    chapters.forEach((chapter) => observer.observe(chapter));
-    return () => observer.disconnect();
+    const connectObserver = () => {
+      if (observer) observer.disconnect();
+
+      const stack = capabilityStackRef.current;
+      if (!stack) return;
+
+      const selector = desktopQuery.matches
+        ? "[data-capability-sentinel]"
+        : "[data-capability-chapter]";
+      const chapters = stack.querySelectorAll(selector);
+      if (!chapters.length) return;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          const current = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+          const chapterId =
+            current?.target?.dataset?.capabilitySentinel ||
+            current?.target?.dataset?.capabilityChapter;
+          if (chapterId) setActiveCapability(chapterId);
+        },
+        {
+          root: null,
+          rootMargin: "-42% 0px -42% 0px",
+          threshold: [0, 0.1, 0.25, 0.5],
+        },
+      );
+
+      chapters.forEach((chapter) => observer.observe(chapter));
+    };
+
+    connectObserver();
+    desktopQuery.addEventListener("change", connectObserver);
+
+    return () => {
+      if (observer) observer.disconnect();
+      desktopQuery.removeEventListener("change", connectObserver);
+    };
   }, []);
 
   const activeIndex = Math.max(
