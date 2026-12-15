@@ -132,7 +132,8 @@ function CapabilityProgressRing({ index, progress, prefersReduced }) {
   return (
     <span
       className="capability-library__progress-ring"
-      aria-label={`Reading progress for chapter ${String(index + 1).padStart(2, "0")}`}
+      role="img"
+      aria-label={`Chapter ${String(index + 1).padStart(2, "0")} reading progress`}
     >
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <circle
@@ -149,7 +150,6 @@ function CapabilityProgressRing({ index, progress, prefersReduced }) {
           r="17"
           pathLength="1"
           strokeDasharray="1 1"
-          transform="rotate(-90 20 20)"
           style={{ strokeDashoffset: prefersReduced ? 1 : progress }}
         />
       </svg>
