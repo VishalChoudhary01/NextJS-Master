@@ -7,7 +7,7 @@ export default function sitemap() {
 
   return [
     {
-      url: siteConfig.url + "/",
+      url: siteConfig.url,
     },
   ];
 }
