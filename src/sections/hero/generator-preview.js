@@ -570,78 +570,78 @@ export function GeneratorPreview() {
           aria-label="Animated example session of the NextJS Master Setup command-line interface"
           className="relative z-10 overflow-hidden rounded-[5px] bg-[#10100E] text-[#E6E4DD] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_0_0_1px_rgba(255,255,255,0.012)]"
         >
-        <div className="flex items-center justify-between gap-3 border-b border-[#302E25] bg-[#191811] px-4 py-3.5 sm:px-5">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex shrink-0 items-center gap-[5px]" aria-hidden="true">
-              <i className="size-[7px] rounded-full bg-[#A35E56]" />
-              <i className="size-[7px] rounded-full bg-[#A68B50]" />
-              <i className="size-[7px] rounded-full bg-[#638E72]" />
-            </span>
-            <span className="truncate font-mono text-[10px] font-medium text-[#D5D8DC] sm:text-[11px]">
-              ~/projects
-            </span>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#81878E] sm:text-[9px]">
-            <motion.span
-              aria-hidden="true"
-              className="size-[6px] rounded-full bg-[#A8C69E]"
-              animate={
-                isStatic || phase === "complete" || phase === "standby"
-                  ? { opacity: 1 }
-                  : { opacity: [0.5, 1, 0.5] }
-              }
-              transition={{
-                duration: 1.35,
-                ease: "easeInOut",
-                repeat: isStatic || phase === "complete" || phase === "standby" ? 0 : Infinity,
-              }}
-            />
-            <span>{statusLabel}</span>
-          </div>
-        </div>
-
-        <div
-          ref={viewportRef}
-          tabIndex={0}
-          onScroll={handleViewportScroll}
-          onWheel={markManualScrollIntent}
-          onTouchStart={markManualScrollIntent}
-          onPointerDown={markManualScrollIntent}
-          onKeyDown={(event) => {
-            if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
-              markManualScrollIntent();
-            }
-          }}
-          aria-label="Scrollable terminal transcript"
-          className="h-[390px] overscroll-contain overflow-y-auto px-4 py-4.5 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px] [scrollbar-color:color-mix(in_srgb,var(--brand-primary)_55%,#514C3D)_#191811] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[9px] [&::-webkit-scrollbar-track]:bg-[#191811] [&::-webkit-scrollbar-thumb]:min-h-[36px] [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-[#191811] [&::-webkit-scrollbar-thumb]:bg-[color-mix(in_srgb,var(--brand-primary)_55%,#514C3D)] [&::-webkit-scrollbar-thumb]:bg-clip-padding [&::-webkit-scrollbar-thumb]:transition-colors [&::-webkit-scrollbar-thumb]:duration-[160ms] [&::-webkit-scrollbar-thumb:hover]:bg-brand-primary [&::-webkit-scrollbar-thumb:hover]:bg-clip-padding"
-          aria-live="off"
-        >
-          <div className="space-y-[5px]">
-            {visibleHistory.map((event) => (
-              <TerminalEvent
-                key={event.id}
-                event={event}
-                reduced={isStatic}
-                activeText={!isStatic && activeText?.id === event.id ? activeText : null}
-                activeChoice={!isStatic && activeChoice?.id === event.id ? activeChoice : null}
-                activeChoiceIndex={activeChoiceIndex}
-                activeSelections={activeSelections}
-                typingClip={typingClip}
-                cursorX={cursorX}
+          <div className="flex items-center justify-between gap-3 border-b border-[#302E25] bg-[#191811] px-4 py-3.5 sm:px-5">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex shrink-0 items-center gap-[5px]" aria-hidden="true">
+                <i className="size-[7px] rounded-full bg-[#A35E56]" />
+                <i className="size-[7px] rounded-full bg-[#A68B50]" />
+                <i className="size-[7px] rounded-full bg-[#638E72]" />
+              </span>
+              <span className="truncate font-mono text-[10px] font-medium text-[#D5D8DC] sm:text-[11px]">
+                ~/projects
+              </span>
+            </div>
+  
+            <div className="flex shrink-0 items-center gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#81878E] sm:text-[9px]">
+              <motion.span
+                aria-hidden="true"
+                className="size-[6px] rounded-full bg-[#A8C69E]"
+                animate={
+                  isStatic || phase === "complete" || phase === "standby"
+                    ? { opacity: 1 }
+                    : { opacity: [0.5, 1, 0.5] }
+                }
+                transition={{
+                  duration: 1.35,
+                  ease: "easeInOut",
+                  repeat: isStatic || phase === "complete" || phase === "standby" ? 0 : Infinity,
+                }}
               />
-            ))}
+              <span>{statusLabel}</span>
+            </div>
           </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-3 border-t border-[#302E25] bg-[#191811] px-4 py-2.5 sm:px-5">
-          <span className="font-mono text-[8px] uppercase tracking-[0.11em] text-[#777E86] sm:text-[9px]">
-            NextJS Master Setup
-          </span>
-          <span className="font-mono text-[8px] text-[#777E86] sm:text-[9px]">
-            Illustrative CLI session
-          </span>
-        </div>
+  
+          <div
+            ref={viewportRef}
+            tabIndex={0}
+            onScroll={handleViewportScroll}
+            onWheel={markManualScrollIntent}
+            onTouchStart={markManualScrollIntent}
+            onPointerDown={markManualScrollIntent}
+            onKeyDown={(event) => {
+              if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+                markManualScrollIntent();
+              }
+            }}
+            aria-label="Scrollable terminal transcript"
+            className="h-[390px] overscroll-contain overflow-y-auto px-4 py-4.5 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px] [scrollbar-color:color-mix(in_srgb,var(--brand-primary)_55%,#514C3D)_#191811] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[9px] [&::-webkit-scrollbar-track]:bg-[#191811] [&::-webkit-scrollbar-thumb]:min-h-[36px] [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-[#191811] [&::-webkit-scrollbar-thumb]:bg-[color-mix(in_srgb,var(--brand-primary)_55%,#514C3D)] [&::-webkit-scrollbar-thumb]:bg-clip-padding [&::-webkit-scrollbar-thumb]:transition-colors [&::-webkit-scrollbar-thumb]:duration-[160ms] [&::-webkit-scrollbar-thumb:hover]:bg-brand-primary [&::-webkit-scrollbar-thumb:hover]:bg-clip-padding"
+            aria-live="off"
+          >
+            <div className="space-y-[5px]">
+              {visibleHistory.map((event) => (
+                <TerminalEvent
+                  key={event.id}
+                  event={event}
+                  reduced={isStatic}
+                  activeText={!isStatic && activeText?.id === event.id ? activeText : null}
+                  activeChoice={!isStatic && activeChoice?.id === event.id ? activeChoice : null}
+                  activeChoiceIndex={activeChoiceIndex}
+                  activeSelections={activeSelections}
+                  typingClip={typingClip}
+                  cursorX={cursorX}
+                />
+              ))}
+            </div>
+          </div>
+  
+          <div className="flex items-center justify-between gap-3 border-t border-[#302E25] bg-[#191811] px-4 py-2.5 sm:px-5">
+            <span className="font-mono text-[8px] uppercase tracking-[0.11em] text-[#777E86] sm:text-[9px]">
+              NextJS Master Setup
+            </span>
+            <span className="font-mono text-[8px] text-[#777E86] sm:text-[9px]">
+              Illustrative CLI session
+            </span>
+          </div>
         </div>
       </div>
     </div>
