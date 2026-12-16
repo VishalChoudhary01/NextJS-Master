@@ -131,7 +131,7 @@ function BrandIntroLoader({
             style={{ transformOrigin: "center center" }}
             className="relative z-[2] flex w-max items-center justify-center will-change-transform"
           >
-            <Logo size="large" />
+            <Logo size="default" />
           </motion.div>
 
           <motion.div
