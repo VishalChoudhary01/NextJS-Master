@@ -38,6 +38,87 @@ const restTransition = {
   y: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
 };
 
+const edgeTravelTransition = (delay) => ({
+  strokeDashoffset: {
+    duration: 2.4,
+    ease: "linear",
+    repeat: Infinity,
+    repeatType: "loop",
+    repeatDelay: 4.8,
+    delay,
+  },
+  opacity: {
+    duration: 2.4,
+    ease: "easeInOut",
+    repeat: Infinity,
+    repeatType: "loop",
+    repeatDelay: 4.8,
+    delay,
+  },
+});
+
+function EdgeHighlight({ path, active, delay = 0 }) {
+  return (
+    <motion.path
+      d={path}
+      pathLength={1}
+      stroke="#EBC45D"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeDasharray="0.12 0.88"
+      initial={false}
+      animate={
+        active
+          ? { strokeDashoffset: [1, 0], opacity: [0, 0.62, 0] }
+          : { opacity: 0 }
+      }
+      transition={
+        active
+          ? edgeTravelTransition(delay)
+          : { opacity: { duration: 0.22 } }
+      }
+    />
+  );
+}
+
+function CornerPulse({ cx, cy, r, opacity, active, delay = 0 }) {
+  return (
+    <motion.circle
+      cx={cx}
+      cy={cy}
+      r={r}
+      fillOpacity={opacity}
+      initial={false}
+      animate={
+        active
+          ? { opacity: [opacity, 1, opacity], scale: [1, 1.16, 1] }
+          : { opacity, scale: 1 }
+      }
+      transition={
+        active
+          ? {
+              opacity: {
+                duration: 3.8,
+                ease: "easeInOut",
+                repeat: Infinity,
+                repeatType: "loop",
+                delay,
+              },
+              scale: {
+                duration: 3.8,
+                ease: "easeInOut",
+                repeat: Infinity,
+                repeatType: "loop",
+                delay,
+              },
+            }
+          : { duration: 0.22 }
+      }
+      style={{ transformBox: "fill-box", transformOrigin: "center" }}
+    />
+  );
+}
+
 const bottomFloat = {
   y: [0, 0, -1.5, -1.5, 0, 0],
 };
@@ -186,6 +267,11 @@ export function FooterArchitectureArt({ variants, className = "" }) {
               strokeWidth="1.15"
               strokeLinejoin="round"
             />
+            <EdgeHighlight
+              path="M34 204 246 130 586 205 370 281 34 204Z"
+              active={shouldFloat}
+              delay={0.15}
+            />
             <motion.path
               variants={lineVariants}
               d="M151 183v40m112-71v77m114-66v64m100-87v48M34 226l336 73 216-73"
@@ -197,10 +283,10 @@ export function FooterArchitectureArt({ variants, className = "" }) {
           </SlabOutlines>
 
           <g fill="#EBC45D">
-            <circle cx="34" cy="204" r="2.6" fillOpacity=".8" />
-            <circle cx="246" cy="130" r="2.2" fillOpacity=".72" />
-            <circle cx="586" cy="205" r="2.6" fillOpacity=".72" />
-            <circle cx="370" cy="281" r="2.4" fillOpacity=".85" />
+            <CornerPulse cx="34" cy="204" r="2.6" opacity={0.8} active={shouldFloat} delay={0.1} />
+            <CornerPulse cx="246" cy="130" r="2.2" opacity={0.72} active={shouldFloat} delay={0.8} />
+            <CornerPulse cx="586" cy="205" r="2.6" opacity={0.72} active={shouldFloat} delay={1.5} />
+            <CornerPulse cx="370" cy="281" r="2.4" opacity={0.85} active={shouldFloat} delay={2.2} />
           </g>
         </FloatingSlab>
 
@@ -234,6 +320,11 @@ export function FooterArchitectureArt({ variants, className = "" }) {
               strokeWidth="1.05"
               strokeLinejoin="round"
             />
+            <EdgeHighlight
+              path="M91 157 276 91 518 148 333 216 91 157Z"
+              active={shouldFloat}
+              delay={0.7}
+            />
             <motion.path
               variants={lineVariants}
               d="M91 157v15l242 59m185-83v15l-185 68"
@@ -245,7 +336,7 @@ export function FooterArchitectureArt({ variants, className = "" }) {
           </SlabOutlines>
 
           <g fill="#EBC45D">
-            <circle cx="276" cy="91" r="2.1" fillOpacity=".64" />
+            <CornerPulse cx="276" cy="91" r="2.1" opacity={0.64} active={shouldFloat} delay={1.1} />
           </g>
         </FloatingSlab>
 
@@ -280,17 +371,22 @@ export function FooterArchitectureArt({ variants, className = "" }) {
               strokeWidth="1.05"
               strokeLinejoin="round"
             />
+            <EdgeHighlight
+              path="m253 87 136-48 151 35-138 49-149-36Z"
+              active={shouldFloat}
+              delay={1.25}
+            />
           </SlabOutlines>
 
           <g fill="#EBC45D">
-            <circle cx="540" cy="74" r="2.4" fillOpacity=".75" />
+            <CornerPulse cx="540" cy="74" r="2.4" opacity={0.75} active={shouldFloat} delay={1.7} />
           </g>
         </FloatingSlab>
 
         <SlabOutlines hasEntered={hasEntered}>
           <motion.path
             variants={lineVariants}
-            d="M253 87v12m136-60v99m-73-34v-45m151 35v-13"
+            d="M253 169v-53M389 202v-64M316 104v-45M467 94v-13"
             stroke="#A17A27"
             strokeWidth="1"
             strokeLinecap="round"
