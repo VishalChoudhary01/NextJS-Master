@@ -277,6 +277,8 @@ export function GeneratorPreview() {
   const [scrollRevision, setScrollRevision] = useState(0);
 
   const viewportRef = useRef(null);
+  const terminalFrameRef = useRef(null);
+  const terminalFrameInView = useInView(terminalFrameRef, { amount: 0.18 });
   const shouldFollowRef = useRef(true);
   const autoScrollRef = useRef(false);
   const hasPlayedRef = useRef(false);
@@ -534,12 +536,41 @@ export function GeneratorPreview() {
   return (
     <div className="relative w-full min-w-0">
       <div
-        id="hero-terminal"
-        role="region"
-        aria-label="Animated example session of the NextJS Master Setup command-line interface"
-        className="hero-terminal cli-terminal"
+        ref={terminalFrameRef}
+        className="relative isolate overflow-hidden rounded-[6px] bg-[#625C4E]/85 p-px shadow-[0_34px_88px_-48px_rgba(0,0,0,0.96),0_1px_0_rgba(255,255,255,0.04)_inset,0_0_0_1px_rgba(255,255,255,0.012)]"
       >
-        <div className="cli-terminal__chrome flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
+        {!isReduced ? (
+          <motion.div
+            aria-hidden="true"
+            initial={{ left: "50%", top: "0%" }}
+            animate={
+              terminalFrameInView
+                ? {
+                    left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                    top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                  }
+                : { left: "50%", top: "0%" }
+            }
+            transition={
+              terminalFrameInView
+                ? {
+                    duration: 12,
+                    ease: [0.37, 0, 0.63, 1],
+                    repeat: Infinity,
+                  }
+                : { duration: 0.2, ease: easeOut }
+            }
+            className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+          />
+        ) : null}
+
+        <div
+          id="hero-terminal"
+          role="region"
+          aria-label="Animated example session of the NextJS Master Setup command-line interface"
+          className="relative z-10 overflow-hidden rounded-[5px] bg-[#10100E] text-[#E6E4DD] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_0_0_1px_rgba(255,255,255,0.012)]"
+        >
+        <div className="flex items-center justify-between gap-3 border-b border-[#302E25] bg-[#191811] px-4 py-3.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex shrink-0 items-center gap-[5px]" aria-hidden="true">
               <i className="size-[7px] rounded-full bg-[#A35E56]" />
@@ -583,7 +614,7 @@ export function GeneratorPreview() {
             }
           }}
           aria-label="Scrollable terminal transcript"
-          className="cli-terminal__viewport h-[390px] overflow-y-auto px-4 py-4.5 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px]"
+          className="h-[390px] overscroll-contain overflow-y-auto px-4 py-4.5 sm:h-[430px] sm:px-5 sm:py-5 xl:h-[470px] [scrollbar-color:color-mix(in_srgb,var(--brand-primary)_55%,#514C3D)_#191811] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[9px] [&::-webkit-scrollbar-track]:bg-[#191811] [&::-webkit-scrollbar-thumb]:min-h-[36px] [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-[#191811] [&::-webkit-scrollbar-thumb]:bg-[color-mix(in_srgb,var(--brand-primary)_55%,#514C3D)] [&::-webkit-scrollbar-thumb]:bg-clip-padding [&::-webkit-scrollbar-thumb]:transition-colors [&::-webkit-scrollbar-thumb]:duration-[160ms] [&::-webkit-scrollbar-thumb:hover]:bg-brand-primary [&::-webkit-scrollbar-thumb:hover]:bg-clip-padding"
           aria-live="off"
         >
           <div className="space-y-[5px]">
@@ -603,13 +634,14 @@ export function GeneratorPreview() {
           </div>
         </div>
 
-        <div className="cli-terminal__footer flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
+        <div className="flex items-center justify-between gap-3 border-t border-[#302E25] bg-[#191811] px-4 py-2.5 sm:px-5">
           <span className="font-mono text-[8px] uppercase tracking-[0.11em] text-[#777E86] sm:text-[9px]">
             NextJS Master Setup
           </span>
           <span className="font-mono text-[8px] text-[#777E86] sm:text-[9px]">
             Illustrative CLI session
           </span>
+        </div>
         </div>
       </div>
     </div>
