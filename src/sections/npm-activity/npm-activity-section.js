@@ -185,7 +185,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   />
 
                   <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="max-w-[12.5rem] truncate text-[11px] font-semibold tracking-[-0.025em] text-foreground sm:text-[13px] lg:text-[15px]">
+                    <span className="max-w-[14rem] truncate text-[11px] font-semibold tracking-[-0.025em] text-foreground sm:text-[13px] md:text-[15px] lg:text-[16px] xl:text-[17px]">
                       nextjs-master-setup
                     </span>
 
