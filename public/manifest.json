@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "NextJS Master — Custom Next.js Project Generator",
-  "short_name": "NextJS Master",
+  "short_name": "NextJS",
   "description": "Choose your project type, stack and capabilities, then generate and validate a focused Next.js application.",
   "start_url": "/",
   "scope": "/",
