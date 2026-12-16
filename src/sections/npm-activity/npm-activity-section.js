@@ -87,7 +87,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
   return (
     <section
       aria-label="npm package and download activity"
-      className="relative isolate w-full overflow-hidden border-y border-border/55 bg-background py-4 sm:py-5"
+      className="relative isolate w-full overflow-hidden bg-background py-4 sm:py-5"
     >
       <div
         aria-hidden="true"
@@ -99,8 +99,8 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
             reduceMotion
               ? { x: "0%", opacity: 0.5 }
               : {
-                  x: ["-18%", "18%", "-18%"],
-                  opacity: [0.46, 0.72, 0.46],
+                  x: ["-5%", "5%", "-5%"],
+                  opacity: [0.72, 1, 0.72],
                 }
           }
           transition={
@@ -112,7 +112,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   repeat: Infinity,
                 }
           }
-          className="absolute -top-[154px] left-1/2 h-[300px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.16)_0%,rgba(161,122,39,0.06)_42%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.18)_0%,rgba(195,154,67,0.06)_42%,transparent_72%)]"
+          className="absolute -top-[120px] left-1/2 h-[240px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.34)_0%,rgba(161,122,39,0.14)_34%,rgba(161,122,39,0.035)_62%,transparent_78%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.38)_0%,rgba(195,154,67,0.15)_34%,rgba(195,154,67,0.04)_62%,transparent_78%)]"
         />
         <motion.div
           initial={false}
@@ -120,8 +120,8 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
             reduceMotion
               ? { x: "0%", opacity: 0.42 }
               : {
-                  x: ["16%", "-16%", "16%"],
-                  opacity: [0.4, 0.66, 0.4],
+                  x: ["4%", "-4%", "4%"],
+                  opacity: [0.68, 0.94, 0.68],
                 }
           }
           transition={
@@ -134,17 +134,17 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   repeat: Infinity,
                 }
           }
-          className="absolute -bottom-[154px] left-1/2 h-[300px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.13)_0%,rgba(161,122,39,0.045)_42%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.15)_0%,rgba(195,154,67,0.05)_42%,transparent_72%)]"
+          className="absolute -bottom-[120px] left-1/2 h-[240px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.3)_0%,rgba(161,122,39,0.12)_34%,rgba(161,122,39,0.03)_62%,transparent_78%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.34)_0%,rgba(195,154,67,0.14)_34%,rgba(195,154,67,0.035)_62%,transparent_78%)]"
         />
       </div>
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-primary/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-primary/55 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-primary/18 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-primary/40 to-transparent"
       />
 
       <motion.div
