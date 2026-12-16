@@ -4,7 +4,7 @@
 
 ## Official resources
 
-- Product website: https://nextjs-master-setup.vercel.app/
+- Product website: https://nextjs-master-setup.vercel.app
 - npm package: https://www.npmjs.com/package/nextjs-master-setup
 - CLI source repository: https://github.com/VishalChoudhary01/NextJS-Master-Setup
 - Landing-page source repository: https://github.com/VishalChoudhary01/NextJS-Master
