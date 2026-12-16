@@ -8,7 +8,7 @@ const easing = [0.22, 1, 0.36, 1];
 // Cell positions are CSS-grid coordinates, not viewport pixels. The enlarged
 // plane keeps these positions inside the visible crop at each breakpoint.
 const gridCells = [
-  // Mobile: six cells, concentrated in the lower/right negative space.
+  // Mobile: nine cells, concentrated in the lower/right negative space.
   { col: 10, row: 8, delay: 0.2, repeatDelay: 6.1, tier: "mobile" },
   { col: 13, row: 13, delay: 3.4, repeatDelay: 6.8, tier: "mobile" },
   { col: 11, row: 18, delay: 6.2, repeatDelay: 5.9, tier: "mobile" },
@@ -19,7 +19,7 @@ const gridCells = [
   { col: 8, row: 16, delay: 10.2, repeatDelay: 6.0, tier: "mobile" },
   { col: 16, row: 22, delay: 2.9, repeatDelay: 7.0, tier: "mobile" },
 
-  // Tablet adds six cells as the layout gains width.
+  // Tablet adds six cells as the layout gains width (15 total).
   { col: 17, row: 5, delay: 2.5, repeatDelay: 6.7, tier: "tablet" },
   { col: 22, row: 10, delay: 7.4, repeatDelay: 6.2, tier: "tablet" },
   { col: 19, row: 17, delay: 0.9, repeatDelay: 7.2, tier: "tablet" },
@@ -27,7 +27,7 @@ const gridCells = [
   { col: 17, row: 12, delay: 9.1, repeatDelay: 6.1, tier: "tablet" },
   { col: 26, row: 19, delay: 3.7, repeatDelay: 6.9, tier: "tablet" },
 
-  // Desktop adds eight cells across the expanded architectural field.
+  // Desktop adds ten cells across the expanded architectural field (25 total).
   { col: 27, row: 4, delay: 6.6, repeatDelay: 6.3, tier: "desktop" },
   { col: 31, row: 8, delay: 1.2, repeatDelay: 7.1, tier: "desktop" },
   { col: 35, row: 13, delay: 8.7, repeatDelay: 6.6, tier: "desktop" },
@@ -39,7 +39,7 @@ const gridCells = [
   { col: 36, row: 17, delay: 4.6, repeatDelay: 7.1, tier: "desktop" },
   { col: 29, row: 24, delay: 11.0, repeatDelay: 6.4, tier: "desktop" },
 
-  // Wide screens add six more cells without increasing mobile density.
+  // Wide screens add six more cells (31 total) without increasing mobile density.
   { col: 39, row: 6, delay: 2.1, repeatDelay: 7.2, tier: "wide" },
   { col: 43, row: 12, delay: 7.8, repeatDelay: 6.4, tier: "wide" },
   { col: 38, row: 21, delay: 4.2, repeatDelay: 7.0, tier: "wide" },
