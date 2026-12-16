@@ -79,35 +79,30 @@ const areaCount = categories.length;
 
 const capabilityVisuals = {
   build: {
-    heading: "Start with a foundation that fits your codebase.",
     image:
       "/images/capabilites/build.png",
     imagePosition: "center 48%",
     imageLabel: "PROJECT FOUNDATION",
   },
   state: {
-    heading: "Give application state a clear home.",
     image:
       "/images/capabilites/states.png",
     imagePosition: "center 52%",
     imageLabel: "STATE & DATA",
   },
   experience: {
-    heading: "Add the interaction foundations you need.",
     image:
       "/images/capabilites/experience.png",
     imagePosition: "center 50%",
     imageLabel: "INTERFACE EXPERIENCE",
   },
   forms: {
-    heading: "Choose how your forms handle input and validation.",
     image:
       "/images/capabilites/form.png",
     imagePosition: "center 48%",
     imageLabel: "FORMS & VALIDATION",
   },
   ui: {
-    heading: "Build the interface from the pieces you use.",
     image:
       "/images/capabilites/ui.png",
     imagePosition: "center 50%",
@@ -155,12 +150,12 @@ function CapabilityProgressMarker({ index, status, prefersReduced }) {
   return (
     <span
       className={
-        "relative inline-flex size-9 shrink-0 items-center justify-center overflow-visible rounded-[3px] border font-mono text-[9px] font-semibold tabular-nums transition-colors duration-200 motion-reduce:transition-none " +
+        "relative inline-flex size-9 shrink-0 items-center justify-center overflow-visible rounded-[3px] border font-mono text-[9px] font-semibold tabular-nums backdrop-blur-sm transition-colors duration-200 motion-reduce:transition-none " +
         (isActive
-          ? "border-[#EBC45D] bg-[#292316] text-[#EBC45D]"
+          ? "border-[#765300]/55 bg-[#FAF8F3]/72 text-[#765300] dark:border-[#EBC45D]/65 dark:bg-[#292316]/78 dark:text-[#EBC45D]"
           : isComplete
-            ? "border-[#A98A49]/75 bg-[#292316]/90 text-[#EBC45D]"
-            : "border-white/20 bg-[#171611]/75 text-[#C4BDAE]")
+            ? "border-[#A17A27]/45 bg-[#FAF8F3]/48 text-[#765300] dark:border-[#A98A49]/65 dark:bg-[#292316]/62 dark:text-[#EBC45D]"
+            : "border-black/15 bg-[#FAF8F3]/30 text-[#686255] dark:border-white/20 dark:bg-[#171611]/40 dark:text-[#C4BDAE]")
       }
       aria-hidden="true"
     >
@@ -176,7 +171,7 @@ function CapabilityProgressMarker({ index, status, prefersReduced }) {
           width="34.5"
           height="34.5"
           rx="2.5"
-          stroke="#EBC45D"
+          className="stroke-[#765300] dark:stroke-[#EBC45D]"
           strokeWidth="1.2"
           pathLength={1}
           initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
@@ -222,10 +217,10 @@ function CapabilityProgressStep({
         onClick={() => onSelect(category.id)}
         aria-current={isActive ? "step" : undefined}
         className={
-          "group flex min-h-12 w-full min-w-0 items-center gap-3 rounded-[3px] px-2 py-1.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EBC45D] " +
+          "group flex min-h-12 w-full min-w-0 items-center gap-3 rounded-[3px] px-2 py-1.5 text-left backdrop-blur-sm transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#765300] dark:focus-visible:outline-[#EBC45D] " +
           (isActive
-            ? "bg-[#171611]/90 text-[#F2F0E9]"
-            : "text-[#C4BDAE] hover:bg-[#171611]/65 hover:text-[#F2F0E9]")
+            ? "bg-[#FAF8F3]/72 text-[#191A1D] shadow-[0_5px_18px_-14px_rgba(20,19,15,0.42)] dark:bg-[#171611]/62 dark:text-[#F2F0E9]"
+            : "text-[#514C42] hover:bg-[#FAF8F3]/48 hover:text-[#191A1D] dark:text-[#C4BDAE] dark:hover:bg-[#171611]/42 dark:hover:text-[#F2F0E9]")
         }
       >
         <CapabilityProgressMarker
@@ -237,7 +232,7 @@ function CapabilityProgressStep({
           <span
             className={
               "block truncate text-[12px] leading-[1.35] tracking-[-0.01em] " +
-              (isActive ? "font-semibold text-[#F2F0E9]" : "font-medium")
+              (isActive ? "font-semibold text-[#191A1D] dark:text-[#F2F0E9]" : "font-medium")
             }
           >
             {category.label}
@@ -245,7 +240,7 @@ function CapabilityProgressStep({
           <span
             className={
               "mt-1 block font-mono text-[9px] uppercase leading-[1.4] tracking-[0.08em] " +
-              (isActive ? "text-[#EBC45D]" : "text-[#A8A091]")
+              (isActive ? "text-[#765300] dark:text-[#EBC45D]" : "text-[#766F60] dark:text-[#A8A091]")
             }
           >
             {String(category.items.length).padStart(2, "0")} options
@@ -255,7 +250,7 @@ function CapabilityProgressStep({
           aria-hidden="true"
           className={
             "mr-1 h-1.5 w-1.5 shrink-0 rounded-full transition-opacity " +
-            (isActive ? "bg-[#EBC45D] opacity-100" : "bg-white/50 opacity-0")
+            (isActive ? "bg-[#765300] opacity-100 dark:bg-[#EBC45D]" : "bg-black/35 opacity-0 dark:bg-white/50")
           }
         />
       </button>
@@ -275,9 +270,9 @@ function CapabilityProgressSegment({
 
   return (
     <li className="relative min-h-3 w-9 flex-1" aria-hidden="true">
-      <span className="absolute bottom-0 left-[25px] top-0 w-[2px] bg-white/20" />
+      <span className="absolute bottom-0 left-[25px] top-0 w-[2px] bg-black/15 dark:bg-white/20" />
       <motion.span
-        className="absolute bottom-0 left-[25px] top-0 w-[2px] origin-top rounded-full bg-[#EBC45D]"
+        className="absolute bottom-0 left-[25px] top-0 w-[2px] origin-top rounded-full bg-[#765300] dark:bg-[#EBC45D]"
         style={{ scaleY: prefersReduced ? 1 : segmentProgress }}
       />
     </li>
@@ -295,7 +290,7 @@ function CapabilityVisualPanel({
 
   return (
     <div className="sticky top-[104px]">
-      <div className="relative isolate flex h-[clamp(360px,calc(100svh-132px),760px)] flex-col overflow-hidden rounded-[4px] border border-[#625C4E] bg-[#14130F] shadow-[0_28px_64px_-42px_rgba(0,0,0,0.7)]">
+      <div className="relative isolate flex h-[clamp(360px,calc(100svh-132px),760px)] flex-col overflow-hidden rounded-[4px] border border-[#D8D1C4] bg-[#EAE4D8] shadow-[0_24px_56px_-38px_rgba(20,19,15,0.38)] dark:border-[#625C4E] dark:bg-[#14130F] dark:shadow-[0_28px_64px_-42px_rgba(0,0,0,0.7)]">
         {categories.map((category, index) => {
           const visual = capabilityVisuals[category.id];
           const active = index === activeIndex;
@@ -332,42 +327,31 @@ function CapabilityVisualPanel({
           );
         })}
 
-        <div className="absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(20,19,15,0.58)_0%,rgba(20,19,15,0.08)_37%,rgba(20,19,15,0.48)_57%,rgba(20,19,15,0.97)_100%)]" />
+        <div className="absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(250,248,243,0.08)_0%,rgba(250,248,243,0.01)_40%,rgba(250,248,243,0.12)_100%)] dark:bg-[linear-gradient(180deg,rgba(20,19,15,0.18)_0%,rgba(20,19,15,0.02)_38%,rgba(20,19,15,0.34)_100%)]" />
 
-        <div className="relative z-10 p-5 sm:p-6">
-          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.19em] text-[#EBC45D]">
-            {activeVisual.imageLabel}
-          </p>
-          <motion.h4
-            key={activeCategory.id + "-visual-title"}
-            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReduced ? 0 : 0.35, ease: revealEase }}
-            className="mt-3 max-w-[340px] text-[clamp(1.25rem,1.8vw,1.7rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#F2F0E9]"
-          >
-            {activeVisual.heading}
-          </motion.h4>
-          <motion.p
-            key={activeCategory.id + "-visual-summary"}
-            initial={prefersReduced ? false : { opacity: 0, y: 7 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReduced ? 0 : 0.32,
-              delay: prefersReduced ? 0 : 0.04,
-              ease: revealEase,
-            }}
-            className="mt-3 max-w-[350px] text-[11px] leading-[1.75] text-[#E0D9C9]"
-          >
-            {activeCategory.summary}
-          </motion.p>
+        <div className="absolute inset-x-4 top-4 z-10 sm:inset-x-5 sm:top-5">
+          <div className="max-w-[360px] rounded-[4px] border border-[#191A1D]/10 bg-[#FAF8F3]/78 p-4 shadow-[0_16px_38px_-26px_rgba(20,19,15,0.38)] backdrop-blur-xl dark:border-white/15 dark:bg-[#14130F]/66 sm:p-5">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-[#765300] dark:text-[#EBC45D]">
+              {activeVisual.imageLabel}
+            </p>
+            <h3
+              id="capability-library-heading"
+              className="mt-2.5 max-w-[330px] text-[clamp(1.2rem,1.65vw,1.55rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#191A1D] dark:text-[#F2F0E9]"
+            >
+              Choose the tools your project actually needs.
+            </h3>
+            <p className="mt-2.5 max-w-[340px] text-[10px] leading-[1.7] text-[#514C42] dark:text-[#D7D0C2] sm:text-[11px]">
+              Start with the codebase foundation, then add state, interface behavior, form handling and UI tools as your application calls for them.
+            </p>
+          </div>
         </div>
 
-        <div className="relative z-10 mt-auto border-t border-white/15 bg-[#14130F]/78 px-4 py-4 backdrop-blur-md sm:px-5 sm:py-5">
+        <div className="relative z-10 mt-auto border-t border-black/10 bg-[#FAF8F3]/54 px-4 py-4 backdrop-blur-xl dark:border-white/12 dark:bg-[#14130F]/56 sm:px-5 sm:py-5">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#EBC45D]">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#765300] dark:text-[#EBC45D]">
               Project options
             </p>
-            <p className="font-mono text-[9px] tabular-nums text-[#C4BDAE]">
+            <p className="font-mono text-[9px] tabular-nums text-[#625D52] dark:text-[#C4BDAE]">
               {String(activeIndex + 1).padStart(2, "0")} / {String(areaCount).padStart(2, "0")}
             </p>
           </div>
@@ -751,15 +735,12 @@ export function WhatShapesOutputSection() {
         </motion.section>
 
         <section
-          aria-labelledby="capability-library-heading"
+          aria-label="Capability library"
           className="mt-14 min-w-0 sm:mt-16"
         >
-          <header className="grid min-w-0 gap-5 border-b border-border-strong pb-6 sm:pb-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
-            <div className="min-w-0">
-              <h3
-                id="capability-library-heading"
-                className="max-w-[760px] text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.1] tracking-[-0.042em] text-foreground"
-              >
+          <header className="mb-5 flex min-w-0 flex-col gap-4 border-b border-border-strong pb-5 sm:mb-6 sm:pb-6 lg:mb-3 lg:flex-row lg:items-end lg:justify-end lg:border-0 lg:pb-0">
+            <div className="min-w-0 lg:hidden">
+              <h3 className="max-w-[760px] text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.1] tracking-[-0.042em] text-foreground">
                 Choose the tools your project actually needs.
               </h3>
               <p className="mt-3 max-w-[720px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
@@ -771,7 +752,7 @@ export function WhatShapesOutputSection() {
             </div>
 
             <div
-              className="flex w-fit items-center gap-5 border-l border-border pl-4 sm:gap-6 sm:pl-5"
+              className="flex w-fit items-center gap-5 border-l border-border pl-4 sm:gap-6 sm:pl-5 lg:ml-auto"
               aria-label="Available capability options"
             >
               <div>
