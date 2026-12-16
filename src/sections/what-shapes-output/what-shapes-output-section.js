@@ -81,35 +81,35 @@ const capabilityVisuals = {
   build: {
     heading: "Start with a foundation that fits your codebase.",
     image:
-      "https://images.unsplash.com/photo-1680700688903-99102eaa0dcf?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "/images/capabilites/build.png",
     imagePosition: "center 48%",
     imageLabel: "PROJECT FOUNDATION",
   },
   state: {
     heading: "Give application state a clear home.",
     image:
-      "https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "/images/capabilites/states.png",
     imagePosition: "center 52%",
     imageLabel: "STATE & DATA",
   },
   experience: {
     heading: "Add the interaction foundations you need.",
     image:
-      "https://images.pexels.com/photos/9841363/pexels-photo-9841363.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "/images/capabilites/experience.png",
     imagePosition: "center 50%",
     imageLabel: "INTERFACE EXPERIENCE",
   },
   forms: {
     heading: "Choose how your forms handle input and validation.",
     image:
-      "https://images.pexels.com/photos/6169648/pexels-photo-6169648.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "/images/capabilites/form.png",
     imagePosition: "center 48%",
     imageLabel: "FORMS & VALIDATION",
   },
   ui: {
     heading: "Build the interface from the pieces you use.",
     image:
-      "https://images.pexels.com/photos/38101249/pexels-photo-38101249/free-photo-of-industrial-light-switch-on-minimalist-wall.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "/images/capabilites/ui.png",
     imagePosition: "center 50%",
     imageLabel: "UI FOUNDATION",
   },
