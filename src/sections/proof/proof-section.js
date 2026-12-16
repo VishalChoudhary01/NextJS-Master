@@ -35,7 +35,7 @@ export function ProofSection() {
   return (
     <section
       aria-labelledby="real-run-title"
-      className="brand-dark-section relative isolate scroll-mt-20 overflow-hidden bg-background py-16 sm:py-20 lg:py-24"
+      className="dark relative isolate scroll-mt-20 overflow-hidden bg-background py-16 text-foreground sm:py-20 lg:py-24"
     >
       <motion.div
         aria-hidden="true"
@@ -75,7 +75,7 @@ export function ProofSection() {
             className="min-w-0"
           >
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#39372D] pb-3">
-              <h3 className="text-[10px] font-semibold uppercase tracking-[0.19em] text-[#EBC45D]">
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.19em] text-brand-primary">
                 In this recording
               </h3>
               <span className="font-mono text-[10px] tabular-nums text-[#8F897A]">
