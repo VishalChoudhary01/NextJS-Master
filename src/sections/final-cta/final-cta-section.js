@@ -77,7 +77,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
 
             <h2
               id="cta-heading"
-              className="max-w-[680px] text-[clamp(2.35rem,4.35vw,3.8rem)] font-semibold leading-[1.045] tracking-[-0.058em] text-[#F2F0E9]"
+              className="max-w-[680px] text-[clamp(2.35rem,4.35vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-[#F2F0E9]"
             >
               <motion.span
                 variants={{
@@ -91,8 +91,10 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
                 }}
                 className="block"
               >
-                Start with the project{" "}
-                <BrandGradientText>you actually need.</BrandGradientText>
+                <span className="block">Start with the project</span>
+                <span className="mt-0.5 block">
+                  <BrandGradientText>you actually need.</BrandGradientText>
+                </span>
               </motion.span>
             </h2>
 
@@ -117,43 +119,43 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
                 hidden: { opacity: 0, y: 10 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: revealEase } },
               }}
-              whileHover={prefersReduced ? undefined : { y: -2 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.992 }}
-              className="group relative mt-8 flex w-full max-w-[570px] items-center gap-3.5 overflow-hidden rounded-[4px] border border-[#625C4E]/65 bg-[linear-gradient(112deg,rgba(37,35,29,0.94)_0%,rgba(25,24,19,0.96)_58%,rgba(20,19,15,0.94)_100%)] p-3.5 text-left shadow-[0_16px_38px_-28px_rgba(0,0,0,0.9)] transition-[border-color,box-shadow,background-color] duration-300 hover:border-[#8F7136]/80 hover:shadow-[0_20px_42px_-27px_rgba(0,0,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14130F] motion-reduce:transform-none motion-reduce:transition-none"
+              whileHover={prefersReduced ? undefined : { y: -1 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.995 }}
+              className="group relative mt-7 flex w-full max-w-[520px] items-center gap-3 overflow-hidden rounded-[4px] border border-[#625C4E]/60 bg-[linear-gradient(112deg,rgba(34,32,26,0.88)_0%,rgba(25,24,19,0.92)_58%,rgba(20,19,15,0.92)_100%)] px-3.5 py-3 text-left shadow-[0_12px_30px_-26px_rgba(0,0,0,0.86)] transition-[border-color,box-shadow,background-color] duration-300 hover:border-[#8F7136]/80 hover:shadow-[0_16px_34px_-27px_rgba(0,0,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14130F] motion-reduce:transform-none motion-reduce:transition-none sm:gap-3.5"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#EBC45D]/55 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#EBC45D]/50 to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-100"
               />
 
               <motion.span
-                initial={prefersReduced ? false : { opacity: 0, scale: 0.78, rotate: -8 }}
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.84, rotate: -7 }}
                 whileInView={prefersReduced ? undefined : { opacity: 1, scale: 1, rotate: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
-                transition={{ type: "spring", stiffness: 220, damping: 18, delay: prefersReduced ? 0 : 0.22 }}
-                className="grid size-11 shrink-0 place-items-center rounded-[3px] border border-[#625C4E]/65 bg-[#10100E] shadow-[inset_0_1px_0_rgba(255,255,255,0.045),0_5px_14px_rgba(0,0,0,0.2)] sm:size-12"
+                transition={{ type: "spring", stiffness: 220, damping: 18, delay: prefersReduced ? 0 : 0.18 }}
+                className="inline-flex size-8 shrink-0 items-center justify-center"
               >
-                <SiNpm size={33} className="text-[#CB3837]" aria-hidden="true" />
+                <SiNpm size={30} className="text-[#CB3837]" aria-hidden="true" />
               </motion.span>
 
               <span className="min-w-0 flex-1">
-                <span className="mb-1.5 block font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C9B991]">
-                  Available on npm
+                <span className="mb-1 block font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C9B991]">
+                  NPM PACKAGE
                 </span>
                 <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="truncate text-[12px] font-semibold tracking-[-0.015em] text-[#F2F0E9] sm:text-[13px]">
                     nextjs-master-setup
                   </span>
                   {npmVersion ? (
-                    <span className="rounded-[2px] border border-[#625C4E]/70 bg-[#10100E]/70 px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-[#B6B1A4]">
+                    <span className="rounded-[2px] border border-[#625C4E]/75 bg-[#10100E]/55 px-1.5 py-[2px] font-mono text-[9px] tabular-nums text-[#D4C59F]">
                       v{npmVersion}
                     </span>
                   ) : null}
                 </span>
-                <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] leading-relaxed text-[#9F998B]">
+                <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] leading-relaxed text-[#9F998B]">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="size-1.5 rounded-full bg-[#A17A27]" aria-hidden="true" />
-                    Published package
+                    Published
                   </span>
                   {formattedDownloads !== null ? (
                     <>
@@ -167,18 +169,13 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
                 </span>
               </span>
 
-              <span className="ml-1 flex shrink-0 items-center gap-2 self-stretch border-l border-[#625C4E]/55 pl-3 sm:pl-4">
-                <span className="hidden font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-[#9F998B] sm:inline">
-                  Explore
-                </span>
-                <motion.span
-                  whileHover={prefersReduced ? undefined : { x: 2, y: -2 }}
-                  transition={{ duration: 0.22, ease: revealEase }}
-                  className="grid size-7 place-items-center rounded-[2px] border border-[#625C4E]/55 bg-[#10100E]/65 text-[#C9B991] transition-colors duration-200 group-hover:border-[#8F7136]/75 group-hover:text-[#EBC45D]"
-                >
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </motion.span>
-              </span>
+              <motion.span
+                whileHover={prefersReduced ? undefined : { x: 3, y: -1 }}
+                transition={{ duration: 0.22, ease: revealEase }}
+                className="ml-1 grid size-8 shrink-0 place-items-center text-[#AFA58D] transition-colors duration-200 group-hover:text-[#EBC45D]"
+              >
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </motion.span>
             </motion.a>
           </motion.div>
 
