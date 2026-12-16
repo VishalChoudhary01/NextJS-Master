@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { SlidersHorizontal } from "lucide-react";
+import { Blocks, SlidersHorizontal } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { categories } from "@/sections/capabilities/capabilities.data";
@@ -832,6 +832,26 @@ export function WhatShapesOutputSection() {
         >
           <header className="grid min-w-0 gap-5 border-b border-border-strong pb-6 sm:pb-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
             <div className="min-w-0">
+              <motion.div
+                initial={prefersReduced ? "visible" : "hidden"}
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.45 }}
+                className="mb-3"
+              >
+                <SectionEyebrow
+                  icon={Blocks}
+                  label="Capabilities"
+                  tone="accent"
+                  variants={{
+                    hidden: { opacity: 0, y: 7 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.36, ease: revealEase },
+                    },
+                  }}
+                />
+              </motion.div>
               <h3
                 id="capability-library-heading"
                 className="max-w-[760px] text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.1] tracking-[-0.042em] text-foreground"
