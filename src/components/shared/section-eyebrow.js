@@ -11,6 +11,12 @@ const glyphVariants = {
     y: 0,
     transition: { type: "spring", stiffness: 250, damping: 18, mass: 0.55 },
   },
+  hover: {
+    scale: 1.1,
+    rotate: 8,
+    y: -1,
+    transition: { type: "spring", stiffness: 420, damping: 15, mass: 0.35 },
+  },
 };
 
 const glyphVariantsReduced = {
@@ -43,20 +49,25 @@ export function SectionEyebrow({ icon: Icon, label, variants, tone = "default", 
   const prefersReduced = Boolean(useReducedMotion());
 
   return (
-    <motion.div variants={variants} className={`flex items-center gap-2.5 ${className}`}>
-      <motion.span
-        variants={prefersReduced ? glyphVariantsReduced : glyphVariants}
-        aria-hidden="true"
-        className={`inline-flex shrink-0 ${toneClasses[tone] || toneClasses.default}`}
+    <motion.div variants={variants} className={`flex items-center ${className}`}>
+      <motion.div
+        whileHover={prefersReduced ? undefined : "hover"}
+        className="inline-flex items-center gap-2.5"
       >
-        <Icon size={15} strokeWidth={1.7} />
-      </motion.span>
-      <motion.span
-        variants={prefersReduced ? labelVariantsReduced : labelVariants}
-        className={`font-mono text-[9px] font-medium uppercase tracking-[0.17em] sm:text-[10px] ${toneClasses[tone] || toneClasses.default}`}
-      >
-        {label}
-      </motion.span>
+        <motion.span
+          variants={prefersReduced ? glyphVariantsReduced : glyphVariants}
+          aria-hidden="true"
+          className={`inline-flex shrink-0 ${toneClasses[tone] || toneClasses.default}`}
+        >
+          <Icon size={15} strokeWidth={1.7} />
+        </motion.span>
+        <motion.span
+          variants={prefersReduced ? labelVariantsReduced : labelVariants}
+          className={`font-mono text-[9px] font-medium uppercase tracking-[0.17em] sm:text-[10px] ${toneClasses[tone] || toneClasses.default}`}
+        >
+          {label}
+        </motion.span>
+      </motion.div>
     </motion.div>
   );
 }
