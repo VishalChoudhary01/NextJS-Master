@@ -94,34 +94,45 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       <div className="relative mx-auto w-full max-w-[1600px] px-1 sm:px-2">
         <div
           ref={activityFrameRef}
-          className="relative isolate overflow-hidden rounded-[6px] bg-[#625C4E]/85 p-px"
+          className="relative isolate overflow-hidden rounded-[6px] bg-[#625C4E]/70 p-[2px]"
         >
           {!reduceMotion ? (
-            <motion.div
+            <div
               aria-hidden="true"
-              initial={{ left: "50%", top: "0%" }}
-              animate={
-                activityFrameInView
-                  ? {
-                      left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
-                      top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
-                    }
-                  : { left: "50%", top: "0%" }
-              }
-              transition={
-                activityFrameInView
-                  ? {
-                      duration: 12,
-                      ease: [0.37, 0, 0.63, 1],
-                      repeat: Infinity,
-                    }
-                  : { duration: 0.2, ease: rollEase }
-              }
-              className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
-            />
+              className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px]"
+              style={{
+                WebkitMask:
+                  "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                WebkitMaskComposite: "xor",
+                mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                maskComposite: "exclude",
+              }}
+            >
+              <motion.div
+                initial={{ left: "50%", top: "0%" }}
+                animate={
+                  activityFrameInView
+                    ? {
+                        left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                        top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                      }
+                    : { left: "50%", top: "0%" }
+                }
+                transition={
+                  activityFrameInView
+                    ? {
+                        duration: 12,
+                        ease: [0.37, 0, 0.63, 1],
+                        repeat: Infinity,
+                      }
+                    : { duration: 0.2, ease: rollEase }
+                }
+                className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+              />
+            </div>
           ) : null}
 
-          <div className="relative z-10 overflow-hidden rounded-[5px] bg-[#F4F0E7] dark:bg-[#10100E]">
+          <div className="relative z-10 overflow-hidden rounded-[4px] bg-[#F4F0E7]/80 backdrop-blur-xl dark:bg-[#10100E]/80">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 7 }}
               whileInView={{ opacity: 1, y: 0 }}
