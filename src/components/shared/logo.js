@@ -19,13 +19,13 @@ export function Logo({ size = "default", className = "", inverse = false }) {
       initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={"flex w-max shrink-0 items-center gap-0 whitespace-nowrap " + className}
+      className={"flex w-max shrink-0 items-center gap-2 whitespace-nowrap font-sans " + className}
       role="img"
-      aria-label="Next.js Master"
+      aria-label="NextJS Master"
     >
       {inverse ? (
         <Image
-          src="/brand/logo/symbol-pale-brass.svg"
+          src="/brand/logo/symbol-pale-brass.svg?v=6"
           alt=""
           width={scale.image}
           height={scale.image}
@@ -35,7 +35,7 @@ export function Logo({ size = "default", className = "", inverse = false }) {
       ) : (
         <>
           <Image
-            src="/brand/logo/symbol-brass.svg"
+            src="/brand/logo/symbol-brass.svg?v=6"
             alt=""
             width={scale.image}
             height={scale.image}
@@ -43,7 +43,7 @@ export function Logo({ size = "default", className = "", inverse = false }) {
             priority
           />
           <Image
-            src="/brand/logo/symbol-pale-brass.svg"
+            src="/brand/logo/symbol-pale-brass.svg?v=6"
             alt=""
             width={scale.image}
             height={scale.image}
@@ -53,17 +53,17 @@ export function Logo({ size = "default", className = "", inverse = false }) {
         </>
       )}
 
-      <span className="-ml-[1px] inline-flex shrink-0 items-baseline gap-[7px] whitespace-nowrap leading-none tracking-[-0.045em]">
+      <span className="inline-flex shrink-0 items-baseline gap-[6px] whitespace-nowrap leading-none">
         <span
           className={
             scale.text +
-            " font-bold " +
+            " font-semibold tracking-[-0.04em] " +
             (inverse ? "text-[#F2F0E9]" : "text-[#191A1D] dark:text-[#F2F0E9]")
           }
         >
-          ext.js
+          NextJS
         </span>
-        <BrandGradientText className={scale.text + " font-extrabold"}>
+        <BrandGradientText className={scale.text + " font-bold tracking-[-0.04em]"}>
           Master
         </BrandGradientText>
       </span>
