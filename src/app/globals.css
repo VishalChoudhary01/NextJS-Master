@@ -313,19 +313,6 @@ samp {
 }
 
 
-.hero-terminal {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface-raised);
-  box-shadow: 0 24px 70px -44px rgba(20, 19, 15, 0.45);
-}
-
-.dark .hero-terminal {
-  box-shadow: 0 28px 80px -48px rgba(0, 0, 0, 0.9);
-}
-
 .terminal-pane {
   overflow: hidden;
   border: 1px solid #49453B;
@@ -409,70 +396,7 @@ samp {
 }
 
 
-/* Hero terminal: warm Ink surface, close to black */
-.hero-terminal {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #39372D;
-  border-radius: 6px;
-  background: #10100E;
-  color: #E6E4DD;
-  box-shadow:
-    0 30px 76px -46px rgba(0, 0, 0, 0.88),
-    0 1px 0 rgba(255, 255, 255, 0.045) inset,
-    0 0 0 1px rgba(255, 255, 255, 0.012);
-}
 
-.dark .hero-terminal {
-  border-color: #39372D;
-  background: #10100E;
-  box-shadow:
-    0 34px 88px -48px rgba(0, 0, 0, 0.96),
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 0 0 1px rgba(255, 255, 255, 0.012);
-}
-
-.cli-terminal__chrome,
-.cli-terminal__footer {
-  background: #191811;
-}
-
-.cli-terminal__chrome {
-  border-bottom: 1px solid #302E25;
-}
-
-.cli-terminal__footer {
-  border-top: 1px solid #302E25;
-}
-
-.cli-terminal__viewport {
-  background: #10100E;
-  overscroll-behavior: contain;
-  scrollbar-color: color-mix(in srgb, var(--brand-primary) 55%, #514C3D) #191811;
-  scrollbar-width: thin;
-}
-
-.cli-terminal__viewport::-webkit-scrollbar {
-  width: 9px;
-}
-
-.cli-terminal__viewport::-webkit-scrollbar-track {
-  background: #191811;
-}
-
-.cli-terminal__viewport::-webkit-scrollbar-thumb {
-  min-height: 36px;
-  border: 2px solid #191811;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--brand-primary) 55%, #514C3D);
-  background-clip: padding-box;
-  transition: background-color 160ms ease;
-}
-
-.cli-terminal__viewport::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-primary);
-  background-clip: padding-box;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .wizard-progress-panel[data-active="true"] {
