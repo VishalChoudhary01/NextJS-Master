@@ -92,6 +92,18 @@ export const metadata = {
         media: "(prefers-color-scheme: dark)",
       },
       {
+        url: "/icons?size=16&theme=light&v=6",
+        type: "image/png",
+        sizes: "16x16",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons?size=16&theme=dark&v=6",
+        type: "image/png",
+        sizes: "16x16",
+        media: "(prefers-color-scheme: dark)",
+      },
+      {
         url: "/icons?size=32&theme=light&v=6",
         type: "image/png",
         sizes: "32x32",
