@@ -1,4 +1,10 @@
+"use client";
+
+import { useId, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { MessageCircleQuestion, Plus } from "lucide-react";
 import { Container } from "@/components/common/container";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { siteConfig } from "@/config/site";
 
 const questions = [
@@ -44,35 +50,110 @@ const questions = [
   },
 ];
 
+const easing = [0.22, 1, 0.36, 1];
+
+const headerStagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.075,
+      delayChildren: 0.035,
+    },
+  },
+};
+
+const listStagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.045,
+      delayChildren: 0.04,
+    },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 9 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.42, ease: easing },
+  },
+};
+
+const staticReveal = {
+  hidden: { opacity: 1, y: 0 },
+  visible: { opacity: 1, y: 0 },
+};
+
 export function ProductFaqSection() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const [openItems, setOpenItems] = useState({});
+  const faqId = useId();
+
+  const revealVariants = prefersReducedMotion ? staticReveal : fadeUp;
+  const staggerVariants = prefersReducedMotion
+    ? { hidden: {}, visible: {} }
+    : headerStagger;
+  const listVariants = prefersReducedMotion
+    ? { hidden: {}, visible: {} }
+    : listStagger;
+
+  function toggleQuestion(index) {
+    setOpenItems((current) => ({
+      ...current,
+      [index]: !current[index],
+    }));
+  }
+
   return (
     <section
       id="product-faq"
       aria-labelledby="product-faq-heading"
-      className="bg-background py-16 sm:py-18 lg:py-22"
+      className="bg-background py-14 sm:py-16 lg:py-20"
     >
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-16">
-          <header className="max-w-xl">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
-              Product questions
-            </p>
-            <h2
+        <div className="grid gap-7 sm:gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start lg:gap-16">
+          <motion.header
+            variants={staggerVariants}
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="max-w-xl"
+          >
+            <SectionEyebrow
+              icon={MessageCircleQuestion}
+              label="Product questions"
+              tone="accent"
+              variants={revealVariants}
+              className="mb-3 sm:mb-4"
+            />
+
+            <motion.h2
               id="product-faq-heading"
-              className="mt-4 text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
+              variants={revealVariants}
+              className="max-w-[18ch] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
             >
               Clear answers before you generate.
-            </h2>
-            <p className="mt-4 max-w-md text-[14px] leading-[1.8] text-muted sm:text-[15px]">
+            </motion.h2>
+
+            <motion.p
+              variants={revealVariants}
+              className="mt-3 max-w-md text-[14px] leading-[1.75] text-muted sm:mt-4 sm:text-[15px]"
+            >
               Learn what the CLI creates, which tools you can select, and how
               it checks the generated Next.js project.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-semibold">
+            </motion.p>
+
+            <motion.div
+              variants={revealVariants}
+              className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] font-semibold sm:mt-5"
+            >
               <a
                 href={siteConfig.links.npm}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-primary underline-offset-4 transition-colors hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                className="inline-flex min-h-9 items-center text-brand-primary underline-offset-4 transition-colors hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 View the npm package
               </a>
@@ -80,42 +161,96 @@ export function ProductFaqSection() {
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                className="inline-flex min-h-9 items-center text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 Explore the source
               </a>
-            </div>
-          </header>
+            </motion.div>
+          </motion.header>
 
-          <div className="min-w-0 border-t border-border/75">
-            {questions.map((item, index) => (
-              <details
-                key={item.question}
-                className="group border-b border-border/75 py-4 sm:py-[18px]"
-              >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-left text-[13px] font-semibold leading-[1.5] text-foreground outline-none transition-colors hover:text-brand-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-[14px] [&::-webkit-details-marker]:hidden">
-                  <span className="flex min-w-0 items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="pt-px font-mono text-[10px] font-medium tabular-nums text-brand-primary/75"
+          <motion.div
+            variants={listVariants}
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.12 }}
+            className="min-w-0 border-t border-border/75"
+          >
+            {questions.map((item, index) => {
+              const isOpen = Boolean(openItems[index]);
+              const buttonId = `${faqId}-question-${index}`;
+              const panelId = `${faqId}-answer-${index}`;
+
+              return (
+                <motion.div
+                  key={item.question}
+                  variants={revealVariants}
+                  className="border-b border-border/75"
+                >
+                  <h3 className="m-0">
+                    <button
+                      id={buttonId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleQuestion(index)}
+                      className="group flex min-h-12 w-full items-center justify-between gap-4 py-3.5 text-left text-[13px] font-semibold leading-[1.5] text-foreground outline-none transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-primary sm:gap-5 sm:py-4 sm:text-[14px]"
                     >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>{item.question}</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 font-normal text-[18px] leading-none text-muted transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                      <span className="flex min-w-0 items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="w-6 shrink-0 pt-px font-mono text-[10px] font-medium tabular-nums text-brand-primary/75 sm:text-[11px]"
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0">{item.question}</span>
+                      </span>
+
+                      <motion.span
+                        aria-hidden="true"
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : { duration: 0.24, ease: easing }
+                        }
+                        className="inline-flex size-7 shrink-0 items-center justify-center text-muted"
+                      >
+                        <Plus size={17} strokeWidth={1.6} />
+                      </motion.span>
+                    </button>
+                  </h3>
+
+                  <motion.div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                    initial={false}
+                    animate={{
+                      height: isOpen ? "auto" : 0,
+                      opacity: isOpen ? 1 : 0,
+                      y: isOpen ? 0 : -3,
+                    }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            height: { duration: 0.34, ease: easing },
+                            opacity: { duration: isOpen ? 0.24 : 0.16, ease: easing },
+                            y: { duration: 0.24, ease: easing },
+                          }
+                    }
+                    className="overflow-hidden"
                   >
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 max-w-[680px] pl-8 text-[12px] leading-[1.8] text-muted sm:text-[13px]">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+                    <p className="max-w-[680px] pb-4 pl-9 pr-2 text-[12px] leading-[1.8] text-muted sm:pb-5 sm:pl-11 sm:pr-8 sm:text-[13px]">
+                      {item.answer}
+                    </p>
+                  </motion.div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </div>
       </Container>
     </section>
