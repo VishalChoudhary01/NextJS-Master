@@ -6,9 +6,9 @@
 </picture>
 
 <p>
-  <a href="https://nextjs-master.dev">Landing page</a>
+  <a href="nextjs-master-setup.vercel.app">Landing page</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/VishalChoudhary01/NextJS-Master">GitHub repository</a>
+  <a href="https://github.com/VishalChoudhary01/NextJS-Master-Setup">GitHub repository</a>
   &nbsp;·&nbsp;
   <a href="https://www.npmjs.com/package/nextjs-master-setup">npm package</a>
 </p>
