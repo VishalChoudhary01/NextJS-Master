@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
 const easing = [0.22, 1, 0.36, 1];
-const opacityCycle = [0.72, 0.86, 1, 0.86, 0.72];
-const restingCell = { opacity: 0.78 };
+const restingCell = { opacity: 1 };
 
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -58,17 +57,17 @@ function createRandomCells(gridElement) {
 function FilledCell({ cell, shouldAnimate }) {
   return (
     <motion.div
-      initial={restingCell}
-      animate={shouldAnimate ? { opacity: opacityCycle } : restingCell}
+      initial={{ opacity: 0 }}
+      animate={shouldAnimate ? { opacity: [0, 1] } : restingCell}
       transition={
         shouldAnimate
           ? {
-              duration: 3.2,
+              duration: 2.4,
               delay: cell.delay,
               repeat: Infinity,
+              repeatType: "reverse",
               repeatDelay: cell.repeatDelay,
               ease: easing,
-              times: [0, 0.2, 0.5, 0.8, 1],
             }
           : { duration: 0.2 }
       }
