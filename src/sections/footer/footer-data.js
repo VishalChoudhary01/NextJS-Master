@@ -1,5 +1,8 @@
-const github = "https://github.com/VishalChoudhary01/NextJS-Master";
-const npm = "https://www.npmjs.com/package/nextjs-master-setup";
+import { siteConfig } from "@/config/site";
+
+const github = siteConfig.links.github;
+const landingRepository = siteConfig.links.landingRepository;
+const npm = siteConfig.links.npm;
 
 export const navGroups = [
   {
@@ -8,13 +11,15 @@ export const navGroups = [
       { href: "#hero-terminal", label: "Explore the CLI" },
       { href: "#workflow-heading", label: "How it works" },
       { href: "#capabilities-heading", label: "What shapes output" },
+      { href: "#product-faq-heading", label: "Product questions" },
     ],
   },
   {
     label: "Resources",
     links: [
       { href: npm, label: "npm package" },
-      { href: github, label: "GitHub repository" },
+      { href: github, label: "CLI source repository" },
+      { href: landingRepository, label: "Landing page source" },
     ],
   },
   {
