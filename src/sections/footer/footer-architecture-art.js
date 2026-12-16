@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 const lineGroupVariants = {
   hidden: {},
@@ -33,9 +34,98 @@ const planeVariants = {
   },
 };
 
+const restTransition = {
+  y: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+};
+
+const bottomFloat = {
+  y: [0, 0, -1.5, -1.5, 0, 0],
+};
+
+const bottomFloatTransition = {
+  y: {
+    duration: 5.6,
+    times: [0, 0.12, 0.46, 0.6, 0.9, 1],
+    ease: "easeInOut",
+    repeat: Infinity,
+    repeatType: "loop",
+    delay: 0.08,
+  },
+};
+
+const middleFloat = {
+  y: [0, 0, -2.5, -2.5, 0, 0],
+};
+
+const middleFloatTransition = {
+  y: {
+    duration: 5,
+    times: [0, 0.12, 0.46, 0.6, 0.9, 1],
+    ease: "easeInOut",
+    repeat: Infinity,
+    repeatType: "loop",
+    delay: 0.22,
+  },
+};
+
+const topFloat = {
+  y: [0, 0, -4, -4, 0, 0],
+};
+
+const topFloatTransition = {
+  y: {
+    duration: 4.4,
+    times: [0, 0.12, 0.46, 0.6, 0.9, 1],
+    ease: "easeInOut",
+    repeat: Infinity,
+    repeatType: "loop",
+    delay: 0.36,
+  },
+};
+
+function FloatingSlab({
+  children,
+  active,
+  motionValues,
+  motionTransition,
+}) {
+  return (
+    <motion.g
+      animate={active ? motionValues : { y: 0 }}
+      transition={active ? motionTransition : restTransition}
+    >
+      {children}
+    </motion.g>
+  );
+}
+
+function SlabOutlines({ hasEntered, children }) {
+  return (
+    <motion.g
+      variants={lineGroupVariants}
+      initial="hidden"
+      animate={hasEntered ? "visible" : "hidden"}
+    >
+      {children}
+    </motion.g>
+  );
+}
+
 export function FooterArchitectureArt({ variants, className = "" }) {
+  const artRef = useRef(null);
+  const isInView = useInView(artRef, { once: false, amount: 0.12 });
+  const reducedMotion = useReducedMotion();
+  const prefersReduced = reducedMotion ?? false;
+  const [hasEntered, setHasEntered] = useState(false);
+  const shouldFloat = isInView && !prefersReduced;
+
+  useEffect(() => {
+    if (isInView) setHasEntered(true);
+  }, [isInView]);
+
   return (
     <motion.div
+      ref={artRef}
       variants={variants || planeVariants}
       className={"w-full max-w-[390px] justify-self-end " + className}
       aria-hidden="true"
@@ -67,84 +157,140 @@ export function FooterArchitectureArt({ variants, className = "" }) {
           </linearGradient>
         </defs>
 
-        <g>
-          <path
-            d="M34 204 246 130 586 205 370 281 34 204Z"
-            fill="url(#footer-plane-top)"
-          />
-          <path
-            d="M34 204v22l336 73v-18L34 204Z"
-            fill="url(#footer-plane-side)"
-          />
-          <path
-            d="M586 205v21l-216 73v-18l216-76Z"
-            fill="#A17A27"
-            fillOpacity=".035"
-          />
-          <path
-            d="M91 157 276 91 518 148 333 216 91 157Z"
-            fill="url(#footer-plane-top)"
-          />
-          <path
-            d="M91 157v15l242 59v-15L91 157Z"
-            fill="#A17A27"
-            fillOpacity=".055"
-          />
-          <path
-            d="M518 148v15l-185 68v-15l185-68Z"
-            fill="#A17A27"
-            fillOpacity=".045"
-          />
-          <path
-            d="m253 87 136-48 151 35-138 49-149-36Z"
-            fill="#EBC45D"
-            fillOpacity=".055"
-          />
-          <path
-            d="M253 87v12l149 36V123L253 87Z"
-            fill="#A17A27"
-            fillOpacity=".075"
-          />
-          <path
-            d="M540 74v13l-138 48v-13l138-48Z"
-            fill="#A17A27"
-            fillOpacity=".06"
-          />
-        </g>
+        <FloatingSlab
+          active={shouldFloat}
+          motionValues={bottomFloat}
+          motionTransition={bottomFloatTransition}
+        >
+          <g>
+            <path
+              d="M34 204 246 130 586 205 370 281 34 204Z"
+              fill="url(#footer-plane-top)"
+            />
+            <path
+              d="M34 204v22l336 73v-18L34 204Z"
+              fill="url(#footer-plane-side)"
+            />
+            <path
+              d="M586 205v21l-216 73v-18l216-76Z"
+              fill="#A17A27"
+              fillOpacity=".035"
+            />
+          </g>
 
-        <motion.g variants={lineGroupVariants}>
+          <SlabOutlines hasEntered={hasEntered}>
+            <motion.path
+              variants={lineVariants}
+              d="M34 204 246 130 586 205 370 281 34 204Z"
+              stroke="#B99A5B"
+              strokeWidth="1.15"
+              strokeLinejoin="round"
+            />
+            <motion.path
+              variants={lineVariants}
+              d="M151 183v40m112-71v77m114-66v64m100-87v48M34 226l336 73 216-73"
+              stroke="#A17A27"
+              strokeWidth="1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </SlabOutlines>
+
+          <g fill="#EBC45D">
+            <circle cx="34" cy="204" r="2.6" fillOpacity=".8" />
+            <circle cx="246" cy="130" r="2.2" fillOpacity=".72" />
+            <circle cx="586" cy="205" r="2.6" fillOpacity=".72" />
+            <circle cx="370" cy="281" r="2.4" fillOpacity=".85" />
+          </g>
+        </FloatingSlab>
+
+        <FloatingSlab
+          active={shouldFloat}
+          motionValues={middleFloat}
+          motionTransition={middleFloatTransition}
+        >
+          <g>
+            <path
+              d="M91 157 276 91 518 148 333 216 91 157Z"
+              fill="url(#footer-plane-top)"
+            />
+            <path
+              d="M91 157v15l242 59v-15L91 157Z"
+              fill="#A17A27"
+              fillOpacity=".055"
+            />
+            <path
+              d="M518 148v15l-185 68v-15l185-68Z"
+              fill="#A17A27"
+              fillOpacity=".045"
+            />
+          </g>
+
+          <SlabOutlines hasEntered={hasEntered}>
+            <motion.path
+              variants={lineVariants}
+              d="M91 157 276 91 518 148 333 216 91 157Z"
+              stroke="#D1AD5A"
+              strokeWidth="1.05"
+              strokeLinejoin="round"
+            />
+            <motion.path
+              variants={lineVariants}
+              d="M91 157v15l242 59m185-83v15l-185 68"
+              stroke="#A17A27"
+              strokeWidth="1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </SlabOutlines>
+
+          <g fill="#EBC45D">
+            <circle cx="276" cy="91" r="2.1" fillOpacity=".64" />
+          </g>
+        </FloatingSlab>
+
+        <FloatingSlab
+          active={shouldFloat}
+          motionValues={topFloat}
+          motionTransition={topFloatTransition}
+        >
+          <g>
+            <path
+              d="m253 87 136-48 151 35-138 49-149-36Z"
+              fill="#EBC45D"
+              fillOpacity=".055"
+            />
+            <path
+              d="M253 87v12l149 36V123L253 87Z"
+              fill="#A17A27"
+              fillOpacity=".075"
+            />
+            <path
+              d="M540 74v13l-138 48v-13l138-48Z"
+              fill="#A17A27"
+              fillOpacity=".06"
+            />
+          </g>
+
+          <SlabOutlines hasEntered={hasEntered}>
+            <motion.path
+              variants={lineVariants}
+              d="m253 87 136-48 151 35-138 49-149-36Z"
+              stroke="#EBC45D"
+              strokeWidth="1.05"
+              strokeLinejoin="round"
+            />
+          </SlabOutlines>
+
+          <g fill="#EBC45D">
+            <circle cx="540" cy="74" r="2.4" fillOpacity=".75" />
+          </g>
+        </FloatingSlab>
+
+        <SlabOutlines hasEntered={hasEntered}>
           <motion.path
             variants={lineVariants}
-            d="M34 204 246 130 586 205 370 281 34 204Z"
-            stroke="#B99A5B"
-            strokeWidth="1.15"
-            strokeLinejoin="round"
-          />
-          <motion.path
-            variants={lineVariants}
-            d="M91 157 276 91 518 148 333 216 91 157Z"
-            stroke="#D1AD5A"
-            strokeWidth="1.05"
-            strokeLinejoin="round"
-          />
-          <motion.path
-            variants={lineVariants}
-            d="m253 87 136-48 151 35-138 49-149-36Z"
-            stroke="#EBC45D"
-            strokeWidth="1.05"
-            strokeLinejoin="round"
-          />
-          <motion.path
-            variants={lineVariants}
-            d="M91 157v15l242 59m185-83v15l-185 68m-80-62v-53m136 86v-64m-73-34v-45m151 35v-13"
-            stroke="#A17A27"
-            strokeWidth="1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <motion.path
-            variants={lineVariants}
-            d="M151 183v40m112-71v77m114-66v64m100-87v48M34 226l336 73 216-73"
+            d="M253 87v12m136-60v99m-73-34v-45m151 35v-13"
             stroke="#A17A27"
             strokeWidth="1"
             strokeLinecap="round"
@@ -166,16 +312,7 @@ export function FooterArchitectureArt({ variants, className = "" }) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-        </motion.g>
-
-        <g fill="#EBC45D">
-          <circle cx="34" cy="204" r="2.6" fillOpacity=".8" />
-          <circle cx="246" cy="130" r="2.2" fillOpacity=".72" />
-          <circle cx="586" cy="205" r="2.6" fillOpacity=".72" />
-          <circle cx="370" cy="281" r="2.4" fillOpacity=".85" />
-          <circle cx="276" cy="91" r="2.1" fillOpacity=".64" />
-          <circle cx="540" cy="74" r="2.4" fillOpacity=".75" />
-        </g>
+        </SlabOutlines>
       </motion.svg>
     </motion.div>
   );

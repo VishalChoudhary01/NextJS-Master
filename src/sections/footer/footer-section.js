@@ -41,7 +41,7 @@ export function FooterSection() {
   return (
     <footer
       aria-label="Site footer"
-      className="brand-dark-section relative isolate overflow-hidden border-t border-[#49453B]"
+      className="relative isolate overflow-hidden border-t border-[#49453B] bg-[#14130F] text-[#F2F0E9]"
     >
       <Container>
         <motion.div
