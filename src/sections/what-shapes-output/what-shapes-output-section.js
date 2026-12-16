@@ -162,12 +162,11 @@ function CapabilityLibraryStats({ areaCount, capabilityCount, prefersReduced }) 
         duration: prefersReduced ? 0 : 0.48,
         ease: revealEase,
       }}
-      className="flex w-full items-end gap-6 border-t border-border/80 pt-4 sm:gap-8 lg:w-auto lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
+      className="flex w-full items-end gap-5 border-t border-border/80 pt-4 sm:gap-7 lg:w-auto lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
       aria-label={`${String(areaCount).padStart(2, "0")} areas and ${String(capabilityCount).padStart(2, "0")} available options`}
     >
       <div className="min-w-0">
-        <span className="mb-2 block h-px w-6 bg-brand-primary/75" aria-hidden="true" />
-        <p className="whitespace-nowrap text-[clamp(2.55rem,4vw,3.65rem)] font-medium leading-none tracking-[-0.075em] text-foreground">
+        <p className="whitespace-nowrap text-[clamp(1.9rem,2.5vw,2.25rem)] font-medium leading-[0.95] tracking-[-0.065em] text-foreground">
           <RollingMetricDigits
             value={areaCount}
             isInView={isInView}
@@ -175,16 +174,16 @@ function CapabilityLibraryStats({ areaCount, capabilityCount, prefersReduced }) 
             delay={0.24}
           />
         </p>
-        <p className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+        <p className="mt-2 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.13em] text-muted">
+          <span className="h-px w-3 bg-brand-primary/75" aria-hidden="true" />
           Areas
         </p>
       </div>
 
-      <span className="mb-1 h-11 w-px shrink-0 bg-border" aria-hidden="true" />
+      <span className="mb-0.5 h-9 w-px shrink-0 bg-border" aria-hidden="true" />
 
       <div className="min-w-0">
-        <span className="mb-2 block h-px w-6 bg-brand-primary/75" aria-hidden="true" />
-        <p className="whitespace-nowrap text-[clamp(2.55rem,4vw,3.65rem)] font-medium leading-none tracking-[-0.075em] text-foreground">
+        <p className="whitespace-nowrap text-[clamp(1.9rem,2.5vw,2.25rem)] font-medium leading-[0.95] tracking-[-0.065em] text-foreground">
           <RollingMetricDigits
             value={capabilityCount}
             isInView={isInView}
@@ -193,6 +192,7 @@ function CapabilityLibraryStats({ areaCount, capabilityCount, prefersReduced }) 
           />
         </p>
         <p className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <span className="h-px w-3 bg-brand-primary/75" aria-hidden="true" />
           Options
         </p>
       </div>
