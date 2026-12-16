@@ -57,13 +57,13 @@ export function Logo({ size = "default", className = "", inverse = false }) {
         <span
           className={
             scale.text +
-            " font-semibold tracking-[-0.04em] " +
+            " font-medium tracking-[-0.04em] " +
             (inverse ? "text-[#F2F0E9]" : "text-[#191A1D] dark:text-[#F2F0E9]")
           }
         >
           NextJS
         </span>
-        <BrandGradientText className={scale.text + " font-bold tracking-[-0.04em]"}>
+        <BrandGradientText className={scale.text + " font-semibold tracking-[-0.04em]"}>
           Master
         </BrandGradientText>
       </span>
