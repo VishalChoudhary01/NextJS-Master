@@ -4,85 +4,71 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
 const easing = [0.22, 1, 0.36, 1];
-
-// Generate a fresh, sparse cell pattern on each page load.
-// Each responsive tier gets its own column range so cells stay distributed.
-const gridTiers = [
-  { tier: "mobile", minCount: 6, maxCount: 8, minCol: 5, maxCol: 15 },
-  { tier: "tablet", minCount: 3, maxCount: 5, minCol: 16, maxCol: 26 },
-  { tier: "desktop", minCount: 5, maxCount: 7, minCol: 27, maxCol: 39 },
-  { tier: "wide", minCount: 3, maxCount: 4, minCol: 40, maxCol: 51 },
-];
+const opacityCycle = [0.72, 0.86, 1, 0.86, 0.72];
+const restingCell = { opacity: 0.78 };
 
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function createRandomCells() {
-  const occupied = new Set();
+// Sample unique positions from the real rendered grid instead of guessing
+// fixed column ranges for each breakpoint.
+function createRandomCells(gridElement) {
+  const cellSize =
+    Number.parseFloat(
+      getComputedStyle(gridElement).getPropertyValue("--hero-grid-cell"),
+    ) || 40;
 
-  return gridTiers.flatMap(({ tier, minCount, maxCount, minCol, maxCol }) => {
-    const cells = [];
-    const targetCount = randomInt(minCount, maxCount);
-    let attempts = 0;
+  const columns = Math.floor(gridElement.clientWidth / cellSize);
+  const rows = Math.floor(gridElement.clientHeight / cellSize);
+  const totalCells = columns * rows;
 
-    while (cells.length < targetCount && attempts < targetCount * 30) {
-      attempts += 1;
+  if (!columns || !rows || !totalCells) return [];
 
-      const col = randomInt(minCol, maxCol);
-      const row = randomInt(4, 29);
-      const position = `${col}-${row}`;
+  // Fill roughly 5.5% of the available grid, with a useful minimum and cap.
+  const count = Math.min(
+    totalCells,
+    Math.min(110, Math.max(32, Math.round(totalCells * 0.055))),
+  );
 
-      if (occupied.has(position)) continue;
-      occupied.add(position);
+  // Partial Fisher-Yates shuffle gives unique, evenly distributed positions.
+  const positions = Array.from({ length: totalCells }, (_, index) => index);
+  const cells = [];
 
-      cells.push({
-        col,
-        row,
-        delay: Number((Math.random() * 10).toFixed(2)),
-        repeatDelay: Number((5.5 + Math.random() * 3).toFixed(2)),
-        tier,
-      });
-    }
+  for (let index = 0; index < count; index += 1) {
+    const randomIndex = randomInt(index, totalCells - 1);
+    [positions[index], positions[randomIndex]] = [
+      positions[randomIndex],
+      positions[index],
+    ];
 
-    return cells;
-  });
-}
+    const position = positions[index];
 
-const opacityByTier = {
-  mobile: [0.24, 0.4, 0.58, 0.4, 0.24],
-  tablet: [0.24, 0.42, 0.62, 0.42, 0.24],
-  desktop: [0.24, 0.44, 0.66, 0.44, 0.24],
-  wide: [0.24, 0.46, 0.68, 0.46, 0.24],
-};
+    cells.push({
+      col: (position % columns) + 1,
+      row: Math.floor(position / columns) + 1,
+      delay: Number((Math.random() * 2.5).toFixed(2)),
+      repeatDelay: Number((3.8 + Math.random() * 3).toFixed(2)),
+    });
+  }
 
-const restingCell = { opacity: 0.24 };
-
-function visibilityClass(tier) {
-  if (tier === "tablet") return "hidden sm:block";
-  if (tier === "desktop") return "hidden lg:block";
-  if (tier === "wide") return "hidden 2xl:block";
-  return "block";
+  return cells;
 }
 
 function FilledCell({ cell, shouldAnimate }) {
   return (
     <motion.div
       initial={restingCell}
-      animate={
-        shouldAnimate
-          ? { opacity: opacityByTier[cell.tier] }
-          : restingCell
-      }
+      animate={shouldAnimate ? { opacity: opacityCycle } : restingCell}
       transition={
         shouldAnimate
           ? {
-              duration: 2.6,
+              duration: 3.2,
               delay: cell.delay,
               repeat: Infinity,
               repeatDelay: cell.repeatDelay,
               ease: easing,
-              times: [0, 0.2, 0.48, 0.76, 1],
+              times: [0, 0.2, 0.5, 0.8, 1],
             }
           : { duration: 0.2 }
       }
@@ -90,27 +76,33 @@ function FilledCell({ cell, shouldAnimate }) {
         gridColumnStart: cell.col,
         gridRowStart: cell.row,
       }}
-      className={[
-        "size-[var(--hero-grid-cell)] rounded-[2px]",
-        "border border-[#9C7A3D]/40 bg-[#B28A43]/36",
-        "dark:border-brand-primary/40 dark:bg-brand-primary/32",
-        visibilityClass(cell.tier),
-      ].join(" ")}
-    />
+      className="size-[var(--hero-grid-cell)]"
+    >
+      <div className="size-full rounded-[2px] border border-[#9C7A3D]/55 bg-[#B28A43]/42 dark:border-brand-primary/20 dark:bg-brand-primary/14 dark:opacity-70" />
+    </motion.div>
   );
 }
 
 export function HeroGrid() {
   const [gridCells, setGridCells] = useState([]);
-
-  useEffect(() => {
-    setGridCells(createRandomCells());
-  }, []);
-
   const gridRef = useRef(null);
+  const gridLayerRef = useRef(null);
   const isInView = useInView(gridRef, { amount: 0.01 });
   const prefersReducedMotion = Boolean(useReducedMotion());
   const shouldAnimate = isInView && !prefersReducedMotion;
+
+  useEffect(() => {
+    const gridElement = gridLayerRef.current;
+    if (!gridElement) return undefined;
+
+    const observer = new ResizeObserver(() => {
+      setGridCells(createRandomCells(gridElement));
+    });
+
+    observer.observe(gridElement);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
@@ -120,13 +112,16 @@ export function HeroGrid() {
     >
       {/* Keep the full grid flat; only the overall layer is angled. */}
       <div className="absolute -inset-[34%] [transform:rotate(-8deg)_scale(1.22)] [transform-origin:58%_46%] sm:[transform:rotate(-8deg)_scale(1.25)] xl:[transform:rotate(-8deg)_scale(1.28)]">
-        <div className="absolute inset-0 grid [grid-template-columns:repeat(auto-fill,var(--hero-grid-cell))] [grid-auto-rows:var(--hero-grid-cell)] [align-content:start] [justify-content:start]">
-          {/* Subtle base grid lines sit behind the softly filled cells. */}
+        <div
+          ref={gridLayerRef}
+          className="absolute inset-0 grid [grid-template-columns:repeat(auto-fill,var(--hero-grid-cell))] [grid-auto-rows:var(--hero-grid-cell)] [align-content:start] [justify-content:start]"
+        >
+          {/* Subtle base grid lines sit behind the randomly filled cells. */}
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--foreground)_10%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--foreground)_10%,transparent)_1px,transparent_1px)] [background-size:var(--hero-grid-cell)_var(--hero-grid-cell)] opacity-25 dark:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--brand-primary)_14%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--brand-primary)_14%,transparent)_1px,transparent_1px)] dark:opacity-20" />
 
-          {gridCells.map((cell) => (
+          {gridCells.map((cell, index) => (
             <FilledCell
-              key={cell.tier + "-" + cell.col + "-" + cell.row}
+              key={index}
               cell={cell}
               shouldAnimate={shouldAnimate}
             />
