@@ -5,7 +5,7 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 
 const easing = [0.22, 1, 0.36, 1];
 
-// Stable tile coordinates align to the same responsive cell token as the grid.
+// Stable tile coordinates align to the same responsive CSS grid as the lines.
 const gridCells = [
   // Mobile: keep illumination in the open right-hand field.
   { col: 10, row: 8, delay: 0.25, repeatDelay: 11.4, visibility: "mobile" },
@@ -64,14 +64,12 @@ export function HeroGrid() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden [perspective:1100px]"
     >
-      <div
-        className="absolute -inset-[18%] [transform:rotate(-7deg)_scale(1.08)] [transform-origin:58%_44%] [transform-style:preserve-3d] max-xl:[mask-image:linear-gradient(180deg,transparent_0%,#000_15%,#000_88%,transparent_100%)]"
-      >
+      <div className="absolute -inset-[18%] [transform:rotate(-7deg)_scale(1.08)] [transform-origin:58%_44%] [transform-style:preserve-3d] max-xl:[mask-image:linear-gradient(180deg,transparent_0%,#000_15%,#000_88%,transparent_100%)]">
         <div
-          className="absolute inset-0 [transform-style:preserve-3d] [mask-image:linear-gradient(90deg,transparent_0%,transparent_30%,#000_48%,#000_88%,transparent_100%)] max-sm:[mask-image:linear-gradient(90deg,transparent_0%,transparent_48%,#000_65%,#000_92%,transparent_100%)] sm:max-xl:[mask-image:linear-gradient(90deg,transparent_0%,transparent_35%,#000_52%,#000_90%,transparent_100%)]"
+          className="absolute inset-0 grid [grid-template-columns:repeat(auto-fill,var(--hero-grid-cell))] [grid-auto-rows:var(--hero-grid-cell)] [align-content:start] [justify-content:start] [transform-style:preserve-3d] [mask-image:linear-gradient(90deg,transparent_0%,transparent_30%,#000_48%,#000_88%,transparent_100%)] max-sm:[mask-image:linear-gradient(90deg,transparent_0%,transparent_48%,#000_65%,#000_92%,transparent_100%)] sm:max-xl:[mask-image:linear-gradient(90deg,transparent_0%,transparent_35%,#000_52%,#000_90%,transparent_100%)]"
         >
           <div
-            className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--border)_30%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--border)_30%,transparent)_1px,transparent_1px)] [background-size:var(--hero-grid-cell)_var(--hero-grid-cell)] opacity-[0.22] dark:opacity-[0.3]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--border)_30%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--border)_30%,transparent)_1px,transparent_1px)] [background-size:var(--hero-grid-cell)_var(--hero-grid-cell)] opacity-[0.22] dark:opacity-[0.3]"
           />
 
           {gridCells.map((cell) => (
@@ -92,13 +90,12 @@ export function HeroGrid() {
                   : { duration: 0.2 }
               }
               style={{
-                "--tile-col": cell.col,
-                "--tile-row": cell.row,
+                gridColumnStart: cell.col,
+                gridRowStart: cell.row,
                 transformStyle: "preserve-3d",
               }}
               className={[
-                "absolute left-[calc(var(--tile-col)*var(--hero-grid-cell))] top-[calc(var(--tile-row)*var(--hero-grid-cell))]",
-                "size-[var(--hero-grid-cell)] rounded-[2px] border border-brand-primary/45",
+                "relative size-[var(--hero-grid-cell)] rounded-[2px] border border-brand-primary/45",
                 "bg-brand-primary/20 shadow-[0_10px_18px_-8px_rgba(161,122,39,0.22)]",
                 "dark:border-brand-primary/55 dark:bg-brand-primary/25 dark:shadow-[0_12px_20px_-8px_rgba(235,196,93,0.22)]",
                 visibilityClass(cell.visibility),
