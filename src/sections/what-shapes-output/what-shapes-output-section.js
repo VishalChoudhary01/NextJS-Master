@@ -150,7 +150,7 @@ function CapabilityProgressMarker({ index, status, prefersReduced }) {
   return (
     <span
       className={
-        "relative inline-flex size-9 shrink-0 items-center justify-center overflow-visible rounded-[3px] border font-mono text-[9px] font-semibold tabular-nums backdrop-blur-md transition-colors duration-200 motion-reduce:transition-none " +
+        "relative inline-flex size-9 shrink-0 items-center justify-center overflow-visible rounded-[3px] border font-mono text-[9px] font-semibold tabular-nums backdrop-blur-none transition-colors duration-200 motion-reduce:transition-none " +
         (isActive
           ? "border-brand-primary/65 bg-background/55 text-brand-primary"
           : isComplete
@@ -217,7 +217,7 @@ function CapabilityProgressStep({
         onClick={() => onSelect(category.id)}
         aria-current={isActive ? "step" : undefined}
         className={
-          "group flex min-h-12 w-full min-w-0 items-center gap-3 rounded-[3px] px-2 py-1.5 text-left backdrop-blur-md transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary " +
+          "group flex min-h-12 w-full min-w-0 items-center gap-3 rounded-[3px] px-2 py-1.5 text-left backdrop-blur-none transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary " +
           (isActive
             ? "bg-background/55 text-foreground shadow-[0_5px_18px_-14px_rgba(20,19,15,0.22)]"
             : "text-muted hover:bg-background/30 hover:text-foreground")
@@ -330,12 +330,12 @@ function CapabilityVisualPanel({
         <div className="absolute inset-0 z-[3] bg-gradient-to-b from-transparent via-transparent to-background/20" />
 
         <div className="absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
-          <p className="inline-flex rounded-[3px] border border-border/65 bg-surface-raised/70 px-3 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-primary shadow-sm backdrop-blur-xl">
+          <p className="inline-flex rounded-[3px] border border-border/65 bg-surface-raised/70 px-3 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-primary shadow-sm backdrop-blur-sm">
             {activeVisual.imageLabel}
           </p>
         </div>
 
-        <div className="relative z-10 mt-auto border-t border-border/65 bg-surface-raised/45 px-4 py-4 backdrop-blur-2xl sm:px-5 sm:py-5">
+        <div className="relative z-10 mt-auto border-t border-border/65 bg-surface-raised/45 px-4 py-4 backdrop-blur-sm sm:px-5 sm:py-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
               Project options
