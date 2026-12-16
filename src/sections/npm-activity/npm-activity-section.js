@@ -141,29 +141,9 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                 duration: reduceMotion ? 0 : 0.42,
                 ease: rollEase,
               }}
-              className="relative mx-auto flex w-full min-w-0 flex-col gap-3.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7 sm:py-3.5 lg:px-10 xl:px-14 2xl:px-16"
+              className="relative mx-auto flex w-full min-w-0 flex-col items-center gap-3 px-3 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7 sm:py-3.5 lg:px-10 xl:px-14 2xl:px-16"
             >
-              <div className="flex min-w-0 items-center gap-3">
-                <SiNpm
-                  size={27}
-                  className="shrink-0 text-[#CB3837]"
-                  aria-hidden="true"
-                />
-
-                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                  <span className="min-w-0 truncate text-[13px] font-semibold tracking-[-0.025em] text-foreground sm:text-sm">
-                    nextjs-master-setup
-                  </span>
-
-                  {npmVersion ? (
-                    <span className="shrink-0 font-mono text-[9px] tabular-nums text-muted sm:text-[10px]">
-                      v{npmVersion}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2 sm:justify-end">
+              <div className="order-1 flex w-full min-w-0 justify-center sm:order-2 sm:w-auto sm:justify-end">
                 <div
                   role="group"
                   aria-label={
@@ -171,12 +151,12 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                       ? fullDownloadCount + " downloads in the last 7 days"
                       : "Download activity is temporarily unavailable"
                   }
-                  className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1"
+                  className="flex min-w-0 max-w-full flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1 text-center sm:justify-end sm:text-right"
                 >
                   {hasDownloads ? (
                     <span
                       title={fullDownloadCount + " downloads"}
-                      className="whitespace-nowrap font-mono text-[clamp(1.85rem,3.2vw,2.55rem)] font-medium leading-none tracking-[-0.075em] text-foreground"
+                      className="whitespace-nowrap font-mono text-[clamp(2rem,8vw,2.55rem)] font-medium leading-none tracking-[-0.075em] text-foreground sm:text-[clamp(1.85rem,3.2vw,2.55rem)]"
                     >
                       <RollingDownloadNumber
                         value={downloadCount}
@@ -186,7 +166,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   ) : null}
 
                   <span
-                    className="text-[10px] font-medium leading-none tracking-[-0.005em] text-muted sm:text-[11px]"
+                    className="max-w-full text-[10px] font-medium leading-snug tracking-[-0.005em] text-muted min-[380px]:text-[11px] sm:text-[11px]"
                     role={hasDownloads ? undefined : "status"}
                   >
                     {hasDownloads
@@ -194,13 +174,35 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                       : "Download data temporarily unavailable"}
                   </span>
                 </div>
+              </div>
+
+              <div className="order-2 flex w-full min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:order-1 sm:w-auto sm:justify-start">
+                <div className="flex min-w-0 items-center gap-2">
+                  <SiNpm
+                    size={27}
+                    className="h-[22px] w-[22px] shrink-0 text-[#CB3837] sm:h-[27px] sm:w-[27px]"
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="max-w-[12.5rem] truncate text-[11px] font-semibold tracking-[-0.025em] text-foreground sm:text-[13px]">
+                      nextjs-master-setup
+                    </span>
+
+                    {npmVersion ? (
+                      <span className="shrink-0 font-mono text-[9px] tabular-nums text-muted sm:text-[10px]">
+                        v{npmVersion}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
 
                 <a
                   href="https://www.npmjs.com/package/nextjs-master-setup"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View nextjs-master-setup on npm (opens in a new tab)"
-                  className="group inline-flex min-h-8 shrink-0 items-center gap-1.5 py-1 text-[10px] font-semibold text-muted transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-[11px] motion-reduce:transition-none"
+                  className="group inline-flex min-h-7 shrink-0 items-center gap-1.5 whitespace-nowrap py-1 text-[10px] font-semibold text-muted transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:min-h-8 sm:text-[11px] motion-reduce:transition-none"
                 >
                   View on npm
                   <ExternalLink
