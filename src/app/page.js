@@ -21,9 +21,6 @@ export const metadata = {
   title: "Custom Next.js Project Generator",
   description:
     "Choose a landing page, website or dashboard, select JavaScript or TypeScript, styling and integrations, then generate and validate a focused Next.js foundation.",
-  alternates: {
-    canonical: "/",
-  },
 };
 
 async function NpmActivityWithStats({ statsPromise }) {
