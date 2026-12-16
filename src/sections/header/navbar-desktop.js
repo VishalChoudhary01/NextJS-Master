@@ -20,7 +20,7 @@ export function NavbarDesktop({ activeSection }) {
         data-brand-logo-target
         style={{ visibility: logoTransferred || prefersReducedMotion ? "visible" : "hidden" }}
         className="relative z-10 flex w-max shrink-0 items-center whitespace-nowrap rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-brand-primary motion-reduce:!visible"
-        aria-label="NextJS Master home"
+        aria-label="Next.js Master home"
       >
         <Logo size="default" />
       </Link>

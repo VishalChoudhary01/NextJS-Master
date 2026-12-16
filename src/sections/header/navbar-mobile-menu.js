@@ -32,7 +32,7 @@ export function NavbarMobileMenu({
             <div>
               <div className="mb-2 flex items-center justify-between gap-4 px-3">
                 <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">
-                  Explore NextJS Master
+                  Explore Next.js Master
                 </span>
                 <span className="font-mono text-[9px] tabular-nums tracking-[0.12em] text-muted/80">
                   {String(mainNav.length).padStart(2, "0")} LINKS

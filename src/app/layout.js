@@ -36,12 +36,12 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: siteConfig.title, description: siteConfig.description, images: [siteConfig.ogImage], creator: "@nextjsmastersetup" },
   icons: {
     icon: [
-      { url: "/brand/icons/favicon-light.svg?v=4", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: light)" },
-      { url: "/brand/icons/favicon.svg?v=4", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: dark)" },
-      { url: "/icons?size=32&theme=light&v=4", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
-      { url: "/icons?size=32&theme=dark&v=4", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" }
+      { url: "/brand/icons/favicon-light.svg?v=5", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: light)" },
+      { url: "/brand/icons/favicon.svg?v=5", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: dark)" },
+      { url: "/icons?size=32&theme=light&v=5", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/icons?size=32&theme=dark&v=5", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" }
     ],
-    apple: [{ url: "/icons?size=180&theme=light&v=4", sizes: "180x180", type: "image/png" }]
+    apple: [{ url: "/icons?size=180&theme=light&v=5", sizes: "180x180", type: "image/png" }]
   },
   manifest: "/manifest.json",
   other: { "apple-mobile-web-app-capable": "yes", "apple-mobile-web-app-status-bar-style": "black-translucent" },

@@ -5,9 +5,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 
 const dimensions = {
-  small: { image: 28, text: "text-[13px]" },
-  default: { image: 34, text: "text-[16px]" },
-  large: { image: 42, text: "text-[19px]" },
+  small: { image: 20, text: "text-[12px]" },
+  default: { image: 25, text: "text-[15px]" },
+  large: { image: 31, text: "text-[18px]" },
 };
 
 export function Logo({ size = "default", className = "", inverse = false }) {
@@ -19,9 +19,9 @@ export function Logo({ size = "default", className = "", inverse = false }) {
       initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={"flex w-max shrink-0 items-center gap-2.5 whitespace-nowrap " + className}
+      className={"flex w-max shrink-0 items-end gap-0 whitespace-nowrap " + className}
       role="img"
-      aria-label="NextJS Master"
+      aria-label="Next.js Master"
     >
       {inverse ? (
         <Image
@@ -53,7 +53,7 @@ export function Logo({ size = "default", className = "", inverse = false }) {
         </>
       )}
 
-      <span className="inline-flex shrink-0 items-baseline gap-[3px] whitespace-nowrap leading-none tracking-[-0.045em]">
+      <span className="-ml-[2px] inline-flex shrink-0 items-baseline gap-[3px] whitespace-nowrap leading-none tracking-[-0.045em]">
         <span
           className={
             scale.text +
@@ -61,7 +61,7 @@ export function Logo({ size = "default", className = "", inverse = false }) {
             (inverse ? "text-[#F2F0E9]" : "text-[#191A1D] dark:text-[#F2F0E9]")
           }
         >
-          NextJS
+          ext.js
         </span>
         <BrandGradientText className={scale.text + " font-extrabold"}>
           Master
