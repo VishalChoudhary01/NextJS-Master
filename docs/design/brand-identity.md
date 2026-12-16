@@ -7,11 +7,11 @@
 
 The brand mark is the stepped, modular N shown in the supplied reference. Its silhouette is built from a broad diagonal ribbon with a rounded upper-left join, a descending left leg, and three separate vertical pieces positioned above and below the diagonal.
 
-The parts suggest configurable project foundations: independent structural elements arranged into one recognizable mark. Preserve this distinctive stepped silhouette. Do not simplify it into a generic letter N, rebuild it as a hexagon, or replace it with a generic code, cube, shield or terminal symbol.
+The parts suggest configurable project foundations: independent structural elements arranged into one recognizable mark. Preserve this distinctive stepped silhouette. Its secondary segmented stroke stays visibly slimmer than the main vertical strokes, with a small deliberate open gap. Do not simplify it into a generic letter N, rebuild it as a hexagon, or replace it with a generic code, cube, shield or terminal symbol.
 
 ## Wordmark
 
-The exact lockup is a single horizontal line: **NextJS Master**. Keep both names on the same baseline with a compact optical gap. **NextJS** uses the theme's primary text color. **Master** uses the shared `BrandGradientText` component and a left-to-right gradient between the two established brass accents: Antique Brass `#765300` to Deep Brass `#A17A27` in light theme, and Luminous Brass `#EBC45D` to Warm Brass `#C39A43` in dark theme.
+The exact lockup is a single horizontal line: **standalone N symbol + NextJS Master**. Keep the N as an independent symbol, followed by the complete `NextJS` wordmark; never use the symbol as the first letter of the text. Keep `NextJS` and `Master` on the same baseline with a compact optical gap. **NextJS** uses the theme's primary text color. **Master** uses the shared `BrandGradientText` component and a left-to-right gradient between the two established brass accents: Antique Brass `#765300` to Deep Brass `#A17A27` in light theme, and Luminous Brass `#EBC45D` to Warm Brass `#C39A43` in dark theme.
 
 The shared website logo uses this one-line lockup in header and footer. Footer/inverse placement keeps the geometry identical and uses the dark-theme foreground and brass gradient. The SVG horizontal lockups must follow the same one-line baseline.
 
@@ -51,7 +51,8 @@ Use `src/components/shared/brand-gradient-text.js` for selected emphasis inside 
 
 ## Implementation checks
 
-- [ ] Header and footer show `NextJS Master` on one line.
+- [ ] Header, footer and intro loader show the standalone N followed by `NextJS Master` on one line.
+- [ ] The secondary segmented stroke is visibly thinner than the main vertical strokes and keeps its open gap.
 - [ ] `Master` uses the matching two-tone brass gradient in both themes.
 - [ ] Light and dark symbol/wordmark colors match the current theme.
 - [ ] Favicon preserves the same stepped silhouette at 16px and 32px.
