@@ -335,7 +335,7 @@ function CapabilityVisualPanel({
           </p>
         </div>
 
-        <div className="relative z-10 mt-auto border-t border-border/65 bg-surface-raised/45 px-4 py-4 backdrop-blur-sm sm:px-5 sm:py-5">
+        <div className="relative z-10 mt-auto border-t border-border/65 bg-surface-raised/45 px-4 py-4 backdrop-blur-md sm:px-5 sm:py-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
               Project options
