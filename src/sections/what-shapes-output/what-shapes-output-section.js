@@ -459,9 +459,6 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
           <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#EBC45D]">
             {visual.imageLabel}
           </p>
-          <h4 className="mt-1.5 max-w-[540px] text-[clamp(1.15rem,3vw,1.55rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[#F2F0E9]">
-            {category.heading}
-          </h4>
         </div>
       </div>
 
@@ -491,7 +488,7 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
 
           <h4
             id={"capability-" + category.id + "-heading"}
-            className="mt-3 hidden text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-foreground lg:block"
+            className="mt-3 text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-foreground"
           >
             {category.heading}
           </h4>
