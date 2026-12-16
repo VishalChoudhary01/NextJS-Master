@@ -75,6 +75,8 @@ function RollingDownloadNumber({ value, prefersReducedMotion }) {
 export function NpmActivitySection({ npmVersion = null, downloadCount = null }) {
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = Boolean(prefersReducedMotion);
+  const activityFrameRef = useRef(null);
+  const activityFrameInView = useInView(activityFrameRef, { amount: 0.18 });
   const hasDownloads =
     typeof downloadCount === "number" &&
     Number.isFinite(downloadCount) &&
@@ -90,102 +92,36 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       className="relative isolate w-full overflow-x-clip bg-background py-4 sm:py-5"
     >
       <div className="relative mx-auto w-full max-w-[1600px] px-1 sm:px-2">
-        {/* The halo sits outside the frame, so the light reads as a perimeter. */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-[7px] rounded-[11px] bg-[conic-gradient(from_20deg,rgba(194,151,67,0.42),rgba(194,151,67,0.08)_24%,rgba(194,151,67,0.3)_48%,rgba(194,151,67,0.06)_72%,rgba(194,151,67,0.38))] opacity-55 blur-[13px] dark:bg-[conic-gradient(from_20deg,rgba(235,196,93,0.48),rgba(195,154,67,0.08)_24%,rgba(235,196,93,0.34)_48%,rgba(195,154,67,0.07)_72%,rgba(235,196,93,0.44))] dark:opacity-70"
-        />
-
-        <div className="relative isolate rounded-[6px] bg-[linear-gradient(115deg,#8A672E_0%,#C9A65D_24%,#977239_54%,#D9BC75_78%,#8E6A31_100%)] p-[2px] shadow-[0_0_0_1px_rgba(157,119,48,0.24),0_0_18px_rgba(157,119,48,0.2)] dark:bg-[linear-gradient(115deg,#9B7536_0%,#D8B66A_24%,#A47C39_54%,#E8C979_78%,#9C7435_100%)] dark:shadow-[0_0_0_1px_rgba(235,196,93,0.28),0_0_20px_rgba(235,196,93,0.24)]">
-          {/* A masked conic highlight keeps the moving light on the 2px border only. */}
-          <motion.div
-            aria-hidden="true"
-            initial={false}
-            animate={
-              reduceMotion
-                ? { "--edge-angle": "0deg" }
-                : { "--edge-angle": "360deg" }
-            }
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : {
-                    duration: 14,
-                    ease: "linear",
-                    repeat: Infinity,
-                  }
-            }
-            className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px] bg-[conic-gradient(from_var(--edge-angle),rgba(255,235,179,0.08)_0deg,rgba(255,235,179,0.12)_245deg,rgba(255,246,211,0.98)_278deg,rgba(255,255,238,0.78)_287deg,rgba(255,235,179,0.12)_307deg,rgba(255,235,179,0.08)_360deg)] dark:bg-[conic-gradient(from_var(--edge-angle),rgba(255,224,155,0.1)_0deg,rgba(255,224,155,0.14)_245deg,rgba(255,242,194,1)_278deg,rgba(255,255,230,0.86)_287deg,rgba(255,224,155,0.14)_307deg,rgba(255,224,155,0.1)_360deg)]"
-            style={{
-              "--edge-angle": "0deg",
-              mask:
-                "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-              maskComposite: "exclude",
-              WebkitMaskComposite: "xor",
-            }}
-          />
-
-          {/* Small points of light travel around the frame; disabled for reduced motion. */}
+          ref={activityFrameRef}
+          className="relative isolate overflow-hidden rounded-[6px] bg-[#625C4E]/85 p-px"
+        >
           {!reduceMotion ? (
-            <>
-              <motion.span
-                aria-hidden="true"
-                initial={false}
-                animate={{
-                  left: [
-                    "2px",
-                    "calc(100% - 2px)",
-                    "calc(100% - 2px)",
-                    "2px",
-                    "2px",
-                  ],
-                  top: [
-                    "2px",
-                    "2px",
-                    "calc(100% - 2px)",
-                    "calc(100% - 2px)",
-                    "2px",
-                  ],
-                }}
-                transition={{
-                  duration: 16,
-                  ease: "linear",
-                  repeat: Infinity,
-                }}
-                className="pointer-events-none absolute z-30 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFF3C7] shadow-[0_0_5px_2px_rgba(255,226,151,0.82)]"
-              />
-              <motion.span
-                aria-hidden="true"
-                initial={false}
-                animate={{
-                  left: [
-                    "calc(100% - 2px)",
-                    "2px",
-                    "2px",
-                    "calc(100% - 2px)",
-                    "calc(100% - 2px)",
-                  ],
-                  top: [
-                    "2px",
-                    "2px",
-                    "calc(100% - 2px)",
-                    "calc(100% - 2px)",
-                    "2px",
-                  ],
-                }}
-                transition={{
-                  duration: 21,
-                  delay: 4.5,
-                  ease: "linear",
-                  repeat: Infinity,
-                }}
-                className="pointer-events-none absolute z-30 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFE8A8] shadow-[0_0_4px_2px_rgba(255,218,132,0.72)]"
-              />
-            </>
+            <motion.div
+              aria-hidden="true"
+              initial={{ left: "50%", top: "0%" }}
+              animate={
+                activityFrameInView
+                  ? {
+                      left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                      top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                    }
+                  : { left: "50%", top: "0%" }
+              }
+              transition={
+                activityFrameInView
+                  ? {
+                      duration: 12,
+                      ease: [0.37, 0, 0.63, 1],
+                      repeat: Infinity,
+                    }
+                  : { duration: 0.2, ease: rollEase }
+              }
+              className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+            />
           ) : null}
 
-          {/* Opaque inner surface prevents the lighting from tinting the content area. */}
-          <div className="relative z-10 rounded-[4px] bg-[#F4F0E7] dark:bg-[#171715]">
+          <div className="relative z-10 overflow-hidden rounded-[5px] bg-[#F4F0E7] dark:bg-[#10100E]">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 7 }}
               whileInView={{ opacity: 1, y: 0 }}
