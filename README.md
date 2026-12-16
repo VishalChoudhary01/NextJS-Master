@@ -559,8 +559,8 @@ For landing-page changes, review the related design specification and motion cho
 
 ## Links
 
-- **Website:** [nextjs-master.dev](https://nextjs-master.dev)
-- **GitHub:** [VishalChoudhary01/NextJS-Master](https://github.com/VishalChoudhary01/NextJS-Master)
+- **Website:** [nextjs-master.dev](nextjs-master-setup.vercel.app)
+- **GitHub:** [VishalChoudhary01/NextJS-Master](https://github.com/VishalChoudhary01/NextJS-Master-Setup)
 - **CLI package:** [nextjs-master-setup](https://www.npmjs.com/package/nextjs-master-setup)
 
 <div align="center">
