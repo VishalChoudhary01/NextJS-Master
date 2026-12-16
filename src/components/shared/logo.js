@@ -7,6 +7,7 @@ import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 const dimensions = {
   small: { image: 20, text: "text-[12px]" },
   default: { image: 25, text: "text-[15px] lg:text-[16px] xl:text-[18px] 2xl:text-[19px]" },
+  intro: { image: 25, text: "text-[14px] lg:text-[15px] xl:text-[17px] 2xl:text-[18px]" },
   large: { image: 31, text: "text-[18px]" },
 };
 
