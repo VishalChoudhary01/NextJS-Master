@@ -1,0 +1,46 @@
+# NextJS Master
+
+> NextJS Master is an interactive CLI that generates a Next.js application foundation from the developer's selected project type, language, styling, package manager, capabilities and application structure.
+
+## Official resources
+
+- Product website: https://nextjs-master-setup.vercel.app/
+- npm package: https://www.npmjs.com/package/nextjs-master-setup
+- CLI source repository: https://github.com/VishalChoudhary01/NextJS-Master-Setup
+- Landing-page source repository: https://github.com/VishalChoudhary01/NextJS-Master
+
+## What the CLI generates
+
+The CLI supports three project types:
+
+- Landing Page: choose Hero, Features, Testimonials, Pricing, FAQ and CTA sections.
+- Website: choose About, Contact, Projects and Blog pages.
+- Dashboard: choose Overview, Users, Settings, Products and Orders features.
+
+Projects can use JavaScript or TypeScript, Tailwind CSS v4 or Global CSS, and npm, pnpm, Yarn or Bun.
+
+## Optional capabilities
+
+Depending on the configuration, the generated project can include React Compiler, Motion, Lenis, next-themes, Redux Toolkit, Zustand, TanStack React Query, React Hook Form, Zod, React Icons, Lucide React, clsx, tailwind-merge and selected shadcn/ui primitives.
+
+Redux Toolkit and Zustand are independent selections. Motion and Lenis are also separate choices.
+
+shadcn/ui currently requires Tailwind CSS v4. The generator rejects shadcn/ui with Global CSS during configuration preflight.
+
+## Generation and validation
+
+The CLI uses create-next-app for the base project, generates only the selected integrations and application structure, installs the selected dependencies, and validates the staged output. Applicable checks include generated-file and import integrity, installed-package verification, a Next.js production build, TypeScript type checking and the selected ESLint or Biome checks.
+
+The project is moved to the requested destination only after validation succeeds.
+
+## Installation
+
+~~~bash
+npx nextjs-master-setup@latest my-project
+~~~
+
+Requirements: Node.js 20.12.0 or newer and one supported package manager.
+
+## Documentation
+
+See the official website for the product walkthrough and feature explanations. Use the npm package page and source repository for package details, releases and implementation history.
