@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, animate, motion, useAnimate, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { AlertCircle, Copy, RotateCcw } from "lucide-react";
 import { installCommand } from "./final-cta.data";
 
@@ -45,6 +45,45 @@ export function CommandBlock() {
     }),
   };
   const [scope, animate] = useAnimate();
+  const terminalBorderRef = useRef(null);
+  const terminalIsInView = useInView(terminalBorderRef, { amount: 0.2 });
+  const glareOffset = useMotionValue(0);
+  const glareOpacity = useMotionValue(0.06);
+  const glowOpacity = useMotionValue(0.025);
+
+  useEffect(() => {
+    if (prefersReduced || !terminalIsInView) return undefined;
+
+    const transition = {
+      duration: 8.6,
+      ease: [0.42, 0, 0.22, 1],
+      repeat: Infinity,
+      repeatType: "loop",
+      repeatDelay: 1.2,
+    };
+
+    const offsetAnimation = animate(
+      glareOffset,
+      glareOffset.get() - 1,
+      transition,
+    );
+    const highlightAnimation = animate(
+      glareOpacity,
+      [0.04, 0.82, 0.62, 0.04],
+      transition,
+    );
+    const glowAnimation = animate(
+      glowOpacity,
+      [0.015, 0.3, 0.2, 0.015],
+      transition,
+    );
+
+    return () => {
+      offsetAnimation.stop();
+      highlightAnimation.stop();
+      glowAnimation.stop();
+    };
+  }, [glareOffset, glareOpacity, glowOpacity, prefersReduced, terminalIsInView]);
   const [hasRevealed, setHasRevealed] = useState(false);
   const [revealKey, setRevealKey] = useState(0);
   const [copyState, setCopyState] = useState("idle");
@@ -237,7 +276,10 @@ export function CommandBlock() {
       transition={{ duration: 0.62, ease: springEase }}
       className="relative w-full min-w-0"
     >
-      <div className="relative overflow-hidden rounded-[5px] border border-[#625C4E]/80 bg-[#10100E]/95 shadow-[0_30px_90px_-44px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.055)]">
+      <div
+        ref={terminalBorderRef}
+        className="relative overflow-hidden rounded-[5px] border border-[#625C4E]/80 bg-[#10100E]/95 shadow-[0_30px_90px_-44px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.055)]"
+      >
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 0, scaleX: 0 }}
@@ -245,6 +287,51 @@ export function CommandBlock() {
           transition={{ duration: prefersReduced ? 0 : 0.86, delay: prefersReduced ? 0 : 0.12, ease: springEase }}
           className="absolute inset-x-0 top-0 z-20 h-px origin-left bg-[linear-gradient(90deg,transparent,rgba(235,196,93,0.75),rgba(195,154,67,0.18),transparent)]"
         />
+
+        {!prefersReduced ? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1000 620"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible"
+          >
+            <motion.rect
+              x="3"
+              y="3"
+              width="994"
+              height="614"
+              rx="10"
+              fill="none"
+              stroke="#EBC45D"
+              strokeWidth="7"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray="0.15 0.85"
+              style={{
+                strokeDashoffset: glareOffset,
+                opacity: glowOpacity,
+                filter: "blur(5px)",
+              }}
+            />
+            <motion.rect
+              x="3"
+              y="3"
+              width="994"
+              height="614"
+              rx="10"
+              fill="none"
+              stroke="#F1D98F"
+              strokeWidth="2"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray="0.11 0.89"
+              style={{
+                strokeDashoffset: glareOffset,
+                opacity: glareOpacity,
+              }}
+            />
+          </svg>
+        ) : null}
 
         <div className="flex items-center justify-between gap-3 border-b border-[#39372D] bg-[#191811] px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
