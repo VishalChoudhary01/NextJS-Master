@@ -7,23 +7,53 @@ import { ServiceWorkerRegister } from "@/components/shared/sw-register";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/config/site";
 
-const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans", display: "swap" });
-const ibmPlexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-ibm-plex-mono", display: "swap" });
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+});
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: siteConfig.title, template: "%s | " + siteConfig.name },
+  title: {
+    default: siteConfig.title,
+    template: "%s | " + siteConfig.name,
+  },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.author }],
   creator: siteConfig.author,
-  publisher: siteConfig.author,
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 }
+  publisher: siteConfig.name,
+  applicationName: siteConfig.name,
+  category: "developer tools",
+  referrer: "origin-when-cross-origin",
+  alternates: {
+    canonical: siteConfig.url,
   },
-  alternates: { canonical: siteConfig.url },
+  robots: isPreviewDeployment
+    ? {
+        index: false,
+        follow: false,
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -31,30 +61,79 @@ export const metadata = {
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name + " — Adaptive Next.js Project Generator", type: "image/png" }]
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "NextJS Master — Custom Next.js Project Generator",
+        type: "image/png",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", title: siteConfig.title, description: siteConfig.description, images: [siteConfig.ogImage], creator: "@nextjsmastersetup" },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+  },
   icons: {
     icon: [
-      { url: "/brand/icons/favicon-light.svg?v=6", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: light)" },
-      { url: "/brand/icons/favicon.svg?v=6", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: dark)" },
-      { url: "/icons?size=32&theme=light&v=5", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
-      { url: "/icons?size=32&theme=dark&v=5", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" }
+      {
+        url: "/brand/icons/favicon-light.svg?v=6",
+        type: "image/svg+xml",
+        sizes: "any",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/brand/icons/favicon.svg?v=6",
+        type: "image/svg+xml",
+        sizes: "any",
+        media: "(prefers-color-scheme: dark)",
+      },
+      {
+        url: "/icons?size=32&theme=light&v=6",
+        type: "image/png",
+        sizes: "32x32",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons?size=32&theme=dark&v=6",
+        type: "image/png",
+        sizes: "32x32",
+        media: "(prefers-color-scheme: dark)",
+      },
     ],
-    apple: [{ url: "/icons?size=180&theme=light&v=5", sizes: "180x180", type: "image/png" }]
+    shortcut: [
+      {
+        url: "/brand/icons/favicon.svg?v=6",
+        type: "image/svg+xml",
+      },
+    ],
+    apple: [
+      {
+        url: "/icons?size=180&theme=light&background=true&v=6",
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
   },
   manifest: "/manifest.json",
-  other: { "apple-mobile-web-app-capable": "yes", "apple-mobile-web-app-status-bar-style": "black-translucent" },
-  applicationName: siteConfig.name,
-  referrer: "origin-when-cross-origin",
-  category: "developer tools"
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "NextJS Master",
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 
 export const viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FAF8F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#14130F" }
-  ]
+    { media: "(prefers-color-scheme: dark)", color: "#14130F" },
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -64,9 +143,19 @@ export default function RootLayout({ children }) {
         <JsonLd />
         <script async src="/theme-bootstrap.js" blocking="render" />
         <noscript>
-          <style>{".brand-intro-loader{display:none!important}[data-brand-logo-target]{visibility:visible!important}.hero-intro-content,.hero-intro-content *,.hero-intro-preview{opacity:1!important;transform:none!important;filter:none!important}"}</style>
+          <style>
+            {
+              ".brand-intro-loader{display:none!important}[data-brand-logo-target]{visibility:visible!important}.hero-intro-content,.hero-intro-content *,.hero-intro-preview{opacity:1!important;transform:none!important;filter:none!important}"
+            }
+          </style>
         </noscript>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme storageKey="theme">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          enableColorScheme
+          storageKey="theme"
+        >
           <Providers>
             <ServiceWorkerRegister />
             <BrandIntroProvider>
