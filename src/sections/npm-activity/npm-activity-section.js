@@ -156,7 +156,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   {hasDownloads ? (
                     <span
                       title={fullDownloadCount + " downloads"}
-                      className="whitespace-nowrap font-mono text-[clamp(2rem,8vw,2.55rem)] font-medium leading-none tracking-[-0.075em] text-foreground sm:text-[clamp(1.85rem,3.2vw,2.55rem)]"
+                      className="whitespace-nowrap font-mono text-[clamp(1.65rem,7vw,2.1rem)] font-medium leading-none tracking-[-0.075em] text-foreground sm:text-[clamp(1.85rem,3.2vw,2.55rem)]"
                     >
                       <RollingDownloadNumber
                         value={downloadCount}
