@@ -77,7 +77,7 @@ function FilledCell({ cell, shouldAnimate }) {
       }}
       className="size-[var(--hero-grid-cell)]"
     >
-      <div className="size-full rounded-[2px] border border-[#9C7A3D]/55 bg-[#B28A43]/42 dark:border-brand-primary/20 dark:bg-brand-primary/14 dark:opacity-70" />
+      <div className="size-full rounded-[2px] bg-[#B28A43]/20 dark:bg-brand-primary/14 dark:opacity-70" />
     </motion.div>
   );
 }
