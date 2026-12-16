@@ -6,7 +6,7 @@ export const siteConfig = {
   title: "NextJS Master — Custom Next.js Project Generator",
 
   description:
-    "Generate a Next.js project around your choices. Select a landing page, website or dashboard, choose JavaScript or TypeScript, styling, tooling and integrations, then validate the generated foundation.",
+    "Choose a landing page, website or dashboard, select JavaScript or TypeScript, styling and integrations, then generate and validate a focused Next.js foundation.",
 
   shortDescription:
     "An interactive Next.js CLI generator for selecting your project structure, stack and capabilities before generating a focused, validated application.",
