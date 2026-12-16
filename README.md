@@ -178,13 +178,14 @@ npx nextjs-master-setup@latest my-project
 
 Follow the interactive prompts to choose the project type, language, package manager, styling, code-quality tooling, optional capabilities and application structure.
 
-After generation, move into the project and use the package manager selected during setup. For npm, the usual next steps are:
+After successful generation, move into the project and start its development server. The CLI prepares the selected dependencies during generation. For an npm project:
 
 ```bash
 cd my-project
-npm install
 npm run dev
 ```
+
+Run `npm install` later when you need to restore dependencies (for example, after removing `node_modules`).
 
 The CLI also supports pnpm, Yarn and Bun as package-manager choices. Use the commands and scripts generated for the selected project.
 
@@ -207,7 +208,7 @@ The repository is the NextJS Master landing-page application. Its root package i
 | Styling | Tailwind CSS 4.3.3 | Utility styling and theme-token integration |
 | Animation | Motion 13.1.1 | Entrance, interaction, scroll and SVG motion |
 | Smooth scrolling | Lenis 1.3.26 | Scroll behavior integration |
-| Theme | next-themes 0.4.6 plus the project theme provider | Light, dark and system theme support |
+| Theme | Project theme provider in `src/lib/theme/`; `next-themes` 0.4.6 is also a declared dependency | Light, dark and system theme support |
 | State | Redux Toolkit 2.12.0 and React Redux 9.3.0 | Shared application state |
 | Icons | AnimateIcons, Lucide React, React Icons | Interface and animated iconography |
 | Fonts | Instrument Sans, IBM Plex Mono | Product typography and technical text |
