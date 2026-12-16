@@ -53,7 +53,7 @@ export function Logo({ size = "default", className = "", inverse = false }) {
         </>
       )}
 
-      <span className="ml-[1px] inline-flex shrink-0 items-baseline gap-[3px] whitespace-nowrap leading-none tracking-[-0.045em]">
+      <span className="ml-[1px] inline-flex shrink-0 items-baseline gap-[7px] whitespace-nowrap leading-none tracking-[-0.045em]">
         <span
           className={
             scale.text +
