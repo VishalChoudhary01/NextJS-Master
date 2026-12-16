@@ -15,11 +15,15 @@ import {
   FooterSection,
 } from "@/sections";
 import { NpmActivitySection } from "@/sections/npm-activity/npm-activity-section";
+import { ProductFaqSection } from "@/sections/seo/product-faq-section";
 
-export const pageMetadata = {
-  title: "Build the Next.js project you need",
+export const metadata = {
+  title: "Custom Next.js Project Generator",
   description:
-    "Choose a project shape and the capabilities it needs. Generate a focused Next.js foundation with selected dependencies, architecture and validation.",
+    "Choose a landing page, website or dashboard, then select JavaScript or TypeScript, styling, state management, animation and UI integrations. Generate and validate the matching Next.js foundation.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 async function NpmActivityWithStats({ statsPromise }) {
@@ -52,6 +56,7 @@ export default function Home() {
       <ShadcnSection />
       <ProofSection />
       <ValidationSection />
+      <ProductFaqSection />
       <Suspense fallback={<FinalCtaSection npmVersion={null} downloadCount={null} />}>
         <FinalCtaWithStats statsPromise={statsPromise} />
       </Suspense>
