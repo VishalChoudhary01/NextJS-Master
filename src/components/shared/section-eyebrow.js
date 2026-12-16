@@ -27,6 +27,11 @@ const labelVariants = {
   },
 };
 
+const labelVariantsReduced = {
+  hidden: { opacity: 1, x: 0 },
+  visible: { opacity: 1, x: 0 },
+};
+
 const toneClasses = {
   default: "text-muted",
   accent: "text-brand-primary",
@@ -47,7 +52,7 @@ export function SectionEyebrow({ icon: Icon, label, variants, tone = "default", 
         <Icon size={15} strokeWidth={1.7} />
       </motion.span>
       <motion.span
-        variants={labelVariants}
+        variants={prefersReduced ? labelVariantsReduced : labelVariants}
         className={`font-mono text-[9px] font-medium uppercase tracking-[0.17em] sm:text-[10px] ${toneClasses[tone] || toneClasses.default}`}
       >
         {label}
