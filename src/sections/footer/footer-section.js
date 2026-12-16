@@ -43,7 +43,15 @@ export function FooterSection() {
       aria-label="Site footer"
       className="relative isolate overflow-hidden border-t border-[#49453B] bg-[#14130F] text-[#F2F0E9]"
     >
-      <Container>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-[12%] -top-[28%] z-0 h-[150%] w-[82%] bg-[radial-gradient(ellipse_at_68%_43%,rgba(235,196,93,0.16)_0%,rgba(195,154,67,0.085)_34%,rgba(161,122,39,0.035)_52%,transparent_74%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[4%] top-[8%] z-0 h-[70%] w-[44%] bg-[radial-gradient(ellipse_at_62%_42%,rgba(255,232,176,0.055)_0%,transparent_68%)] blur-2xl"
+      />
+      <Container className="relative z-10">
         <motion.div
           variants={footerSceneVariants}
           initial={prefersReducedMotion ? "visible" : "hidden"}
