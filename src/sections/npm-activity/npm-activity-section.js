@@ -97,44 +97,39 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
           initial={false}
           animate={
             reduceMotion
-              ? { x: "0%", opacity: 0.5 }
-              : {
-                  x: ["-5%", "5%", "-5%"],
-                  opacity: [0.72, 1, 0.72],
-                }
+              ? { x: "0%" }
+              : { x: ["-3%", "3%", "-3%"] }
           }
           transition={
             reduceMotion
               ? { duration: 0 }
               : {
-                  duration: 13,
+                  duration: 16,
                   ease: "easeInOut",
                   repeat: Infinity,
                 }
           }
-          className="absolute -top-[120px] left-1/2 h-[240px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.34)_0%,rgba(161,122,39,0.14)_34%,rgba(161,122,39,0.035)_62%,transparent_78%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.38)_0%,rgba(195,154,67,0.15)_34%,rgba(195,154,67,0.04)_62%,transparent_78%)]"
+          className="absolute -top-px left-1/2 h-[88px] w-[170%] -translate-x-1/2 bg-[radial-gradient(ellipse_72%_100%_at_50%_0%,rgba(161,122,39,0.3)_0%,rgba(161,122,39,0.14)_38%,rgba(161,122,39,0.045)_68%,transparent_100%)] dark:bg-[radial-gradient(ellipse_72%_100%_at_50%_0%,rgba(235,196,93,0.34)_0%,rgba(195,154,67,0.16)_38%,rgba(195,154,67,0.05)_68%,transparent_100%)]"
         />
+
         <motion.div
           initial={false}
           animate={
             reduceMotion
-              ? { x: "0%", opacity: 0.42 }
-              : {
-                  x: ["4%", "-4%", "4%"],
-                  opacity: [0.68, 0.94, 0.68],
-                }
+              ? { x: "0%" }
+              : { x: ["3%", "-3%", "3%"] }
           }
           transition={
             reduceMotion
               ? { duration: 0 }
               : {
-                  duration: 15,
-                  delay: 1.8,
+                  duration: 18,
+                  delay: 1.2,
                   ease: "easeInOut",
                   repeat: Infinity,
                 }
           }
-          className="absolute -bottom-[120px] left-1/2 h-[240px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.3)_0%,rgba(161,122,39,0.12)_34%,rgba(161,122,39,0.03)_62%,transparent_78%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.34)_0%,rgba(195,154,67,0.14)_34%,rgba(195,154,67,0.035)_62%,transparent_78%)]"
+          className="absolute -bottom-px left-1/2 h-[88px] w-[170%] -translate-x-1/2 bg-[radial-gradient(ellipse_72%_100%_at_50%_100%,rgba(161,122,39,0.26)_0%,rgba(161,122,39,0.12)_38%,rgba(161,122,39,0.04)_68%,transparent_100%)] dark:bg-[radial-gradient(ellipse_72%_100%_at_50%_100%,rgba(235,196,93,0.3)_0%,rgba(195,154,67,0.14)_38%,rgba(195,154,67,0.045)_68%,transparent_100%)]"
         />
       </div>
 
@@ -144,7 +139,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-primary/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-primary/45 to-transparent"
       />
 
       <motion.div
