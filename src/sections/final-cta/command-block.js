@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, animate, motion, useAnimate, useInView, useMotionValue, useReducedMotion } from "motion/react";
+import { AnimatePresence, animate as animateMotionValue, motion, useAnimate, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { AlertCircle, Copy, RotateCcw } from "lucide-react";
 import { installCommand } from "./final-cta.data";
 
@@ -62,17 +62,17 @@ export function CommandBlock() {
       repeatDelay: 1.2,
     };
 
-    const offsetAnimation = animate(
+    const offsetAnimation = animateMotionValue(
       glareOffset,
       glareOffset.get() - 1,
       transition,
     );
-    const highlightAnimation = animate(
+    const highlightAnimation = animateMotionValue(
       glareOpacity,
       [0.04, 0.82, 0.62, 0.04],
       transition,
     );
-    const glowAnimation = animate(
+    const glowAnimation = animateMotionValue(
       glowOpacity,
       [0.015, 0.3, 0.2, 0.015],
       transition,
