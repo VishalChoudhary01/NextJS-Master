@@ -1,49 +1,35 @@
 export const siteConfig = {
-  name: "Next.js Master",
+  name: "NextJS Master",
   packageName: "nextjs-master-setup",
-  packageInstall: "npm i nextjs-master-setup",
+  packageInstall: "npx nextjs-master-setup@latest my-project",
 
-  title: "Next.js Master — Adaptive Next.js Project Generator",
+  title: "NextJS Master — Custom Next.js Project Generator",
 
   description:
-    "Generate a focused Next.js project from the stack and capabilities you choose. Define the project before you generate it. Supports TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Redux Toolkit, Motion, and more.",
+    "Choose a landing page, website or dashboard, select JavaScript or TypeScript, styling and integrations, then generate and validate a focused Next.js foundation.",
 
   shortDescription:
-    "Build the Next.js project you actually need. Choose your stack, capabilities, and architecture — then generate a validated foundation.",
+    "An interactive Next.js CLI generator for selecting your project structure, stack and capabilities before generating a focused, validated application.",
 
-  url: "https://nextjs-master.dev",
+  url: "https://nextjs-master-setup.vercel.app",
   ogImage: "/og",
 
   keywords: [
-    "nextjs",
-    "next.js",
-    "nextjs master",
-    "nextjs-master-setup",
-    "project generator",
+    "Next.js project generator",
+    "Next.js CLI",
+    "Next.js starter generator",
     "project scaffolding",
-    "typescript",
-    "tailwind css",
-    "shadcn ui",
-    "react",
-    "redux toolkit",
-    "motion",
-    "lenis",
-    "project setup",
-    "next.js starter",
-    "boilerplate",
-    "full-stack",
-    "web development",
-    "frontend",
-    "developer tools",
-    "react framework",
-    "nextjs generator",
-    "nextjs boilerplate",
+    "JavaScript",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "shadcn/ui",
   ],
 
-  author: "Next.js Master",
+  author: "Vishal Kumar Choudhary",
 
   links: {
-    github: "https://github.com/nextjs-master/nextjs-master",
+    github: "https://github.com/VishalChoudhary01/NextJS-Master-Setup",
+    landingRepository: "https://github.com/VishalChoudhary01/NextJS-Master",
     npm: "https://www.npmjs.com/package/nextjs-master-setup",
   },
 };

@@ -1,22 +1,48 @@
 {
-  "name": "Next.js Master",
-  "short_name": "NJSM",
-  "description": "Generate a focused Next.js project from the stack and capabilities you choose. Define the project before you generate it.",
+  "id": "/",
+  "name": "NextJS Master — Custom Next.js Project Generator",
+  "short_name": "NextJS",
+  "description": "Choose your project type, stack and capabilities, then generate and validate a focused Next.js application.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#FAF8F3",
-  "theme_color": "#FAF8F3",
+  "theme_color": "#14130F",
   "orientation": "any",
-  "scope": "/",
   "lang": "en",
-  "categories": ["developer tools", "utilities", "productivity"],
+  "categories": ["developer tools", "productivity", "utilities"],
   "icons": [
-    { "src": "/brand/icons/app-icon-light.svg?v=6", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/brand/icons/app-icon-dark.svg?v=6", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icons?size=192&theme=light&v=5", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons?size=512&theme=light&v=5", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/icons?size=192&theme=light&v=6",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons?size=512&theme=light&v=6",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons?size=512&theme=light&maskable=true&background=true&v=6",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Create a project", "short_name": "Create", "url": "/#get-started", "description": "Start generating a new Next.js project" }
+    {
+      "name": "Explore the CLI",
+      "short_name": "CLI",
+      "url": "/#hero-terminal",
+      "description": "Explore the NextJS Master command-line generator"
+    },
+    {
+      "name": "Get started",
+      "short_name": "Start",
+      "url": "/#get-started",
+      "description": "Find the nextjs-master-setup npm package"
+    }
   ]
 }
