@@ -16,8 +16,8 @@ function generateIcon(size, theme, isMaskable = false) {
         <svg viewBox="0 0 120 120" width={markSize} height={markSize} fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M14 40 C14 30 24 24 33 29 L108 72.5 V101 L14 56.2 Z" fill={palette.primary} />
           <path d="M14 53 L31 63 L31 101 L14 111 Z" fill={palette.primary} />
-          <path d="M37 66 L54 76 L54 107 L37 97 Z" fill={palette.secondary} />
-          <path d="M72 28.5 L86 20 L86 49 L72 41.5 Z" fill={palette.secondary} />
+          <path d="M41.25 66 L49.75 76 L49.75 107 L41.25 97 Z" fill={palette.secondary} />
+          <path d="M75.5 28.5 L82.5 20 L82.5 49 L75.5 41.5 Z" fill={palette.secondary} />
           <path d="M91 14 L108 4.5 V63 L91 53 Z" fill={palette.primary} />
         </svg>
       </div>
