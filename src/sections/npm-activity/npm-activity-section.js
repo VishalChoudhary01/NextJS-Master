@@ -4,7 +4,6 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 import { SiNpm } from "react-icons/si";
 import { ExternalLink } from "lucide-react";
-import { Container } from "@/components/common/container";
 
 const numberFormat = new Intl.NumberFormat("en-US");
 const rollEase = [0.22, 1, 0.36, 1];
@@ -23,10 +22,10 @@ function RollingDownloadNumber({ value, prefersReducedMotion }) {
     <span
       ref={numberRef}
       aria-hidden="true"
-      className="inline-flex items-baseline font-mono tabular-nums"
+      className="inline-flex items-baseline whitespace-nowrap font-mono tabular-nums"
     >
       {Array.from(formattedValue, (character, index) => {
-        if (!/\d/.test(character)) {
+        if (!/\\d/.test(character)) {
           return (
             <span key={"separator-" + index} className="inline-block">
               {character}
@@ -47,11 +46,11 @@ function RollingDownloadNumber({ value, prefersReducedMotion }) {
                 y: shouldReveal ? "-" + digit + "em" : "0em",
               }}
               transition={{
-                duration: prefersReducedMotion ? 0 : 0.9,
+                duration: prefersReducedMotion ? 0 : 0.82,
                 delay: prefersReducedMotion
                   ? 0
                   : shouldReveal
-                    ? 0.2 + index * 0.045
+                    ? 0.16 + index * 0.035
                     : 0,
                 ease: rollEase,
               }}
@@ -75,6 +74,7 @@ function RollingDownloadNumber({ value, prefersReducedMotion }) {
 
 export function NpmActivitySection({ npmVersion = null, downloadCount = null }) {
   const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = Boolean(prefersReducedMotion);
   const hasDownloads =
     typeof downloadCount === "number" &&
     Number.isFinite(downloadCount) &&
@@ -87,125 +87,144 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
   return (
     <section
       aria-label="npm package and download activity"
-      className="relative isolate overflow-hidden border-y border-border/80 bg-surface py-6 sm:py-7 lg:py-8"
+      className="relative isolate w-full overflow-hidden border-y border-border/55 bg-background py-4 sm:py-5"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_48%,color-mix(in_srgb,var(--brand-primary)_11%,transparent),transparent_58%)] opacity-75 dark:opacity-90"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <motion.div
+          initial={false}
+          animate={
+            reduceMotion
+              ? { x: "-50%", opacity: 0.5 }
+              : {
+                  x: ["-54%", "-46%", "-54%"],
+                  opacity: [0.46, 0.72, 0.46],
+                }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 13,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                }
+          }
+          className="absolute -top-[154px] left-1/2 h-[300px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.16)_0%,rgba(161,122,39,0.06)_42%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.18)_0%,rgba(195,154,67,0.06)_42%,transparent_72%)]"
+        />
+        <motion.div
+          initial={false}
+          animate={
+            reduceMotion
+              ? { x: "-50%", opacity: 0.42 }
+              : {
+                  x: ["-46%", "-54%", "-46%"],
+                  opacity: [0.4, 0.66, 0.4],
+                }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 15,
+                  delay: 1.8,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                }
+          }
+          className="absolute -bottom-[154px] left-1/2 h-[300px] w-[170%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(161,122,39,0.13)_0%,rgba(161,122,39,0.045)_42%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(235,196,93,0.15)_0%,rgba(195,154,67,0.05)_42%,transparent_72%)]"
+        />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-primary/25 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-primary/45 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border-strong/70 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-primary/18 to-transparent"
       />
 
-      <Container>
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 0.52,
-            ease: rollEase,
-          }}
-          className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8"
-        >
-          <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-[4px] border border-border/80 bg-surface-raised shadow-[0_5px_18px_-14px_rgba(20,19,15,0.32)] sm:size-14">
-              <SiNpm
-                size={40}
-                className="text-[#CB3837]"
-                aria-hidden="true"
-              />
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 7 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{
+          duration: reduceMotion ? 0 : 0.42,
+          ease: rollEase,
+        }}
+        className="relative mx-auto flex w-full max-w-[1600px] min-w-0 flex-col gap-3.5 px-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7 lg:px-10 xl:px-14 2xl:px-16"
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <SiNpm
+            size={27}
+            className="shrink-0 text-[#CB3837]"
+            aria-hidden="true"
+          />
+
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <span className="min-w-0 truncate text-[13px] font-semibold tracking-[-0.025em] text-foreground sm:text-sm">
+              nextjs-master-setup
             </span>
 
-            <div className="min-w-0">
-              <p className="mb-1.5 flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.17em] text-muted">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-brand-primary"
+            {npmVersion ? (
+              <span className="shrink-0 font-mono text-[9px] tabular-nums text-muted sm:text-[10px]">
+                v{npmVersion}
+              </span>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-2 sm:justify-end">
+          <div
+            role="group"
+            aria-label={
+              hasDownloads
+                ? fullDownloadCount + " downloads in the last 7 days"
+                : "Download activity is temporarily unavailable"
+            }
+            className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1"
+          >
+            {hasDownloads ? (
+              <span
+                title={fullDownloadCount + " downloads"}
+                className="whitespace-nowrap font-mono text-[clamp(1.85rem,3.2vw,2.55rem)] font-medium leading-none tracking-[-0.075em] text-foreground"
+              >
+                <RollingDownloadNumber
+                  value={downloadCount}
+                  prefersReducedMotion={reduceMotion}
                 />
-                Published package
-              </p>
+              </span>
+            ) : null}
 
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="truncate text-[13px] font-semibold tracking-[-0.025em] text-foreground sm:text-sm">
-                  nextjs-master-setup
-                </span>
-
-                {npmVersion ? (
-                  <span className="inline-flex rounded-[3px] border border-border/80 bg-surface-raised px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-muted">
-                    v{npmVersion}
-                  </span>
-                ) : null}
-              </div>
-
-              <p className="mt-1 text-[10px] leading-[1.45] text-muted sm:text-[11px]">
-                A focused foundation for your next project
-              </p>
-            </div>
+            <span
+              className="text-[10px] font-medium leading-none tracking-[-0.005em] text-muted sm:text-[11px]"
+              role={hasDownloads ? undefined : "status"}
+            >
+              {hasDownloads
+                ? "Downloads · last 7 days"
+                : "Download data temporarily unavailable"}
+            </span>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-4 border-t border-border/75 pt-4 sm:flex-row sm:items-center sm:gap-6 sm:pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0 lg:gap-8">
-            <div
-              role="group"
-              aria-label={
-                hasDownloads
-                  ? fullDownloadCount + " downloads in the last 7 days"
-                  : "Download activity is temporarily unavailable"
-              }
-              className="min-w-0"
-            >
-              <p className="mb-2 flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-muted">
-                <span
-                  aria-hidden="true"
-                  className="h-px w-5 bg-brand-primary/75"
-                />
-                Downloads · last 7 days
-              </p>
-
-              {hasDownloads ? (
-                <div className="flex items-baseline gap-2.5 sm:gap-3">
-                  <span
-                    title={fullDownloadCount + " downloads"}
-                    className="whitespace-nowrap font-mono text-[clamp(2.8rem,5vw,4.1rem)] font-medium leading-[0.9] tracking-[-0.08em] text-foreground"
-                  >
-                    <RollingDownloadNumber
-                      value={downloadCount}
-                      prefersReducedMotion={Boolean(prefersReducedMotion)}
-                    />
-                  </span>
-                  <span className="mb-1 text-[10px] font-medium text-muted sm:text-[11px]">
-                    downloads
-                  </span>
-                </div>
-              ) : (
-                <p className="text-[12px] text-muted" role="status">
-                  Live download data temporarily unavailable
-                </p>
-              )}
-            </div>
-
-            <a
-              href="https://www.npmjs.com/package/nextjs-master-setup"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View nextjs-master-setup on npm (opens in a new tab)"
-              className="group inline-flex min-h-10 shrink-0 items-center justify-center gap-2 self-start rounded-[3px] border border-border-strong/80 bg-surface-raised px-3.5 py-2.5 text-[10px] font-semibold text-foreground shadow-[0_5px_16px_-14px_rgba(20,19,15,0.35)] transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand-primary/60 hover:bg-background hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-reduce:transform-none motion-reduce:transition-none sm:self-auto"
-            >
-              View on npm
-              <ExternalLink
-                size={12}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
-              />
-            </a>
-          </div>
-        </motion.div>
-      </Container>
+          <a
+            href="https://www.npmjs.com/package/nextjs-master-setup"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View nextjs-master-setup on npm (opens in a new tab)"
+            className="group inline-flex min-h-8 shrink-0 items-center gap-1.5 py-1 text-[10px] font-semibold text-muted transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-[11px] motion-reduce:transition-none"
+          >
+            View on npm
+            <ExternalLink
+              size={11}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+            />
+          </a>
+        </div>
+      </motion.div>
     </section>
   );
 }
