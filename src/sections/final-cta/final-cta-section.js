@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Terminal } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { SiNpm } from "react-icons/si";
 import { Container } from "@/components/common/container";
 import { CommandBlock } from "./command-block";
@@ -59,18 +60,20 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
             }}
             className="relative z-10 max-w-[680px]"
           >
-            <motion.div
+            <SectionEyebrow
+              icon={Terminal}
+              label="Start building"
+              tone="inverse"
               variants={{
                 hidden: { opacity: 0, x: -8 },
-                visible: { opacity: 1, x: 0, transition: { duration: 0.42, ease: revealEase } },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.42, ease: revealEase },
+                },
               }}
-              className="mb-5 flex items-center gap-3"
-            >
-              <span className="h-px w-7 bg-[#C39A43]" aria-hidden="true" />
-              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#EBC45D]">
-                Start building
-              </span>
-            </motion.div>
+              className="mb-5"
+            />
 
             <h2
               id="cta-heading"
