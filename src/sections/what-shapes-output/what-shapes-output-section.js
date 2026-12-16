@@ -191,7 +191,7 @@ function CapabilityLibraryStats({ areaCount, capabilityCount, prefersReduced }) 
             delay={0.34}
           />
         </p>
-        <p className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+        <p className="mt-2 flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.13em] text-muted">
           <span className="h-px w-3 bg-brand-primary/75" aria-hidden="true" />
           Options
         </p>
