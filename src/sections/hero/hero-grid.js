@@ -82,10 +82,10 @@ const restingCell = {
 };
 
 function visibilityClass(tier) {
-  if (tier === "tablet") return "hidden sm:block lg:hidden";
-  if (tier === "desktop") return "hidden lg:block 2xl:hidden";
+  if (tier === "tablet") return "hidden sm:block";
+  if (tier === "desktop") return "hidden lg:block";
   if (tier === "wide") return "hidden 2xl:block";
-  return "block sm:hidden";
+  return "block";
 }
 
 function ExtrudedCell({ cell, shouldAnimate }) {
