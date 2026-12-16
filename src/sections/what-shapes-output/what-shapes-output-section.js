@@ -294,8 +294,8 @@ function CapabilityVisualPanel({
   const activeVisual = capabilityVisuals[activeCategory.id];
 
   return (
-    <div className="sticky top-[104px] [@media(max-height:699px)]:relative [@media(max-height:699px)]:top-auto">
-      <div className="relative isolate flex h-[min(74svh,760px)] min-h-[610px] flex-col overflow-hidden rounded-[4px] border border-[#625C4E] bg-[#14130F] shadow-[0_28px_64px_-42px_rgba(0,0,0,0.7)] [@media(max-height:699px)]:h-[580px] [@media(max-height:699px)]:min-h-0">
+    <div className="sticky top-[104px]">
+      <div className="relative isolate flex h-[clamp(360px,calc(100svh-132px),760px)] flex-col overflow-hidden rounded-[4px] border border-[#625C4E] bg-[#14130F] shadow-[0_28px_64px_-42px_rgba(0,0,0,0.7)]">
         {categories.map((category, index) => {
           const visual = capabilityVisuals[category.id];
           const active = index === activeIndex;
@@ -802,7 +802,7 @@ export function WhatShapesOutputSection() {
 
             <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(280px,0.88fr)_minmax(0,1.12fr)] lg:items-start lg:gap-7 xl:gap-9">
               <aside
-                className="relative hidden min-w-0 lg:block"
+                className="relative hidden min-w-0 self-stretch lg:block"
                 aria-label="Capability progress and visual overview"
               >
                 <CapabilityVisualPanel
