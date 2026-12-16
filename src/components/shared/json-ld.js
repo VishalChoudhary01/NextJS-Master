@@ -15,7 +15,9 @@ const structuredData = {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: siteConfig.url + "/brand/logo/logo-horizontal-light.svg",
+        url: siteConfig.url + "/brand/logo/symbol-brass.svg",
+        width: 120,
+        height: 120,
       },
       sameAs: [siteConfig.links.github, siteConfig.links.npm],
     },
