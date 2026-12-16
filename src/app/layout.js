@@ -36,8 +36,8 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: siteConfig.title, description: siteConfig.description, images: [siteConfig.ogImage], creator: "@nextjsmastersetup" },
   icons: {
     icon: [
-      { url: "/brand/icons/favicon-light.svg?v=5", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: light)" },
-      { url: "/brand/icons/favicon.svg?v=5", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: dark)" },
+      { url: "/brand/icons/favicon-light.svg?v=6", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: light)" },
+      { url: "/brand/icons/favicon.svg?v=6", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: dark)" },
       { url: "/icons?size=32&theme=light&v=5", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
       { url: "/icons?size=32&theme=dark&v=5", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" }
     ],
