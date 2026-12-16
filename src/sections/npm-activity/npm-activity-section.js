@@ -97,9 +97,9 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
           initial={false}
           animate={
             reduceMotion
-              ? { x: "-50%", opacity: 0.5 }
+              ? { x: "0%", opacity: 0.5 }
               : {
-                  x: ["-54%", "-46%", "-54%"],
+                  x: ["-18%", "18%", "-18%"],
                   opacity: [0.46, 0.72, 0.46],
                 }
           }
@@ -118,9 +118,9 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
           initial={false}
           animate={
             reduceMotion
-              ? { x: "-50%", opacity: 0.42 }
+              ? { x: "0%", opacity: 0.42 }
               : {
-                  x: ["-46%", "-54%", "-46%"],
+                  x: ["16%", "-16%", "16%"],
                   opacity: [0.4, 0.66, 0.4],
                 }
           }
