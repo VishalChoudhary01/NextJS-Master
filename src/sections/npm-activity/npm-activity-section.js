@@ -101,7 +101,11 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
           <motion.div
             aria-hidden="true"
             initial={false}
-            animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }}
+            animate={
+              reduceMotion
+                ? { "--edge-angle": "0deg" }
+                : { "--edge-angle": "360deg" }
+            }
             transition={
               reduceMotion
                 ? { duration: 0 }
@@ -111,8 +115,9 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                     repeat: Infinity,
                   }
             }
-            className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px] bg-[conic-gradient(from_0deg,rgba(255,235,179,0.08)_0deg,rgba(255,235,179,0.12)_245deg,rgba(255,246,211,0.98)_278deg,rgba(255,255,238,0.78)_287deg,rgba(255,235,179,0.12)_307deg,rgba(255,235,179,0.08)_360deg)] dark:bg-[conic-gradient(from_0deg,rgba(255,224,155,0.1)_0deg,rgba(255,224,155,0.14)_245deg,rgba(255,242,194,1)_278deg,rgba(255,255,230,0.86)_287deg,rgba(255,224,155,0.14)_307deg,rgba(255,224,155,0.1)_360deg)]"
+            className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px] bg-[conic-gradient(from_var(--edge-angle),rgba(255,235,179,0.08)_0deg,rgba(255,235,179,0.12)_245deg,rgba(255,246,211,0.98)_278deg,rgba(255,255,238,0.78)_287deg,rgba(255,235,179,0.12)_307deg,rgba(255,235,179,0.08)_360deg)] dark:bg-[conic-gradient(from_var(--edge-angle),rgba(255,224,155,0.1)_0deg,rgba(255,224,155,0.14)_245deg,rgba(255,242,194,1)_278deg,rgba(255,255,230,0.86)_287deg,rgba(255,224,155,0.14)_307deg,rgba(255,224,155,0.1)_360deg)]"
             style={{
+              "--edge-angle": "0deg",
               mask:
                 "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
               maskComposite: "exclude",
