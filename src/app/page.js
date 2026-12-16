@@ -20,7 +20,7 @@ import { ProductFaqSection } from "@/sections/seo/product-faq-section";
 export const metadata = {
   title: "Custom Next.js Project Generator",
   description:
-    "Choose a landing page, website or dashboard, then select JavaScript or TypeScript, styling, state management, animation and UI integrations. Generate and validate the matching Next.js foundation.",
+    "Choose a landing page, website or dashboard, select JavaScript or TypeScript, styling and integrations, then generate and validate a focused Next.js foundation.",
   alternates: {
     canonical: "/",
   },
