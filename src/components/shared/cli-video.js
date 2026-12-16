@@ -89,7 +89,7 @@ export function CliVideo({ activeChapterId, onChapterChange, seekTo }) {
   return (
     <div
       ref={frameRef}
-      className="relative isolate overflow-hidden rounded-[5px] bg-[#625C4E]/85 p-px shadow-[0_24px_64px_-42px_rgba(0,0,0,0.92)]"
+      className="relative isolate overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_24px_64px_-42px_rgba(0,0,0,0.92)]"
     >
       {!prefersReduced ? (
         <motion.div
@@ -119,11 +119,11 @@ export function CliVideo({ activeChapterId, onChapterChange, seekTo }) {
       <div className="relative z-10 overflow-hidden rounded-[4px] bg-[#10100E]">
       <div className="flex min-h-[44px] items-center justify-between gap-4 border-b border-[#302E25] bg-[#191811] px-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="size-1.5 shrink-0 rounded-full bg-[#EBC45D]" aria-hidden="true" />
+          <span className="size-1.5 shrink-0 rounded-full bg-brand-primary" aria-hidden="true" />
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#B6A16D]">
             Recorded CLI
           </span>
-          <span className="truncate font-mono text-[10px] text-[#B6B1A4] sm:text-[11px]">
+          <span className="truncate font-mono text-[10px] text-muted sm:text-[11px]">
             nextjs-master-setup
           </span>
         </div>
