@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { Terminal } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { AnimatedNumber } from "@/components/common/animated-number";
 
 /* -- Motion ------------------------------------------------ */
@@ -40,14 +42,7 @@ export function FinalCtaHeader({ prefersReduced, npmVersion, downloadCount }) {
       className="flex flex-col items-center text-center"
     >
       {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          Get started
-        </span>
-      </motion.div>
+      <SectionEyebrow icon={Terminal} label="Get started" tone="inverse" variants={eyebrowIn} className="mb-5 justify-center" />
 
       {/* Headline — §75 */}
       <motion.h2

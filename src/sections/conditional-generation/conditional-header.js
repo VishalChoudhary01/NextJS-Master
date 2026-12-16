@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { GitBranch } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 
 /* ── Motion variants ─────────────────────────────────────── */
@@ -28,14 +30,6 @@ const eyebrowIn = {
   },
 };
 
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
 /* ── Component ───────────────────────────────────────────── */
 
 export function ConditionalHeader({ prefersReduced }) {
@@ -48,22 +42,7 @@ export function ConditionalHeader({ prefersReduced }) {
       className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
     >
       {/* Eyebrow — §49 */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-brand-decision/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-brand-decision/70">
-          Conditional generation
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-brand-decision/40"
-        />
-      </motion.div>
+      <SectionEyebrow icon={GitBranch} label="Conditional generation" tone="decision" variants={eyebrowIn} className="mb-5 justify-center" />
 
       {/* Headline — §49 */}
       <motion.h2

@@ -1,6 +1,17 @@
 "use client";
 
 import { motion } from "motion/react";
+import { ShieldAlert } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
+
+const headerReveal = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.44, ease: [0.22, 1, 0.36, 1] } },
+};
+const eyebrowIn = {
+  hidden: { opacity: 0, x: -5 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] } },
+};
 
 export function ReliabilityHeader({ prefersReduced }) {
   return (
@@ -8,23 +19,11 @@ export function ReliabilityHeader({ prefersReduced }) {
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.25 }}
-      variants={{
-        hidden: { opacity: 0, y: 8 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.44, ease: [0.22, 1, 0.36, 1] },
-        },
-      }}
+      variants={headerReveal}
       className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(18rem,0.6fr)] lg:items-end lg:gap-12"
     >
       <div>
-        <div className="mb-4 flex items-center gap-3">
-          <span className="h-px w-7 bg-brand-primary" aria-hidden="true" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Failure handling
-          </span>
-        </div>
+        <SectionEyebrow icon={ShieldAlert} label="Failure handling" variants={eyebrowIn} className="mb-4" />
 
         <h2
           id="reliability-heading"

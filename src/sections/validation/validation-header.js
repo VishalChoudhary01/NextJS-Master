@@ -1,27 +1,30 @@
 "use client";
 
 import { motion } from "motion/react";
+import { ShieldCheck } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { BrandGradientText } from "@/components/shared/brand-gradient-text";
+
+const headerReveal = {
+  hidden: { opacity: 0, y: 6 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
+};
+const eyebrowIn = {
+  hidden: { opacity: 0, x: -5 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] } },
+};
 
 export function ValidationHeader({ prefersReduced }) {
   return (
     <motion.header
-      initial={prefersReduced ? false : { opacity: 0, y: 6 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={prefersReduced ? "visible" : "hidden"}
+      whileInView="visible"
       viewport={{ once: true, amount: 0.25 }}
-      transition={{
-        duration: 0.38,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      variants={headerReveal}
       className="mb-9 grid gap-5 sm:mb-11 lg:mb-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.62fr)] lg:items-end lg:gap-12"
     >
       <div>
-        <div className="mb-4 flex items-center gap-3">
-          <span className="h-px w-7 bg-brand-primary" aria-hidden="true" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Validation and recovery · source audited
-          </span>
-        </div>
+        <SectionEyebrow icon={ShieldCheck} label="Validation and recovery · source audited" variants={eyebrowIn} className="mb-4" />
         <h2
           id="validation-heading"
           className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"

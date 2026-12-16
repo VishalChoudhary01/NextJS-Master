@@ -1,7 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
+import { PlayCircle } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { BrandGradientText } from "@/components/shared/brand-gradient-text";
+
+const eyebrowIn = {
+  hidden: { opacity: 0, x: -5 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] } },
+};
 
 export function ProofHeader({ prefersReduced }) {
   return (
@@ -20,12 +27,7 @@ export function ProofHeader({ prefersReduced }) {
       className="mb-9 flex flex-col gap-5 sm:mb-10 lg:mb-9 lg:flex-row lg:items-end lg:justify-between"
     >
       <div className="min-w-0">
-        <div className="mb-4 flex items-center gap-3">
-          <span className="h-px w-7 bg-[#C39A43]" aria-hidden="true" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6A85E]">
-            The real CLI run
-          </span>
-        </div>
+        <SectionEyebrow icon={PlayCircle} label="The real CLI run" tone="inverse" variants={eyebrowIn} className="mb-4" />
 
         <h2
           id="real-run-title"
