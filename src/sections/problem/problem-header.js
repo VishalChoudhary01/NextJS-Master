@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { Wrench } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 
 const stagger = {
   hidden: {},
@@ -36,15 +38,7 @@ export function ProblemHeader({ prefersReduced }) {
       viewport={{ once: true, amount: 0.35 }}
       className="mb-10 max-w-3xl sm:mb-12 lg:mb-14"
     >
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-4 flex items-center gap-3"
-      >
-        <span className="block h-px w-6 bg-brand-primary/70" aria-hidden="true" />
-        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
-          The work before the work
-        </span>
-      </motion.div>
+      <SectionEyebrow icon={Wrench} label="The work before the work" variants={eyebrowIn} className="mb-4" />
 
       <motion.h2
         id="problem-heading"

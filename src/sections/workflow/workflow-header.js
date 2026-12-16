@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { Workflow } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 
 const stagger = {
   hidden: {},
@@ -26,12 +28,7 @@ export function WorkflowHeader({ prefersReduced }) {
       className="mb-10 grid gap-5 sm:mb-12 sm:grid-cols-[minmax(0,1.2fr)_minmax(250px,0.8fr)] sm:items-end sm:gap-10 lg:mb-14 lg:gap-16"
     >
       <div>
-        <motion.div variants={fadeUp} className="mb-4 flex items-center gap-3">
-          <span className="block h-px w-6 bg-brand-primary/70" aria-hidden="true" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
-            Behind the generator
-          </span>
-        </motion.div>
+        <SectionEyebrow icon={Workflow} label="Behind the generator" variants={fadeUp} className="mb-4" />
 
         <motion.h2
           id="workflow-heading"

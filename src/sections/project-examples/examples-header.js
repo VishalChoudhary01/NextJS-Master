@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { PanelsTopLeft } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 
 const stagger = {
   hidden: {},
@@ -25,16 +27,7 @@ export function ExamplesHeader({ prefersReduced }) {
       viewport={{ once: true, amount: 0.28 }}
       className="mb-7 max-w-[760px] sm:mb-8 lg:mb-9"
     >
-      <motion.p
-        variants={fadeUp}
-        className="mb-3 flex items-center gap-3 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-primary"
-      >
-        <span
-          className="block h-px w-6 bg-brand-primary/70"
-          aria-hidden="true"
-        />
-        Real configurations
-      </motion.p>
+      <SectionEyebrow icon={PanelsTopLeft} label="Real configurations" tone="accent" variants={fadeUp} className="mb-3" />
 
       <motion.h2
         id="examples-heading"

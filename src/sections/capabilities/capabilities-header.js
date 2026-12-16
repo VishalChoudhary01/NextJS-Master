@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { SlidersHorizontal } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 
 /* ── Motion variants ─────────────────────────────────────── */
 
@@ -27,14 +29,6 @@ const eyebrowIn = {
   },
 };
 
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
 /* ── Component ───────────────────────────────────────────── */
 
 export function CapabilitiesHeader({ prefersReduced }) {
@@ -47,22 +41,7 @@ export function CapabilitiesHeader({ prefersReduced }) {
       className="mb-9 text-center sm:mb-10 lg:mb-12"
     >
       {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          What shapes the output
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+      <SectionEyebrow icon={SlidersHorizontal} label="What shapes the output" variants={eyebrowIn} className="mb-5 justify-center" />
 
       {/* Headline — §61 */}
       <motion.h2
