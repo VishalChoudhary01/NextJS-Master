@@ -93,18 +93,19 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
+        {/* Top edge: the primary warm brass highlight. */}
         <motion.div
           initial={false}
           animate={
             reduceMotion
               ? { x: "0%" }
-              : { x: ["-3%", "3%", "-3%"] }
+              : { x: ["-2%", "2%", "-2%"] }
           }
           transition={
             reduceMotion
               ? { duration: 0 }
               : {
-                  duration: 16,
+                  duration: 17,
                   ease: "easeInOut",
                   repeat: Infinity,
                 }
@@ -112,24 +113,65 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
           className="absolute -top-px left-1/2 h-[88px] w-[170%] -translate-x-1/2 bg-[radial-gradient(ellipse_72%_100%_at_50%_0%,rgba(161,122,39,0.3)_0%,rgba(161,122,39,0.14)_38%,rgba(161,122,39,0.045)_68%,transparent_100%)] dark:bg-[radial-gradient(ellipse_72%_100%_at_50%_0%,rgba(235,196,93,0.34)_0%,rgba(195,154,67,0.16)_38%,rgba(195,154,67,0.05)_68%,transparent_100%)]"
         />
 
+        {/* Bottom edge: slightly softer than the top highlight. */}
         <motion.div
           initial={false}
           animate={
             reduceMotion
               ? { x: "0%" }
-              : { x: ["3%", "-3%", "3%"] }
+              : { x: ["2%", "-2%", "2%"] }
           }
           transition={
             reduceMotion
               ? { duration: 0 }
               : {
-                  duration: 18,
+                  duration: 19,
                   delay: 1.2,
                   ease: "easeInOut",
                   repeat: Infinity,
                 }
           }
           className="absolute -bottom-px left-1/2 h-[88px] w-[170%] -translate-x-1/2 bg-[radial-gradient(ellipse_72%_100%_at_50%_100%,rgba(161,122,39,0.26)_0%,rgba(161,122,39,0.12)_38%,rgba(161,122,39,0.04)_68%,transparent_100%)] dark:bg-[radial-gradient(ellipse_72%_100%_at_50%_100%,rgba(235,196,93,0.3)_0%,rgba(195,154,67,0.14)_38%,rgba(195,154,67,0.045)_68%,transparent_100%)]"
+        />
+
+        {/* Side edges: restrained light to complete the 360-degree treatment. */}
+        <motion.div
+          initial={false}
+          animate={
+            reduceMotion
+              ? { y: "0%" }
+              : { y: ["-1.5%", "1.5%", "-1.5%"] }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 21,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                }
+          }
+          className="absolute -left-px top-1/2 h-[160%] w-16 -translate-y-1/2 bg-[radial-gradient(ellipse_100%_100%_at_0%_50%,rgba(161,122,39,0.075)_0%,rgba(161,122,39,0.03)_44%,transparent_100%)] dark:bg-[radial-gradient(ellipse_100%_100%_at_0%_50%,rgba(235,196,93,0.09)_0%,rgba(195,154,67,0.035)_44%,transparent_100%)]"
+        />
+
+        <motion.div
+          initial={false}
+          animate={
+            reduceMotion
+              ? { y: "0%" }
+              : { y: ["1.5%", "-1.5%", "1.5%"] }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 23,
+                  delay: 1.4,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                }
+          }
+          className="absolute -right-px top-1/2 h-[160%] w-16 -translate-y-1/2 bg-[radial-gradient(ellipse_100%_100%_at_100%_50%,rgba(161,122,39,0.07)_0%,rgba(161,122,39,0.028)_44%,transparent_100%)] dark:bg-[radial-gradient(ellipse_100%_100%_at_100%_50%,rgba(235,196,93,0.085)_0%,rgba(195,154,67,0.032)_44%,transparent_100%)]"
         />
       </div>
 
