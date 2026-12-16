@@ -2,7 +2,9 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { SlidersHorizontal } from "lucide-react";
 import { Container } from "@/components/common/container";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { categories } from "@/sections/capabilities/capabilities.data";
 
 const outputStages = [
@@ -675,13 +677,26 @@ export function WhatShapesOutputSection() {
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:gap-14">
           <div className="min-w-0">
-            <p className="mb-4 flex items-center gap-3 font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-muted">
-              <span
-                className="h-px w-6 bg-brand-primary/75"
-                aria-hidden="true"
+            <motion.div
+              initial={prefersReduced ? "visible" : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.45 }}
+              className="mb-4"
+            >
+              <SectionEyebrow
+                icon={SlidersHorizontal}
+                label="What shapes the output"
+                tone="accent"
+                variants={{
+                  hidden: { opacity: 0, y: 7 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.36, ease: revealEase },
+                  },
+                }}
               />
-              What shapes the output
-            </p>
+            </motion.div>
             <h2
               id="capabilities-heading"
               className="max-w-[740px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
