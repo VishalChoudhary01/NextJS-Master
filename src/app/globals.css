@@ -294,17 +294,6 @@ samp {
   color: #F2F0E9;
 }
 
-.hero-shell {
-  padding-left: clamp(1.25rem, calc((100vw - 1440px) / 2 + 2rem), 6rem);
-  padding-right: 1.25rem;
-}
-
-@media (min-width: 1280px) {
-  .hero-shell {
-    padding-right: 0;
-  }
-}
-
 .hero-art-layer {
   position: absolute;
   inset: -5% -8% -3% auto;
@@ -992,29 +981,3 @@ samp {
 
 
 /* Hero coordinate field: technical context in negative space, never behind terminal content. */
-.hero-section-scene::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse at 18% 28%, color-mix(in srgb, var(--brand-primary) 11%, transparent), transparent 44%),
-    linear-gradient(90deg, transparent 0 7.9%, color-mix(in srgb, var(--border-strong) 26%, transparent) 8%, transparent 8.1%),
-    repeating-linear-gradient(0deg, transparent 0 47px, color-mix(in srgb, var(--border) 36%, transparent) 47px 48px),
-    repeating-linear-gradient(90deg, transparent 0 47px, color-mix(in srgb, var(--border) 36%, transparent) 47px 48px);
-  background-size: 100% 100%, 100% 100%, 50% 50%, 50% 50%;
-  mask-image: linear-gradient(90deg, #000 0%, #000 38%, transparent 74%);
-  opacity: 0.72;
-}
-
-.dark .hero-section-scene::before {
-  opacity: 0.88;
-}
-
-@media (max-width: 767px) {
-  .hero-section-scene::before {
-    mask-image: linear-gradient(180deg, #000 0%, transparent 64%);
-    opacity: 0.52;
-  }
-}

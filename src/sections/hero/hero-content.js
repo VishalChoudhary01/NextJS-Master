@@ -1,6 +1,7 @@
 "use client";
 
-import { Play } from "lucide-react";
+import { Layers, Play } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { motion } from "motion/react";
 import { Button } from "@/components/common/button";
@@ -40,32 +41,31 @@ export function HeroContent({ prefersReduced }) {
       variants={contentVariants}
       initial={prefersReduced ? false : "hidden"}
       animate={heroReady ? "visible" : "hidden"}
-      className="hero-intro-content w-full max-w-[650px]"
+      className="w-full max-w-[650px]"
     >
-      <motion.div variants={itemVariants} className="flex items-center gap-3">
-        <span className="h-px w-8 shrink-0 bg-brand-primary" />
-        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brand-primary sm:text-[11px]">
-          Next.js project generator
-        </span>
-      </motion.div>
+      <SectionEyebrow
+        icon={Layers}
+        label="Next.js project generator"
+        tone="accent"
+        variants={itemVariants}
+      />
 
       <motion.h1
         id="hero-heading"
         variants={itemVariants}
         className="mt-6 max-w-[650px] text-[clamp(3rem,4.55vw,4.9rem)] font-semibold leading-[0.97] tracking-[-0.068em] text-foreground"
       >
-        Start with a{" "}
-        <BrandGradientText>Next.js stack</BrandGradientText> that fits your
-        project.
+        A Next.js foundation{" "}
+        <BrandGradientText>built around your project.</BrandGradientText>
       </motion.h1>
 
       <motion.p
         variants={itemVariants}
         className="mt-6 max-w-[550px] text-[15px] leading-[1.78] text-muted sm:text-[16px]"
       >
-        Choose your project type, language, styling and tools. NextJS Master
-        assembles the matching structure, installs your selected dependencies,
-        and validates the result before handoff.
+        Choose your project shape, language, styling and tools. NextJS Master
+        assembles the right structure, installs your selected dependencies,
+        and validates the foundation before handoff.
       </motion.p>
 
       <motion.div
