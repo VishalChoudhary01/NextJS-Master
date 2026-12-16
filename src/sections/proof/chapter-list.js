@@ -31,16 +31,16 @@ export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
                 aria-label={`Seek to ${formatChapterTime(chapter.time)} — ${chapter.label}`}
                 className={[
                   "group relative flex min-h-[72px] w-full flex-col items-start justify-center gap-2 overflow-hidden border px-3 py-3 text-left transition-[background-color,border-color,color] duration-160 ease-out",
-                  "rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EBC45D]",
+                  "rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary",
                   "lg:min-h-[48px] lg:flex-row lg:items-center lg:gap-3 lg:px-3 lg:py-2.5",
                   isActive
-                    ? "border-[#6B5932] bg-[#1D1B15] text-[#F2F0E9]"
-                    : "border-[#39372D] bg-transparent text-[#B6B1A4] hover:border-[#514B3C] hover:bg-[#191811]",
+                    ? "border-[#6B5932] bg-[#1D1B15] text-foreground"
+                    : "border-[#39372D] bg-transparent text-muted hover:border-[#514B3C] hover:bg-[#191811]",
                 ].join(" ")}
               >
                 {isActive && (
                   <span
-                    className="absolute inset-y-2 left-0 w-[2px] bg-[#EBC45D]"
+                    className="absolute inset-y-2 left-0 w-[2px] bg-brand-primary"
                     aria-hidden="true"
                   />
                 )}
@@ -49,7 +49,7 @@ export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
                   <span
                     className={[
                       "font-mono text-[10px] tabular-nums",
-                      isActive ? "text-[#EBC45D]" : "text-[#777163]",
+                      isActive ? "text-brand-primary" : "text-[#777163]",
                     ].join(" ")}
                   >
                     {chapter.num}
@@ -62,7 +62,7 @@ export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
                 <span
                   className={[
                     "min-w-0 text-[12px] leading-[1.35] lg:flex-1",
-                    isActive ? "font-medium text-[#F2F0E9]" : "text-[#B6B1A4] group-hover:text-[#F2F0E9]",
+                    isActive ? "font-medium text-foreground" : "text-muted group-hover:text-foreground",
                   ].join(" ")}
                 >
                   {chapter.label}
