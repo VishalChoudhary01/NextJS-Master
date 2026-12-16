@@ -8,8 +8,8 @@ import { categories } from "@/sections/capabilities/capabilities.data";
 const outputStages = [
   {
     number: "01",
-    label: "Inputs",
-    title: "Define the foundation before anything is added.",
+    label: "Configure",
+    title: "Set the project foundation and choose what you need.",
     description:
       "The project shape, source language, styling path and selected capabilities establish the requirements the generator will work from.",
     details: [
@@ -21,8 +21,8 @@ const outputStages = [
   },
   {
     number: "02",
-    label: "Resolve",
-    title: "Work out what belongs together — and what stays out.",
+    label: "Prepare",
+    title: "Resolve dependencies and integrations around those choices.",
     description:
       "The selected foundation determines required packages, optional tools, conditional dependencies and the provider or configuration wiring they need.",
     details: [
@@ -34,8 +34,8 @@ const outputStages = [
   },
   {
     number: "03",
-    label: "Write",
-    title: "Generate only the architecture the plan calls for.",
+    label: "Generate",
+    title: "Write a project that matches the setup you selected.",
     description:
       "The output contains the matching source files, routes, components and integrations. Unselected capabilities do not leave unused packages or integration files behind.",
     details: [
@@ -75,38 +75,43 @@ const capabilityCount = categories.reduce(
   0,
 );
 
-const chapterCount = categories.length;
+const areaCount = categories.length;
 
 const capabilityVisuals = {
   build: {
-    heading: "The project foundation",
+    heading: "Start with a foundation that fits your codebase.",
     image:
       "https://images.unsplash.com/photo-1680700688903-99102eaa0dcf?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
     imagePosition: "center 48%",
+    imageLabel: "PROJECT FOUNDATION",
   },
   state: {
-    heading: "Application state and data",
+    heading: "Give application state a clear home.",
     image:
       "https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 52%",
+    imageLabel: "STATE & DATA",
   },
   experience: {
-    heading: "Interface behavior and experience",
+    heading: "Add the interaction foundations you need.",
     image:
       "https://images.pexels.com/photos/9841363/pexels-photo-9841363.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 50%",
+    imageLabel: "INTERFACE EXPERIENCE",
   },
   forms: {
-    heading: "Form handling and validation",
+    heading: "Choose how your forms handle input and validation.",
     image:
       "https://images.pexels.com/photos/6169648/pexels-photo-6169648.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 48%",
+    imageLabel: "FORMS & VALIDATION",
   },
   ui: {
-    heading: "The interface system",
+    heading: "Build the interface from the pieces you use.",
     image:
       "https://images.pexels.com/photos/38101249/pexels-photo-38101249/free-photo-of-industrial-light-switch-on-minimalist-wall.jpeg?auto=compress&dpr=1&h=750&w=1260",
     imagePosition: "center 50%",
+    imageLabel: "UI FOUNDATION",
   },
 };
 
@@ -115,7 +120,7 @@ const revealEase = [0.22, 1, 0.36, 1];
 function CapabilityItem({ item, index }) {
   return (
     <li className="min-w-0 py-4 sm:py-[18px]">
-      <div className="grid min-w-0 gap-3 min-[1050px]:grid-cols-[minmax(0,1.08fr)_minmax(200px,0.92fr)] min-[1050px]:gap-5">
+      <div className="grid min-w-0 gap-3 min-[1050px]:grid-cols-[minmax(0,1.08fr)_minmax(180px,0.92fr)] min-[1050px]:gap-5">
         <div className="min-w-0">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 shrink-0 font-mono text-[10px] tabular-nums text-brand-primary/85">
@@ -130,7 +135,7 @@ function CapabilityItem({ item, index }) {
           </p>
         </div>
 
-        <div className="min-w-0 border-l-2 border-brand-primary/55 bg-surface/75 px-3 py-2.5 min-[1050px]:mt-0.5">
+        <div className="min-w-0 border-l-2 border-brand-primary/55 bg-surface px-3 py-2.5 min-[1050px]:mt-0.5">
           <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
             {item.effectLabel}
           </p>
@@ -152,10 +157,10 @@ function CapabilityProgressMarker({ index, status, prefersReduced }) {
       className={
         "relative inline-flex size-9 shrink-0 items-center justify-center overflow-visible rounded-[3px] border font-mono text-[9px] font-semibold tabular-nums transition-colors duration-200 motion-reduce:transition-none " +
         (isActive
-          ? "border-transparent bg-surface-raised text-brand-primary"
+          ? "border-[#EBC45D] bg-[#292316] text-[#EBC45D]"
           : isComplete
-            ? "border-brand-primary/45 bg-brand-primary/5 text-brand-primary"
-            : "border-border-strong bg-surface-raised text-muted")
+            ? "border-[#A98A49]/75 bg-[#292316]/90 text-[#EBC45D]"
+            : "border-white/20 bg-[#171611]/75 text-[#C4BDAE]")
       }
       aria-hidden="true"
     >
@@ -171,7 +176,7 @@ function CapabilityProgressMarker({ index, status, prefersReduced }) {
           width="34.5"
           height="34.5"
           rx="2.5"
-          stroke="currentColor"
+          stroke="#EBC45D"
           strokeWidth="1.2"
           pathLength={1}
           initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
@@ -200,6 +205,7 @@ function CapabilityProgressStep({
   index,
   activeIndex,
   prefersReduced,
+  onSelect,
 }) {
   const status =
     index < activeIndex
@@ -210,40 +216,49 @@ function CapabilityProgressStep({
   const isActive = index === activeIndex;
 
   return (
-    <li
-      className={
-        "flex min-w-0 shrink-0 items-center gap-3 transition-colors duration-200 motion-reduce:transition-none " +
-        (isActive ? "text-foreground" : "text-muted")
-      }
-      aria-current={isActive ? "step" : undefined}
-    >
-      <CapabilityProgressMarker
-        index={index}
-        status={status}
-        prefersReduced={prefersReduced}
-      />
-      <div className="hidden min-w-0 flex-1 min-[900px]:block">
-        <p
+    <li className="min-w-0">
+      <button
+        type="button"
+        onClick={() => onSelect(category.id)}
+        aria-current={isActive ? "step" : undefined}
+        className={
+          "group flex min-h-12 w-full min-w-0 items-center gap-3 rounded-[3px] px-2 py-1.5 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EBC45D] " +
+          (isActive
+            ? "bg-[#171611]/90 text-[#F2F0E9]"
+            : "text-[#C4BDAE] hover:bg-[#171611]/65 hover:text-[#F2F0E9]")
+        }
+      >
+        <CapabilityProgressMarker
+          index={index}
+          status={status}
+          prefersReduced={prefersReduced}
+        />
+        <span className="min-w-0 flex-1">
+          <span
+            className={
+              "block truncate text-[12px] leading-[1.35] tracking-[-0.01em] " +
+              (isActive ? "font-semibold text-[#F2F0E9]" : "font-medium")
+            }
+          >
+            {category.label}
+          </span>
+          <span
+            className={
+              "mt-1 block font-mono text-[9px] uppercase leading-[1.4] tracking-[0.08em] " +
+              (isActive ? "text-[#EBC45D]" : "text-[#A8A091]")
+            }
+          >
+            {String(category.items.length).padStart(2, "0")} options
+          </span>
+        </span>
+        <span
+          aria-hidden="true"
           className={
-            "text-[12px] leading-[1.35] tracking-[-0.01em] " +
-            (isActive ? "font-semibold text-foreground" : "font-medium")
+            "mr-1 h-1.5 w-1.5 shrink-0 rounded-full transition-opacity " +
+            (isActive ? "bg-[#EBC45D] opacity-100" : "bg-white/50 opacity-0")
           }
-        >
-          {category.label}
-        </p>
-        <p
-          className={
-            "mt-1 font-mono text-[9px] uppercase leading-[1.4] tracking-[0.08em] " +
-            (isActive ? "text-brand-primary" : "text-muted")
-          }
-        >
-          {String(category.items.length).padStart(2, "0")} choices
-        </p>
-      </div>
-      <span className="sr-only min-[900px]:hidden">
-        {category.label}, {category.items.length} choices
-        {isActive ? ", current chapter" : ""}
-      </span>
+        />
+      </button>
     </li>
   );
 }
@@ -259,93 +274,28 @@ function CapabilityProgressSegment({
   const segmentProgress = useTransform(scrollProgress, [start, end], [0, 1]);
 
   return (
-    <li className="relative min-h-5 w-9 flex-1" aria-hidden="true">
-      <span className="absolute bottom-0 left-[17px] top-0 w-px bg-border-strong/70" />
+    <li className="relative min-h-3 w-9 flex-1" aria-hidden="true">
+      <span className="absolute bottom-0 left-[17px] top-0 w-px bg-white/20" />
       <motion.span
-        className="absolute bottom-0 left-4 top-0 w-[2px] origin-top rounded-full bg-brand-primary/85"
-        style={{
-          scaleY: prefersReduced ? 1 : segmentProgress,
-        }}
+        className="absolute bottom-0 left-4 top-0 w-[2px] origin-top rounded-full bg-[#EBC45D]"
+        style={{ scaleY: prefersReduced ? 1 : segmentProgress }}
       />
     </li>
   );
 }
 
-function CapabilityCategory({
-  category,
-  index,
+function CapabilityVisualPanel({
   activeIndex,
+  activeCategory,
   prefersReduced,
+  scrollProgress,
+  onSelectCategory,
 }) {
-  const isActive = index === activeIndex;
-  const story = capabilityVisuals[category.id];
-
-  return (
-    <article
-      data-capability-chapter={category.id}
-      data-active={isActive ? "true" : "false"}
-      aria-labelledby={"capability-" + category.id + "-heading"}
-      className="min-w-0 scroll-mt-32"
-    >
-      <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{
-          duration: prefersReduced ? 0 : 0.48,
-          ease: revealEase,
-        }}
-        className="min-w-0 rounded-[3px] border border-border-strong/85 bg-[color-mix(in_srgb,var(--surface-raised)_92%,transparent)] p-4 shadow-[0_22px_52px_-42px_rgba(20,19,15,0.44)] backdrop-blur-[24px] sm:p-5 md:p-6 dark:border-border-strong dark:bg-[color-mix(in_srgb,var(--surface-raised)_95%,transparent)] dark:shadow-[0_24px_58px_-42px_rgba(0,0,0,0.66)]"
-      >
-        <header className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-              Chapter {String(index + 1).padStart(2, "0")}
-            </p>
-            <span className="h-px w-5 bg-brand-primary/60" aria-hidden="true" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.11em] text-muted">
-              {category.label}
-            </span>
-            <span className="ml-auto font-mono text-[9px] tabular-nums text-muted">
-              {String(category.items.length).padStart(2, "0")} choices
-            </span>
-          </div>
-
-          <h4
-            id={"capability-" + category.id + "-heading"}
-            className="mt-3 text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-foreground"
-          >
-            {story.heading}
-          </h4>
-          <p className="mt-2.5 max-w-[680px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
-            {category.summary}
-          </p>
-        </header>
-
-        <ul className="mt-5 divide-y divide-border/80 border-y border-border/80">
-          {category.items.map((item, itemIndex) => (
-            <CapabilityItem
-              key={item.name}
-              item={item}
-              index={itemIndex}
-            />
-          ))}
-        </ul>
-      </motion.div>
-    </article>
-  );
-}
-
-function CapabilityBackground({ activeIndex, prefersReduced }) {
-  const activeCategory = categories[activeIndex];
   const activeVisual = capabilityVisuals[activeCategory.id];
 
   return (
-    <div
-      className="pointer-events-none sticky top-[88px] z-0 col-start-1 row-start-1 h-[min(58svh,28rem)] w-full self-start min-[768px]:top-[82px] min-[768px]:h-[clamp(26rem,66svh,40rem)] min-[1200px]:top-[108px] min-[1200px]:h-[clamp(32.5rem,72svh,47.5rem)] [@media(max-height:699px)]:relative [@media(max-height:699px)]:top-auto"
-      aria-hidden="true"
-    >
-      <div className="isolate relative size-full overflow-hidden rounded-[3px] border border-border-strong/80 bg-surface-raised">
+    <div className="sticky top-[104px] [@media(max-height:699px)]:relative [@media(max-height:699px)]:top-auto">
+      <div className="relative isolate flex h-[min(74svh,760px)] min-h-[610px] flex-col overflow-hidden rounded-[4px] border border-[#625C4E] bg-[#14130F] shadow-[0_28px_64px_-42px_rgba(0,0,0,0.7)] [@media(max-height:699px)]:h-[580px] [@media(max-height:699px)]:min-h-0">
         {categories.map((category, index) => {
           const visual = capabilityVisuals[category.id];
           const active = index === activeIndex;
@@ -365,7 +315,7 @@ function CapabilityBackground({ activeIndex, prefersReduced }) {
               initial={false}
               animate={{
                 opacity: active ? 1 : 0,
-                scale: active ? 1 : 1.025,
+                scale: active ? 1 : 1.035,
               }}
               transition={{
                 opacity: {
@@ -373,25 +323,208 @@ function CapabilityBackground({ activeIndex, prefersReduced }) {
                   ease: revealEase,
                 },
                 scale: {
-                  duration: prefersReduced ? 0 : 0.72,
+                  duration: prefersReduced ? 0 : 0.78,
                   ease: revealEase,
                 },
               }}
-              className={
-                "absolute inset-0 size-full object-cover " +
-                "saturate-[0.68] sepia-[0.05] contrast-[1.02] " +
-                "dark:grayscale-[0.12] dark:saturate-[0.55] dark:sepia-[0.1] dark:brightness-[0.78]"
-              }
+              className="absolute inset-0 size-full object-cover"
             />
           );
         })}
-        <div className="absolute inset-0 bg-background/10 dark:bg-background/20" />
-        <span className="absolute bottom-3 right-3 z-[3] border border-border-strong/80 bg-background/90 px-2 py-1.5 font-mono text-[9px] font-semibold tracking-[0.08em] text-foreground backdrop-blur-sm">
-          {String(activeIndex + 1).padStart(2, "0")} /{" "}
-          {String(chapterCount).padStart(2, "0")} · {activeVisual.heading}
-        </span>
+
+        <div className="absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(20,19,15,0.58)_0%,rgba(20,19,15,0.08)_37%,rgba(20,19,15,0.48)_57%,rgba(20,19,15,0.97)_100%)]" />
+
+        <div className="relative z-10 p-5 sm:p-6">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.19em] text-[#EBC45D]">
+            {activeVisual.imageLabel}
+          </p>
+          <motion.h4
+            key={activeCategory.id + "-visual-title"}
+            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: prefersReduced ? 0 : 0.35, ease: revealEase }}
+            className="mt-3 max-w-[340px] text-[clamp(1.25rem,1.8vw,1.7rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#F2F0E9]"
+          >
+            {activeVisual.heading}
+          </motion.h4>
+          <motion.p
+            key={activeCategory.id + "-visual-summary"}
+            initial={prefersReduced ? false : { opacity: 0, y: 7 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: prefersReduced ? 0 : 0.32,
+              delay: prefersReduced ? 0 : 0.04,
+              ease: revealEase,
+            }}
+            className="mt-3 max-w-[350px] text-[11px] leading-[1.75] text-[#E0D9C9]"
+          >
+            {activeCategory.summary}
+          </motion.p>
+        </div>
+
+        <div className="relative z-10 mt-auto border-t border-white/15 bg-[#14130F]/78 px-4 py-4 backdrop-blur-md sm:px-5 sm:py-5">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#EBC45D]">
+              Project options
+            </p>
+            <p className="font-mono text-[9px] tabular-nums text-[#C4BDAE]">
+              {String(activeIndex + 1).padStart(2, "0")} / {String(areaCount).padStart(2, "0")}
+            </p>
+          </div>
+          <nav aria-label="Choose a capability area">
+            <ol className="m-0 flex min-h-[270px] list-none flex-col items-stretch justify-between gap-0 p-0">
+              {categories.map((category, index) => (
+                <Fragment key={category.id}>
+                  <CapabilityProgressStep
+                    category={category}
+                    index={index}
+                    activeIndex={activeIndex}
+                    prefersReduced={prefersReduced}
+                    onSelect={onSelectCategory}
+                  />
+                  {index < categories.length - 1 ? (
+                    <CapabilityProgressSegment
+                      index={index}
+                      total={categories.length - 1}
+                      scrollProgress={scrollProgress}
+                      prefersReduced={prefersReduced}
+                    />
+                  ) : null}
+                </Fragment>
+              ))}
+            </ol>
+          </nav>
+        </div>
       </div>
     </div>
+  );
+}
+
+function CapabilityCategoryNav({ activeIndex, onSelectCategory }) {
+  return (
+    <nav
+      aria-label="Capability areas"
+      className="mb-4 flex gap-2 overflow-x-auto pb-2 lg:hidden"
+    >
+      {categories.map((category, index) => {
+        const isActive = index === activeIndex;
+
+        return (
+          <button
+            key={category.id}
+            type="button"
+            onClick={() => onSelectCategory(category.id)}
+            aria-current={isActive ? "step" : undefined}
+            className={
+              "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-[3px] border px-3 text-[11px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary " +
+              (isActive
+                ? "border-brand-primary/60 bg-brand-primary/10 text-brand-primary"
+                : "border-border bg-surface-raised text-muted hover:border-border-strong hover:text-foreground")
+            }
+          >
+            <span className="font-mono text-[9px] tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            {category.label}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
+function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
+  const isActive = index === activeIndex;
+  const visual = capabilityVisuals[category.id];
+
+  return (
+    <article
+      id={"capability-" + category.id}
+      data-capability-chapter={category.id}
+      data-active={isActive ? "true" : "false"}
+      aria-labelledby={"capability-" + category.id + "-heading"}
+      className="min-w-0 scroll-mt-32 overflow-hidden rounded-[4px] border border-border-strong/85 bg-surface-raised shadow-[0_18px_44px_-38px_rgba(20,19,15,0.35)]"
+    >
+      <div className="relative h-[clamp(8rem,19vw,12rem)] overflow-hidden lg:hidden">
+        <img
+          src={visual.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover saturate-[0.78] contrast-[1.04]"
+          style={{ objectPosition: visual.imagePosition }}
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,19,15,0.78),rgba(20,19,15,0.16)_85%),linear-gradient(0deg,rgba(20,19,15,0.48),transparent_68%)]" />
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#EBC45D]">
+            {visual.imageLabel}
+          </p>
+          <h4 className="mt-1.5 max-w-[540px] text-[clamp(1.15rem,3vw,1.55rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[#F2F0E9]">
+            {category.heading}
+          </h4>
+        </div>
+      </div>
+
+      <motion.div
+        initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{
+          duration: prefersReduced ? 0 : 0.42,
+          ease: revealEase,
+        }}
+        className="min-w-0 p-4 sm:p-5 md:p-6"
+      >
+        <header className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+              {category.label}
+            </p>
+            <span className="h-px w-5 bg-brand-primary/60" aria-hidden="true" />
+            <span className="font-mono text-[9px] uppercase tracking-[0.11em] text-muted">
+              {category.areaLabel}
+            </span>
+            <span className="ml-auto font-mono text-[9px] tabular-nums text-muted">
+              {String(category.items.length).padStart(2, "0")} options
+            </span>
+          </div>
+
+          <h4
+            id={"capability-" + category.id + "-heading"}
+            className="mt-3 hidden text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-foreground lg:block"
+          >
+            {category.heading}
+          </h4>
+          <p className="mt-2.5 max-w-[680px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
+            {category.summary}
+          </p>
+        </header>
+
+        <div className="mt-4 border-l-2 border-brand-primary/65 bg-surface px-3.5 py-3 sm:px-4">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+            Choosing this area
+          </p>
+          <p className="mt-1.5 text-[12px] leading-[1.75] text-foreground/85">
+            {category.guidance}
+          </p>
+        </div>
+
+        <ul className="mt-4 divide-y divide-border/80 border-y border-border/80">
+          {category.items.map((item, itemIndex) => (
+            <CapabilityItem key={item.name} item={item} index={itemIndex} />
+          ))}
+        </ul>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(120px,0.34fr)_minmax(0,1fr)] sm:items-start">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+            Generated result
+          </p>
+          <p className="text-[11px] leading-[1.75] text-muted sm:text-[12px]">
+            {category.result}
+          </p>
+        </div>
+      </motion.div>
+    </article>
   );
 }
 
@@ -404,6 +537,15 @@ export function WhatShapesOutputSection() {
     target: capabilityStackRef,
     offset: ["start start", "end end"],
   });
+
+  const scrollToCategory = (categoryId) => {
+    const target = document.getElementById("capability-" + categoryId);
+
+    target?.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "start",
+    });
+  };
 
   useEffect(() => {
     const content = capabilityStackRef.current;
@@ -439,8 +581,7 @@ export function WhatShapesOutputSection() {
         .filter((chapter) => chapter.visible)
         .sort(
           (a, b) =>
-            Math.abs(a.center - readingLine) -
-            Math.abs(b.center - readingLine),
+            Math.abs(a.center - readingLine) - Math.abs(b.center - readingLine),
         )[0];
 
       if (current?.id) {
@@ -466,6 +607,7 @@ export function WhatShapesOutputSection() {
     0,
     categories.findIndex((category) => category.id === activeCapability),
   );
+  const activeCategory = categories[activeIndex];
 
   return (
     <section
@@ -486,14 +628,13 @@ export function WhatShapesOutputSection() {
               id="capabilities-heading"
               className="max-w-[740px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
             >
-              Your choices change what the generator writes.
+              Your choices shape the project you generate.
             </h2>
           </div>
           <p className="max-w-[590px] text-[13px] leading-[1.85] text-muted sm:text-[14px] lg:justify-self-end">
-            Project type, language, styling and selected capabilities shape the
-            dependency plan, provider wiring, configuration and source files.
-            Follow the decisions first, then see the exact footprint each
-            capability leaves in the generated project.
+            Choose a foundation, add the tools your application needs, and see
+            exactly how each selection changes dependencies, configuration,
+            providers and source files.
           </p>
         </div>
 
@@ -571,18 +712,18 @@ export function WhatShapesOutputSection() {
           <div className="grid gap-6 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)] lg:items-start lg:gap-12">
             <div className="min-w-0">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-                Concrete consequences
+                Selection outcomes
               </p>
               <h3
                 id="output-consequences-heading"
                 className="mt-3 max-w-[370px] text-[clamp(1.35rem,2vw,1.7rem)] font-semibold leading-[1.15] tracking-[-0.035em] text-foreground"
               >
-                Every choice has a specific output.
+                See what each decision changes.
               </h3>
               <p className="mt-2.5 max-w-[430px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
-                Selection is not just a label. It changes which packages,
-                integration files and conditional setup are written — and
-                which are deliberately left out.
+                A selected tool changes more than the dependency list. It can
+                add provider wiring, configuration and source files; options
+                you leave out stay out of the generated project.
               </p>
             </div>
 
@@ -618,89 +759,66 @@ export function WhatShapesOutputSection() {
         >
           <header className="grid min-w-0 gap-5 border-b border-border-strong pb-6 sm:pb-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
             <div className="min-w-0">
-              <p className="mb-3 flex items-center gap-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
-                <span
-                  className="h-px w-5 bg-brand-primary/75"
-                  aria-hidden="true"
-                />
-                Capability architecture / five chapters
-              </p>
               <h3
                 id="capability-library-heading"
                 className="max-w-[760px] text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.1] tracking-[-0.042em] text-foreground"
               >
-                Choose only what this project calls for.
+                Choose the tools your project actually needs.
               </h3>
               <p className="mt-3 max-w-[720px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
-                Each capability has a defined package, provider, configuration
-                or source-file footprint. Follow the five groups to see what
-                becomes part of the project when an option is selected.
+                Start with the codebase foundation, then add state, interface
+                behavior, form handling and UI tools as your application calls
+                for them. Every option has a defined place in the generated
+                project.
               </p>
             </div>
 
             <div
               className="flex w-fit items-center gap-5 border-l border-border pl-4 sm:gap-6 sm:pl-5"
-              aria-label="Capability catalogue totals"
+              aria-label="Available capability options"
             >
               <div>
                 <p className="font-mono text-[22px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
-                  {String(chapterCount).padStart(2, "0")}
+                  {String(areaCount).padStart(2, "0")}
                 </p>
                 <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  Groups
+                  Areas
                 </p>
               </div>
-              <span
-                className="h-8 w-px bg-border"
-                aria-hidden="true"
-              />
+              <span className="h-8 w-px bg-border" aria-hidden="true" />
               <div>
                 <p className="font-mono text-[22px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
                   {String(capabilityCount).padStart(2, "0")}
                 </p>
                 <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  Choices
+                  Options
                 </p>
               </div>
             </div>
           </header>
 
-          <div className="mt-7 grid min-w-0 grid-cols-[38px_minmax(0,1fr)] items-stretch gap-3 sm:mt-8 sm:gap-5 min-[900px]:grid-cols-[170px_minmax(0,1fr)] min-[1200px]:grid-cols-[220px_minmax(0,1fr)]">
-            <aside
-              className="relative min-w-0"
-              aria-label="Capability chapter navigation"
-            >
-              <div className="sticky top-[88px] h-[clamp(16.25rem,62svh,34rem)] min-w-0 [@media(max-height:699px)]:relative [@media(max-height:699px)]:top-auto min-[768px]:top-[82px] min-[768px]:h-[clamp(26rem,66svh,40rem)] min-[1200px]:top-[108px] min-[1200px]:h-[clamp(32.5rem,72svh,47.5rem)]">
-                <ol className="m-0 flex h-full list-none flex-col items-stretch justify-between gap-0 p-0">
-                  {categories.map((category, index) => (
-                    <Fragment key={category.id}>
-                      <CapabilityProgressStep
-                        category={category}
-                        index={index}
-                        activeIndex={activeIndex}
-                        prefersReduced={prefersReduced}
-                      />
-                      {index < categories.length - 1 ? (
-                        <CapabilityProgressSegment
-                          index={index}
-                          total={categories.length - 1}
-                          scrollProgress={capabilityProgress}
-                          prefersReduced={prefersReduced}
-                        />
-                      ) : null}
-                    </Fragment>
-                  ))}
-                </ol>
-              </div>
-            </aside>
+          <div className="mt-7 min-w-0 sm:mt-8">
+            <CapabilityCategoryNav
+              activeIndex={activeIndex}
+              onSelectCategory={scrollToCategory}
+            />
 
-            <div className="relative grid min-w-0 items-start">
-              <CapabilityBackground
-                activeIndex={activeIndex}
-                prefersReduced={prefersReduced}
-              />
+            <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(280px,0.88fr)_minmax(0,1.12fr)] lg:items-start lg:gap-7 xl:gap-9">
+              <aside
+                className="relative hidden min-w-0 lg:block"
+                aria-label="Capability progress and visual overview"
+              >
+                <CapabilityVisualPanel
+                  activeIndex={activeIndex}
+                  activeCategory={activeCategory}
+                  prefersReduced={prefersReduced}
+                  scrollProgress={capabilityProgress}
+                  onSelectCategory={scrollToCategory}
+                />
+              </aside>
+
               <div
-                className="relative z-10 col-start-1 row-start-1 flex min-w-0 flex-col gap-7 pb-2 sm:gap-8"
+                className="flex min-w-0 flex-col gap-5 sm:gap-6"
                 ref={capabilityStackRef}
               >
                 {categories.map((category, index) => (
@@ -718,15 +836,16 @@ export function WhatShapesOutputSection() {
 
           <footer className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-border-strong pt-5 sm:flex-row sm:items-center">
             <p className="max-w-[760px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
-              Capability support is conditional. The project foundation
-              determines which packages, providers and source paths are
-              included. Unselected options stay out of the generated output.
+              Only the selected capabilities are added. Dependencies,
+              providers and source files follow the project foundation, and
+              conditional integrations are included only when their requirements
+              are met.
             </p>
             <a
               href="#explore-wizard"
               className="inline-flex min-h-9 shrink-0 items-center gap-2 text-[11px] font-semibold text-brand-primary transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
-              Explore the wizard
+              Configure your project
               <span aria-hidden="true">↗</span>
             </a>
           </footer>
