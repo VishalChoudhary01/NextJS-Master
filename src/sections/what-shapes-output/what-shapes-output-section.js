@@ -275,9 +275,9 @@ function CapabilityProgressSegment({
 
   return (
     <li className="relative min-h-3 w-9 flex-1" aria-hidden="true">
-      <span className="absolute bottom-0 left-[17px] top-0 w-px bg-white/20" />
+      <span className="absolute bottom-0 left-[25px] top-0 w-[2px] bg-white/20" />
       <motion.span
-        className="absolute bottom-0 left-4 top-0 w-[2px] origin-top rounded-full bg-[#EBC45D]"
+        className="absolute bottom-0 left-[25px] top-0 w-[2px] origin-top rounded-full bg-[#EBC45D]"
         style={{ scaleY: prefersReduced ? 1 : segmentProgress }}
       />
     </li>
