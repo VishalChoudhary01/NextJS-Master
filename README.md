@@ -403,9 +403,9 @@ The motion specification documents useful timing guidance: micro feedback is gen
 
 The approved identity is **Stepped Brass N — Modular Engineering Foundations**.
 
-The symbol is a distinctive stepped, modular N built from a broad diagonal ribbon and separated vertical elements. Its pieces suggest independent structural parts arranged into one recognizable mark. Keep the silhouette intact; do not replace it with a generic hexagon, cube, shield or terminal icon.
+The symbol is a distinctive stepped, modular N built from a broad diagonal ribbon and separated vertical elements. Its secondary segmented stroke is intentionally thinner than the main vertical strokes, with a small open gap that keeps the pieces visually distinct. Keep the silhouette intact; do not replace it with a generic hexagon, cube, shield or terminal icon.
 
-The wordmark is a single-line **NextJS Master** lockup. The symbol and wordmark are shared between the header, footer, intro loader and exported SVG assets.
+The logo lockup keeps the N as a standalone symbol, followed by the complete **NextJS Master** wordmark on one horizontal line. The symbol and wordmark are shared between the header, footer, intro loader and exported SVG assets.
 
 ### Architectural Ink & Brass
 
