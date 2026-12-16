@@ -1,78 +1,94 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { Button } from "@/components/common/button";
 import { Logo } from "@/components/shared/logo";
+import { useBrandIntro } from "@/components/shared/brand-intro-provider";
 import { mainNav } from "@/data/navigation";
 
-/* -- Component --------------------------------------------- */
+export function NavbarDesktop({ activeSection }) {
+  const prefersReducedMotion = useReducedMotion();
+  const { logoTransferred } = useBrandIntro();
 
-export function NavbarDesktop({ npmVersion, activeSection }) {
   return (
-    <>
-      {/* ── Brand ─────────────────────────────────── */}
+    <div className="relative flex h-full w-full items-center">
       <Link
         href="/"
-        className="mr-8 flex w-max shrink-0 flex-row items-center whitespace-nowrap"
+        data-brand-logo-target
+        style={{ visibility: logoTransferred || prefersReducedMotion ? "visible" : "hidden" }}
+        className="relative z-10 flex w-max shrink-0 items-center whitespace-nowrap rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-brand-primary motion-reduce:!visible"
+        aria-label="Next.js Master home"
       >
-        <Logo size="default" showGlow={false} />
+        <Logo size="default" />
       </Link>
 
-      {/* ── Primary nav links ─────────────────────── */}
-      <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+      <nav
+        aria-label="Primary"
+        className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 lg:flex"
+      >
         {mainNav.map((item) => {
           const isActive = activeSection === item.href.replace("#", "");
+
           return (
             <a
               key={item.href}
               href={item.href}
-              className={`relative px-3 py-2 text-[13px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:rounded ${
+              aria-current={isActive ? "location" : undefined}
+              className={[
+                "group relative inline-flex min-h-11 items-center px-4 text-[12px] tracking-[0.005em] transition-colors duration-200 xl:px-[18px]",
+                "focus-visible:rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
                 isActive
-                  ? "font-medium text-foreground"
-                  : "font-normal text-muted hover:text-foreground"
-              }`}
+                  ? "font-semibold text-brand-primary"
+                  : "font-medium text-muted hover:text-foreground",
+              ].join(" ")}
             >
-              {item.label}
-              {/* Active: subtle Cobalt underline */}
-              <span
-                className={`absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-brand-primary transition-all duration-200 ${
-                  isActive ? "opacity-100" : "opacity-0"
-                }`}
-              />
+              <span className="relative z-10">{item.label}</span>
+
+              {isActive ? (
+                <motion.span
+                  layoutId="desktop-primary-active-marker"
+                  aria-hidden="true"
+                  className="absolute bottom-[3px] left-1/2 h-[2px] w-6 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-gradient-from to-brand-gradient-to shadow-[0_1px_8px_var(--button-solid-shadow)]"
+                  transition={
+                    prefersReducedMotion
+                      ? { layout: { duration: 0 } }
+                      : {
+                          layout: {
+                            type: "spring",
+                            stiffness: 430,
+                            damping: 34,
+                            mass: 0.72,
+                          },
+                        }
+                  }
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-[3px] left-1/2 h-px w-3 -translate-x-1/2 origin-center scale-x-0 rounded-full bg-brand-primary/65 opacity-0 transition-[transform,opacity] duration-200 group-hover:scale-x-100 group-hover:opacity-100"
+                />
+              )}
             </a>
           );
         })}
       </nav>
 
-      {/* ── Spacer ────────────────────────────────── */}
-      <div className="hidden flex-1 md:block" />
-
-      {/* ── Right section: resources + theme + CTA ── */}
-      <div className="hidden items-center gap-1 md:flex">
-        {/* Version badge */}
-        {npmVersion && (
-          <span className="px-3 py-2 text-[13px] font-medium tabular-nums text-muted">
-            v{npmVersion}
-          </span>
-        )}
-
-        {/* Theme toggle */}
+      <div className="ml-auto hidden items-center gap-3 lg:flex xl:gap-4">
         <ThemeToggle />
-
-        {/* ── Primary CTA ─────────────────────────── */}
-        <a
+        <span aria-hidden="true" className="h-5 w-px bg-border/80" />
+        <Button
           href="#get-started"
-          className="ml-2 inline-flex h-11 items-center gap-2 rounded-[7px] bg-brand-primary px-5 text-[13px] font-semibold text-brand-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-200 hover:shadow-[0_2px_8px_rgba(37,99,235,0.18)] active:scale-[0.98] dark:shadow-[0_1px_2px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_2px_8px_rgba(96,165,250,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          size="sm"
+          variant="solid"
+          className="min-h-10 px-4"
+          trailingIcon={<ArrowRight02Icon size={14} duration={0.48} />}
         >
-          Create a project
-          <ArrowRight
-            size={14}
-            className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </a>
+          Get started
+        </Button>
       </div>
-    </>
+    </div>
   );
 }

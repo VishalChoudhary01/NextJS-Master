@@ -1,9 +1,9 @@
 export const siteConfig = {
-  name: "NextJS Master",
+  name: "Next.js Master",
   packageName: "nextjs-master-setup",
   packageInstall: "npm i nextjs-master-setup",
 
-  title: "NextJS Master — Adaptive Next.js Project Generator",
+  title: "Next.js Master — Adaptive Next.js Project Generator",
 
   description:
     "Generate a focused Next.js project from the stack and capabilities you choose. Define the project before you generate it. Supports TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Redux Toolkit, Motion, and more.",
@@ -40,7 +40,7 @@ export const siteConfig = {
     "nextjs boilerplate",
   ],
 
-  author: "NextJS Master",
+  author: "Next.js Master",
 
   links: {
     github: "https://github.com/nextjs-master/nextjs-master",

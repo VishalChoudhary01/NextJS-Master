@@ -2,29 +2,25 @@
 
 import { motion } from "motion/react";
 import { Logo } from "@/components/shared/logo";
-import { FooterNpmStats } from "./footer-npm-stats";
 
-/* ── Brand block ──────────────────────────────────────────── */
-
-export function FooterBrand({ prefersReduced }) {
+export function FooterBrand({ variants, className = "" }) {
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-center gap-3 sm:items-start"
+      variants={variants}
+      className={
+        "flex max-w-[320px] flex-col items-start gap-3.5 " + className
+      }
     >
-      <Logo size="small" showGlow={false} />
-
-      <p className="max-w-[240px] text-center text-[13px] leading-relaxed text-muted/50 sm:text-left">
-        Build the foundation around your choices. Define, generate, and ship
-        production-ready Next.js projects.
+      <Logo size="default" inverse />
+      <p className="max-w-[290px] text-left text-[12px] leading-[1.8] text-[#B6B1A4]">
+        A condition-driven Next.js generator. Choose the stack and structure
+        first; generate only the architecture your project needs.
       </p>
 
-      {/* NPM stats card — mobile only, hidden on desktop */}
-      <div className="sm:hidden">
-        <FooterNpmStats prefersReduced={prefersReduced} />
-      </div>
+      <span className="mt-1 inline-flex items-center gap-2 font-mono text-[8px] font-medium uppercase tracking-[0.18em] text-[#9B8B68]">
+        <span className="size-1.5 rounded-full bg-[#A17A27]" aria-hidden="true" />
+        Choose first · build with intent
+      </span>
     </motion.div>
-  );}
+  );
+}

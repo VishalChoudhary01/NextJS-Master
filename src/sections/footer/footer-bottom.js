@@ -5,38 +5,38 @@ import { motion } from "motion/react";
 import { ArrowUp } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
-/* ── Scroll-to-top button ─────────────────────────────────── */
-
-function ScrollToTop({ show }) {
+function ScrollToTop({ show, prefersReduced }) {
   return (
     <motion.button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReduced ? "auto" : "smooth",
+        })
+      }
       initial={false}
-      animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="group inline-flex items-center gap-1.5 rounded border border-border/40 bg-surface-raised/50 px-3 py-1.5 text-[11px] font-medium text-muted/60 transition-all duration-200 hover:border-border/60 hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 4 }}
+      transition={{ duration: prefersReduced ? 0 : 0.18 }}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
       aria-label="Back to top"
+      className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#49453B] px-2.5 py-1.5 text-[10px] text-[#B6B1A4] transition-colors hover:border-[#EBC45D]/60 hover:text-[#EBC45D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D]"
     >
-      <ArrowUp
-        size={12}
-        className="transition-transform duration-200 group-hover:-translate-y-0.5"
-        aria-hidden="true"
-      />
+      <ArrowUp size={12} aria-hidden="true" />
       Top
     </motion.button>
   );
 }
 
-/* ── Footer bottom bar ────────────────────────────────────── */
-
-export function FooterBottom({ prefersReduced }) {
+export function FooterBottom({ prefersReduced, variants }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
     function onScroll() {
-      setShowTop(window.scrollY > 400);
+      setShowTop(window.scrollY > 360);
     }
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -44,29 +44,19 @@ export function FooterBottom({ prefersReduced }) {
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-      className="flex flex-col items-center justify-between gap-4 sm:flex-row"
+      variants={variants}
+      className="flex flex-col items-start justify-between gap-4 text-[10px] text-[#8F897C] sm:flex-row sm:items-center"
     >
-      {/* Left: Copyright */}
-      <div className="flex items-center gap-3 text-[12px] text-muted/40">
-        <span>
-          &copy; {new Date().getFullYear()} {siteConfig.name}
-        </span>
-        <span className="size-0.5 rounded-full bg-muted/20" />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <span>© {new Date().getFullYear()} {siteConfig.name}</span>
+        <span className="hidden size-0.5 rounded-full bg-[#625C4E] sm:block" aria-hidden="true" />
         <span>MIT License</span>
       </div>
 
-      {/* Center: Trust signal */}
-      <div className="flex items-center gap-2 text-[11px] text-muted/30">
-        <span className="size-1.5 rounded-full bg-brand-verified/50" />
-        <span>Built for validated output</span>
+      <div className="flex items-center gap-3">
+        <span>Built for focused project foundations</span>
+        <ScrollToTop show={showTop} prefersReduced={prefersReduced} />
       </div>
-
-      {/* Right: Back to top */}
-      <ScrollToTop show={showTop} />
     </motion.div>
   );
 }

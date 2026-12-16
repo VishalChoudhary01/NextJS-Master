@@ -1,41 +1,22 @@
 "use client";
 
 import { motion } from "motion/react";
-
-/* ── Motion variants ─────────────────────────────────────── */
+import { PanelsTopLeft } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.065, delayChildren: 0.035 } },
 };
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
   },
 };
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* ── Component ───────────────────────────────────────────── */
 
 export function ExamplesHeader({ prefersReduced }) {
   return (
@@ -43,44 +24,25 @@ export function ExamplesHeader({ prefersReduced }) {
       variants={stagger}
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      viewport={{ once: true, amount: 0.28 }}
+      className="mb-7 max-w-[760px] sm:mb-8 lg:mb-9"
     >
-      {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          Real configurations
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+      <SectionEyebrow icon={PanelsTopLeft} label="Real configurations" tone="accent" variants={fadeUp} className="mb-3" />
 
-      {/* Headline */}
       <motion.h2
         id="examples-heading"
         variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
+        className="text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
       >
-        Different projects.{" "}
-        <span className="text-muted">Different foundations.</span>
+        One generator. Three project-shaped foundations.
       </motion.h2>
 
-      {/* Copy */}
       <motion.p
         variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+        className="mt-3 max-w-[620px] text-[12px] leading-[1.75] text-muted sm:text-[13px]"
       >
-        Each project type generates a different architecture. These are
-        examples, not fixed presets.
+        Versioned examples of the files and options written for three common
+        project shapes.
       </motion.p>
     </motion.div>
   );

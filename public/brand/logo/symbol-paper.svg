@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="title desc">
+  <title id="title">NextJS Master stepped symbol — paper</title>
+  <desc id="desc">A stepped modular N with a rounded upper-left join, broad diagonal ribbon, descending left leg and three offset vertical brass pieces.</desc>
+  
+  <path d="M14 40 C14 30 24 24 33 29 L108 72.5 V101 L14 56.2 Z" fill="#F2F0E9"/>
+  <path d="M14 53 L31 63 L31 101 L14 111 Z" fill="#F2F0E9"/>
+  <path d="M37 66 L54 76 L54 107 L37 97 Z" fill="#F2F0E9"/>
+  <path d="M72 28.5 L86 20 L86 49 L72 41.5 Z" fill="#F2F0E9"/>
+  <path d="M91 14 L108 4.5 V63 L91 53 Z" fill="#F2F0E9"/>
+</svg>

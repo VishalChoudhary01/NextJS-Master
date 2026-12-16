@@ -1,40 +1,63 @@
 "use client";
 
-import { useReducedMotion, motion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { Container } from "@/components/common/container";
 import { ComparisonHeader } from "./comparison-header";
 import { ComparisonCard } from "./comparison-card";
 
-/* ── Motion variant ──────────────────────────────────────── */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
-
-/* ── Data ────────────────────────────────────────────────── */
-
 const manualSteps = [
-  "Create Next.js",
-  "Choose libraries",
-  "Install packages",
-  "Configure",
-  "Wire providers",
-  "Fix imports",
-  "Clean architecture",
-  "Test",
+  {
+    title: "Begin with a generic scaffold",
+    description: "The starter's defaults become the base you need to review.",
+  },
+  {
+    title: "Audit what came with it",
+    description: "Decide which examples, files and defaults should stay.",
+  },
+  {
+    title: "Choose the libraries",
+    description: "Work out which tools fit the requirements of this project.",
+  },
+  {
+    title: "Install and wire everything",
+    description: "Add packages, connect providers and align configuration.",
+  },
+  {
+    title: "Shape the app structure",
+    description: "Organize files and remove the parts you do not need.",
+  },
+  {
+    title: "Run checks and resolve issues",
+    description: "Verify the setup and handle any integration gaps.",
+  },
 ];
 
 const productSteps = [
-  "Define the project",
-  "Choose capabilities",
-  "Generate",
-  "Wire",
-  "Validate",
-  "Start building",
+  {
+    title: "Define the project first",
+    description: "Choose project type, language, styling and package manager.",
+  },
+  {
+    title: "Select the capabilities",
+    description: "Choose the integrations and UI options this build requires.",
+  },
+  {
+    title: "Resolve the dependency plan",
+    description: "Match packages, providers and configuration to those choices.",
+  },
+  {
+    title: "Generate the selected architecture",
+    description: "Create the files and wiring required by the chosen options.",
+  },
+  {
+    title: "Install selected dependencies",
+    description: "Install the packages included in the generated project plan.",
+  },
+  {
+    title: "Validate the generated output",
+    description: "Run the generator's supported checks before handing it over.",
+  },
 ];
-
-/* ── Main component ──────────────────────────────────────── */
 
 export function ComparisonSection() {
   const prefersReduced = useReducedMotion();
@@ -42,38 +65,42 @@ export function ComparisonSection() {
   return (
     <section
       aria-labelledby="comparison-heading"
-      className="relative overflow-hidden bg-surface py-12 sm:py-16 md:py-20 lg:py-24"
+      className="comparison-section-scene relative isolate overflow-hidden bg-surface py-14 sm:py-16 md:py-20 lg:py-24"
     >
-      <Container>
+      <Container className="relative z-10">
         <ComparisonHeader prefersReduced={prefersReduced} />
 
-        {/* ── Comparison columns — §48 ─────────────── */}
-        <motion.div
-          variants={stagger}
-          initial={prefersReduced ? "visible" : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="grid gap-6 sm:grid-cols-2 sm:gap-8"
-        >
+        <div className="grid gap-10 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-border/70">
           <ComparisonCard
-            title="Manual setup"
-            dotColor="bg-muted/40"
-            titleColor="text-muted"
+            eyebrow="The conventional route"
+            title="Typical manual setup"
+            description="A general starter is useful, but its foundation still needs to be adapted to your project."
             steps={manualSteps}
-            accent={false}
+            visualKind="manual"
+            revealFrom="left"
+            sceneIndex="01"
             prefersReduced={prefersReduced}
+            className="sm:pr-7 lg:pr-10"
           />
 
           <ComparisonCard
-            title="NextJS Master"
-            dotColor="bg-brand-primary"
-            titleColor="text-brand-primary"
+            eyebrow="The choice-first route"
+            title="With NextJS Master"
+            description="Your project decisions guide what gets selected, generated and checked."
             steps={productSteps}
-            accent={true}
-            caption="The setup follows your choices."
+            visualKind="structured"
+            revealFrom="right"
+            sceneIndex="02"
+            accent
             prefersReduced={prefersReduced}
+            className="sm:pl-7 lg:pl-10"
           />
-        </motion.div>
+        </div>
+
+        <p className="mt-8 max-w-2xl border-l border-brand-primary/55 pl-4 text-[12px] leading-[1.7] text-muted sm:mt-10 sm:text-[13px]">
+          The difference is when the decisions happen: shape the foundation
+          around the project before you start building features.
+        </p>
       </Container>
     </section>
   );

@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { SlidersHorizontal } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 
 /* ── Motion variants ─────────────────────────────────────── */
 
@@ -27,14 +29,6 @@ const eyebrowIn = {
   },
 };
 
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
 /* ── Component ───────────────────────────────────────────── */
 
 export function CapabilitiesHeader({ prefersReduced }) {
@@ -44,42 +38,26 @@ export function CapabilitiesHeader({ prefersReduced }) {
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      className="mb-9 text-center sm:mb-10 lg:mb-12"
     >
       {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          What shapes the output
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
+      <SectionEyebrow icon={SlidersHorizontal} label="What shapes the output" variants={eyebrowIn} className="mb-5 justify-center" />
 
       {/* Headline — §61 */}
       <motion.h2
         id="capabilities-heading"
         variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
+        className="mx-auto max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
       >
-        Every choice shapes the foundation.
+        Each choice maps to a real output.
       </motion.h2>
 
       {/* Supporting — §61 */}
       <motion.p
         variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+        className="mx-auto mt-4 max-w-[600px] text-[13px] leading-relaxed text-muted sm:text-[14px]"
       >
-        Choose the tools your project needs. The generated foundation adapts
-        around those decisions.
+        Packages, providers, configuration and source files all follow the options you select in the CLI.
       </motion.p>
     </motion.div>
   );

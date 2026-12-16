@@ -40,14 +40,6 @@ const rowIn = {
   }),
 };
 
-/* ── Hover border colors ─────────────────────────────────── */
-
-const hoverBorder = {
-  "brand-primary": "rgba(37, 99, 235, 0.3)",
-  "brand-decision": "rgba(245, 158, 11, 0.3)",
-  "brand-verified": "rgba(15, 118, 110, 0.3)",
-};
-
 /* ── Component ───────────────────────────────────────────── */
 
 export function CapabilityGroup({ category, index, prefersReduced }) {
@@ -66,7 +58,7 @@ export function CapabilityGroup({ category, index, prefersReduced }) {
           : { y: -2, transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] } }
       }
       className="group rounded-[6px] border border-border bg-surface-raised p-5 transition-[border-color] duration-160 hover:border-[var(--hover-border)] lg:p-6"
-      style={{ "--hover-border": hoverBorder[category.accent] }}
+      style={{ "--hover-border": "var(--border-strong)" }}
     >
       {/* Category header — dot + label */}
       <div className="mb-6 flex items-center gap-2.5">

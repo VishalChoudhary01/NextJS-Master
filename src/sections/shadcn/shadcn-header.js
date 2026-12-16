@@ -1,86 +1,18 @@
 "use client";
 
 import { motion } from "motion/react";
+import { Blocks } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 
-/* ── Motion variants ─────────────────────────────────────── */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* ── Component ───────────────────────────────────────────── */
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.075, delayChildren: 0.04 } } };
+const fadeUp = { hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } };
 
 export function ShadcnHeader({ prefersReduced }) {
-  return (
-    <motion.div
-      variants={stagger}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
-    >
-      {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          UI primitives
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
-
-      {/* Headline — §64 */}
-      <motion.h2
-        id="shadcn-heading"
-        variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
-      >
-        shadcn/ui without the second setup round.
-      </motion.h2>
-
-      {/* Copy — §64 */}
-      <motion.p
-        variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
-      >
-        Choose shadcn/ui during project creation and start with supported
-        primitives already integrated into the generated project.
-      </motion.p>
+  return <motion.div variants={stagger} initial={prefersReduced ? "visible" : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.3 }} className="mb-8 grid max-w-none gap-x-12 gap-y-4 sm:mb-10 lg:grid-cols-[minmax(0,1fr)_minmax(270px,0.72fr)] lg:items-end lg:gap-y-5">
+    <motion.div variants={fadeUp} className="min-w-0">
+      <SectionEyebrow icon={Blocks} label="UI primitives / shadcn" tone="accent" variants={fadeUp} className="mb-3" />
+      <h2 id="shadcn-heading" className="mt-3 max-w-[620px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground">A small set of primitives. Real source files.</h2>
     </motion.div>
-  );
+    <motion.p variants={fadeUp} className="max-w-[570px] text-[12px] leading-[1.8] text-muted sm:text-[13px] lg:justify-self-end">shadcn/ui is available only with Tailwind CSS v4. The CLI writes only the components you select, plus the shared configuration and dependencies those components actually require.</motion.p>
+  </motion.div>;
 }

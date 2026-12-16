@@ -1,60 +1,49 @@
 "use client";
 
-import { useReducedMotion, motion } from "motion/react";
-import { Container } from "@/components/common/container";
-import { DotGrid } from "@/components/patterns/dot-grid";
+import { motion, useReducedMotion } from "motion/react";
 import { HeroContent } from "./hero-content";
 import { GeneratorPreview } from "./generator-preview";
+import { useBrandIntro } from "@/components/shared/brand-intro-provider";
 
-/* ── Motion variants ─────────────────────────────────────── */
+const heroEase = [0.22, 1, 0.36, 1];
 
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
-};
-
-/* ── Main hero ───────────────────────────────────────────── */
-
-/**
- * §37: downloadCount is fetched server-side in page.js via getNpmDownloads()
- * and passed as a prop. No client-side fetch needed.
- */
-export function HeroSection({ downloadCount = null, npmVersion = null }) {
-  const prefersReduced = useReducedMotion();
+export function HeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = Boolean(prefersReducedMotion);
+  const { introComplete } = useBrandIntro();
+  const heroReady = introComplete || reduceMotion;
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100vh-72px)]  flex-col justify-center overflow-hidden py-12 sm:py-16 lg:py-17"
+      className="relative isolate flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-background py-14 sm:py-16 xl:py-18"
     >
-      {/* Dot-grid background */}
-      <DotGrid />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_18%_28%,color-mix(in_srgb,var(--brand-primary)_11%,transparent),transparent_44%),linear-gradient(90deg,transparent_0_7.9%,color-mix(in_srgb,var(--border-strong)_26%,transparent)_8%,transparent_8.1%),repeating-linear-gradient(0deg,transparent_0_47px,color-mix(in_srgb,var(--border)_36%,transparent)_47px_48px),repeating-linear-gradient(90deg,transparent_0_47px,color-mix(in_srgb,var(--border)_36%,transparent)_47px_48px)] [background-size:100%_100%,100%_100%,50%_50%,50%_50%] [mask-image:linear-gradient(90deg,#000_0%,#000_38%,transparent_74%)] opacity-70 dark:opacity-[0.88] max-md:[mask-image:linear-gradient(180deg,#000_0%,transparent_64%)] max-md:opacity-50"
+      />
+      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-10 pl-[clamp(1.25rem,calc((100vw-1440px)/2+2rem),6rem)] pr-5 xl:grid-cols-[minmax(480px,0.93fr)_minmax(0,1.07fr)] xl:gap-14 xl:pr-0">
+        <div className="w-full max-w-[680px] xl:pr-2">
+          <HeroContent prefersReduced={reduceMotion} />
+        </div>
 
-      <Container className="relative z-10">
         <motion.div
-          variants={stagger}
-          initial={prefersReduced ? "visible" : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12"
+          initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.992 }}
+          animate={
+            heroReady
+              ? { opacity: 1, y: 0, scale: 1 }
+              : { opacity: 0, y: 18, scale: 0.992 }
+          }
+          transition={{
+            duration: 0.84,
+            delay: heroReady && !reduceMotion ? 0.26 : 0,
+            ease: heroEase,
+          }}
+          className="relative min-w-0 w-full"
         >
-          {/* ═══════════════════════════════════════════════
-              LEFT — Copy + Actions
-             ═══════════════════════════════════════════════ */}
-          <HeroContent
-            prefersReduced={prefersReduced}
-            downloadCount={downloadCount}
-            npmVersion={npmVersion}
-          />
-
-          {/* ═══════════════════════════════════════════════
-              RIGHT — Terminal / Configurator Preview
-             ═══════════════════════════════════════════════ */}
-          <div className="lg:col-span-5">
-            <GeneratorPreview prefersReduced={prefersReduced} />
-          </div>
+          <GeneratorPreview />
         </motion.div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -2,8 +2,7 @@
 
 import { motion } from "motion/react";
 import { Check, ArrowRight } from "lucide-react";
-
-/* -- Motion ------------------------------------------------ */
+import { Button } from "@/components/common/button";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 12 },
@@ -13,8 +12,6 @@ const fadeUp = {
     transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
-
-/* -- NPM Icon ---------------------------------------------- */
 
 function NpmIcon({ className }) {
   return (
@@ -29,52 +26,33 @@ function NpmIcon({ className }) {
   );
 }
 
-/* -- Component --------------------------------------------- */
-
-export function CtaActions({ copied, onCopy, prefersReduced }) {
+export function CtaActions({ copied, onCopy }) {
   return (
     <>
-      {/* Primary CTA — copy install command */}
       <motion.div variants={fadeUp} className="mt-6">
-        <button
+        <Button
           type="button"
+          size="lg"
+          variant="solid"
           onClick={onCopy}
-          className="group inline-flex items-center justify-center gap-2.5 rounded-lg bg-brand-primary px-8 py-3.5 text-[14px] font-semibold text-brand-primary-foreground shadow-[0_2px_12px_-2px_var(--color-brand-primary)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_4px_20px_-2px_var(--color-brand-primary)] active:scale-[0.98]"
+          trailingIcon={copied ? <Check size={15} /> : <ArrowRight size={15} />}
         >
-          {copied ? (
-            <>
-              <Check size={15} className="text-white" />
-              Copied!
-            </>
-          ) : (
-            <>
-              Copy install command
-              <ArrowRight
-                size={15}
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </>
-          )}
-        </button>
+          {copied ? "Copied!" : "Copy install command"}
+        </Button>
       </motion.div>
 
-      {/* npm link button */}
       <motion.div variants={fadeUp} className="mt-4">
-        <a
+        <Button
           href="https://www.npmjs.com/package/nextjs-master-setup"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2.5 rounded-lg border border-border/60 bg-surface-raised/60 px-6 py-3 text-[13px] font-medium text-foreground/80 transition-all duration-200 hover:border-border hover:bg-surface hover:text-foreground active:scale-[0.98]"
+          size="md"
+          variant="outline"
+          leadingIcon={<NpmIcon className="size-4 text-[#CB3837]" />}
+          trailingIcon={<ArrowRight size={13} />}
         >
-          <NpmIcon className="size-4 text-[#CB3837]" />
           View on npm
-          <ArrowRight
-            size={13}
-            className="text-muted/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-muted/60"
-            aria-hidden="true"
-          />
-        </a>
+        </Button>
       </motion.div>
     </>
   );

@@ -3,57 +3,91 @@
 import { motion } from "motion/react";
 import { ComparisonStepList } from "./comparison-step-list";
 
-/* ── Motion variant ──────────────────────────────────────── */
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
+const sceneReveal = {
+  hidden: (direction) => ({
+    clipPath: direction === "left"
+      ? "inset(0 100% 0 0)"
+      : "inset(0 0 0 100%)",
+    scale: 1.035,
+  }),
   visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    clipPath: "inset(0 0 0 0)",
+    scale: 1,
+    transition: {
+      clipPath: { duration: 0.74, ease: [0.22, 1, 0.36, 1] },
+      scale: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+    },
   },
 };
 
-/* ── Component ───────────────────────────────────────────── */
+const panelReveal = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.48,
+      delay: 0.12,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const rowVariants = {
+  hidden: { opacity: 0, x: -7 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export function ComparisonCard({
+  eyebrow,
   title,
-  dotColor,
-  titleColor,
+  description,
   steps,
+  visualKind,
+  revealFrom,
   accent = false,
-  caption,
-  prefersReduced,
+  prefersReduced = false,
+  className = "",
 }) {
   return (
     <motion.article
-      variants={fadeUp}
-      className={`rounded-lg border bg-background p-6 sm:p-8 ${
-        accent
-          ? "border-brand-primary/20"
-          : "border-border"
-      }`}
+      initial={prefersReduced ? "visible" : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.18 }}
+      className={"comparison-panel comparison-panel--" + visualKind + " min-w-0 " + className}
     >
-      <div className="mb-5 flex items-center gap-2.5">
-        <span className={`inline-block size-1.5 rounded-full ${dotColor}`} />
-        <h3 className={`text-[12px] font-semibold uppercase tracking-wider ${titleColor}`}>
-          {title}
-        </h3>
-      </div>
-
-      <ComparisonStepList
-        steps={steps}
-        accent={accent}
-        prefersReduced={prefersReduced}
+      <motion.div
+        aria-hidden="true"
+        custom={revealFrom}
+        variants={sceneReveal}
+        className={"comparison-visual comparison-visual--" + visualKind}
       />
 
-      {caption && (
-        <div className="mt-5 border-t border-border/30 pt-4">
-          <p className="text-[13px] text-muted">
-            {caption}
+      <motion.div
+        variants={panelReveal}
+        className={"comparison-glass-panel" + (accent ? " comparison-glass-panel--accent" : "")}
+      >
+        <div className="comparison-panel__header">
+          <p className={"comparison-panel__eyebrow" + (accent ? " text-brand-primary" : "")}>
+            {eyebrow}
           </p>
+          <h3 className={"comparison-panel__title" + (accent ? " comparison-panel__title--accent" : "")}>
+            {title}
+          </h3>
+          <p className="comparison-panel__description">{description}</p>
         </div>
-      )}
+
+        <ComparisonStepList
+          steps={steps}
+          accent={accent}
+          rowVariants={rowVariants}
+          prefersReduced={prefersReduced}
+        />
+      </motion.div>
     </motion.article>
   );
 }

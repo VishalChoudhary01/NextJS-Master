@@ -1,83 +1,44 @@
 import { motion } from "motion/react";
-import { CheckCircle2 } from "lucide-react";
+import { useIconHover } from "@animateicons/react";
 
-/* ── Component ───────────────────────────────────────────── */
-
-export function ValidationStep({ step, index, isLast, prefersReduced }) {
+export function ValidationStep({ step, index, prefersReduced }) {
   const Icon = step.icon;
+  const { ref: iconRef, triggerProps } = useIconHover();
 
   return (
-    <motion.div
-      custom={index}
-      variants={{
-        hidden: { opacity: 0, y: 10 },
-        visible: (idx) => ({
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: 0.4,
-            ease: [0.22, 1, 0.36, 1],
-            delay: 0.15 + idx * 0.07,
-          },
-        }),
+    <motion.article
+      initial={prefersReduced ? false : { opacity: 0, y: 5 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.34,
+        delay: prefersReduced ? 0 : index * 0.05,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
-      className="flex"
+      {...triggerProps}
+      className="group min-w-0 bg-surface-raised p-5 sm:p-6 lg:p-7"
     >
-      {/* Timeline column — hidden on mobile */}
-      <div className="hidden sm:flex sm:flex-col sm:items-center">
-        {/* Icon node: pending=neutral, last=teal verified */}
-        <div
-          className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 ${
-            isLast
-              ? "bg-brand-verified text-white"
-              : "bg-surface-raised text-muted dark:bg-surface-raised/80 dark:text-muted/70"
-          }`}
-        >
-          <Icon size={16} strokeWidth={1.8} />
-        </div>
-        {/* Connector */}
-        {!isLast && (
-          <div className="w-px flex-1 bg-border/50 dark:bg-border/40" style={{ minHeight: "20px" }} />
-        )}
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-brand-primary">
+          {step.number}
+        </span>
+        <span className="flex size-8 items-center justify-center rounded-[4px] border border-border bg-background text-muted-foreground transition-colors duration-200 group-hover:border-brand-primary/50 group-hover:text-brand-primary">
+          <Icon
+            ref={iconRef}
+            size={17}
+            duration={0.7}
+            isAnimated={!prefersReduced}
+            aria-hidden="true"
+          />
+        </span>
       </div>
 
-      {/* Content */}
-      <div className={`flex-1 sm:ml-5 ${isLast ? "" : "pb-4"}`}>
-        <div className="flex items-center gap-3">
-          {/* Mobile icon */}
-          <div
-            className={`flex sm:hidden size-8 shrink-0 items-center justify-center rounded-lg ${
-              isLast
-                ? "bg-brand-verified text-white"
-                : "bg-surface-raised text-muted dark:bg-surface-raised/80 dark:text-muted/70"
-            }`}
-          >
-            <Icon size={14} strokeWidth={1.8} />
-          </div>
-          <div>
-            <p className={`text-[14px] sm:text-[15px] ${
-              isLast
-                ? "font-semibold text-brand-verified"
-                : "font-medium text-foreground/80 dark:text-foreground/70"
-            }`}>
-              {step.label}
-            </p>
-            <p className="text-[12px] text-muted/60 sm:text-[13px]">
-              {step.note}
-            </p>
-          </div>
-          {isLast && (
-            <CheckCircle2
-              size={16}
-              className="ml-auto text-brand-verified"
-              aria-hidden="true"
-            />
-          )}
-        </div>
-      </div>
-    </motion.div>
+      <h4 className="max-w-[15rem] text-[15px] font-semibold leading-[1.35] tracking-[-0.02em] text-foreground sm:text-[16px]">
+        {step.label}
+      </h4>
+      <p className="mt-2.5 max-w-[25rem] text-[12px] leading-[1.75] text-muted-foreground sm:text-[13px]">
+        {step.note}
+      </p>
+    </motion.article>
   );
 }

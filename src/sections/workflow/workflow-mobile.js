@@ -1,85 +1,63 @@
 "use client";
 
 import { motion } from "motion/react";
-import { mobileGroups } from "./workflow.data";
+import { workflow } from "./workflow.data";
 
-/* -- Motion ------------------------------------------------ */
-
-const stepIn = {
-  hidden: { opacity: 0, y: 8 },
-  visible: (i) => ({
+const itemVariants = {
+  hidden: { opacity: 0, y: 9 },
+  visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
-      delay: 0.15 + i * 0.06,
-    },
-  }),
+    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+  },
 };
-
-/* -- Component --------------------------------------------- */
 
 export function WorkflowMobile({ prefersReduced }) {
   return (
-    <div className="mx-auto max-w-xl sm:hidden">
-      <div className="flex flex-col gap-6">
-        {mobileGroups.map((group, gi) => (
-          <motion.div
-            key={group.label}
-            custom={gi}
-            variants={stepIn}
-            initial={prefersReduced ? "visible" : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+    <motion.div
+      initial={prefersReduced ? "visible" : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.12 }}
+      className="flex flex-col lg:hidden"
+    >
+      {workflow.map((stage, index) => {
+        const Icon = stage.icon;
+
+        return (
+          <motion.article
+            key={stage.id}
+            variants={itemVariants}
+            className={
+              "flex gap-4 border-t border-border py-5 first:pt-0 last:pb-0 " +
+              (index === 2 ? "border-brand-primary/45" : "")
+            }
           >
-            {/* Group label */}
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-muted/50">
-              {group.label}
+            <span
+              className={
+                "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[4px] border " +
+                (index === 2
+                  ? "border-brand-primary/40 bg-brand-primary/[0.07] text-brand-primary"
+                  : "border-border bg-surface-raised text-muted")
+              }
+              aria-hidden="true"
+            >
+              <Icon size={17} strokeWidth={1.8} />
             </span>
-            {/* Group steps */}
-            <div className="flex flex-col pl-3">
-              {group.steps.map((step, si) => {
-                const Icon = step.icon;
-                const isLastInGroup = si === group.steps.length - 1;
-                return (
-                  <div key={step.label} className="flex items-center gap-3">
-                    <div className="flex flex-col items-center">
-                      <div
-                        className={`flex size-7 shrink-0 items-center justify-center rounded-lg ${
-                          step.type === "intent"
-                            ? "bg-brand-primary/15 text-brand-primary"
-                            : step.type === "choice"
-                              ? "bg-brand-decision/10 text-brand-decision"
-                              : step.type === "action"
-                                ? "bg-brand-verified/10 text-brand-verified"
-                                : "bg-brand-verified text-white"
-                        }`}
-                      >
-                        <Icon size={12} strokeWidth={1.8} />
-                      </div>
-                      {!isLastInGroup && (
-                        <div className="w-px h-3 bg-border/40" />
-                      )}
-                    </div>
-                    <span
-                      className={`text-[14px] ${
-                        step.type === "intent"
-                          ? "font-semibold text-foreground italic"
-                          : step.type === "result"
-                            ? "font-semibold text-foreground"
-                            : "font-medium text-muted"
-                      }`}
-                    >
-                      {step.label}
-                    </span>
-                  </div>
-                );
-              })}
+
+            <div className="min-w-0">
+              <p className="mb-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted/65">
+                {stage.number} / {stage.category}
+              </p>
+              <h3 className="text-[14px] font-semibold tracking-[-0.02em] text-foreground">
+                {stage.label}
+              </h3>
+              <p className="mt-2 max-w-[520px] text-[11px] leading-[1.75] text-muted sm:text-xs">
+                {stage.detail}
+              </p>
             </div>
-          </motion.div>
-        ))}
-      </div>
-    </div>
+          </motion.article>
+        );
+      })}
+    </motion.div>
   );
 }

@@ -1,87 +1,40 @@
 "use client";
 
 import { motion } from "motion/react";
+import { ShieldCheck } from "lucide-react";
+import { SectionEyebrow } from "@/components/shared/section-eyebrow";
+import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 
-/* ── Motion variants ─────────────────────────────────────── */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+const headerReveal = {
+  hidden: { opacity: 0, y: 6 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
 };
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
 const eyebrowIn = {
-  hidden: { opacity: 0, x: -12 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
+  hidden: { opacity: 0, x: -5 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] } },
 };
-
-const lineGrow = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-};
-
-/* ── Component ───────────────────────────────────────────── */
 
 export function ValidationHeader({ prefersReduced }) {
   return (
-    <motion.div
-      variants={stagger}
+    <motion.header
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-      className="mb-14 text-center sm:mb-12 md:mb-14 lg:mb-16"
+      viewport={{ once: true, amount: 0.25 }}
+      variants={headerReveal}
+      className="mb-9 grid gap-5 sm:mb-11 lg:mb-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.62fr)] lg:items-end lg:gap-12"
     >
-      {/* Eyebrow */}
-      <motion.div
-        variants={eyebrowIn}
-        className="mb-5 flex items-center justify-center gap-3"
-      >
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-left bg-muted/40"
-        />
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted/60">
-          Validated output
-        </span>
-        <motion.span
-          variants={lineGrow}
-          className="block h-px w-6 origin-right bg-muted/40"
-        />
-      </motion.div>
-
-      {/* Headline — §67 */}
-      <motion.h2
-        id="validation-heading"
-        variants={fadeUp}
-        className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
-      >
-        Generation isn&apos;t finished when the files exist.
-      </motion.h2>
-
-      {/* Copy — §67 */}
-      <motion.p
-        variants={fadeUp}
-        className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
-      >
-        A useful generated project needs more than installed dependencies.
-        Its architecture, imports, integrations, and application should
-        agree with the choices that created it.
-      </motion.p>
-    </motion.div>
+      <div>
+        <SectionEyebrow icon={ShieldCheck} label="Validation and recovery · source audited" variants={eyebrowIn} className="mb-4" />
+        <h2
+          id="validation-heading"
+          className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
+        >
+          Validate the foundation<BrandGradientText>before promotion.</BrandGradientText>
+        </h2>
+      </div>
+      <p className="max-w-lg text-[14px] leading-6 text-muted-foreground sm:text-[15px] lg:pb-1">
+        Each project is built in temporary staging, checked against its selected architecture, and moved to the requested destination only after the production build and applicable quality gates pass.
+      </p>
+    </motion.header>
   );
 }

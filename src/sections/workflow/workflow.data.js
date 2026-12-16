@@ -1,54 +1,35 @@
 import {
-  Lightbulb,
-  Code2,
-  Palette,
-  Zap,
-  Palette as PaletteIcon,
-  Layers,
-  Wand2,
-  ShieldCheck,
-  Rocket,
-} from "lucide-react";
-
-/* -- Data -------------------------------------------------- */
+  ClipboardListIcon,
+  FolderTreeIcon,
+  ShieldCheckIcon,
+} from "@animateicons/react/lucide";
 
 export const workflow = [
-  { icon: Lightbulb, label: "I need a landing page.", color: "brand-primary", type: "intent" },
-  { icon: Code2, label: "TypeScript", color: "brand-primary", type: "choice" },
-  { icon: Palette, label: "Tailwind CSS v4", color: "brand-primary", type: "choice" },
-  { icon: Zap, label: "Motion", color: "brand-decision", type: "choice" },
-  { icon: PaletteIcon, label: "Theme", color: "brand-decision", type: "choice" },
-  { icon: Layers, label: "shadcn Button + Card", color: "brand-decision", type: "choice" },
-  { icon: Wand2, label: "Generate", color: "brand-verified", type: "action" },
-  { icon: ShieldCheck, label: "Validate", color: "brand-verified", type: "action" },
-  { icon: Rocket, label: "Start building.", color: "brand-verified", type: "result" },
-];
-
-/* ── Mobile groups — §73 ─────────────────────────────────── */
-
-export const mobileGroups = [
   {
-    label: "PROJECT",
-    steps: [workflow[0]],
+    id: "define",
+    number: "01",
+    category: "INPUT",
+    icon: ClipboardListIcon,
+    label: "Define the project",
+    detail:
+      "Choose the project type, language, package manager, styling, code-quality path and capabilities before generation begins.",
   },
   {
-    label: "STACK",
-    steps: workflow.slice(1, 3),
+    id: "generate",
+    number: "02",
+    category: "GENERATION",
+    icon: FolderTreeIcon,
+    label: "Generate in staging",
+    detail:
+      "The CLI prepares a clean Next.js scaffold, writes only the selected architecture, then installs the matching dependencies in a staging folder.",
   },
   {
-    label: "EXPERIENCE",
-    steps: workflow.slice(3, 5),
-  },
-  {
-    label: "UI",
-    steps: [workflow[5]],
-  },
-  {
-    label: "ACTION",
-    steps: workflow.slice(6, 8),
-  },
-  {
-    label: "RESULT",
-    steps: [workflow[8]],
+    id: "validate",
+    number: "03",
+    category: "VERIFICATION",
+    icon: ShieldCheckIcon,
+    label: "Validate and promote",
+    detail:
+      "It checks generated files and imports, runs the build and selected optional checks, then moves the project to its destination only after validation succeeds.",
   },
 ];

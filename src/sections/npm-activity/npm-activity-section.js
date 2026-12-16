@@ -1,492 +1,115 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import {
-    motion,
-    useReducedMotion,
-} from "motion/react";
-
+import { motion, useReducedMotion } from "motion/react";
+import { SiNpm } from "react-icons/si";
+import { ExternalLink } from "lucide-react";
 import { Container } from "@/components/common/container";
-import { AnimatedNumber } from "@/components/common/animated-number";
 
-/* ─────────────────────────────────────────────────────────────
- * Motion
- * Matches the site's existing section language:
- * restrained entrance, long easing, no decorative animation overload.
- * ─────────────────────────────────────────────────────────── */
+const numberFormat = new Intl.NumberFormat("en-US");
+const compactNumberFormat = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
 
-const stagger = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.06,
-            delayChildren: 0.05,
-        },
-    },
-};
+export function NpmActivitySection({ npmVersion = null, downloadCount = null }) {
+  const prefersReducedMotion = useReducedMotion();
+  const hasDownloads =
+    typeof downloadCount === "number" &&
+    Number.isFinite(downloadCount) &&
+    downloadCount >= 0;
 
-const fadeUp = {
-    hidden: {
-        opacity: 0,
-        y: 12,
-    },
+  const fullDownloadCount = hasDownloads
+    ? numberFormat.format(downloadCount)
+    : null;
+  const compactDownloadCount = hasDownloads
+    ? compactNumberFormat.format(downloadCount)
+    : null;
 
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.5,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    },
-};
-
-const eyebrowIn = {
-    hidden: {
-        opacity: 0,
-        x: -12,
-    },
-
-    visible: {
-        opacity: 1,
-        x: 0,
-        transition: {
-            duration: 0.45,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    },
-};
-
-const lineGrow = {
-    hidden: {
-        scaleX: 0,
-    },
-
-    visible: {
-        scaleX: 1,
-        transition: {
-            duration: 0.5,
-            ease: [0.22, 1, 0.36, 1],
-            delay: 0.1,
-        },
-    },
-};
-
-/* Slow editorial rail.
- * Deliberately slower than a conventional marquee.
- */
-const RAIL_DURATION = 24;
-
-const STATS = [
-    {
-        key: "lastDay",
-        label: "last day",
-        eyebrow: "01",
-    },
-    {
-        key: "lastWeek",
-        label: "last 7 days",
-        eyebrow: "02",
-    },
-    {
-        key: "lastMonth",
-        label: "last 30 days",
-        eyebrow: "03",
-    },
-];
-
-function StatState({ stat, value }) {
-    return (
-        <div
-            className="
-        flex
-        min-w-[220px]
-        shrink-0
-        items-baseline
-        gap-3
-        border-r
-        border-border/35
-        pr-12
-
-        sm:min-w-[280px]
-        sm:pr-16
-
-        md:min-w-[330px]
-        md:pr-20
-
-        lg:min-w-[380px]
-        lg:pr-24
-      "
-            aria-label={
-                value != null
-                    ? `${value.toLocaleString("en-US")} downloads ${stat.label}`
-                    : `${stat.label} downloads`
-            }
+  return (
+    <section
+      aria-label="npm package and download activity"
+      className="border-y border-border/70 bg-surface py-4 sm:py-[18px]"
+    >
+      <Container>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 5 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
         >
-            <span
-                className="
-          shrink-0
-          font-mono
-          text-[10px]
-          font-medium
-          tabular-nums
-          text-muted/35
-        "
-                aria-hidden="true"
-            >
-                {stat.eyebrow}
-            </span>
-
-            <AnimatedNumber
-                value={value}
-                className="
-          text-[2.4rem]
-          font-semibold
-          leading-none
-          tracking-[-0.045em]
-          text-foreground/85
-          tabular-nums
-
-          sm:text-[2.9rem]
-
-          md:text-[3.2rem]
-
-          lg:text-[3.45rem]
-        "
+          <div className="flex min-w-0 items-center gap-3">
+            <SiNpm
+              size={38}
+              className="shrink-0 text-[#CB3837]"
+              aria-hidden="true"
             />
 
-            <span
-                className="
-          max-w-[90px]
-          text-[11px]
-          font-medium
-          leading-[1.15]
-          text-muted
-
-          sm:max-w-none
-          sm:text-[12px]
-        "
-            >
-                downloads
-                <br />
-                <span className="text-muted/55">
-                    {stat.label}
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="truncate text-[12px] font-semibold tracking-[-0.015em] text-foreground">
+                  nextjs-master-setup
                 </span>
-            </span>
-        </div>
-    );
-}
+                {npmVersion ? (
+                  <span className="font-mono text-[10px] tabular-nums text-muted">
+                    v{npmVersion}
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-0.5 text-[10px] leading-none text-muted">
+                Published on npm
+              </p>
+            </div>
+          </div>
 
-export function NpmActivitySection() {
-    const prefersReduced = useReducedMotion();
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-5">
+            <div
+              role="group"
+              className="flex items-baseline gap-2"
+              aria-label={
+                hasDownloads
+                  ? fullDownloadCount + " downloads in the last 7 days"
+                  : "Download activity is temporarily unavailable"
+              }
+            >
+              {hasDownloads ? (
+                <>
+                  <span
+                    className="font-mono text-[13px] font-semibold tabular-nums tracking-[-0.025em] text-foreground"
+                    title={fullDownloadCount + " downloads"}
+                    aria-hidden="true"
+                  >
+                    {compactDownloadCount}
+                  </span>
+                  <span className="text-[10px] text-muted">
+                    downloads · last 7 days
+                  </span>
+                </>
+              ) : (
+                <span className="text-[10px] text-muted" role="status">
+                  Live download data temporarily unavailable
+                </span>
+              )}
+            </div>
 
-    const [downloadPeriods, setDownloadPeriods] =
-        useState({
-            lastDay: null,
-            lastWeek: null,
-            lastMonth: null,
-        });
+            <span
+              aria-hidden="true"
+              className="hidden h-5 w-px bg-border sm:block"
+            />
 
-    useEffect(() => {
-        let cancelled = false;
-
-        async function loadStats() {
-            try {
-                const response = await fetch(
-                    "/api/npm-stats",
-                    {
-                        method: "GET",
-                        cache: "no-store",
-                    }
-                );
-
-                if (!response.ok) {
-                    return;
-                }
-
-                const data = await response.json();
-
-                if (cancelled || !data?.ok) {
-                    return;
-                }
-
-                const periods =
-                    data?.downloadPeriods;
-
-                if (!periods) {
-                    return;
-                }
-
-                setDownloadPeriods({
-                    lastDay:
-                        typeof periods.lastDay?.downloads ===
-                            "number"
-                            ? periods.lastDay.downloads
-                            : null,
-
-                    lastWeek:
-                        typeof periods.lastWeek?.downloads ===
-                            "number"
-                            ? periods.lastWeek.downloads
-                            : null,
-
-                    lastMonth:
-                        typeof periods.lastMonth?.downloads ===
-                            "number"
-                            ? periods.lastMonth.downloads
-                            : null,
-                });
-            } catch (error) {
-                console.error(
-                    "[NpmActivitySection] Failed to load npm stats:",
-                    error
-                );
-            }
-        }
-
-        loadStats();
-
-        return () => {
-            cancelled = true;
-        };
-    }, []);
-
-    const states = useMemo(() => {
-        const firstSet = STATS.map((stat) => ({
-            ...stat,
-            value: downloadPeriods[stat.key],
-        }));
-
-        return [...firstSet, ...firstSet];
-    }, [downloadPeriods]);
-
-    return (
-        <section
-            aria-labelledby="npm-activity-heading"
-            className="
-        relative
-        overflow-hidden
-        bg-background
-        py-10
-
-        sm:py-12
-
-        md:py-14
-
-        lg:py-16
-      "
-        >
-            <Container>
-                <motion.div
-                    variants={stagger}
-                    initial={
-                        prefersReduced
-                            ? "visible"
-                            : "hidden"
-                    }
-                    whileInView="visible"
-                    viewport={{
-                        once: true,
-                        amount: 0.2,
-                    }}
-                >
-                    {/* ── Section marker ────────────────────────────── */}
-
-                    <motion.div
-                        variants={eyebrowIn}
-                        className="
-              mb-7
-              flex
-              items-center
-              justify-center
-              gap-3
-
-              sm:mb-8
-            "
-                    >
-                        <motion.span
-                            variants={lineGrow}
-                            className="
-                block
-                h-px
-                w-6
-                origin-left
-                bg-muted/40
-              "
-                        />
-
-                        <span
-                            id="npm-activity-heading"
-                            className="
-                text-[10px]
-                font-bold
-                uppercase
-                tracking-[0.25em]
-                text-muted/60
-
-                sm:text-[11px]
-              "
-                        >
-                            npm activity
-                        </span>
-
-                        <motion.span
-                            variants={lineGrow}
-                            className="
-                block
-                h-px
-                w-6
-                origin-right
-                bg-muted/40
-              "
-                        />
-                    </motion.div>
-
-                    {/* ── Rail viewport ─────────────────────────────── */}
-
-                    <motion.div
-                        variants={fadeUp}
-                        className="
-              relative
-              -mx-[max(1rem,calc((100vw-1180px)/2))]
-              overflow-hidden
-
-              sm:-mx-[max(1.5rem,calc((100vw-1180px)/2))]
-            "
-                    >
-                        {/* Edge fades */}
-
-                        <div
-                            className="
-                pointer-events-none
-                absolute
-                inset-y-0
-                left-0
-                z-20
-                w-16
-                bg-gradient-to-r
-                from-background
-                to-transparent
-
-                sm:w-24
-              "
-                            aria-hidden="true"
-                        />
-
-                        <div
-                            className="
-                pointer-events-none
-                absolute
-                inset-y-0
-                right-0
-                z-20
-                w-16
-                bg-gradient-to-l
-                from-background
-                to-transparent
-
-                sm:w-24
-              "
-                            aria-hidden="true"
-                        />
-
-                        <div
-                            className="
-                border-y
-                border-border/25
-                py-5
-
-                sm:py-6
-              "
-                        >
-                            <motion.div
-                                className="flex w-max"
-                                animate={
-                                    prefersReduced
-                                        ? undefined
-                                        : {
-                                            x: ["0%", "-50%"],
-                                        }
-                                }
-                                transition={
-                                    prefersReduced
-                                        ? undefined
-                                        : {
-                                            duration:
-                                                RAIL_DURATION,
-                                            ease: "linear",
-                                            repeat: Infinity,
-                                        }
-                                }
-                            >
-                                {[0, 1].map((copy) => (
-                                    <div
-                                        key={copy}
-                                        aria-hidden={
-                                            copy === 1
-                                        }
-                                        className="
-                      flex
-                      shrink-0
-                      items-center
-                      gap-10
-                      px-8
-
-                      sm:gap-14
-                      sm:px-12
-
-                      md:gap-16
-                    "
-                                    >
-                                        {STATS.map((stat) => (
-                                            <StatState
-                                                key={`${stat.key}-${copy}`}
-                                                stat={stat}
-                                                value={
-                                                    downloadPeriods[
-                                                    stat.key
-                                                    ]
-                                                }
-                                            />
-                                        ))}
-                                    </div>
-                                ))}
-                            </motion.div>
-                        </div>
-                    </motion.div>
-
-                    {/* ── Source note ───────────────────────────────── */}
-
-                    <motion.div
-                        variants={fadeUp}
-                        className="
-              mt-5
-              flex
-              items-center
-              justify-center
-              gap-2
-              text-[10px]
-              text-muted/40
-
-              sm:mt-6
-            "
-                    >
-                        <span
-                            className="
-                inline-block
-                size-1
-                rounded-full
-                bg-brand-verified/50
-              "
-                            aria-hidden="true"
-                        />
-
-                        <span>
-                            Live usage from npm
-                        </span>
-                    </motion.div>
-                </motion.div>
-            </Container>
-        </section>
-    );
+            <a
+              href="https://www.npmjs.com/package/nextjs-master-setup"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View nextjs-master-setup on npm (opens in a new tab)"
+              className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-brand-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            >
+              View package
+              <ExternalLink size={11} aria-hidden="true" />
+            </a>
+          </div>
+        </motion.div>
+      </Container>
+    </section>
+  );
 }

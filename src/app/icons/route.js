@@ -2,66 +2,36 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-function generateIcon(size, isMaskable = false) {
-  const padding = isMaskable ? size * 0.15 : 0;
-  const innerSize = size - padding * 2;
-  const radius = innerSize * 0.18;
+const lightPalette = { primary: "#765300", secondary: "#A17A27" };
+const darkPalette = { primary: "#EBC45D", secondary: "#C39A43" };
+
+function generateIcon(size, theme, isMaskable = false) {
+  const palette = theme === "dark" ? darkPalette : lightPalette;
+  const markScale = isMaskable ? 0.7 : size <= 32 ? 0.96 : 0.84;
+  const markSize = Math.round(size * markScale);
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: `${size}px`,
-          height: `${size}px`,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: isMaskable ? "transparent" : "#2563eb",
-          padding: `${padding}px`,
-        }}
-      >
-        <div
-          style={{
-            width: `${innerSize}px`,
-            height: `${innerSize}px`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            borderRadius: `${radius}px`,
-            background: "#2563eb",
-          }}
-        >
-          <svg
-            viewBox="0 0 32 32"
-            width={innerSize * 0.55}
-            height={innerSize * 0.55}
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* Stylized N mark */}
-            <path
-              d="M8 24V8h3.5l8.5 11V8H23v16h-3.5L11 13v11H8z"
-              fill="white"
-            />
-          </svg>
-        </div>
+      <div style={{ width: size + "px", height: size + "px", display: "flex", alignItems: "center", justifyContent: "center", background: "transparent" }}>
+        <svg viewBox="0 0 120 120" width={markSize} height={markSize} fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 40 C14 30 24 24 33 29 L108 72.5 V101 L14 56.2 Z" fill={palette.primary} />
+          <path d="M14 53 L31 63 L31 101 L14 111 Z" fill={palette.primary} />
+          <path d="M37 66 L54 76 L54 107 L37 97 Z" fill={palette.secondary} />
+          <path d="M72 28.5 L86 20 L86 49 L72 41.5 Z" fill={palette.secondary} />
+          <path d="M91 14 L108 4.5 V63 L91 53 Z" fill={palette.primary} />
+        </svg>
       </div>
     ),
-    {
-      width: size,
-      height: size,
-    }
+    { width: size, height: size }
   );
 }
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
-  const size = parseInt(searchParams.get("size") || "192", 10);
-  const maskable = searchParams.get("maskable") === "true";
-
-  // Validate size
-  const validSizes = [72, 96, 128, 144, 152, 192, 384, 512];
-  const iconSize = validSizes.includes(size) ? size : 192;
-
-  return generateIcon(iconSize, maskable);
+  const requestedSize = Number.parseInt(searchParams.get("size") || "192", 10);
+  const theme = searchParams.get("theme") === "dark" ? "dark" : "light";
+  const isMaskable = searchParams.get("maskable") === "true";
+  const validSizes = [16, 32, 72, 96, 128, 144, 152, 180, 192, 384, 512];
+  const size = validSizes.includes(requestedSize) ? requestedSize : 192;
+  return generateIcon(size, theme, isMaskable);
 }

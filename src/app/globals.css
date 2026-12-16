@@ -2,128 +2,127 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ============================================================
-   LIGHT MODE TOKENS
-   ============================================================ */
-
 :root {
-  /* Core surface hierarchy */
-  --background: #f6f7f9;
-  --foreground: #0b0d10;
-
-  --surface: #eceff3;
-  --surface-raised: #fafbfc;
-
-  --muted: #667085;
-  --border: #dee3e9;
-  --border-strong: #c1c8d1;
-
-  /* Semantic brand colors */
-  --brand-primary: #2563eb;
-  --brand-primary-foreground: #ffffff;
-
-  --brand-decision: #f59e0b;
-  --brand-decision-foreground: #111111;
-
-  --brand-verified: #0f766e;
-  --brand-verified-foreground: #ffffff;
-
-  /* Legacy / compatible tokens */
-  --card: #fafbfc;
-  --card-foreground: #0b0d10;
-  --popover: #fafbfc;
-  --popover-foreground: #0b0d10;
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-  --secondary: #eceff3;
-  --secondary-foreground: #0b0d10;
-  --muted-foreground: #667085;
-  --input: #dee3e9;
-  --ring: #2563eb;
-  --accent: #eceff3;
-  --accent-foreground: #0b0d10;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
-
-  --radius: 0.5rem;
+  color-scheme: light;
+  --background: #FAF8F3;
+  --foreground: #191A1D;
+  --surface: #F1EEE6;
+  --surface-raised: #FFFFFF;
+  --muted: #5C5E60;
+  --border: #D8D1C4;
+  --border-strong: #BDB3A2;
+  --input: #D8D1C4;
+  --ring: #765300;
+  --brand-primary: #765300;
+  --brand-primary-foreground: #FFFDFA;
+  --brand-decision: #A17A27;
+  --brand-decision-foreground: #14130F;
+  --brand-gradient-from: #765300;
+  --brand-gradient-to: #A17A27;
+  --button-solid-from: #765300;
+  --button-solid-via: #806018;
+  --button-solid-to: #89651D;
+  --button-solid-border: #765300;
+  --button-solid-foreground: #FFFDFA;
+  --button-solid-shadow: rgba(118, 83, 0, 0.34);
+  --button-outline-background: #FFFDFA;
+  --button-outline-border: #B9A36C;
+  --button-outline-wash: rgba(161, 122, 39, 0.14);
+  --button-outline-shadow: rgba(118, 83, 0, 0.16);
+  --brand-verified: #386A49;
+  --brand-verified-foreground: #FFFFFF;
+  --card: #FFFFFF;
+  --card-foreground: #191A1D;
+  --popover: #FFFFFF;
+  --popover-foreground: #191A1D;
+  --primary: #765300;
+  --primary-foreground: #FFFDFA;
+  --secondary: #F1EEE6;
+  --secondary-foreground: #191A1D;
+  --muted-foreground: #5C5E60;
+  --accent: #F1EEE6;
+  --accent-foreground: #191A1D;
+  --destructive: #B54736;
+  --destructive-foreground: #FFFFFF;
+  --radius: 4px;
 }
-
-/* ============================================================
-   DARK MODE TOKENS
-   ============================================================ */
 
 .dark {
-  /* Core surface hierarchy */
-  --background: #0d0f12;
-  --foreground: #f5f7fa;
-
-  --surface: #151a21;
-  --surface-raised: #1b2028;
-
-  --muted: #98a2b3;
-  --border: #2b323c;
-  --border-strong: #3d4550;
-
-  /* Semantic brand colors */
-  --brand-primary: #60a5fa;
-  --brand-primary-foreground: #08111f;
-
-  --brand-decision: #fbbf24;
-  --brand-decision-foreground: #17120a;
-
-  --brand-verified: #2dd4bf;
-  --brand-verified-foreground: #06201c;
-
-  /* Legacy / compatible tokens */
-  --card: #151a21;
-  --card-foreground: #f5f7fa;
-  --popover: #151a21;
-  --popover-foreground: #f5f7fa;
-  --primary: #60a5fa;
-  --primary-foreground: #08111f;
-  --secondary: #1b2028;
-  --secondary-foreground: #f5f7fa;
-  --muted-foreground: #98a2b3;
-  --input: #2b323c;
-  --ring: #60a5fa;
-  --accent: #1b2028;
-  --accent-foreground: #f5f7fa;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
+  color-scheme: dark;
+  --background: #14130F;
+  --foreground: #F2F0E9;
+  --surface: #1C1B17;
+  --surface-raised: #25231D;
+  --muted: #B6B1A4;
+  --border: #49453B;
+  --border-strong: #625C4E;
+  --input: #49453B;
+  --ring: #EBC45D;
+  --brand-primary: #EBC45D;
+  --brand-primary-foreground: #14130F;
+  --brand-decision: #C39A43;
+  --brand-decision-foreground: #14130F;
+  --brand-gradient-from: #EBC45D;
+  --brand-gradient-to: #C39A43;
+  --button-solid-from: #C99A3D;
+  --button-solid-via: #EBC45D;
+  --button-solid-to: #F1D27C;
+  --button-solid-border: #D9B45E;
+  --button-solid-foreground: #14130F;
+  --button-solid-shadow: rgba(235, 196, 93, 0.30);
+  --button-outline-background: #201E18;
+  --button-outline-border: #71613D;
+  --button-outline-wash: rgba(235, 196, 93, 0.12);
+  --button-outline-shadow: rgba(235, 196, 93, 0.14);
+  --brand-verified: #9CC6A3;
+  --brand-verified-foreground: #14130F;
+  --card: #1C1B17;
+  --card-foreground: #F2F0E9;
+  --popover: #1C1B17;
+  --popover-foreground: #F2F0E9;
+  --primary: #EBC45D;
+  --primary-foreground: #14130F;
+  --secondary: #25231D;
+  --secondary-foreground: #F2F0E9;
+  --muted-foreground: #B6B1A4;
+  --accent: #25231D;
+  --accent-foreground: #F2F0E9;
+  --destructive: #E18A78;
+  --destructive-foreground: #14130F;
 }
 
-/* ============================================================
-   TAILWIND CSS v4 THEME MAPPING
-   ============================================================ */
-
 @theme inline {
-  /* Core surfaces */
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-ibm-plex-mono);
+  --text-section-heading: clamp(1.75rem, 3.05vw, 2.75rem);
+  --text-section-heading--line-height: 1.08;
+  --text-section-heading--letter-spacing: -0.05em;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
-
-  /* Muted / borders */
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  /* Brand: Cobalt — Build / Action / Primary */
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-foreground: var(--brand-primary-foreground);
-
-  /* Brand: Amber — Choose / Decision / Attention */
   --color-brand-decision: var(--brand-decision);
   --color-brand-decision-foreground: var(--brand-decision-foreground);
-
-  /* Brand: Teal — Verified / Ready / Complete / Trust */
+  --color-brand-gradient-from: var(--brand-gradient-from);
+  --color-brand-gradient-to: var(--brand-gradient-to);
+  --color-button-solid-from: var(--button-solid-from);
+  --color-button-solid-via: var(--button-solid-via);
+  --color-button-solid-to: var(--button-solid-to);
+  --color-button-solid-border: var(--button-solid-border);
+  --color-button-solid-foreground: var(--button-solid-foreground);
+  --color-button-outline-background: var(--button-outline-background);
+  --color-button-outline-border: var(--button-outline-border);
+  --color-button-outline-wash: var(--button-outline-wash);
   --color-brand-verified: var(--brand-verified);
   --color-brand-verified-foreground: var(--brand-verified-foreground);
-
-  /* Legacy semantic tokens */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -136,50 +135,11 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-
-  /* Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-}
-
-/* ============================================================
-   HERO DOT-GRID PATTERN
-   ============================================================ */
-
-.hero-dots {
-  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.45;
-}
-
-.dark .hero-dots {
-  opacity: 0.25;
-}
-
-/* ============================================================
-   SEMI-TRANSPARENT SURFACES
-   ============================================================ */
-
-.surface-50 {
-  background-color: color-mix(in srgb, var(--surface) 50%, transparent);
-}
-
-.surface-raised-80 {
-  background-color: color-mix(in srgb, var(--surface-raised) 80%, transparent);
-}
-
-/* ============================================================
-   BASE STYLES
-   ============================================================ */
-
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
-}
-
-html.dark {
-  color-scheme: dark;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
 }
 
 *,
@@ -188,161 +148,760 @@ html.dark {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/*
+ * The View Transition API owns the theme reveal snapshot. Only the incoming
+ * page snapshot is clipped; the actual theme class changes synchronously.
+ * Keep this native pseudo-element styling here because Tailwind utilities
+ * cannot target browser-generated ::view-transition pseudo-elements.
+ */
+/*
+ * The new theme snapshot is revealed by the Web Animations API from the
+ * theme toggle's viewport position. Keep both snapshots opaque and layered:
+ * the old theme remains visible until the expanding new circle covers it.
+ */
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  display: block;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
 body {
   min-height: 100vh;
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-instrument-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ── Smooth theme transition ────────────────────────────────
-   When the .dark class toggles on <html>, color-related
-   properties smoothly animate. Only color properties transition
-   — no transforms, no layout, no jitter. ─────────────────── */
-
-html.theme-transitioning body,
-html.theme-transitioning header,
-html.theme-transitioning footer,
-html.theme-transitioning section,
-html.theme-transitioning nav,
-html.theme-transitioning div,
-html.theme-transitioning span,
-html.theme-transitioning a,
-html.theme-transitioning p,
-html.theme-transitioning h1,
-html.theme-transitioning h2,
-html.theme-transitioning h3,
-html.theme-transitioning h4,
-html.theme-transitioning h5,
-html.theme-transitioning h6,
-html.theme-transitioning article,
-html.theme-transitioning li,
-html.theme-transitioning ul,
-html.theme-transitioning button,
-html.theme-transitioning code,
-html.theme-transitioning pre {
-  transition-property: background-color, color, border-color, box-shadow, outline-color;
-  transition-duration: 300ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+/* A quiet brass scrollbar shared by the page and nested scroll regions. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand-primary) 55%, var(--border-strong)) transparent;
 }
 
-/* SVGs — only fill and stroke, not transform */
-html.theme-transitioning svg {
-  transition-property: fill, stroke, opacity;
-  transition-duration: 300ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
 }
 
-@layer base {
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button,
-  input,
-  textarea,
-  select {
-    font: inherit;
-  }
-
-  button {
-    cursor: pointer;
-  }
+*::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-/* ============================================================
-   MOBILE HEADING SIZES
-   Caps section headings on small screens so they don't
-   overpower the content below them.
-   ============================================================ */@media (max-width: 639px) {
-  h1 {
-    font-size: 2.25rem;
-    line-height: 1.2;
-  }
-
-  h2 {
-    font-size: 1.5rem;
-    line-height: 1.35;
-  }
+*::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--brand-primary) 55%, var(--border-strong));
+  background-clip: padding-box;
+  transition: background-color 160ms ease;
 }
 
-/* ============================================================
-   STREAMLINE TRACK ANIMATION
-   Sleek, premium glowing particle flowing along the track line
-   ============================================================ */
-
-@keyframes streamlineFlow {
-  0% {
-    left: -10%;
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.7;
-  }
-  92% {
-    opacity: 0.7;
-  }
-  100% {
-    left: 100%;
-    opacity: 0;
-  }
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+  background-clip: padding-box;
 }
 
-.streamline-particle {
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-primary) 24%, transparent);
+  color: var(--foreground);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.font-mono,
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.brand-dark-section {
+  --background: #14130F;
+  --foreground: #F2F0E9;
+  --surface: #1C1B17;
+  --surface-raised: #25231D;
+  --muted: #B6B1A4;
+  --border: #49453B;
+  --border-strong: #625C4E;
+  --brand-primary: #EBC45D;
+  --brand-primary-foreground: #14130F;
+  --brand-decision: #C39A43;
+  --brand-decision-foreground: #14130F;
+  --brand-gradient-from: #EBC45D;
+  --brand-gradient-to: #C39A43;
+  --button-solid-from: #C99A3D;
+  --button-solid-via: #EBC45D;
+  --button-solid-to: #F1D27C;
+  --button-solid-border: #D9B45E;
+  --button-solid-foreground: #14130F;
+  --button-solid-shadow: rgba(235, 196, 93, 0.30);
+  --button-outline-background: #201E18;
+  --button-outline-border: #71613D;
+  --button-outline-wash: rgba(235, 196, 93, 0.12);
+  --button-outline-shadow: rgba(235, 196, 93, 0.14);
+  --brand-verified: #9CC6A3;
+  --brand-verified-foreground: #14130F;
+  background: #14130F;
+  color: #F2F0E9;
+}
+
+.hero-art-layer {
   position: absolute;
-  top: 50%;
-  width: 24px;
-  height: 2px;
-  margin-top: -1px;
-  border-radius: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--brand-primary) 40%, transparent) 25%,
-    var(--brand-primary) 50%,
-    color-mix(in srgb, var(--brand-primary) 40%, transparent) 75%,
-    transparent 100%
-  );
-  filter: blur(0.5px);
-  animation: streamlineFlow 4s linear infinite;
+  inset: -5% -8% -3% auto;
+  z-index: 0;
+  width: min(66%, 760px);
+  pointer-events: none;
+  background-position: center right;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.25;
+  mask-image: radial-gradient(ellipse at 60% 46%, #000 18%, transparent 74%);
 }
 
-.streamline-particle-v {
+.dark .hero-art-layer {
+  opacity: 0.18;
+  mix-blend-mode: screen;
+}
+
+
+.terminal-pane {
+  overflow: hidden;
+  border: 1px solid #49453B;
+  border-radius: 6px;
+  background: #14130F;
+  color: #F2F0E9;
+}
+
+.terminal-muted {
+  color: #B6B1A4;
+}
+
+.wizard-option {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.wizard-option[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 58%, transparent);
+  background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+  color: var(--brand-primary);
+}
+
+.wizard-progress-panel {
+  min-width: max-content;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-raised);
+}
+
+.wizard-progress-panel[data-active="true"] {
+  border-color: var(--brand-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-primary) 18%, transparent);
+  animation: wizard-active-border 2s ease-in-out infinite;
+}
+
+@keyframes wizard-active-border {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-primary) 16%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-primary) 42%, transparent);
+  }
+}
+
+.wizard-progress-panel[data-complete="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 45%, var(--border));
+}
+
+@media (max-width: 767px) {
+  .hero-art-layer {
+    inset: auto -30% 0 auto;
+    width: 100%;
+    height: 52%;
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .wizard-progress-panel[data-active="true"] {
+    animation: none;
+  }
+
+  .problem-step-marker[data-active="true"] {
+    box-shadow: none;
+  }
+}
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .wizard-progress-panel[data-active="true"] {
+    animation: none;
+  }
+}
+
+
+
+/* Two Approaches: the image stays behind a translucent, frosted information plane. */
+.comparison-section-scene {
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 12% 14%, color-mix(in srgb, var(--brand-primary) 7%, transparent), transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, var(--background)), var(--surface));
+}
+
+.comparison-section-scene::before {
+  content: "";
   position: absolute;
-  left: 50%;
-  width: 2px;
-  height: 16px;
-  margin-left: -1px;
-  border-radius: 1px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--brand-primary) 40%, transparent) 25%,
-    var(--brand-primary) 50%,
-    color-mix(in srgb, var(--brand-primary) 40%, transparent) 75%,
-    transparent 100%
-  );
-  filter: blur(0.5px);
-  animation: streamlineFlowV 4s linear infinite;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("https://images.unsplash.com/photo-1737276746515-19ea864a6b80?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 1500px auto;
+  opacity: 0.115;
+  mix-blend-mode: multiply;
 }
 
-@keyframes streamlineFlowV {
-  0% {
-    top: -16px;
-    opacity: 0;
+.dark .comparison-section-scene::before {
+  filter: grayscale(1) brightness(0.58);
+  opacity: 0.12;
+  mix-blend-mode: screen;
+}
+
+.comparison-panel {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 78%, transparent);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.comparison-visual {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background-color: #24231f;
+  transform-origin: center;
+}
+
+.comparison-visual::before,
+.comparison-visual::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.comparison-visual--manual {
+  background-color: #24231f;
+  background-image:
+    radial-gradient(ellipse at 76% 22%, rgba(211, 174, 94, 0.2), transparent 38%),
+    linear-gradient(125deg, transparent 0 18%, rgba(239, 230, 205, 0.06) 18.1% 18.3%, transparent 18.4%),
+    repeating-linear-gradient(0deg, transparent 0 25px, rgba(241, 238, 228, 0.12) 25px 26px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(241, 238, 228, 0.08) 39px 40px);
+}
+
+.comparison-visual--manual::before {
+  inset: 18% auto auto 12%;
+  width: 58%;
+  height: 62%;
+  border: 1px solid rgba(239, 230, 205, 0.45);
+  background:
+    linear-gradient(90deg, rgba(239, 230, 205, 0.38) 0 28%, transparent 28.2%),
+    repeating-linear-gradient(0deg, transparent 0 12px, rgba(239, 230, 205, 0.17) 12px 13px),
+    rgba(20, 19, 15, 0.42);
+  box-shadow: 16px 12px 0 -1px rgba(20, 19, 15, 0.42), 16px 12px 0 0 rgba(239, 230, 205, 0.24);
+  transform: rotate(-4deg);
+}
+
+.comparison-visual--manual::after {
+  inset: 30% 10% auto auto;
+  width: 22%;
+  height: 42%;
+  border: 1px solid rgba(211, 174, 94, 0.5);
+  background:
+    linear-gradient(90deg, rgba(211, 174, 94, 0.58) 0 34%, transparent 34.2%),
+    repeating-linear-gradient(0deg, transparent 0 10px, rgba(239, 230, 205, 0.2) 10px 11px),
+    rgba(20, 19, 15, 0.72);
+  transform: rotate(5deg);
+}
+
+.comparison-visual--structured {
+  background-color: #24231f;
+  background-image:
+    linear-gradient(90deg, rgba(20, 19, 15, 0.05), rgba(20, 19, 15, 0.08)),
+    url("https://images.unsplash.com/photo-1771057761600-0bfaa2646bd0?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000");
+  background-position: center 44%;
+  background-size: cover;
+}
+
+.comparison-visual--structured::before {
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 19, 15, 0.08), transparent 62%, rgba(20, 19, 15, 0.12));
+}
+
+.dark .comparison-visual--structured::before {
+  background: linear-gradient(90deg, rgba(20, 19, 15, 0.24), rgba(20, 19, 15, 0.06) 48%, rgba(20, 19, 15, 0.36));
+}
+
+.comparison-glass-panel {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  padding: clamp(17px, 2vw, 25px);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 66%, transparent);
+  border-top-color: color-mix(in srgb, var(--brand-primary) 52%, var(--border));
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--surface-raised) 76%, transparent);
+  box-shadow:
+    0 22px 46px -36px rgba(20, 19, 15, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+}
+
+.comparison-glass-panel--accent {
+  border-top-color: color-mix(in srgb, var(--brand-primary) 76%, var(--border));
+  background: color-mix(in srgb, var(--surface-raised) 73%, transparent);
+}
+
+.dark .comparison-glass-panel {
+  background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+  box-shadow:
+    0 24px 50px -38px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.dark .comparison-glass-panel--accent {
+  background: color-mix(in srgb, var(--surface-raised) 75%, transparent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .comparison-glass-panel,
+  .comparison-glass-panel--accent {
+    background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
   }
-  8% {
-    opacity: 0.7;
+}
+
+.comparison-panel__header {
+  margin-bottom: 17px;
+}
+
+.comparison-panel__eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.comparison-panel__title {
+  color: var(--foreground);
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.comparison-panel__title--accent {
+  color: var(--foreground);
+}
+
+.comparison-panel__description {
+  max-width: 440px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 767px) {
+  .comparison-panel {
+    padding: 8px;
   }
-  92% {
-    opacity: 0.7;
+
+  .comparison-glass-panel {
+    padding: 16px;
   }
-  100% {
-    top: 100%;
-    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-visual {
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .output-pinned-rail__sticky {
+    position: static !important;
+  }
+}
+
+.dark .problem-art-layer {
+  filter: grayscale(0.82) contrast(1.16) brightness(0.78);
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.dark .output-map-art {
+  opacity: 0.64;
+}
+
+@media (max-width: 767px) {
+  .output-map-art {
+    top: 0;
+    right: -42%;
+    width: 118%;
+    height: 82%;
+    opacity: 0.72;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+  }
+
+  .dark .output-map-art {
+    opacity: 0.52;
+  }
+
+  .problem-art-layer {
+    top: -0.5rem;
+    right: -18%;
+    width: 92%;
+    height: 280px;
+    background-image:
+      linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 68%, transparent) 42%, transparent 92%),
+      linear-gradient(0deg, var(--background) 0%, transparent 30%),
+      url("https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1200");
+    background-position: 62% center;
+    mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  }
+
+  .dark .problem-art-layer {
+    filter: grayscale(0.82) contrast(1.16) brightness(0.74);
+  }
+}
+
+/* The manual setup sequence uses a quiet, traceable step treatment. */
+.problem-art-layer {
+  position: absolute;
+  z-index: 0;
+  top: -1.5rem;
+  right: 0;
+  width: min(58%, 900px);
+  height: min(430px, 76%);
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 76%, transparent) 24%, color-mix(in srgb, var(--background) 14%, transparent) 58%, transparent 100%),
+    linear-gradient(0deg, var(--background) 0%, transparent 32%),
+    url("https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1800");
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: cover;
+  filter: grayscale(0.78) contrast(1.12);
+  opacity: 1;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+}
+
+.problem-step-marker {
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(20, 19, 15, 0.025);
+}
+
+.problem-step-marker[data-active="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 50%, var(--border));
+  color: var(--brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 7%, transparent);
+}
+
+.problem-step-outline {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--brand-primary);
+  pointer-events: none;
+}
+
+.problem-step-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  outline: none;
+}
+
+.problem-step-icon:focus-visible,
+.workflow-phase-icon:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 4px;
+}
+
+.dark .problem-art-layer {
+  opacity: 0.18;
+  mix-blend-mode: screen;
+}
+
+.workflow-art-layer {
+  position: absolute;
+  z-index: 0;
+  top: -16%;
+  right: -9%;
+  width: min(62%, 860px);
+  aspect-ratio: 1 / 0.9;
+  pointer-events: none;
+  background-image: url("/brand/artwork/workflow-layers.svg");
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: contain;
+  opacity: 0.42;
+  mask-image: radial-gradient(ellipse at 62% 48%, #000 0%, #000 38%, transparent 82%);
+}
+
+.dark .workflow-art-layer {
+  opacity: 0.32;
+  mix-blend-mode: normal;
+}
+
+/* The three-phase sequence is explanatory; it is not a real-run status UI. */
+.workflow-progress-rail {
+  isolation: isolate;
+}
+
+.workflow-progress-track {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.workflow-progress-track--mobile {
+  top: 22px;
+  bottom: 22px;
+  left: 21px;
+  width: 1px;
+}
+
+.workflow-progress-track--desktop {
+  display: none;
+}
+
+.workflow-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-primary);
+  transform-origin: top left;
+}
+
+.workflow-progress-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--muted);
+  box-shadow: 0 1px 0 rgba(20, 19, 15, 0.025);
+}
+
+.workflow-progress-outline {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--brand-primary);
+  pointer-events: none;
+}
+
+.workflow-progress-marker[data-active="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 48%, var(--border));
+  color: var(--brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 7%, transparent);
+}
+
+.workflow-progress-marker[data-complete="true"] {
+  border-color: color-mix(in srgb, var(--brand-primary) 44%, var(--border));
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-raised));
+  color: var(--brand-primary);
+}
+
+.workflow-progress-marker__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+@media (min-width: 768px) {
+  .workflow-progress-track--mobile {
+    display: none;
+  }
+
+  .workflow-progress-track--desktop {
+    top: 21px;
+    right: 16.6667%;
+    left: 16.6667%;
+    display: block;
+    height: 1px;
+  }
+
+  .workflow-progress-track--desktop .workflow-progress-fill {
+    transform-origin: left center;
+  }
+
+  .workflow-progress-item {
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .problem-art-layer {
+    top: 2%;
+    right: -36%;
+    width: 116%;
+    height: 100%;
+    opacity: 0.19;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
+  }
+
+  .workflow-art-layer {
+    top: 16%;
+    right: -42%;
+    width: 112%;
+    opacity: 0.1;
+  }
+
+  .dark .problem-art-layer,
+  .dark .workflow-art-layer {
+    opacity: 0.07;
   }
 }
 
 
+
+/* Keep the problem-section photo visible at small widths without covering copy. */
+@media (max-width: 767px) {
+  .problem-art-layer {
+    top: -0.5rem;
+    right: -18%;
+    width: 92%;
+    height: 280px;
+    background-image:
+      linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 68%, transparent) 42%, transparent 92%),
+      linear-gradient(0deg, var(--background) 0%, transparent 30%),
+      url("https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1200");
+    background-position: 62% center;
+    mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  }
+
+  .dark .problem-art-layer {
+    filter: grayscale(0.18) contrast(1.16) brightness(0.74);
+  }
+}
+
+ 
+@media (max-width: 767px) {
+  .output-map-art {
+    top: 0;
+    right: -42%;
+    width: 118%;
+    height: 82%;
+    opacity: 0.72;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+  }
+
+  .dark .output-map-art {
+    opacity: 0.52;
+  }
+}
+
+
+
+/* Hero coordinate field: technical context in negative space, never behind terminal content. */

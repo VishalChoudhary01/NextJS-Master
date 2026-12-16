@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="title desc">
+  <title id="title">Next.js Master light app icon N monogram</title>
+  <desc id="desc">The stepped brass N monogram used as the leading letter in the Next.js Master wordmark.</desc>
+  <defs>
+    <linearGradient id="mark-main" x1="18" y1="20" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A17A27"/><stop offset="1" stop-color="#765300"/>
+    </linearGradient>
+    <linearGradient id="mark-secondary" x1="38" y1="20" x2="88" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#765300"/><stop offset="1" stop-color="#A17A27"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 40 C14 30 24 24 33 29 L108 72.5 V101 L14 56.2 Z" fill="url(#mark-main)"/>
+  <path d="M14 53 L31 63 L31 101 L14 111 Z" fill="url(#mark-main)"/>
+  <path d="M37 66 L54 76 L54 107 L37 97 Z" fill="url(#mark-secondary)"/>
+  <path d="M72 28.5 L86 20 L86 49 L72 41.5 Z" fill="url(#mark-secondary)"/>
+  <path d="M91 14 L108 4.5 V63 L91 53 Z" fill="url(#mark-main)"/>
+</svg>
