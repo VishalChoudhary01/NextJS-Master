@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Container } from "@/components/common/container";
 import { categories } from "@/sections/capabilities/capabilities.data";
 
@@ -111,6 +111,94 @@ const capabilityVisuals = {
 };
 
 const revealEase = [0.22, 1, 0.36, 1];
+
+function RollingMetricDigits({ value, isInView, prefersReduced, delay = 0 }) {
+  const digits = String(value).padStart(2, "0");
+
+  return (
+    <span className="inline-flex items-baseline font-mono tabular-nums" aria-hidden="true">
+      {Array.from(digits, (character, index) => {
+        const digit = Number(character);
+
+        return (
+          <span
+            key={`digit-${index}`}
+            className="inline-block h-[1em] overflow-hidden align-bottom"
+          >
+            <motion.span
+              initial={{ y: "0em" }}
+              animate={{ y: isInView || prefersReduced ? `-${digit}em` : "0em" }}
+              transition={{
+                duration: prefersReduced ? 0 : 0.88,
+                delay: prefersReduced ? 0 : delay + index * 0.065,
+                ease: revealEase,
+              }}
+              className="flex flex-col leading-none"
+            >
+              {Array.from({ length: 10 }, (_, number) => (
+                <span key={number} className="block h-[1em] leading-none">
+                  {number}
+                </span>
+              ))}
+            </motion.span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+function CapabilityLibraryStats({ areaCount, capabilityCount, prefersReduced }) {
+  const statsRef = useRef(null);
+  const isInView = useInView(statsRef, { once: true, amount: 0.65 });
+
+  return (
+    <motion.div
+      ref={statsRef}
+      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.65 }}
+      transition={{
+        duration: prefersReduced ? 0 : 0.48,
+        ease: revealEase,
+      }}
+      className="flex w-full items-end gap-6 border-t border-border/80 pt-4 sm:gap-8 lg:w-auto lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
+      aria-label={`${String(areaCount).padStart(2, "0")} areas and ${String(capabilityCount).padStart(2, "0")} available options`}
+    >
+      <div className="min-w-0">
+        <span className="mb-2 block h-px w-6 bg-brand-primary/75" aria-hidden="true" />
+        <p className="whitespace-nowrap text-[clamp(2.55rem,4vw,3.65rem)] font-medium leading-none tracking-[-0.075em] text-foreground">
+          <RollingMetricDigits
+            value={areaCount}
+            isInView={isInView}
+            prefersReduced={prefersReduced}
+            delay={0.24}
+          />
+        </p>
+        <p className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+          Areas
+        </p>
+      </div>
+
+      <span className="mb-1 h-11 w-px shrink-0 bg-border" aria-hidden="true" />
+
+      <div className="min-w-0">
+        <span className="mb-2 block h-px w-6 bg-brand-primary/75" aria-hidden="true" />
+        <p className="whitespace-nowrap text-[clamp(2.55rem,4vw,3.65rem)] font-medium leading-none tracking-[-0.075em] text-foreground">
+          <RollingMetricDigits
+            value={capabilityCount}
+            isInView={isInView}
+            prefersReduced={prefersReduced}
+            delay={0.34}
+          />
+        </p>
+        <p className="mt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+          Options
+        </p>
+      </div>
+    </motion.div>
+  );
+}
 
 function CapabilityItem({ item, index }) {
   return (
@@ -743,28 +831,11 @@ export function WhatShapesOutputSection() {
               </p>
             </div>
 
-            <div
-              className="flex w-fit items-center gap-5 border-l border-border pl-4 sm:gap-6 sm:pl-5 lg:ml-auto"
-              aria-label="Available capability options"
-            >
-              <div>
-                <p className="font-mono text-[22px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
-                  {String(areaCount).padStart(2, "0")}
-                </p>
-                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  Areas
-                </p>
-              </div>
-              <span className="h-8 w-px bg-border" aria-hidden="true" />
-              <div>
-                <p className="font-mono text-[22px] font-semibold tabular-nums tracking-[-0.04em] text-foreground">
-                  {String(capabilityCount).padStart(2, "0")}
-                </p>
-                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  Options
-                </p>
-              </div>
-            </div>
+            <CapabilityLibraryStats
+              areaCount={areaCount}
+              capabilityCount={capabilityCount}
+              prefersReduced={Boolean(prefersReduced)}
+            />
           </header>
 
           <div className="mt-7 min-w-0 sm:mt-8">
