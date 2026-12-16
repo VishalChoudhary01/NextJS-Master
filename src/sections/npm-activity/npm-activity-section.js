@@ -156,7 +156,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   {hasDownloads ? (
                     <span
                       title={fullDownloadCount + " downloads"}
-                      className="whitespace-nowrap font-mono text-[clamp(1.65rem,7vw,2.1rem)] font-medium leading-none tracking-[-0.075em] text-foreground sm:text-[clamp(1.85rem,3.2vw,2.55rem)]"
+                      className="whitespace-nowrap font-mono text-[clamp(1.4rem,6vw,1.8rem)] font-medium leading-none tracking-[-0.075em] text-foreground sm:text-[clamp(1.85rem,3.2vw,2.55rem)]"
                     >
                       <RollingDownloadNumber
                         value={downloadCount}
@@ -185,7 +185,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   />
 
                   <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="max-w-[12.5rem] truncate text-[11px] font-semibold tracking-[-0.025em] text-foreground sm:text-[13px]">
+                    <span className="max-w-[12.5rem] truncate text-[11px] font-semibold tracking-[-0.025em] text-foreground sm:text-[13px] lg:text-[15px]">
                       nextjs-master-setup
                     </span>
 
