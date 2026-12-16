@@ -41,15 +41,11 @@ export function FooterSection() {
   return (
     <footer
       aria-label="Site footer"
-      className="relative isolate overflow-hidden border-t border-[#49453B] bg-[#14130F] text-[#F2F0E9]"
+      className="relative isolate overflow-hidden border-t border-[#393529] bg-[linear-gradient(112deg,#17150F_0%,#12120F_42%,#0D0E0C_72%,#090A09_100%)] text-[#F2F0E9]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[12%] -top-[28%] z-0 h-[150%] w-[82%] bg-[radial-gradient(ellipse_at_68%_43%,rgba(235,196,93,0.16)_0%,rgba(195,154,67,0.085)_34%,rgba(161,122,39,0.035)_52%,transparent_74%)] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] top-[8%] z-0 h-[70%] w-[44%] bg-[radial-gradient(ellipse_at_62%_42%,rgba(255,232,176,0.055)_0%,transparent_68%)] blur-2xl"
+        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.018)_0%,transparent_28%,rgba(0,0,0,0.16)_72%,rgba(0,0,0,0.3)_100%)]"
       />
       <Container className="relative z-10">
         <motion.div
@@ -80,7 +76,7 @@ export function FooterSection() {
           <motion.div
             aria-hidden="true"
             variants={footerRuleVariants}
-            className="mt-10 h-px origin-left bg-gradient-to-r from-[#A17A27]/65 via-[#625238]/55 to-transparent sm:mt-12"
+            className="mt-10 h-px origin-left bg-gradient-to-r from-[#8F7136]/55 via-[#514832]/45 to-transparent sm:mt-12"
           />
 
           <div className="pt-5 sm:pt-6">

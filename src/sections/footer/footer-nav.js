@@ -34,25 +34,23 @@ const navLinksVariants = {
 };
 
 const navLinkVariants = {
-  hidden: { opacity: 0, y: 5, x: 0, color: "#B6B1A4" },
+  hidden: { opacity: 0, y: 5, x: 0, color: "#AAA597" },
   visible: {
     opacity: 1,
     y: 0,
     x: 0,
-    color: "#B6B1A4",
+    color: "#AAA597",
     transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
   },
   hover: {
-    x: 2,
+    x: 3,
     color: "#F2F0E9",
-    backgroundColor: "rgba(235, 196, 93, 0.045)",
-    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
   },
   focus: {
-    x: 2,
+    x: 3,
     color: "#F2F0E9",
-    backgroundColor: "rgba(235, 196, 93, 0.045)",
-    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -72,17 +70,17 @@ const navMarkerVariants = {
 };
 
 const navArrowVariants = {
-  hidden: { x: -3, opacity: 0 },
-  visible: { x: -3, opacity: 0.38 },
+  hidden: { x: -4, opacity: 0 },
+  visible: { x: -4, opacity: 0 },
   hover: {
     x: 0,
-    opacity: 1,
-    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+    opacity: 0.9,
+    transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
   },
   focus: {
     x: 0,
-    opacity: 1,
-    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+    opacity: 0.9,
+    transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -98,7 +96,7 @@ function FooterLink({ href, children, prefersReduced }) {
       variants={navLinkVariants}
       whileHover={prefersReduced ? undefined : "hover"}
       whileFocus={prefersReduced ? undefined : "focus"}
-      className="group relative flex min-h-8 w-full max-w-[220px] items-center justify-between gap-3 border-b border-white/[0.065] px-2 py-1.5 pl-3 text-[12px] leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EBC45D]"
+      className="group relative flex min-h-7 w-full max-w-[205px] items-center justify-between gap-3 py-1 pl-2 text-[12px] leading-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EBC45D]"
     >
       <motion.span
         aria-hidden="true"
@@ -111,7 +109,7 @@ function FooterLink({ href, children, prefersReduced }) {
         variants={navArrowVariants}
         className="inline-flex shrink-0 text-[#EBC45D]"
       >
-        <ArrowIcon size={12} strokeWidth={1.7} />
+        <ArrowIcon size={11} strokeWidth={1.7} />
       </motion.span>
     </motion.a>
   );
@@ -126,36 +124,33 @@ export function FooterNav({
     <motion.div
       variants={variants}
       className={
-        "grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:gap-x-9 lg:gap-x-10 " +
+        "grid grid-cols-2 gap-x-7 gap-y-9 sm:grid-cols-3 sm:gap-x-8 lg:gap-x-9 " +
         className
       }
     >
-      {navGroups.map((group, groupIndex) => (
+      {navGroups.map((group) => (
         <motion.nav
           key={group.label}
           aria-label={group.label}
           variants={navGroupVariants}
-          className="flex flex-col items-start gap-3.5"
+          className="flex flex-col items-start gap-4"
         >
           <motion.div
             variants={navHeadingVariants}
-            className="flex w-full max-w-[220px] items-center justify-between gap-3 border-b border-[#625C4E]/70 pb-2.5"
+            className="flex w-full max-w-[205px] items-center gap-2.5"
           >
-            <h3 className="flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-[#B29B6A]">
-              <span
-                aria-hidden="true"
-                className="h-px w-3 bg-[#A17A27]"
-              />
+            <span
+              aria-hidden="true"
+              className="h-px w-4 shrink-0 bg-[#A17A27]"
+            />
+            <h3 className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#C0A66F]">
               {group.label}
             </h3>
-            <span className="font-mono text-[8px] tabular-nums tracking-[0.12em] text-[#716B5E]">
-              0{groupIndex + 1}
-            </span>
           </motion.div>
 
           <motion.div
             variants={navLinksVariants}
-            className="flex w-full flex-col items-start gap-0"
+            className="flex w-full flex-col items-start gap-1"
           >
             {group.links.map((link) => (
               <FooterLink
