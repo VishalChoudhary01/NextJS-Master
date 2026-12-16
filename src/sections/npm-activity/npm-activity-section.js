@@ -25,7 +25,7 @@ function RollingDownloadNumber({ value, prefersReducedMotion }) {
       className="inline-flex items-baseline whitespace-nowrap font-mono tabular-nums"
     >
       {Array.from(formattedValue, (character, index) => {
-        if (!/\\d/.test(character)) {
+        if (!/\d/.test(character)) {
           return (
             <span key={"separator-" + index} className="inline-block">
               {character}
