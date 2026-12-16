@@ -20,7 +20,7 @@
     <path d="M91 14 L108 4.5 V63 L91 53 Z" fill="url(#mark-main)"/>
   </g>
   <g font-family="Instrument Sans, Inter, Arial, sans-serif" font-size="42" font-weight="760" letter-spacing="-1.7">
-    <text x="53" y="50" fill="#191A1D">ext.js</text>
-    <text x="164" y="50" fill="url(#master-wordmark)">Master</text>
+    <text x="53" y="41.5" fill="#191A1D">ext.js</text>
+    <text x="164" y="41.5" fill="url(#master-wordmark)">Master</text>
   </g>
 </svg>

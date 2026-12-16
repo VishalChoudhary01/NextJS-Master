@@ -19,7 +19,7 @@ export function Logo({ size = "default", className = "", inverse = false }) {
       initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={"flex w-max shrink-0 items-end gap-0 whitespace-nowrap " + className}
+      className={"flex w-max shrink-0 items-center gap-0 whitespace-nowrap " + className}
       role="img"
       aria-label="Next.js Master"
     >
