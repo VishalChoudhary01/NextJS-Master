@@ -38,7 +38,7 @@ export function ProofHeader({ prefersReduced }) {
         </h2>
       </div>
 
-      <p className="max-w-md text-[14px] leading-6 text-[#B6B1A4] sm:text-[15px] lg:pb-1">
+      <p className="max-w-md text-[14px] leading-6 text-muted sm:text-[15px] lg:pb-1">
         One continuous recording, from the first project prompt through
         installation, generation and the resulting app architecture. Choose a
         chapter to jump straight to that moment.
