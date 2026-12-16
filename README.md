@@ -1,9 +1,11 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./public/brand/logo/logo-horizontal-dark.svg">
-  <img src="./public/brand/logo/logo-horizontal-light.svg" alt="NextJS Master" width="300">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/brand/logo/logo-horizontal-dark.svg">
+    <img src="./public/brand/logo/logo-horizontal-light.svg" alt="NextJS Master" width="300">
+  </picture>
+</p>
 
 <p>
   <a href="nextjs-master-setup.vercel.app">Landing page</a>
