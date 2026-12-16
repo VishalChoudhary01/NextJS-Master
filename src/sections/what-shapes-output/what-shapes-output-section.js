@@ -341,12 +341,12 @@ function CapabilityVisualPanel({
               Choose the tools your project actually needs.
             </h3>
             <p className="mt-2.5 max-w-[340px] text-[10px] leading-[1.7] text-[#514C42] dark:text-[#D7D0C2] sm:text-[11px]">
-              Start with the codebase foundation, then add state, interface behavior, form handling and UI tools as your application calls for them.
+              Add only the state, experience, forms and UI tools your application needs.
             </p>
           </div>
         </div>
 
-        <div className="relative z-10 mt-auto border-t border-black/10 bg-[#FAF8F3]/54 px-4 py-4 backdrop-blur-xl dark:border-white/12 dark:bg-[#14130F]/56 sm:px-5 sm:py-5">
+        <div className="relative z-10 mt-auto border-t border-black/10 bg-[#FAF8F3]/54 px-4 py-4 backdrop-blur-xl dark:border-white/15 dark:bg-[#14130F]/56 sm:px-5 sm:py-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#765300] dark:text-[#EBC45D]">
               Project options
