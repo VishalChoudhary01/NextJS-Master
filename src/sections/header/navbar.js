@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { NavbarDesktop } from "./navbar-desktop";
@@ -61,12 +61,24 @@ export function Navbar({ npmVersion = null }) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen, closeMobileMenu]);
 
+
+  useLayoutEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     if (!mobileOpen || !mobileMenuRef.current) return undefined;
 
     const menu = mobileMenuRef.current;
     const focusable = menu.querySelectorAll(
-      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      'a[href], button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'
     );
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -120,48 +132,76 @@ export function Navbar({ npmVersion = null }) {
               ref={menuButtonRef}
               type="button"
               aria-expanded={mobileOpen}
+              aria-haspopup="dialog"
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
               onClick={() => setMobileOpen((previous) => !previous)}
-              className="group inline-flex min-h-10 items-center gap-2 rounded-[4px] border border-border/80 bg-surface/65 px-3 text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-[background-color,border-color,box-shadow] duration-200 hover:border-brand-primary/55 hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="group inline-flex min-h-11 min-w-11 items-center justify-center gap-2 bg-transparent px-1 text-foreground transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
+              <span
+                aria-hidden="true"
+                className="relative inline-flex size-[18px] shrink-0 items-center justify-center"
+              >
+                <motion.span
+                  animate={{
+                    y: mobileOpen ? 4.5 : 0,
+                    rotate: mobileOpen ? 45 : 0,
+                  }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0.01 : 0.24,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute left-px top-[3px] h-[1.5px] w-4 rounded-full bg-current"
+                />
+                <motion.span
+                  animate={{
+                    opacity: mobileOpen ? 0 : 1,
+                    scaleX: mobileOpen ? 0.35 : 1,
+                  }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0.01 : 0.16,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute left-px top-1/2 h-[1.5px] w-4 -translate-y-1/2 rounded-full bg-current"
+                />
+                <motion.span
+                  animate={{
+                    y: mobileOpen ? -4.5 : 0,
+                    rotate: mobileOpen ? -45 : 0,
+                  }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0.01 : 0.24,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute bottom-[3px] left-px h-[1.5px] w-4 rounded-full bg-current"
+                />
+              </span>
+
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={mobileOpen ? "close" : "menu"}
-                  initial={prefersReducedMotion ? false : { opacity: 0, rotate: -12, scale: 0.9 }}
-                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, rotate: 12, scale: 0.9 }}
-                  transition={{ duration: 0.16 }}
-                  className="inline-flex size-[17px] items-center justify-center"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -3 }}
+                  transition={{ duration: prefersReducedMotion ? 0.01 : 0.16 }}
+                  className="min-w-[2.8rem] text-left font-mono text-[10px] font-semibold uppercase tracking-[0.13em]"
                 >
-                  {mobileOpen ? (
-                    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
-                      <path d="M4.1 3.2a1.05 1.05 0 0 1 1.48 0L10 7.62l4.42-4.42a1.05 1.05 0 1 1 1.48 1.48L11.48 9.1l4.42 4.42a1.05 1.05 0 1 1-1.48 1.48L10 10.58l-4.42 4.42a1.05 1.05 0 1 1-1.48-1.48L8.52 9.1 4.1 4.68a1.05 1.05 0 0 1 0-1.48Z" fill="currentColor" />
-                    </svg>
-                  ) : (
-                    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
-                      <rect x="2.25" y="4" width="15.5" height="2.2" rx="1.1" fill="currentColor" />
-                      <rect x="2.25" y="8.9" width="11.5" height="2.2" rx="1.1" fill="currentColor" />
-                      <rect x="2.25" y="13.8" width="15.5" height="2.2" rx="1.1" fill="currentColor" />
-                    </svg>
-                  )}
+                  {mobileOpen ? "Close" : "Menu"}
                 </motion.span>
               </AnimatePresence>
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em]">
-                {mobileOpen ? "Close" : "Menu"}
-              </span>
             </button>
           </div>
         </div>
 
-        <NavbarMobileMenu
-          mobileOpen={mobileOpen}
-          mobileMenuRef={mobileMenuRef}
-          activeSection={activeSection}
-          closeMobileMenu={closeMobileMenu}
-          prefersReduced={prefersReducedMotion}
-        />
       </motion.header>
+
+      <NavbarMobileMenu
+        mobileOpen={mobileOpen}
+        mobileMenuRef={mobileMenuRef}
+        activeSection={activeSection}
+        closeMobileMenu={closeMobileMenu}
+        prefersReduced={prefersReducedMotion}
+      />
     </>
   );
 }
