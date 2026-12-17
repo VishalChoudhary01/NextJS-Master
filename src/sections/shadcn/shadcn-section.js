@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Container } from "@/components/common/container";
 import { ShadcnHeader } from "./shadcn-header";
 import { ShadcnBentoCard } from "./shadcn-bento-card";
-import { primitives, sharedDependencies, sharedFiles } from "./shadcn.data";
+import { sharedDependencies, sharedFiles } from "./shadcn.data";
 
 const tileStagger = {
   hidden: {},
