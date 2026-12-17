@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/common/container";
 import { ShadcnHeader } from "./shadcn-header";
 import { ShadcnBentoCard } from "./shadcn-bento-card";
@@ -257,6 +257,17 @@ export function ShadcnSection() {
   const prefersReduced = Boolean(useReducedMotion());
   const bentoRef = useRef(null);
   const bentoInView = useInView(bentoRef, { amount: 0.12 });
+  const [activeShineIndex, setActiveShineIndex] = useState(0);
+
+  useEffect(() => {
+    if (!bentoInView || prefersReduced) return undefined;
+
+    const sequence = window.setInterval(() => {
+      setActiveShineIndex((current) => (current + 1) % 6);
+    }, 1550);
+
+    return () => window.clearInterval(sequence);
+  }, [bentoInView, prefersReduced]);
 
   return (
     <section aria-labelledby="shadcn-heading" className="relative isolate overflow-hidden bg-surface py-14 sm:py-16 lg:py-20">
@@ -285,7 +296,7 @@ export function ShadcnSection() {
           className="grid min-w-0 grid-cols-1 auto-rows-[minmax(154px,auto)] gap-2.5 md:grid-cols-2 md:auto-rows-[minmax(176px,auto)] md:gap-3 lg:grid-cols-4 lg:auto-rows-[minmax(166px,auto)] lg:gap-3.5"
         >
           <motion.article variants={tileReveal} data-tile="card" className="relative min-w-0 md:col-span-2 lg:col-start-1 lg:row-start-1 lg:row-span-2">
-            <ShadcnBentoCard index={0} isInView={bentoInView} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)] md:min-h-[252px] lg:min-h-0">
+            <ShadcnBentoCard activeShine={bentoInView && activeShineIndex === 0} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)] md:min-h-[252px] lg:min-h-0">
             <TileHeading number="1" title="Card" description="A composed surface with reusable structure, not a one-off panel." source="src/components/ui/card.tsx / card.js" />
             <div className="flex min-w-0 flex-1 items-end pt-4">
               <CardSpecimen prefersReduced={prefersReduced} />
@@ -294,7 +305,7 @@ export function ShadcnSection() {
           </motion.article>
 
           <motion.article variants={tileReveal} data-tile="button" className="relative min-w-0 md:col-start-1 lg:col-start-3 lg:row-start-1">
-            <ShadcnBentoCard index={1} isInView={bentoInView} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
+            <ShadcnBentoCard activeShine={bentoInView && activeShineIndex === 1} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
             <TileHeading number="2" title="Button" description="Clear hierarchy across primary and secondary actions." source="src/components/ui/button.tsx / button.js" />
             <div className="mt-auto flex min-h-[68px] items-end">
               <ButtonSpecimen prefersReduced={prefersReduced} />
@@ -303,7 +314,7 @@ export function ShadcnSection() {
           </motion.article>
 
           <motion.article variants={tileReveal} data-tile="input" className="relative min-w-0 md:col-start-2 lg:col-start-4 lg:row-start-1">
-            <ShadcnBentoCard index={2} isInView={bentoInView} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
+            <ShadcnBentoCard activeShine={bentoInView && activeShineIndex === 2} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
             <TileHeading number="3" title="Input" description="A familiar field with a considered focus treatment." source="src/components/ui/input.tsx / input.js" />
             <div className="mt-auto pt-4">
               <InputSpecimen prefersReduced={prefersReduced} />
@@ -312,7 +323,7 @@ export function ShadcnSection() {
           </motion.article>
 
           <motion.article variants={tileReveal} data-tile="separator" className="relative min-w-0 md:col-start-2 lg:col-start-3 lg:row-start-2 lg:col-span-2">
-            <ShadcnBentoCard index={3} isInView={bentoInView} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
+            <ShadcnBentoCard activeShine={bentoInView && activeShineIndex === 3} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
             <TileHeading number="4" title="Separator" description="A quiet structural divider for related content." source="src/components/ui/separator.tsx / separator.js" />
             <div className="mt-auto pt-3">
               <SeparatorSpecimen prefersReduced={prefersReduced} />
@@ -321,7 +332,7 @@ export function ShadcnSection() {
           </motion.article>
 
           <motion.article variants={tileReveal} data-tile="label" className="relative min-w-0 md:col-start-1 lg:col-start-1 lg:row-start-3">
-            <ShadcnBentoCard index={4} isInView={bentoInView} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
+            <ShadcnBentoCard activeShine={bentoInView && activeShineIndex === 4} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
             <TileHeading number="5" title="Label" description="Accessible form naming, visibly connected to its control." source="src/components/ui/label.tsx / label.js" />
             <div className="mt-auto pt-3">
               <LabelSpecimen prefersReduced={prefersReduced} />
@@ -330,7 +341,7 @@ export function ShadcnSection() {
           </motion.article>
 
           <motion.article variants={tileReveal} data-tile="skeleton" className="relative min-w-0 md:col-span-2 lg:col-start-2 lg:row-start-3 lg:col-span-3">
-            <ShadcnBentoCard index={5} isInView={bentoInView} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
+            <ShadcnBentoCard activeShine={bentoInView && activeShineIndex === 5} prefersReduced={prefersReduced} className="min-h-[154px] p-4 md:min-h-[176px] lg:min-h-[166px] lg:p-[clamp(0.9rem,1.45vw,1.25rem)]">
             <TileHeading number="6" title="Skeleton" description="Loading geometry that gives a layout shape before data arrives." source="src/components/ui/skeleton.tsx / skeleton.js" />
             <div className="mt-auto pt-4">
               <SkeletonSpecimen prefersReduced={prefersReduced} />
