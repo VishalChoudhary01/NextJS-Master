@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { NavbarDesktop } from "./navbar-desktop";
@@ -62,7 +62,7 @@ export function Navbar({ npmVersion = null }) {
   }, [mobileOpen, closeMobileMenu]);
 
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!mobileOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
@@ -132,6 +132,7 @@ export function Navbar({ npmVersion = null }) {
               ref={menuButtonRef}
               type="button"
               aria-expanded={mobileOpen}
+              aria-haspopup="dialog"
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
               onClick={() => setMobileOpen((previous) => !previous)}
