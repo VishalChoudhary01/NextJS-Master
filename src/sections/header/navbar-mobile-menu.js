@@ -38,7 +38,7 @@ export function NavbarMobileMenu({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReduced ? 0.01 : 0.2 }}
-            className="absolute inset-0 cursor-default bg-foreground/12 backdrop-blur-[2px] dark:bg-black/40"
+            className="absolute inset-0 cursor-default bg-foreground/8 backdrop-blur-[3px] dark:bg-black/28"
           />
 
           <motion.div
@@ -57,7 +57,7 @@ export function NavbarMobileMenu({
               role="dialog"
               aria-modal="true"
               aria-labelledby="mobile-navigation-title"
-              className="flex h-full w-full flex-col overflow-y-auto overscroll-contain border-t border-border/70 bg-background shadow-[0_28px_60px_-34px_rgba(20,19,15,0.52)]"
+              className="flex h-full w-full flex-col overflow-y-auto overscroll-contain border-t border-border/60 bg-background/80 shadow-[0_28px_60px_-34px_rgba(20,19,15,0.52)] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/68 dark:bg-background/72 dark:supports-[backdrop-filter]:bg-background/62"
             >
               <nav aria-label="Primary" className="flex min-h-full flex-1 flex-col">
                 <div className="mx-auto flex min-h-full w-full max-w-[720px] flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-7 sm:px-8 sm:pt-9">
