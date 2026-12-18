@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useId, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { MessageCircleQuestion, Plus } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
@@ -90,6 +90,8 @@ export function ProductFaqSection() {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [openIndex, setOpenIndex] = useState(null);
   const faqId = useId();
+  const faqPanelRef = useRef(null);
+  const faqPanelInView = useInView(faqPanelRef, { amount: 0.12 });
 
   const revealVariants = prefersReducedMotion ? staticReveal : fadeUp;
   const staggerVariants = prefersReducedMotion
@@ -172,13 +174,40 @@ export function ProductFaqSection() {
             />
 
             <motion.div
+              ref={faqPanelRef}
               variants={listVariants}
               initial={prefersReducedMotion ? false : "hidden"}
               whileInView="visible"
               viewport={{ once: true, amount: 0.12 }}
-              className="relative overflow-hidden rounded-[8px] border border-border/80 bg-card shadow-[0_24px_58px_-44px_rgba(25,26,29,0.36)] dark:shadow-[0_24px_58px_-40px_rgba(0,0,0,0.58)]"
+              className="relative isolate overflow-hidden rounded-[8px] bg-border-strong/85 p-px shadow-[0_24px_58px_-44px_rgba(25,26,29,0.36)] dark:shadow-[0_24px_58px_-40px_rgba(0,0,0,0.58)]"
             >
-              {questions.map((item, index) => {
+              {!prefersReducedMotion ? (
+                <motion.div
+                  aria-hidden="true"
+                  initial={{ left: "50%", top: "0%" }}
+                  animate={
+                    faqPanelInView
+                      ? {
+                          left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                          top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                        }
+                      : { left: "50%", top: "0%" }
+                  }
+                  transition={
+                    faqPanelInView
+                      ? {
+                          duration: 12,
+                          ease: [0.37, 0, 0.63, 1],
+                          repeat: Infinity,
+                        }
+                      : { duration: 0.2, ease: easing }
+                  }
+                  className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+                />
+              ) : null}
+
+              <div className="relative z-10 overflow-hidden rounded-[7px] border border-border/80 bg-card">
+                {questions.map((item, index) => {
                 const isOpen = openIndex === index;
                 const buttonId = `${faqId}-question-${index}`;
                 const panelId = `${faqId}-answer-${index}`;
@@ -281,7 +310,8 @@ export function ProductFaqSection() {
                     </motion.div>
                   </motion.div>
                 );
-              })}
+                })}
+              </div>
             </motion.div>
           </div>
         </div>
