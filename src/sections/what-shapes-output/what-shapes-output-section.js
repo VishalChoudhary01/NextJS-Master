@@ -562,18 +562,18 @@ export function WhatShapesOutputSection() {
     const updateActiveSection = () => {
       const readingLine = window.innerHeight * 0.48;
       const current = capabilitySections
-        .map((chapter) => {
-          const rect = chapter.getBoundingClientRect();
+        .map((section) => {
+          const rect = section.getBoundingClientRect();
 
           return {
-            id: chapter.dataset.capabilityChapter,
+            id: section.dataset.capabilitySection,
             center: rect.top + rect.height / 2,
             visible:
               rect.bottom > readingLine * 0.55 &&
               rect.top < readingLine * 1.45,
           };
         })
-        .filter((chapter) => chapter.visible)
+        .filter((section) => section.visible)
         .sort(
           (a, b) =>
             Math.abs(a.center - readingLine) - Math.abs(b.center - readingLine),
@@ -592,7 +592,7 @@ export function WhatShapesOutputSection() {
       threshold: [0, 0.08, 0.2, 0.4],
     });
 
-    capabilitySections.forEach((chapter) => observer.observe(chapter));
+    capabilitySections.forEach((section) => observer.observe(section));
     updateActiveSection();
 
     return () => observer.disconnect();
