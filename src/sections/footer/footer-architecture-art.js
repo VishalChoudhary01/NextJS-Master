@@ -66,6 +66,7 @@ function EdgeHighlight({ path, active, delay = 0 }) {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeDasharray="0.12 0.88"
+      className="[transform-box:fill-box] origin-center"
       initial={false}
       animate={
         active
@@ -114,7 +115,6 @@ function CornerPulse({ cx, cy, r, opacity, active, delay = 0 }) {
             }
           : { duration: 0.22 }
       }
-      style={{ transformBox: "fill-box", transformOrigin: "center" }}
     />
   );
 }
