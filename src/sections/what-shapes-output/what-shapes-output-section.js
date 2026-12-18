@@ -312,88 +312,125 @@ function CapabilityVisualPanel({
   onSelectCategory,
 }) {
   const activeVisual = capabilityVisuals[activeCategory.id];
+  const panelRef = useRef(null);
+  const panelIsInView = useInView(panelRef, { amount: 0.2 });
+  const reduceMotion = Boolean(prefersReduced);
 
   return (
     <div className="sticky top-[104px]">
-      <div className="relative isolate flex h-[clamp(360px,calc(100svh-132px),760px)] flex-col overflow-hidden rounded-[4px] border border-border-strong bg-surface shadow-[0_24px_56px_-38px_rgba(20,19,15,0.38)]">
-        {categories.map((category, index) => {
-          const visual = capabilityVisuals[category.id];
-          const active = index === activeIndex;
+      <motion.div
+        ref={panelRef}
+        initial={reduceMotion ? false : { opacity: 0, y: 7 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.42, ease: revealEase }}
+        className="relative isolate overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_24px_56px_-38px_rgba(20,19,15,0.38)]"
+      >
+        {!reduceMotion ? (
+          <motion.div
+            aria-hidden="true"
+            initial={{ left: "50%", top: "0%" }}
+            animate={
+              panelIsInView
+                ? {
+                    left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                    top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                  }
+                : { left: "50%", top: "0%" }
+            }
+            transition={
+              panelIsInView
+                ? {
+                    duration: 12,
+                    ease: [0.37, 0, 0.63, 1],
+                    repeat: Infinity,
+                  }
+                : { duration: 0.2, ease: revealEase }
+            }
+            className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+          />
+        ) : null}
 
-          return (
-            <motion.img
-              key={category.id}
-              src={visual.image}
-              alt=""
-              loading={active ? "eager" : "lazy"}
-              decoding="async"
-              fetchPriority={active ? "high" : "auto"}
-              style={{
-                objectPosition: visual.imagePosition,
-                zIndex: active ? 2 : 1,
-              }}
-              initial={false}
-              animate={{
-                opacity: active ? 1 : 0,
-                scale: active ? 1 : 1.035,
-              }}
-              transition={{
-                opacity: {
-                  duration: prefersReduced ? 0 : 0.62,
-                  ease: revealEase,
-                },
-                scale: {
-                  duration: prefersReduced ? 0 : 0.78,
-                  ease: revealEase,
-                },
-              }}
-              className="absolute inset-0 size-full object-cover"
-            />
-          );
-        })}
+        <div className="relative z-10 flex h-[clamp(360px,calc(100svh-132px),760px)] flex-col overflow-hidden rounded-[4px] bg-surface">
+          {categories.map((category, index) => {
+            const visual = capabilityVisuals[category.id];
+            const active = index === activeIndex;
 
-        <div className="absolute inset-0 z-[3] bg-gradient-to-b from-transparent via-transparent to-background/20" />
+            return (
+              <motion.img
+                key={category.id}
+                src={visual.image}
+                alt=""
+                loading={active ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={active ? "high" : "auto"}
+                style={{
+                  objectPosition: visual.imagePosition,
+                  zIndex: active ? 2 : 1,
+                }}
+                initial={false}
+                animate={{
+                  opacity: active ? 1 : 0,
+                  scale: active ? 1 : 1.035,
+                }}
+                transition={{
+                  opacity: {
+                    duration: prefersReduced ? 0 : 0.62,
+                    ease: revealEase,
+                  },
+                  scale: {
+                    duration: prefersReduced ? 0 : 0.78,
+                    ease: revealEase,
+                  },
+                }}
+                className="absolute inset-0 size-full object-cover"
+              />
+            );
+          })}
 
-        <div className="absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
-          <p className="inline-flex rounded-[3px] border border-border/65 bg-surface-raised/90 px-3 py-2 dark:bg-surface-raised/70 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-primary shadow-sm backdrop-blur-sm">
-            {activeVisual.imageLabel}
-          </p>
-        </div>
+          <div className="absolute inset-0 z-[3] bg-gradient-to-b from-transparent via-transparent to-background/20" />
 
-        <div className="relative z-10 mt-auto border-t border-border/65 bg-surface-raised/90 px-4 py-4 backdrop-blur-md dark:bg-surface-raised/45 sm:px-5 sm:py-5">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
-              Project options
-            </p>
-            <p className="font-mono text-[9px] tabular-nums text-muted">
-              {String(activeIndex + 1).padStart(2, "0")} / {String(areaCount).padStart(2, "0")}
+          <div className="absolute left-4 top-4 z-10 sm:left-5 sm:top-5">
+            <p className="inline-flex rounded-[3px] border border-border/65 bg-surface-raised/90 px-3 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-brand-primary shadow-sm backdrop-blur-sm dark:bg-surface-raised/70">
+              {activeVisual.imageLabel}
             </p>
           </div>
-          <nav aria-label="Choose a capability area">
-            <ol className="m-0 flex min-h-[270px] list-none flex-col items-stretch justify-between gap-0 p-0">
-              {categories.map((category, index) => (
-                <Fragment key={category.id}>
-                  <CapabilityProgressStep
-                    category={category}
-                    index={index}
-                    activeIndex={activeIndex}
-                    prefersReduced={prefersReduced}
-                    onSelect={onSelectCategory}
-                  />
-                  {index < categories.length - 1 ? (
-                    <CapabilityProgressSegment
+
+          <div className="relative z-10 mt-auto border-t border-border/65 bg-surface-raised/90 px-4 py-4 backdrop-blur-md dark:bg-surface-raised/45 sm:px-5 sm:py-5">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
+                Project options
+              </p>
+              <p className="font-mono text-[9px] tabular-nums text-muted">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(areaCount).padStart(2, "0")}
+              </p>
+            </div>
+            <nav aria-label="Choose a capability area">
+              <ol className="m-0 flex min-h-[270px] list-none flex-col items-stretch justify-between gap-0 p-0">
+                {categories.map((category, index) => (
+                  <Fragment key={category.id}>
+                    <CapabilityProgressStep
+                      category={category}
                       index={index}
-                      total={categories.length - 1}
-                      scrollProgress={scrollProgress}
+                      activeIndex={activeIndex}
                       prefersReduced={prefersReduced}
+                      onSelect={onSelectCategory}
                     />
-                  ) : null}
-                </Fragment>
-              ))}
-            </ol>
-          </nav>
+                    {index < categories.length - 1 ? (
+                      <CapabilityProgressSegment
+                        index={index}
+                        total={categories.length - 1}
+                        scrollProgress={scrollProgress}
+                        prefersReduced={prefersReduced}
+                      />
+                    ) : null}
+                  </Fragment>
+                ))}
+              </ol>
+            </nav>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
