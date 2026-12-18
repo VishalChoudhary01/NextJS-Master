@@ -91,7 +91,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       aria-label="npm package and download activity"
       className="relative isolate w-full overflow-x-clip bg-background py-4 sm:py-5"
     >
-      <div className="relative mx-auto w-full max-w-[1600px] px-1 sm:px-2">
+      <div className="relative w-full px-px">
         <div
           ref={activityFrameRef}
           className="relative isolate overflow-hidden rounded-[6px] bg-[#625C4E]/70 p-[2px]"
@@ -99,7 +99,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
           {!reduceMotion ? (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px] [-webkit-mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude]"
+              className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px] [-webkit-mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [-webkit-mask-composite:xor] [-webkit-mask-repeat:no-repeat] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] mask-exclude [mask-repeat:no-repeat]"
             >
               <motion.div
                 initial={{ left: "50%", top: "0%" }}
