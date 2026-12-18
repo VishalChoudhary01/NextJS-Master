@@ -57,8 +57,7 @@ export function CapabilityGroup({ category, index, prefersReduced }) {
           ? undefined
           : { y: -2, transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] } }
       }
-      className="group rounded-[6px] border border-border bg-surface-raised p-5 transition-[border-color] duration-160 hover:border-[var(--hover-border)] lg:p-6"
-      style={{ "--hover-border": "var(--border-strong)" }}
+      className="group rounded-[6px] border border-border bg-surface-raised p-5 transition-[border-color] duration-160 hover:border-border-strong lg:p-6"
     >
       {/* Category header — dot + label */}
       <div className="mb-6 flex items-center gap-2.5">

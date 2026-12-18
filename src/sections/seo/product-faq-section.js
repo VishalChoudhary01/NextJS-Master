@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useId, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { MessageCircleQuestion, Plus } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
@@ -88,8 +88,10 @@ const staticReveal = {
 
 export function ProductFaqSection() {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const [openItems, setOpenItems] = useState({});
+  const [openIndex, setOpenIndex] = useState(null);
   const faqId = useId();
+  const faqPanelRef = useRef(null);
+  const faqPanelInView = useInView(faqPanelRef, { amount: 0.12 });
 
   const revealVariants = prefersReducedMotion ? staticReveal : fadeUp;
   const staggerVariants = prefersReducedMotion
@@ -100,10 +102,7 @@ export function ProductFaqSection() {
     : listStagger;
 
   function toggleQuestion(index) {
-    setOpenItems((current) => ({
-      ...current,
-      [index]: !current[index],
-    }));
+    setOpenIndex((current) => (current === index ? null : index));
   }
 
   return (
@@ -168,89 +167,153 @@ export function ProductFaqSection() {
             </motion.div>
           </motion.header>
 
-          <motion.div
-            variants={listVariants}
-            initial={prefersReducedMotion ? false : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.12 }}
-            className="min-w-0 border-t border-border/75"
-          >
-            {questions.map((item, index) => {
-              const isOpen = Boolean(openItems[index]);
-              const buttonId = `${faqId}-question-${index}`;
-              const panelId = `${faqId}-answer-${index}`;
+          <div className="relative min-w-0 pb-2 pr-2 sm:pb-3 sm:pr-3">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-2 bottom-0 top-3 rounded-[8px] border border-border/60 bg-surface/75 sm:inset-x-3 sm:top-4"
+            />
 
-              return (
+            <motion.div
+              ref={faqPanelRef}
+              variants={listVariants}
+              initial={prefersReducedMotion ? false : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.12 }}
+              className="relative isolate overflow-hidden rounded-[8px] bg-border-strong/85 p-px shadow-[0_24px_58px_-44px_rgba(25,26,29,0.36)] dark:shadow-[0_24px_58px_-40px_rgba(0,0,0,0.58)]"
+            >
+              {!prefersReducedMotion ? (
                 <motion.div
-                  key={item.question}
-                  variants={revealVariants}
-                  className="border-b border-border/75"
-                >
-                  <h3 className="m-0">
-                    <button
-                      id={buttonId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggleQuestion(index)}
-                      className="group flex min-h-12 w-full items-center justify-between gap-4 py-3.5 text-left text-[13px] font-semibold leading-[1.5] text-foreground outline-none transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-primary sm:gap-5 sm:py-4 sm:text-[14px]"
-                    >
-                      <span className="flex min-w-0 items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="w-6 shrink-0 pt-px font-mono text-[10px] font-medium tabular-nums text-brand-primary/75 sm:text-[11px]"
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="min-w-0">{item.question}</span>
-                      </span>
+                  aria-hidden="true"
+                  initial={{ left: "50%", top: "0%" }}
+                  animate={
+                    faqPanelInView
+                      ? {
+                          left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                          top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                        }
+                      : { left: "50%", top: "0%" }
+                  }
+                  transition={
+                    faqPanelInView
+                      ? {
+                          duration: 12,
+                          ease: [0.37, 0, 0.63, 1],
+                          repeat: Infinity,
+                        }
+                      : { duration: 0.2, ease: easing }
+                  }
+                  className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+                />
+              ) : null}
 
+              <div className="relative z-10 overflow-hidden rounded-[7px] border border-border/80 bg-card">
+                {questions.map((item, index) => {
+                const isOpen = openIndex === index;
+                const buttonId = `${faqId}-question-${index}`;
+                const panelId = `${faqId}-answer-${index}`;
+
+                return (
+                  <motion.div
+                    key={item.question}
+                    layout={!prefersReducedMotion}
+                    variants={revealVariants}
+                    className="relative border-b border-border/65 last:border-b-0"
+                  >
+                    {isOpen ? (
+                      <motion.div
+                        layoutId={`${faqId}-active-question`}
+                        transition={{
+                          layout: {
+                            duration: prefersReducedMotion ? 0 : 0.34,
+                            ease: easing,
+                          },
+                        }}
+                        aria-hidden="true"
+                        className="absolute inset-y-1 inset-x-2 rounded-[6px] bg-surface/75 ring-1 ring-inset ring-border/45 sm:inset-x-2.5"
+                      />
+                    ) : null}
+
+                    {isOpen ? (
                       <motion.span
                         aria-hidden="true"
-                        animate={{ rotate: isOpen ? 45 : 0 }}
-                        transition={
-                          prefersReducedMotion
-                            ? { duration: 0 }
-                            : { duration: 0.24, ease: easing }
-                        }
-                        className="inline-flex size-7 shrink-0 items-center justify-center text-muted"
-                      >
-                        <Plus size={17} strokeWidth={1.6} />
-                      </motion.span>
-                    </button>
-                  </h3>
+                        initial={prefersReducedMotion ? false : { scaleY: 0 }}
+                        animate={{ scaleY: 1 }}
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.3,
+                          ease: easing,
+                        }}
+                        className="absolute bottom-4 left-0 top-4 z-10 w-[2px] origin-center rounded-full bg-brand-primary"
+                      />
+                    ) : null}
 
-                  <motion.div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    aria-hidden={!isOpen}
-                    inert={!isOpen}
-                    initial={false}
-                    animate={{
-                      height: isOpen ? "auto" : 0,
-                      opacity: isOpen ? 1 : 0,
-                      y: isOpen ? 0 : -3,
-                    }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : {
-                            height: { duration: 0.34, ease: easing },
-                            opacity: { duration: isOpen ? 0.24 : 0.16, ease: easing },
-                            y: { duration: 0.24, ease: easing },
+                    <h3 className="relative z-10 m-0">
+                      <button
+                        id={buttonId}
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggleQuestion(index)}
+                        className="group flex min-h-[64px] w-full items-center justify-between gap-4 px-4 py-4 text-left text-[13px] font-semibold leading-[1.5] text-foreground outline-none transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-primary sm:min-h-[68px] sm:px-5 sm:text-[14px]"
+                      >
+                        <span className="min-w-0">{item.question}</span>
+
+                        <motion.span
+                          aria-hidden="true"
+                          animate={{ rotate: isOpen ? 45 : 0 }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.24,
+                            ease: easing,
+                          }}
+                          className={
+                            "inline-flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 " +
+                            (isOpen
+                              ? "border-brand-primary/35 bg-brand-primary/10 text-brand-primary"
+                              : "border-border/75 bg-background/65 text-muted group-hover:border-brand-primary/35 group-hover:text-brand-primary")
                           }
-                    }
-                    className="overflow-hidden"
-                  >
-                    <p className="max-w-[680px] pb-4 pl-9 pr-2 text-[12px] leading-[1.8] text-muted sm:pb-5 sm:pl-11 sm:pr-8 sm:text-[13px]">
-                      {item.answer}
-                    </p>
+                        >
+                          <Plus size={16} strokeWidth={1.7} />
+                        </motion.span>
+                      </button>
+                    </h3>
+
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      aria-hidden={!isOpen}
+                      inert={!isOpen}
+                      initial={false}
+                      animate={{
+                        height: isOpen ? "auto" : 0,
+                        opacity: isOpen ? 1 : 0,
+                        y: isOpen ? 0 : -4,
+                      }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : {
+                              height: { duration: 0.36, ease: easing },
+                              opacity: {
+                                duration: isOpen ? 0.25 : 0.15,
+                                ease: easing,
+                              },
+                              y: { duration: 0.25, ease: easing },
+                            }
+                      }
+                      className="relative z-10 overflow-hidden"
+                    >
+                      <div className="mx-3 mb-3 rounded-[6px] border border-border/60 bg-background/70 px-4 py-4 sm:mx-4 sm:mb-4 sm:px-5 sm:py-[18px]">
+                        <p className="max-w-[62ch] text-[12px] leading-[1.85] text-muted sm:text-[13px]">
+                          {item.answer}
+                        </p>
+                      </div>
+                    </motion.div>
                   </motion.div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                );
+                })}
+              </div>
+            </motion.div>
+          </div>
         </div>
       </Container>
     </section>

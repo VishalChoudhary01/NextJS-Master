@@ -88,6 +88,7 @@ function CornerPulse({ cx, cy, r, opacity, active, delay = 0 }) {
       cy={cy}
       r={r}
       fillOpacity={opacity}
+      className="[transform-box:fill-box] origin-center"
       initial={false}
       animate={
         active
@@ -114,7 +115,6 @@ function CornerPulse({ cx, cy, r, opacity, active, delay = 0 }) {
             }
           : { duration: 0.22 }
       }
-      style={{ transformBox: "fill-box", transformOrigin: "center" }}
     />
   );
 }

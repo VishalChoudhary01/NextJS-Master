@@ -41,7 +41,7 @@ function WorkflowPhaseIcon({ Icon, title, active, prefersReduced }) {
       onPointerLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      className="workflow-phase-icon"
+      className="inline-flex items-center justify-center rounded-[2px] outline-none focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-4"
     >
       <Icon ref={iconRef} size={18} color="currentColor" />
     </span>
@@ -52,13 +52,18 @@ function ProgressMarker({ stage, active, complete }) {
   return (
     <span
       aria-hidden="true"
-      className="workflow-progress-marker"
-      data-active={active ? "true" : "false"}
-      data-complete={complete ? "true" : "false"}
+      className={
+        "relative z-10 grid size-11 shrink-0 place-items-center overflow-visible rounded-[4px] border bg-surface-raised text-muted shadow-[0_1px_0_rgba(20,19,15,0.025)] " +
+        (active
+          ? "border-brand-primary/50 text-brand-primary ring-[3px] ring-brand-primary/[0.07]"
+          : complete
+            ? "border-brand-primary/45 bg-brand-primary/[0.08] text-brand-primary"
+            : "border-border")
+      }
     >
       <motion.svg
         aria-hidden="true"
-        className="workflow-progress-outline"
+        className="pointer-events-none absolute inset-0 z-0 size-full overflow-visible text-brand-primary"
         viewBox="0 0 44 44"
         fill="none"
       >
@@ -85,7 +90,7 @@ function ProgressMarker({ stage, active, complete }) {
           }}
         />
       </motion.svg>
-      <span className="workflow-progress-marker__content">
+      <span className="relative z-10 grid place-items-center">
         <AnimatePresence mode="wait" initial={false}>
           {complete ? (
             <motion.span
@@ -158,7 +163,7 @@ export function WorkflowProgress({ prefersReduced }) {
       : Math.min(activeIndex / (workflow.length - 1), 1);
 
   return (
-    <div ref={railRef} className="mt-10 sm:mt-12 lg:mt-14">
+    <div ref={railRef} className="mt-10 isolate sm:mt-12 lg:mt-14">
       <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-brand-primary">
           The three steps
@@ -169,22 +174,22 @@ export function WorkflowProgress({ prefersReduced }) {
         </span>
       </div>
 
-      <div className="workflow-progress-rail relative">
+      <div className="relative">
         <span
           aria-hidden="true"
-          className="workflow-progress-track workflow-progress-track--mobile"
+          className="pointer-events-none absolute bottom-[22px] left-[21px] top-[22px] z-0 block w-px overflow-hidden bg-border md:hidden"
         >
           <motion.span
-            className="workflow-progress-fill"
+            className="block size-full origin-top bg-brand-primary md:origin-left"
             style={{ scaleY: progress }}
           />
         </span>
         <span
           aria-hidden="true"
-          className="workflow-progress-track workflow-progress-track--desktop"
+          className="pointer-events-none absolute left-[16.6667%] right-[16.6667%] top-[21px] z-0 hidden h-px overflow-hidden bg-border md:block"
         >
           <motion.span
-            className="workflow-progress-fill"
+            className="block size-full origin-top bg-brand-primary md:origin-left"
             style={{ scaleX: progress }}
           />
         </span>
@@ -205,7 +210,7 @@ export function WorkflowProgress({ prefersReduced }) {
               <motion.li
                 key={stage.id}
                 variants={stageVariants}
-                className="workflow-progress-item relative z-10 flex min-w-0 items-start gap-4 md:flex-col md:items-center md:gap-5 md:text-center"
+                className="relative z-10 flex min-w-0 items-start gap-4 md:flex-col md:items-center md:gap-5 md:text-center"
               >
                 <ProgressMarker stage={stage} active={active} complete={complete} />
 

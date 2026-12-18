@@ -151,7 +151,7 @@ function FieldValue({ field, value }) {
   return field.options?.find((option) => option.value === value)?.label || String(value ?? "");
 }
 
-function ProgressRail({ activeGroupIndex, completed, onSelect }) {
+function ProgressRail({ activeGroupIndex, completed, onSelect, prefersReducedMotion }) {
   return (
     <nav aria-label="Configuration groups" className="px-1">
       <div className="relative">
@@ -179,11 +179,29 @@ function ProgressRail({ activeGroupIndex, completed, onSelect }) {
                   className="group flex w-full min-w-0 flex-col items-center gap-1.5 px-0.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed"
                 >
                   <span
-                    className="wizard-progress-panel flex size-[31px] items-center justify-center text-[10px] font-semibold tabular-nums transition-colors sm:size-[35px] sm:text-[11px]"
-                    data-active={isActive}
-                    data-complete={isComplete}
+                    className={`relative isolate flex size-[31px] items-center justify-center overflow-hidden rounded-[4px] border bg-surface-raised text-[10px] font-semibold tabular-nums transition-colors sm:size-[35px] sm:text-[11px] ${
+                      isActive
+                        ? "border-brand-primary"
+                        : isComplete
+                          ? "border-brand-primary/45"
+                          : "border-border"
+                    }`}
                   >
-                    {isComplete ? <Check size={14} aria-hidden="true" /> : String(index + 1).padStart(2, "0")}
+                    {isActive ? (
+                      <motion.span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-[2px] rounded-[2px] ring-1 ring-inset ring-brand-primary"
+                        animate={{ opacity: prefersReducedMotion ? 0.18 : [0.16, 0.42, 0.16] }}
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0.2 }
+                            : { duration: 2, ease: "easeInOut", repeat: Infinity }
+                        }
+                      />
+                    ) : null}
+                    <span className="relative z-10">
+                      {isComplete ? <Check size={14} aria-hidden="true" /> : String(index + 1).padStart(2, "0")}
+                    </span>
                   </span>
                   <span className={"max-w-full break-words text-[9px] leading-tight sm:text-[10px] " + (isActive ? "font-semibold text-foreground" : isComplete ? "font-medium text-brand-primary" : "font-medium text-muted")}>
                     {group.label}
@@ -473,10 +491,11 @@ export function ConditionalGenerationSection() {
           activeGroupIndex={activeGroupIndex}
           completed={completed}
           onSelect={selectGroup}
+          prefersReducedMotion={prefersReducedMotion}
         />
 
         <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.9fr)] xl:gap-6">
-          <div className="terminal-pane min-w-0">
+          <div className="min-w-0 overflow-hidden rounded-[6px] border border-[#49453B] bg-[#14130F] text-[#F2F0E9]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2.5">
                 <Terminal size={15} className="text-[#EBC45D]" aria-hidden="true" />

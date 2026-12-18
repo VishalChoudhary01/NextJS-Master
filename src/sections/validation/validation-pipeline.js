@@ -28,7 +28,7 @@ export function ValidationPipeline({
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.42, ease: easeOut }}
-      className="relative isolate overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_30px_90px_-44px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.055)]"
+      className="relative isolate overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_14px_32px_-24px_rgba(20,19,15,0.24),inset_0_1px_0_rgba(255,255,255,0.045)] dark:shadow-[0_16px_36px_-24px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.035)]"
     >
       {!reduceMotion ? (
         <motion.div

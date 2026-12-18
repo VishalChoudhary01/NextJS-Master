@@ -34,7 +34,7 @@ export function WorkflowSection() {
     >
       <motion.div
         aria-hidden="true"
-        className="workflow-art-layer"
+        className="pointer-events-none absolute right-[-42%] top-[16%] z-0 aspect-[1/0.9] w-[112%] bg-[url('/brand/artwork/workflow-layers.svg')] bg-contain bg-right bg-no-repeat opacity-[0.1] [mask-image:radial-gradient(ellipse_at_62%_48%,#000_0%,#000_38%,transparent_82%)] md:right-[-9%] md:top-[-16%] md:w-[min(62%,860px)] md:opacity-[0.42] dark:opacity-[0.07] dark:mix-blend-normal md:dark:opacity-[0.32]"
         style={{ y: prefersReduced ? 0 : artworkY }}
       />
 
