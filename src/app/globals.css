@@ -264,64 +264,15 @@ samp {
   font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-.brand-dark-section {
-  --background: #14130F;
-  --foreground: #F2F0E9;
-  --surface: #1C1B17;
-  --surface-raised: #25231D;
-  --muted: #B6B1A4;
-  --border: #49453B;
-  --border-strong: #625C4E;
-  --brand-primary: #EBC45D;
-  --brand-primary-foreground: #14130F;
-  --brand-decision: #C39A43;
-  --brand-decision-foreground: #14130F;
-  --brand-gradient-from: #EBC45D;
-  --brand-gradient-to: #C39A43;
-  --button-solid-from: #C99A3D;
-  --button-solid-via: #EBC45D;
-  --button-solid-to: #F1D27C;
-  --button-solid-border: #D9B45E;
-  --button-solid-foreground: #14130F;
-  --button-solid-shadow: rgba(235, 196, 93, 0.30);
-  --button-outline-background: #201E18;
-  --button-outline-border: #71613D;
-  --button-outline-wash: rgba(235, 196, 93, 0.12);
-  --button-outline-shadow: rgba(235, 196, 93, 0.14);
-  --brand-verified: #9CC6A3;
-  --brand-verified-foreground: #14130F;
-  background: #14130F;
-  color: #F2F0E9;
-}
-
-.hero-art-layer {
-  position: absolute;
-  inset: -5% -8% -3% auto;
-  z-index: 0;
-  width: min(66%, 760px);
-  pointer-events: none;
-  background-position: center right;
-  background-repeat: no-repeat;
-  background-size: contain;
-  opacity: 0.25;
-  mask-image: radial-gradient(ellipse at 60% 46%, #000 18%, transparent 74%);
-}
-
-.dark .hero-art-layer {
-  opacity: 0.18;
-  mix-blend-mode: screen;
-}
 
 
 
-@media (max-width: 767px) {
-  .hero-art-layer {
-    inset: auto -30% 0 auto;
-    width: 100%;
-    height: 52%;
-    opacity: 0.1;
-  }
-}
+
+
+
+
+
+
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -348,36 +299,6 @@ samp {
 
 
 /* The comparison section is styled locally with Tailwind utilities. */
-@media (prefers-reduced-motion: reduce) {
-  .output-pinned-rail__sticky {
-    position: static !important;
-  }
-}
-
-
-
-.dark .output-map-art {
-  opacity: 0.64;
-}
-
-@media (max-width: 767px) {
-  .output-map-art {
-    top: 0;
-    right: -42%;
-    width: 118%;
-    height: 82%;
-    opacity: 0.72;
-    mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
-  }
-
-  .dark .output-map-art {
-    opacity: 0.52;
-  }
-
-
-
-
-}
 
 
 
@@ -385,32 +306,6 @@ samp {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
- 
-@media (max-width: 767px) {
-  .output-map-art {
-    top: 0;
-    right: -42%;
-    width: 118%;
-    height: 82%;
-    opacity: 0.72;
-    mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
-  }
-
-  .dark .output-map-art {
-    opacity: 0.52;
-  }
-}
 
 
 
