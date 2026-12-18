@@ -338,9 +338,7 @@ samp {
   }
 
 
-  .problem-step-marker[data-active="true"] {
-    box-shadow: none;
-  }
+
 }
 
 
@@ -356,11 +354,7 @@ samp {
   }
 }
 
-.dark .problem-art-layer {
-  filter: grayscale(0.82) contrast(1.16) brightness(0.78);
-  opacity: 1;
-  mix-blend-mode: normal;
-}
+
 
 .dark .output-map-art {
   opacity: 0.64;
@@ -380,87 +374,25 @@ samp {
     opacity: 0.52;
   }
 
-  .problem-art-layer {
-    top: -0.5rem;
-    right: -18%;
-    width: 92%;
-    height: 280px;
-    background-image:
-      linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 68%, transparent) 42%, transparent 92%),
-      linear-gradient(0deg, var(--background) 0%, transparent 30%),
-      url("https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1200");
-    background-position: 62% center;
-    mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
-  }
 
-  .dark .problem-art-layer {
-    filter: grayscale(0.82) contrast(1.16) brightness(0.74);
-  }
+
+
 }
 
 /* The manual setup sequence uses a quiet, traceable step treatment. */
-.problem-art-layer {
-  position: absolute;
-  z-index: 0;
-  top: -1.5rem;
-  right: 0;
-  width: min(58%, 900px);
-  height: min(430px, 76%);
-  pointer-events: none;
-  background-image:
-    linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 76%, transparent) 24%, color-mix(in srgb, var(--background) 14%, transparent) 58%, transparent 100%),
-    linear-gradient(0deg, var(--background) 0%, transparent 32%),
-    url("https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1800");
-  background-repeat: no-repeat;
-  background-position: center right;
-  background-size: cover;
-  filter: grayscale(0.78) contrast(1.12);
-  opacity: 1;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
-}
 
-.problem-step-marker {
-  border-radius: 4px;
-  box-shadow: 0 1px 0 rgba(20, 19, 15, 0.025);
-}
 
-.problem-step-marker[data-active="true"] {
-  border-color: color-mix(in srgb, var(--brand-primary) 50%, var(--border));
-  color: var(--brand-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 7%, transparent);
-}
 
-.problem-step-outline {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  color: var(--brand-primary);
-  pointer-events: none;
-}
 
-.problem-step-icon {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 2px;
-  outline: none;
-}
 
-.problem-step-icon:focus-visible,
-.workflow-phase-icon:focus-visible {
-  outline: 2px solid var(--brand-primary);
-  outline-offset: 4px;
-}
 
-.dark .problem-art-layer {
-  opacity: 0.18;
-  mix-blend-mode: screen;
-}
+
+
+
+
+.workflow-phase-icon:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 4px; }
+
+
 
 .workflow-art-layer {
   position: absolute;
@@ -585,14 +517,7 @@ samp {
 }
 
 @media (max-width: 767px) {
-  .problem-art-layer {
-    top: 2%;
-    right: -36%;
-    width: 116%;
-    height: 100%;
-    opacity: 0.19;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
-  }
+
 
   .workflow-art-layer {
     top: 16%;
@@ -601,7 +526,6 @@ samp {
     opacity: 0.1;
   }
 
-  .dark .problem-art-layer,
   .dark .workflow-art-layer {
     opacity: 0.07;
   }
@@ -611,22 +535,9 @@ samp {
 
 /* Keep the problem-section photo visible at small widths without covering copy. */
 @media (max-width: 767px) {
-  .problem-art-layer {
-    top: -0.5rem;
-    right: -18%;
-    width: 92%;
-    height: 280px;
-    background-image:
-      linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 68%, transparent) 42%, transparent 92%),
-      linear-gradient(0deg, var(--background) 0%, transparent 30%),
-      url("https://images.pexels.com/photos/34803968/pexels-photo-34803968.jpeg?auto=compress&cs=tinysrgb&w=1200");
-    background-position: 62% center;
-    mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
-  }
 
-  .dark .problem-art-layer {
-    filter: grayscale(0.18) contrast(1.16) brightness(0.74);
-  }
+
+
 }
 
  
