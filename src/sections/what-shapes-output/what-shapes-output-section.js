@@ -7,71 +7,6 @@ import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { categories } from "@/sections/capabilities/capabilities.data";
 
-const outputStages = [
-  {
-    number: "01",
-    label: "Configure",
-    title: "Set the project foundation and choose what you need.",
-    description:
-      "The project shape, source language, styling path and selected capabilities establish the requirements the generator will work from.",
-    details: [
-      { label: "Project shape", value: "Landing Page, Website or Dashboard" },
-      { label: "Language", value: "JavaScript or TypeScript" },
-      { label: "Styling", value: "Tailwind CSS v4 or Global CSS" },
-      { label: "Selection", value: "Only the capabilities chosen for this project" },
-    ],
-  },
-  {
-    number: "02",
-    label: "Prepare",
-    title: "Resolve dependencies and integrations around those choices.",
-    description:
-      "The selected foundation determines required packages, optional tools, conditional dependencies and the provider or configuration wiring they need.",
-    details: [
-      { label: "Foundation", value: "Packages required by the chosen project path" },
-      { label: "Optional tools", value: "Added only when their capability is selected" },
-      { label: "Conditional pairs", value: "Related integrations appear only when their conditions are met" },
-      { label: "Application wiring", value: "Providers and configuration follow the selected tools" },
-    ],
-  },
-  {
-    number: "03",
-    label: "Generate",
-    title: "Write a project that matches the setup you selected.",
-    description:
-      "The output contains the matching source files, routes, components and integrations. Unselected capabilities do not leave unused packages or integration files behind.",
-    details: [
-      { label: "Source extensions", value: ".js / .jsx or .ts / .tsx" },
-      { label: "Project structure", value: "Routes and components for the selected project shape" },
-      { label: "Integration files", value: "Only the selected providers, stores and configuration" },
-      { label: "Omitted options", value: "No unused dependency or capability-specific source" },
-    ],
-  },
-];
-
-const sampleMappings = [
-  {
-    input: "Motion selected or omitted",
-    output:
-      "Selected: motion, lib/motion/* and components/motion/reveal. Omitted: no Motion dependency or Motion-specific files.",
-  },
-  {
-    input: "JavaScript or TypeScript",
-    output:
-      "JavaScript writes .js / .jsx. TypeScript writes .ts / .tsx and runs tsc --noEmit.",
-  },
-  {
-    input: "React Hook Form + Zod",
-    output:
-      "The resolver integration is included only when both capabilities are selected. Zod can also be used independently.",
-  },
-  {
-    input: "Tailwind CSS v4 or Global CSS",
-    output:
-      "Tailwind uses its v4 toolchain and enables the shadcn/ui path. Global CSS uses the stylesheet path without Tailwind or shadcn.",
-  },
-];
-
 const capabilityCount = categories.reduce(
   (total, category) => total + category.items.length,
   0,
@@ -503,7 +438,7 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
   return (
     <article
       id={"capability-" + category.id}
-      data-capability-chapter={category.id}
+      data-capability-section={category.id}
       data-active={isActive ? "true" : "false"}
       aria-labelledby={"capability-" + category.id + "-heading"}
       className="min-w-0 scroll-mt-32 overflow-hidden rounded-[4px] border border-border-strong/85 bg-surface-raised shadow-[0_18px_44px_-38px_rgba(20,19,15,0.35)]"
@@ -562,7 +497,7 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
 
         <div className="mt-4 border-l-2 border-brand-primary/65 bg-surface px-3.5 py-3 sm:px-4">
           <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
-            Choosing this area
+            What this adds
           </p>
           <p className="mt-1.5 text-[12px] leading-[1.75] text-foreground/85">
             {category.guidance}
@@ -577,7 +512,7 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
 
         <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(120px,0.34fr)_minmax(0,1fr)] sm:items-start">
           <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
-            Generated result
+            Included in your app
           </p>
           <p className="text-[11px] leading-[1.75] text-muted sm:text-[12px]">
             {category.result}
@@ -618,27 +553,27 @@ export function WhatShapesOutputSection() {
       return undefined;
     }
 
-    const chapters = Array.from(
-      content.querySelectorAll("[data-capability-chapter]"),
+    const capabilitySections = Array.from(
+      content.querySelectorAll("[data-capability-section]"),
     );
 
-    if (!chapters.length) return undefined;
+    if (!capabilitySections.length) return undefined;
 
-    const updateActiveChapter = () => {
+    const updateActiveSection = () => {
       const readingLine = window.innerHeight * 0.48;
-      const current = chapters
-        .map((chapter) => {
-          const rect = chapter.getBoundingClientRect();
+      const current = capabilitySections
+        .map((section) => {
+          const rect = section.getBoundingClientRect();
 
           return {
-            id: chapter.dataset.capabilityChapter,
+            id: section.dataset.capabilitySection,
             center: rect.top + rect.height / 2,
             visible:
               rect.bottom > readingLine * 0.55 &&
               rect.top < readingLine * 1.45,
           };
         })
-        .filter((chapter) => chapter.visible)
+        .filter((section) => section.visible)
         .sort(
           (a, b) =>
             Math.abs(a.center - readingLine) - Math.abs(b.center - readingLine),
@@ -651,14 +586,14 @@ export function WhatShapesOutputSection() {
       }
     };
 
-    const observer = new IntersectionObserver(updateActiveChapter, {
+    const observer = new IntersectionObserver(updateActiveSection, {
       root: null,
       rootMargin: "-28% 0px -32% 0px",
       threshold: [0, 0.08, 0.2, 0.4],
     });
 
-    chapters.forEach((chapter) => observer.observe(chapter));
-    updateActiveChapter();
+    capabilitySections.forEach((section) => observer.observe(section));
+    updateActiveSection();
 
     return () => observer.disconnect();
   }, []);
@@ -685,7 +620,7 @@ export function WhatShapesOutputSection() {
             >
               <SectionEyebrow
                 icon={SlidersHorizontal}
-                label="What shapes the output"
+                label="Configure your project"
                 tone="accent"
                 variants={{
                   hidden: { opacity: 0, y: 7 },
@@ -701,130 +636,69 @@ export function WhatShapesOutputSection() {
               id="capabilities-heading"
               className="max-w-[740px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
             >
-              Your choices shape the project you generate.
+              Choose what goes into your Next.js project.
             </h2>
           </div>
           <p className="max-w-[590px] text-[13px] leading-[1.85] text-muted sm:text-[14px] lg:justify-self-end">
-            Choose a foundation, add the tools your application needs, and see
-            exactly how each selection changes dependencies, configuration,
-            providers and source files.
+            Start with your project type, then add the language, styling and tools you
+            need. Each selection has a clear effect on the generated codebase.
           </p>
         </div>
 
-        <div className="mt-10 border-y border-border-strong lg:mt-12">
-          <div className="grid min-w-0 min-[1100px]:grid-cols-3">
-            {outputStages.map((stage, index) => (
-              <motion.article
-                key={stage.number}
-                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.18 }}
-                transition={{
-                  duration: prefersReduced ? 0 : 0.48,
-                  delay: prefersReduced ? 0 : index * 0.07,
-                  ease: revealEase,
-                }}
-                className={
-                  "min-w-0 py-7 sm:py-8 min-[1100px]:px-6 min-[1100px]:py-9 " +
-                  (index > 0
-                    ? "border-t border-border min-[1100px]:border-l min-[1100px]:border-t-0"
-                    : "")
-                }
-              >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-brand-primary">
-                    {stage.number}
-                  </span>
-                  <span
-                    className="h-px w-8 bg-brand-primary/60"
-                    aria-hidden="true"
-                  />
-                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-muted">
-                    {stage.label}
-                  </p>
-                </div>
+        <div className="mt-10 grid gap-6 border-y border-border-strong py-7 sm:py-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
+          <div className="min-w-0">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+              Built from your choices
+            </p>
+            <h3 className="mt-3 max-w-[440px] text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-foreground">
+              Only the tools you choose become part of your app.
+            </h3>
+            <p className="mt-3 max-w-[520px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
+              NextJS Master connects each selection to the packages, providers,
+              configuration and source files it needs. Leave an option out and
+              its integration stays out of the generated project.
+            </p>
+          </div>
 
-                <h3 className="mt-4 max-w-[430px] text-[clamp(1.3rem,1.8vw,1.7rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-foreground">
-                  {stage.title}
-                </h3>
-                <p className="mt-3 max-w-[470px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
-                  {stage.description}
-                </p>
-
-                <dl className="mt-6 grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2 min-[1100px]:grid-cols-1 min-[1350px]:grid-cols-2">
-                  {stage.details.map((detail) => (
-                    <div
-                      key={detail.label}
-                      className="min-w-0 border-t border-border/80 pt-3"
-                    >
-                      <dt className="font-mono text-[9px] font-semibold uppercase tracking-[0.11em] text-brand-primary">
-                        {detail.label}
-                      </dt>
-                      <dd className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
-                        {detail.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </motion.article>
-            ))}
+          <div className="grid min-w-0 gap-x-6 sm:grid-cols-2">
+            <div className="border-t border-border/80 py-3 sm:py-4">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+                Project structure
+              </p>
+              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+                Routes, layouts and components matched to a landing page,
+                website or dashboard.
+              </p>
+            </div>
+            <div className="border-t border-border/80 py-3 sm:py-4">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+                Selected tools
+              </p>
+              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+                Only the state, data, motion, theme and form integrations
+                your project asks for.
+              </p>
+            </div>
+            <div className="border-t border-border/80 py-3 sm:py-4">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+                UI components
+              </p>
+              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+                Selected shadcn/ui components and the shared helpers and
+                dependencies they require.
+              </p>
+            </div>
+            <div className="border-t border-border/80 py-3 sm:py-4">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+                Ready to run
+              </p>
+              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+                Generated files are inspected and the production build is
+                checked before the project is handed over.
+              </p>
+            </div>
           </div>
         </div>
-
-        <motion.section
-          aria-labelledby="output-consequences-heading"
-          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{
-            duration: prefersReduced ? 0 : 0.5,
-            ease: revealEase,
-          }}
-          className="mt-14 border-b border-border-strong pb-10 pt-2 sm:mt-16 sm:pb-12"
-        >
-          <div className="grid gap-6 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)] lg:items-start lg:gap-12">
-            <div className="min-w-0">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
-                Selection outcomes
-              </p>
-              <h3
-                id="output-consequences-heading"
-                className="mt-3 max-w-[370px] text-[clamp(1.35rem,2vw,1.7rem)] font-semibold leading-[1.15] tracking-[-0.035em] text-foreground"
-              >
-                See what each decision changes.
-              </h3>
-              <p className="mt-2.5 max-w-[430px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
-                A selected tool changes more than the dependency list. It can
-                add provider wiring, configuration and source files; options
-                you leave out stay out of the generated project.
-              </p>
-            </div>
-
-            <div className="grid min-w-0 gap-x-8 sm:grid-cols-2">
-              {sampleMappings.map((item, index) => (
-                <motion.div
-                  key={item.input}
-                  initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: prefersReduced ? 0 : 0.38,
-                    delay: prefersReduced ? 0 : index * 0.045,
-                    ease: revealEase,
-                  }}
-                  className="min-w-0 border-t border-border/80 py-4 sm:py-5"
-                >
-                  <p className="text-[12px] font-semibold leading-[1.5] text-foreground sm:text-[13px]">
-                    {item.input}
-                  </p>
-                  <p className="mt-2 break-words text-[12px] leading-[1.75] text-muted">
-                    {item.output}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.section>
 
         <section
           aria-labelledby="capability-library-heading"

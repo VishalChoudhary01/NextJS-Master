@@ -95,13 +95,13 @@ function SupportingExample({ example, index, prefersReduced }) {
 
       <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
         <span className="font-medium text-foreground">
-          {isWebsite ? "Pages" : "Features"}:
+          {isWebsite ? "Included pages" : "Included features"}:
         </span>
         <span className="text-muted">{selectedPages.join(" · ")}</span>
       </div>
 
       <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
-        <span className="font-medium text-foreground">Also selected:</span>
+        <span className="font-medium text-foreground">Also included:</span>
         <span className="text-muted">{additionalSelections.join(" · ")}</span>
       </div>
 
@@ -150,7 +150,7 @@ export function ProjectExamplesSection() {
             <div className="min-w-0 p-5 sm:p-7 lg:p-8">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
-                  Primary example
+                  Landing page configuration
                 </span>
                 <span className="text-[10px] text-muted">
                   {primaryExample.type}
@@ -180,7 +180,7 @@ export function ProjectExamplesSection() {
 
               <div className="mt-4">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/75">
-                  Sections
+                  Included sections
                 </p>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-foreground/85">
                   {selectedSections.join(" · ")}
@@ -189,7 +189,7 @@ export function ProjectExamplesSection() {
 
               <div className="mt-3">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/75">
-                  Also selected
+                  Also included
                 </p>
                 <p className="mt-1.5 max-w-[440px] text-[11px] leading-[1.8] text-muted">
                   {additionalSelections.join(" · ")}
@@ -197,7 +197,7 @@ export function ProjectExamplesSection() {
               </div>
 
               <p className="mt-5 text-[9px] leading-relaxed text-muted/65">
-                Representative configuration from NextJS Master Setup v
+                Generated file example from NextJS Master Setup v
                 {generatorSnapshot.packageVersion}.
               </p>
             </div>

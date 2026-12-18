@@ -24,16 +24,16 @@ export function ValidationHeader({ prefersReduced }) {
       className="mb-9 grid gap-5 sm:mb-11 lg:mb-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.62fr)] lg:items-end lg:gap-12"
     >
       <div>
-        <SectionEyebrow icon={ShieldCheck} label="Validation and recovery · source audited" variants={eyebrowIn} className="mb-4" />
+        <SectionEyebrow icon={ShieldCheck} label="Build checks before delivery" variants={eyebrowIn} className="mb-4" />
         <h2
           id="validation-heading"
           className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
-          Validate the foundation<BrandGradientText>before promotion.</BrandGradientText>
+          Your project is checked<BrandGradientText> before it is handed over.</BrandGradientText>
         </h2>
       </div>
       <p className="max-w-lg text-[14px] leading-6 text-muted-foreground sm:text-[15px] lg:pb-1">
-        Each project is built in temporary staging, checked against its selected architecture, and moved to the requested destination only after the production build and applicable quality gates pass.
+        NextJS Master builds your app in a temporary folder, checks the generated files and runs a production build. TypeScript and your selected lint checks run when applicable. Only a successful project is moved to your chosen destination.
       </p>
     </motion.header>
   );

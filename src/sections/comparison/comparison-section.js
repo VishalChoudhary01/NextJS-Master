@@ -65,8 +65,17 @@ export function ComparisonSection() {
   return (
     <section
       aria-labelledby="comparison-heading"
-      className="comparison-section-scene relative isolate overflow-hidden bg-surface py-14 sm:py-16 md:py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-surface py-14 sm:py-16 md:py-20 lg:py-24"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_12%_14%,color-mix(in_srgb,var(--brand-primary)_7%,transparent),transparent_42%),linear-gradient(180deg,color-mix(in_srgb,var(--surface)_96%,var(--background)),var(--surface))]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1737276746515-19ea864a6b80?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000')] bg-center bg-repeat bg-[length:1500px_auto] opacity-[0.115] mix-blend-multiply dark:grayscale dark:brightness-[0.58] dark:opacity-[0.12] dark:mix-blend-screen"
+      />
+
       <Container className="relative z-10">
         <ComparisonHeader prefersReduced={prefersReduced} />
 

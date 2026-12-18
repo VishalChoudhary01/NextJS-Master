@@ -27,22 +27,21 @@ export function ExamplesHeader({ prefersReduced }) {
       viewport={{ once: true, amount: 0.28 }}
       className="mb-7 max-w-[760px] sm:mb-8 lg:mb-9"
     >
-      <SectionEyebrow icon={PanelsTopLeft} label="Real configurations" tone="accent" variants={fadeUp} className="mb-3" />
+      <SectionEyebrow icon={PanelsTopLeft} label="See what gets generated" tone="accent" variants={fadeUp} className="mb-3" />
 
       <motion.h2
         id="examples-heading"
         variants={fadeUp}
         className="text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
       >
-        One generator. Three project-shaped foundations.
+        See the files behind three different Next.js projects.
       </motion.h2>
 
       <motion.p
         variants={fadeUp}
         className="mt-3 max-w-[620px] text-[12px] leading-[1.75] text-muted sm:text-[13px]"
       >
-        Versioned examples of the files and options written for three common
-        project shapes.
+        Explore the routes, components, providers and configuration NextJS Master creates for a landing page, a website and a dashboard.
       </motion.p>
     </motion.div>
   );

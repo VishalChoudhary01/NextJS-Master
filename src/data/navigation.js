@@ -1,6 +1,6 @@
 export const mainNav = [
-  { label: "Product", href: "#hero-heading" },
-  { label: "Workflow", href: "#workflow-heading" },
-  { label: "Capabilities", href: "#capabilities-heading" },
-  { label: "CLI demo", href: "#real-run-title" },
+  { label: "Overview", href: "#hero-heading" },
+  { label: "How it works", href: "#workflow-heading" },
+  { label: "Project options", href: "#capabilities-heading" },
+  { label: "Live CLI", href: "#real-run-title" },
 ];

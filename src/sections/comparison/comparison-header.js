@@ -37,14 +37,14 @@ export function ComparisonHeader({ prefersReduced }) {
       className="mb-10 grid gap-5 sm:mb-12 sm:grid-cols-[minmax(0,1.2fr)_minmax(250px,0.8fr)] sm:items-end sm:gap-10 lg:mb-14 lg:gap-16"
     >
       <div>
-        <SectionEyebrow icon={GitCompareArrows} label="Two approaches" variants={eyebrowIn} className="mb-4" />
+        <SectionEyebrow icon={GitCompareArrows} label="Manual setup vs NextJS Master" variants={eyebrowIn} className="mb-4" />
 
         <motion.h2
           id="comparison-heading"
           variants={fadeUp}
           className="max-w-[720px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
-          Choose the structure before you start cleaning it up.
+          Skip repetitive setup. Start with the project you described.
         </motion.h2>
       </div>
 
@@ -52,9 +52,8 @@ export function ComparisonHeader({ prefersReduced }) {
         variants={fadeUp}
         className="max-w-[420px] text-[13px] leading-[1.8] text-muted sm:justify-self-end sm:text-[14px]"
       >
-        A conventional starter gives you a base to adapt. NextJS Master gathers
-        your requirements first, then generates a foundation around those
-        choices.
+        With a conventional starter, you make the setup decisions and wire everything together yourself.
+        NextJS Master collects those choices first, then generates the matching structure and integrations.
       </motion.p>
     </motion.div>
   );

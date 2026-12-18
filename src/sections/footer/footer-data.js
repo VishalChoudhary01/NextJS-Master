@@ -10,7 +10,7 @@ export const navGroups = [
     links: [
       { href: "#hero-terminal", label: "Explore the CLI" },
       { href: "#workflow-heading", label: "How it works" },
-      { href: "#capabilities-heading", label: "What shapes output" },
+      { href: "#capabilities-heading", label: "Project options" },
       { href: "#product-faq-heading", label: "Product questions" },
     ],
   },

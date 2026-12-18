@@ -13,8 +13,8 @@ export function FooterBrand({ variants, className = "" }) {
     >
       <Logo size="default" inverse />
       <p className="max-w-[290px] text-left text-[12px] leading-[1.8] text-[#B6B1A4]">
-        A condition-driven Next.js generator. Choose the stack and structure
-        first; generate only the architecture your project needs.
+        Generate a Next.js app around your choices. Pick the project structure,
+        language, styling and tools, then start with a codebase built for your work.
       </p>
 
       <span className="mt-1 inline-flex items-center gap-2 font-mono text-[8px] font-medium uppercase tracking-[0.18em] text-[#9B8B68]">
