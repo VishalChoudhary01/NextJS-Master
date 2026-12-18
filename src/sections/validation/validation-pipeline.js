@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { motion, useInView } from "motion/react";
 import {
   conditionalChecks,
   alwaysCheck,
@@ -9,172 +11,212 @@ import {
 } from "./validation.data";
 import { ValidationStep } from "./validation-step";
 
+const easeOut = [0.22, 1, 0.36, 1];
+
 export function ValidationPipeline({
   prefersReduced,
   recoveryPoints = [],
 }) {
+  const borderRef = useRef(null);
+  const borderIsInView = useInView(borderRef, { amount: 0.2 });
+  const reduceMotion = Boolean(prefersReduced);
+
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 5 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      ref={borderRef}
+      initial={reduceMotion ? false : { opacity: 0, y: 5 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: 0.42,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="overflow-hidden rounded-[4px] border border-border-strong bg-border/70"
+      transition={{ duration: 0.42, ease: easeOut }}
+      className="relative isolate overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_30px_90px_-44px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.055)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-surface-raised px-5 py-4 sm:px-7">
-        <div>
-          <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
-            Execution path
-          </p>
-          <h3 className="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-foreground">
-            From preflight to a validated project
-          </h3>
-        </div>
-        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-          Temporary staging · 04 moments
-        </span>
-      </div>
+      {!reduceMotion ? (
+        <motion.div
+          aria-hidden="true"
+          initial={{ left: "50%", top: "0%" }}
+          animate={
+            borderIsInView
+              ? {
+                  left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                  top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                }
+              : { left: "50%", top: "0%" }
+          }
+          transition={
+            borderIsInView
+              ? {
+                  duration: 12,
+                  ease: [0.37, 0, 0.63, 1],
+                  repeat: Infinity,
+                }
+              : { duration: 0.2, ease: easeOut }
+          }
+          className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+        />
+      ) : null}
 
-      <div className="grid grid-cols-1 gap-px bg-border/70 sm:grid-cols-2 lg:grid-cols-4">
-        {pipelineSteps.map((step, index) => (
-          <ValidationStep
-            key={step.number}
-            step={step}
-            index={index}
-            prefersReduced={prefersReduced}
-          />
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 gap-px bg-border/70 lg:grid-cols-2">
-        <section
-          aria-labelledby="validation-gates-heading"
-          className="min-w-0 bg-surface-raised px-5 py-6 sm:px-7 sm:py-7"
-        >
-          <div className="mb-5">
+      <div className="relative z-10 overflow-hidden rounded-[4px] bg-border/70">
+        <header className="grid grid-cols-1 gap-3 bg-surface-raised px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:px-7 sm:py-5">
+          <div className="min-w-0">
             <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
-              Configuration-dependent checks
+              Execution path
             </p>
-            <h3
-              id="validation-gates-heading"
-              className="mt-2 text-[18px] font-semibold tracking-[-0.03em] text-foreground"
-            >
-              Conditional gates
+            <h3 className="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-foreground sm:text-[16px]">
+              From preflight to a validated project
             </h3>
-            <p className="mt-2 max-w-xl text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
-              The production build is universal. Language and code-quality commands follow the options selected for the project.
-            </p>
           </div>
 
-          <div className="border-l-2 border-brand-primary/45 py-1 pl-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <h4 className="text-[13px] font-semibold text-foreground">
-                {alwaysCheck.label}
-              </h4>
-              <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-brand-primary">
-                {alwaysCheck.condition}
-              </span>
-            </div>
-            <p className="mt-1 text-[11px] leading-[1.65] text-muted-foreground sm:text-[12px]">
-              {alwaysCheck.detail}
-            </p>
-          </div>
+          <span className="inline-flex w-fit items-center gap-2 border border-border px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-muted-foreground sm:text-[9px]">
+            <span
+              aria-hidden="true"
+              className="size-1 rounded-full bg-brand-primary"
+            />
+            Temporary staging · 4 stages
+          </span>
+        </header>
 
-          <div className="mt-5">
-            {conditionalChecks.map((check, index) => (
-              <motion.article
-                key={check.label}
-                initial={prefersReduced ? false : { opacity: 0, y: 4 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.3,
-                  delay: prefersReduced ? 0 : index * 0.045,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="border-t border-border/70 py-3.5 first:pt-3"
+        <ol
+          aria-label="Project validation stages"
+          className="grid grid-cols-1 gap-px bg-border/70 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {pipelineSteps.map((step, index) => (
+            <ValidationStep
+              key={step.number}
+              step={step}
+              index={index}
+              prefersReduced={reduceMotion}
+            />
+          ))}
+        </ol>
+
+        <div className="grid grid-cols-1 gap-px bg-border/70 lg:grid-cols-2">
+          <section
+            aria-labelledby="validation-gates-heading"
+            className="min-w-0 bg-surface-raised px-5 py-6 sm:px-7 sm:py-7"
+          >
+            <div className="mb-5">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
+                Configuration-dependent checks
+              </p>
+              <h3
+                id="validation-gates-heading"
+                className="mt-2 text-[18px] font-semibold tracking-[-0.03em] text-foreground"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h4 className="text-[12px] font-semibold text-foreground sm:text-[13px]">
+                Conditional gates
+              </h3>
+              <p className="mt-2 max-w-xl text-[12px] leading-[1.7] text-muted-foreground sm:text-[13px]">
+                The production build is universal. Language and code-quality commands follow the options selected for the project.
+              </p>
+            </div>
+
+            <div className="border-l-2 border-brand-primary/45 py-1 pl-4">
+              <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-3 gap-y-1 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                <h4 className="min-w-0 text-[12px] font-semibold leading-[1.5] text-foreground sm:text-[13px]">
+                  {alwaysCheck.label}
+                </h4>
+                <span className="min-w-0 text-right font-mono text-[8px] uppercase leading-[1.55] tracking-[0.06em] text-brand-primary sm:text-[9px]">
+                  {alwaysCheck.condition}
+                </span>
+                <p className="col-span-2 mt-0.5 text-[11px] leading-[1.65] text-muted-foreground sm:text-[12px]">
+                  {alwaysCheck.detail}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5">
+              {conditionalChecks.map((check, index) => (
+                <motion.article
+                  key={check.label}
+                  initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: reduceMotion ? 0 : index * 0.045,
+                    ease: easeOut,
+                  }}
+                  className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-3 gap-y-1 border-t border-border/70 py-3.5 first:pt-3 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                >
+                  <h4 className="min-w-0 text-[12px] font-semibold leading-[1.5] text-foreground sm:text-[13px]">
                     {check.label}
                   </h4>
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="min-w-0 text-right text-[9px] leading-[1.55] text-muted-foreground sm:text-[10px]">
                     {check.condition}
                   </span>
-                </div>
-                <p className="mt-1 text-[11px] leading-[1.65] text-muted-foreground sm:text-[12px]">
-                  {check.detail}
-                </p>
-              </motion.article>
-            ))}
-          </div>
-        </section>
+                  <p className="col-span-2 text-[11px] leading-[1.65] text-muted-foreground sm:text-[12px]">
+                    {check.detail}
+                  </p>
+                </motion.article>
+              ))}
+            </div>
+          </section>
 
-        <section
-          aria-labelledby="validation-recovery-heading"
-          className="min-w-0 bg-surface-raised px-5 py-6 sm:px-7 sm:py-7"
-        >
-          <div className="mb-5">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
-              When a run cannot complete
-            </p>
-            <h3
-              id="validation-recovery-heading"
-              className="mt-2 text-[18px] font-semibold tracking-[-0.03em] text-foreground"
-            >
-              Failure and recovery
-            </h3>
-          </div>
-
-          <div>
-            {recoveryPoints.map((point, index) => (
-              <motion.article
-                key={point.label}
-                initial={prefersReduced ? false : { opacity: 0, y: 4 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.3,
-                  delay: prefersReduced ? 0 : index * 0.05,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="border-t border-border/70 py-4 first:border-t-0 first:pt-0 last:pb-0"
+          <section
+            aria-labelledby="validation-recovery-heading"
+            className="min-w-0 bg-surface-raised px-5 py-6 sm:px-7 sm:py-7"
+          >
+            <div className="mb-5">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
+                When a run cannot complete
+              </p>
+              <h3
+                id="validation-recovery-heading"
+                className="mt-2 text-[18px] font-semibold tracking-[-0.03em] text-foreground"
               >
-                <p className="text-[9px] font-semibold uppercase tracking-[0.11em] text-muted-foreground">
-                  {point.label}
-                </p>
-                <h4 className="mt-1.5 text-[13px] font-semibold leading-[1.45] text-foreground">
-                  {point.title}
-                </h4>
-                <p className="mt-1.5 text-[11px] leading-[1.7] text-muted-foreground sm:text-[12px]">
-                  {point.description}
-                </p>
-              </motion.article>
-            ))}
-          </div>
-        </section>
-      </div>
+                Failure and recovery
+              </h3>
+            </div>
 
-      <footer className="flex flex-col gap-3 border-t border-border-strong bg-surface px-5 py-5 sm:flex-row sm:items-center sm:gap-5 sm:px-7 sm:py-6">
-        <span
-          aria-hidden="true"
-          className="h-8 w-[3px] shrink-0 rounded-full bg-brand-primary"
-        />
-        <div className="min-w-0">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
-            Promotion rule
-          </p>
-          <h3 className="mt-1 text-[14px] font-semibold text-foreground sm:text-[15px]">
-            {promotionStep.label}
-          </h3>
-          <p className="mt-1 text-[11px] leading-[1.7] text-muted-foreground sm:text-[12px]">
-            {promotionStep.note}
-          </p>
+            <div>
+              {recoveryPoints.map((point, index) => (
+                <motion.article
+                  key={point.label}
+                  initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: reduceMotion ? 0 : index * 0.05,
+                    ease: easeOut,
+                  }}
+                  className="border-t border-border/70 py-4 first:border-t-0 first:pt-0 last:pb-0"
+                >
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.11em] text-muted-foreground">
+                    {point.label}
+                  </p>
+                  <h4 className="mt-1.5 text-[13px] font-semibold leading-[1.45] text-foreground">
+                    {point.title}
+                  </h4>
+                  <p className="mt-1.5 text-[11px] leading-[1.7] text-muted-foreground sm:text-[12px]">
+                    {point.description}
+                  </p>
+                </motion.article>
+              ))}
+            </div>
+          </section>
         </div>
-      </footer>
+
+        <footer className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-3 border-t border-border-strong bg-surface px-5 py-5 sm:gap-4 sm:px-7 sm:py-6">
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-[4px] border border-brand-primary/35 bg-brand-primary/10 text-brand-primary"
+          >
+            <CheckCircle2 size={17} strokeWidth={1.7} />
+          </span>
+
+          <div className="min-w-0">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
+              Safe handoff
+            </p>
+            <h3 className="mt-1 text-[14px] font-semibold leading-[1.4] text-foreground sm:text-[15px]">
+              {promotionStep.label}
+            </h3>
+            <p className="mt-1 text-[11px] leading-[1.7] text-muted-foreground sm:text-[12px]">
+              {promotionStep.note}
+            </p>
+          </div>
+        </footer>
+      </div>
     </motion.div>
   );
 }
