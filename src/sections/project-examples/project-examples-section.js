@@ -34,7 +34,7 @@ const supportingPathOrder = {
   ],
 };
 
-const sectionNames = ["Hero", "Included features", "CTA"];
+const sectionNames = ["Hero", "Features", "CTA"];
 const sharedSelectionNames = [
   "Navbar",
   "Motion",
@@ -49,7 +49,7 @@ function SupportingExample({ example, index, prefersReduced }) {
   const selectedPaths = (supportingPathOrder[example.id] ?? []).filter((path) =>
     example.paths.includes(path),
   );
-  const selectedIncluded pages = example.selections.filter((item) =>
+  const selectedPages = example.selections.filter((item) =>
     ["About", "Contact", "Overview", "Users", "Settings"].includes(item),
   );
   const additionalSelections = example.selections.filter(
@@ -95,7 +95,7 @@ function SupportingExample({ example, index, prefersReduced }) {
 
       <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
         <span className="font-medium text-foreground">
-          {isWebsite ? "Pages" : "Features"}:
+          {isWebsite ? "Included pages" : "Included features"}:
         </span>
         <span className="text-muted">{selectedPages.join(" · ")}</span>
       </div>
