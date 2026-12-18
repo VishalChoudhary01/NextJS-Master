@@ -161,11 +161,11 @@ export function WorkflowProgress({ prefersReduced }) {
     <div ref={railRef} className="mt-10 sm:mt-12 lg:mt-14">
       <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-brand-primary">
-          Illustrative sequence
+          The three steps
         </span>
         <span className="h-px w-5 bg-border-strong" aria-hidden="true" />
         <span className="text-[10px] text-muted">
-          An overview of the phases — not a live CLI run.
+          A quick overview; watch the real CLI run above to see each prompt.
         </span>
       </div>
 
@@ -190,7 +190,7 @@ export function WorkflowProgress({ prefersReduced }) {
         </span>
 
         <motion.ol
-          aria-label="Illustrative three-phase generator workflow"
+          aria-label="Three steps in the NextJS Master workflow"
           initial={prefersReduced ? "visible" : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.18 }}
