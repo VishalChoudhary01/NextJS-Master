@@ -11,7 +11,7 @@ export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
   const isResponsive = variant === "responsive";
 
   return (
-    <nav aria-label="CLI recording chapters">
+    <nav aria-label="CLI recording steps">
       <ol
         className={
           isResponsive
