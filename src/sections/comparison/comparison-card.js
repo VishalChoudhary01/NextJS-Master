@@ -69,7 +69,7 @@ export function ComparisonCard({
         viewport={{ once: true, amount: 0.18 }}
         className="relative isolate h-full min-w-0 overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_24px_58px_-42px_rgba(20,19,15,0.48)]"
       >
-        {!reduceMotion ? (
+        {accent && !reduceMotion ? (
           <motion.div
             aria-hidden="true"
             initial={{ left: "50%", top: "0%" }}
