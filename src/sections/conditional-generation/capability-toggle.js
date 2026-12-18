@@ -16,7 +16,7 @@ export function CapabilityToggle({ activeChoice, onChoiceChange }) {
         <motion.span
           layoutId="conditional-toggle-bg"
           className={
-            "absolute z-0 w-[calc(50%-3px)] rounded-md bg-brand-primary inset-y-[3px] sm:inset-y-1 " +
+            "absolute z-0 w-[calc(50%_-_3px)] rounded-md bg-brand-primary inset-y-[3px] sm:inset-y-1 " +
             (activeChoice === "yes" ? "left-[3px]" : "left-1/2")
           }
           transition={{
