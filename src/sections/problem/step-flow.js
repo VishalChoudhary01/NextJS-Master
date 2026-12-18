@@ -87,7 +87,7 @@ function CleanupStepIcon({ Icon, title, active, prefersReduced }) {
       onPointerLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      className="problem-step-icon"
+      className="relative z-10 inline-flex items-center justify-center rounded-[2px] outline-none focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-4"
     >
       <Icon ref={iconRef} size={19} color="currentColor" />
     </span>
@@ -203,17 +203,18 @@ export function StepFlow({ prefersReduced }) {
             className="group relative flex min-w-0 items-start gap-4 lg:flex-col lg:items-center lg:gap-4 lg:px-4 lg:text-center"
           >
             <motion.span
-              data-active={active ? "true" : "false"}
               className={
-                "problem-step-marker relative z-10 flex size-11 shrink-0 items-center justify-center border bg-surface-raised text-muted transition-colors duration-200 " +
-                (outcome
-                  ? "border-brand-primary/45 bg-brand-primary/[0.07] text-brand-primary"
-                  : "border-border group-hover:border-brand-primary/35 group-hover:text-foreground")
+                "relative z-10 flex size-11 shrink-0 items-center justify-center border bg-surface-raised text-muted shadow-[0_1px_0_rgba(20,19,15,0.025)] transition-colors duration-200 " +
+                (active
+                  ? "border-brand-primary/50 text-brand-primary ring-[3px] ring-brand-primary/[0.07]"
+                  : outcome
+                    ? "border-brand-primary/45 bg-brand-primary/[0.07] text-brand-primary"
+                    : "border-border group-hover:border-brand-primary/35 group-hover:text-foreground")
               }
             >
               <motion.svg
                 aria-hidden="true"
-                className="problem-step-outline"
+                className="pointer-events-none absolute inset-0 z-0 size-full overflow-visible text-brand-primary"
                 viewBox="0 0 44 44"
                 fill="none"
               >
