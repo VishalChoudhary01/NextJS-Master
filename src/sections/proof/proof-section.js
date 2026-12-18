@@ -76,10 +76,10 @@ export function ProofSection() {
           >
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#39372D] pb-3">
               <h3 className="text-[10px] font-semibold uppercase tracking-[0.19em] text-brand-primary">
-                In this recording
+                Jump to a step
               </h3>
               <span className="font-mono text-[10px] tabular-nums text-[#8F897A]">
-                {String(cliChapters.length).padStart(2, "0")} CHAPTERS
+                {String(cliChapters.length).padStart(2, "0")} STEPS
               </span>
             </div>
 
