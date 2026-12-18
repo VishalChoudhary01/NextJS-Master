@@ -94,7 +94,7 @@ function PerimeterEdgeGlow({ active, axis, positions, opacities, times, classNam
         active
           ? {
               duration: 12,
-              ease: [0.37, 0, 0.63, 1],
+              ease: "linear",
               repeat: Infinity,
               times,
             }
@@ -141,9 +141,9 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                 <PerimeterEdgeGlow
                   active={activityFrameInView}
                   axis="x"
-                  positions={["0%", "0%", "100%", "100%", "0%"]}
-                  opacities={[0, 1, 1, 0, 0]}
-                  times={[0, 0.025, 0.225, 0.25, 1]}
+                  positions={["0%", "100%", "100%", "0%"]}
+                  opacities={[1, 1, 0, 0]}
+                  times={[0, 0.22, 0.27, 1]}
                   className="left-0 top-1/2 -translate-x-1/2 -translate-y-1/2"
                 />
               </div>
@@ -152,9 +152,9 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                 <PerimeterEdgeGlow
                   active={activityFrameInView}
                   axis="y"
-                  positions={["0%", "0%", "0%", "100%", "100%", "0%"]}
-                  opacities={[0, 0, 1, 1, 0, 0]}
-                  times={[0, 0.25, 0.275, 0.475, 0.5, 1]}
+                  positions={["0%", "0%", "100%", "100%", "0%"]}
+                  opacities={[0, 1, 1, 0, 0]}
+                  times={[0, 0.22, 0.47, 0.52, 1]}
                   className="left-1/2 top-0 -translate-x-1/2 -translate-y-1/2"
                 />
               </div>
@@ -165,7 +165,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                   axis="x"
                   positions={["100%", "100%", "100%", "0%", "0%", "100%"]}
                   opacities={[0, 0, 1, 1, 0, 0]}
-                  times={[0, 0.5, 0.525, 0.725, 0.75, 1]}
+                  times={[0, 0.47, 0.52, 0.77, 0.82, 1]}
                   className="left-0 top-1/2 -translate-x-1/2 -translate-y-1/2"
                 />
               </div>
@@ -174,9 +174,9 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
                 <PerimeterEdgeGlow
                   active={activityFrameInView}
                   axis="y"
-                  positions={["100%", "100%", "0%", "0%", "100%"]}
-                  opacities={[0, 0, 1, 1, 0]}
-                  times={[0, 0.775, 0.8, 0.975, 1]}
+                  positions={["0%", "0%", "100%", "100%", "0%"]}
+                  opacities={[1, 0, 0, 1, 1]}
+                  times={[0, 0.02, 0.72, 0.77, 1]}
                   className="left-1/2 top-0 -translate-x-1/2 -translate-y-1/2"
                 />
               </div>
