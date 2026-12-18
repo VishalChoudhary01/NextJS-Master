@@ -18,9 +18,9 @@ import { NpmActivitySection } from "@/sections/npm-activity/npm-activity-section
 import { ProductFaqSection } from "@/sections/seo/product-faq-section";
 
 export const metadata = {
-  title: "Custom Next.js Project Generator",
+  title: "NextJS Master — Next.js Project Generator",
   description:
-    "Choose a landing page, website or dashboard, select JavaScript or TypeScript, styling and integrations, then generate and validate a focused Next.js foundation.",
+    "Create a Next.js landing page, website or dashboard with your chosen language, styling and integrations. NextJS Master generates the matching project and validates it before handoff.",
 };
 
 async function NpmActivityWithStats({ statsPromise }) {
