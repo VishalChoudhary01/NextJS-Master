@@ -33,15 +33,13 @@ export function ProofHeader({ prefersReduced }) {
           id="real-run-title"
           className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
-          See the generator
-          {" "}<BrandGradientText>at work.</BrandGradientText>
+          Watch NextJS Master
+          {" "}<BrandGradientText>build a project.</BrandGradientText>
         </h2>
       </div>
 
       <p className="max-w-md text-[14px] leading-6 text-muted sm:text-[15px] lg:pb-1">
-        One continuous recording, from the first project prompt through
-        installation, generation and the resulting app architecture. Choose a
-        chapter to jump straight to that moment.
+        Follow the real CLI prompts, package installation, project generation and validation. Use the steps beside the recording to jump to any part of the run.
       </p>
     </motion.header>
   );
