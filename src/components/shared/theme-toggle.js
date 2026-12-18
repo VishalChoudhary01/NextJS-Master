@@ -172,13 +172,13 @@ export function ThemeToggle() {
             >
               {isDark ? (
                 <WiMoonAltWaxingCrescent4
-                  size={24}
+                  size={20}
                   aria-hidden="true"
                   focusable="false"
                 />
               ) : (
                 <IoSunny
-                  size={24}
+                  size={20}
                   aria-hidden="true"
                   focusable="false"
                 />
