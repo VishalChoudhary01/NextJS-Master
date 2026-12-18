@@ -438,7 +438,7 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
   return (
     <article
       id={"capability-" + category.id}
-      data-capability-chapter={category.id}
+      data-capability-section={category.id}
       data-active={isActive ? "true" : "false"}
       aria-labelledby={"capability-" + category.id + "-heading"}
       className="min-w-0 scroll-mt-32 overflow-hidden rounded-[4px] border border-border-strong/85 bg-surface-raised shadow-[0_18px_44px_-38px_rgba(20,19,15,0.35)]"
@@ -553,15 +553,15 @@ export function WhatShapesOutputSection() {
       return undefined;
     }
 
-    const chapters = Array.from(
-      content.querySelectorAll("[data-capability-chapter]"),
+    const capabilitySections = Array.from(
+      content.querySelectorAll("[data-capability-section]"),
     );
 
-    if (!chapters.length) return undefined;
+    if (!capabilitySections.length) return undefined;
 
-    const updateActiveChapter = () => {
+    const updateActiveSection = () => {
       const readingLine = window.innerHeight * 0.48;
-      const current = chapters
+      const current = capabilitySections
         .map((chapter) => {
           const rect = chapter.getBoundingClientRect();
 
@@ -586,14 +586,14 @@ export function WhatShapesOutputSection() {
       }
     };
 
-    const observer = new IntersectionObserver(updateActiveChapter, {
+    const observer = new IntersectionObserver(updateActiveSection, {
       root: null,
       rootMargin: "-28% 0px -32% 0px",
       threshold: [0, 0.08, 0.2, 0.4],
     });
 
-    chapters.forEach((chapter) => observer.observe(chapter));
-    updateActiveChapter();
+    capabilitySections.forEach((chapter) => observer.observe(chapter));
+    updateActiveSection();
 
     return () => observer.disconnect();
   }, []);
