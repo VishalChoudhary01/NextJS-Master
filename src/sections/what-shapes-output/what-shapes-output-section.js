@@ -18,31 +18,31 @@ const capabilityVisuals = {
   build: {
     image:
       "/images/capabilites/build.png",
-    imagePosition: "center 48%",
+    imagePositionClass: "object-[center_48%]",
     imageLabel: "PROJECT FOUNDATION",
   },
   state: {
     image:
       "/images/capabilites/states.png",
-    imagePosition: "center 52%",
+    imagePositionClass: "object-[center_52%]",
     imageLabel: "STATE & DATA",
   },
   experience: {
     image:
       "/images/capabilites/experience.png",
-    imagePosition: "center 50%",
+    imagePositionClass: "object-center",
     imageLabel: "INTERFACE EXPERIENCE",
   },
   forms: {
     image:
       "/images/capabilites/form.png",
-    imagePosition: "center 48%",
+    imagePositionClass: "object-[center_48%]",
     imageLabel: "FORMS & VALIDATION",
   },
   ui: {
     image:
       "/images/capabilites/ui.png",
-    imagePosition: "center 50%",
+    imagePositionClass: "object-center",
     imageLabel: "UI FOUNDATION",
   },
 };
@@ -364,10 +364,6 @@ function CapabilityVisualPanel({
                 loading={active ? "eager" : "lazy"}
                 decoding="async"
                 fetchPriority={active ? "high" : "auto"}
-                style={{
-                  objectPosition: visual.imagePosition,
-                  zIndex: active ? 2 : 1,
-                }}
                 initial={false}
                 animate={{
                   opacity: active ? 1 : 0,
@@ -383,7 +379,7 @@ function CapabilityVisualPanel({
                     ease: revealEase,
                   },
                 }}
-                className="absolute inset-0 size-full object-cover"
+                className={"absolute inset-0 size-full object-cover " + visual.imagePositionClass + (active ? " z-[2]" : " z-[1]")}
               />
             );
           })}
@@ -486,8 +482,7 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
           alt=""
           loading="lazy"
           decoding="async"
-          className="size-full object-cover saturate-[0.78] contrast-[1.04]"
-          style={{ objectPosition: visual.imagePosition }}
+          className={"size-full object-cover saturate-[0.78] contrast-[1.04] " + visual.imagePositionClass}
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,19,15,0.78),rgba(20,19,15,0.16)_85%),linear-gradient(0deg,rgba(20,19,15,0.48),transparent_68%)]" />
         <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
