@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import {
   Code2,
   Database,
@@ -22,11 +27,18 @@ const icons = {
   layout: PanelsTopLeft,
 };
 
+const edgeEase = [0.22, 1, 0.36, 1];
+
 export function CapabilitiesSection() {
   const prefersReduced = useReducedMotion();
+  const reduceMotion = Boolean(prefersReduced);
   const [activeId, setActiveId] = useState(categories[0].id);
-  const activeCategory = categories.find((category) => category.id === activeId) || categories[0];
+  const activeCategory =
+    categories.find((category) => category.id === activeId) || categories[0];
   const ActiveIcon = icons[activeCategory.icon];
+
+  const categoryPanelRef = useRef(null);
+  const categoryPanelInView = useInView(categoryPanelRef, { amount: 0.2 });
 
   return (
     <section
@@ -34,43 +46,86 @@ export function CapabilitiesSection() {
       className="bg-surface py-14 sm:py-16 lg:py-20"
     >
       <Container>
-        <CapabilitiesHeader prefersReduced={prefersReduced} />
+        <CapabilitiesHeader prefersReduced={reduceMotion} />
 
         <div className="grid items-start gap-4 lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-7">
-          <nav
-            aria-label="Capability categories"
-            className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0"
+          <motion.div
+            ref={categoryPanelRef}
+            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, ease: edgeEase }}
+            className="relative isolate min-w-0 overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_24px_58px_-42px_rgba(20,19,15,0.48)]"
           >
-            {categories.map((category, index) => {
-              const Icon = icons[category.icon];
-              const active = category.id === activeId;
+            {!reduceMotion ? (
+              <motion.div
+                aria-hidden="true"
+                initial={{ left: "50%", top: "0%" }}
+                animate={
+                  categoryPanelInView
+                    ? {
+                        left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
+                        top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
+                      }
+                    : { left: "50%", top: "0%" }
+                }
+                transition={
+                  categoryPanelInView
+                    ? {
+                        duration: 12,
+                        ease: [0.37, 0, 0.63, 1],
+                        repeat: Infinity,
+                      }
+                    : { duration: 0.2, ease: edgeEase }
+                }
+                className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+              />
+            ) : null}
 
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => setActiveId(category.id)}
-                  aria-pressed={active}
-                  aria-controls="capability-detail"
-                  className={
-                    "relative inline-flex min-h-10 shrink-0 items-center gap-2.5 border px-3 py-2.5 text-left text-[11px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:w-full " +
-                    (active
-                      ? "border-border bg-surface-raised text-foreground"
-                      : "border-transparent text-muted hover:border-border/70 hover:bg-surface-raised/60 hover:text-foreground")
-                  }
-                >
-                  {active ? (
-                    <span className="absolute bottom-2 left-0 top-2 w-[2px] bg-brand-primary" aria-hidden="true" />
-                  ) : null}
-                  <Icon size={15} className={active ? "text-brand-primary" : "text-muted"} aria-hidden="true" />
-                  <span className="whitespace-nowrap font-medium">{category.label}</span>
-                  <span className="ml-auto hidden font-mono text-[9px] tabular-nums text-muted lg:inline">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
+            <nav
+              aria-label="Capability categories"
+              className="-mx-1 relative z-10 flex min-w-0 gap-1.5 overflow-x-auto rounded-[4px] bg-surface-raised p-2 pb-3 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:p-2"
+            >
+              {categories.map((category, index) => {
+                const Icon = icons[category.icon];
+                const active = category.id === activeId;
+
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => setActiveId(category.id)}
+                    aria-pressed={active}
+                    aria-controls="capability-detail"
+                    className={
+                      "relative inline-flex min-h-10 shrink-0 items-center gap-2.5 border px-3 py-2.5 text-left text-[11px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised lg:w-full " +
+                      (active
+                        ? "border-border bg-surface text-foreground"
+                        : "border-transparent text-muted hover:border-border/70 hover:bg-surface/70 hover:text-foreground")
+                    }
+                  >
+                    {active ? (
+                      <span
+                        className="absolute bottom-2 left-0 top-2 w-[2px] bg-brand-primary"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <Icon
+                      size={15}
+                      className={active ? "text-brand-primary" : "text-muted"}
+                      aria-hidden="true"
+                    />
+                    <span className="whitespace-nowrap font-medium">
+                      {category.label}
+                    </span>
+                    <span className="ml-auto hidden font-mono text-[9px] tabular-nums text-muted lg:inline">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </motion.div>
 
           <div
             id="capability-detail"
@@ -80,13 +135,16 @@ export function CapabilitiesSection() {
               <motion.div
                 key={activeCategory.id}
                 layout
-                initial={prefersReduced ? false : { opacity: 0, y: 5 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
                 transition={{
-                  opacity: { duration: 0.18, ease: [0.22, 1, 0.36, 1] },
-                  y: { duration: 0.18, ease: [0.22, 1, 0.36, 1] },
-                  layout: { duration: prefersReduced ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] },
+                  opacity: { duration: 0.18, ease: edgeEase },
+                  y: { duration: 0.18, ease: edgeEase },
+                  layout: {
+                    duration: reduceMotion ? 0 : 0.22,
+                    ease: edgeEase,
+                  },
                 }}
               >
                 <div className="border-b border-border px-4 py-4 sm:px-6 sm:py-5">
@@ -99,7 +157,9 @@ export function CapabilitiesSection() {
                         <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-brand-primary">
                           {activeCategory.shortLabel} / output mapping
                         </p>
-                        <h3 className="mt-0.5 text-[14px] font-semibold text-foreground">{activeCategory.label}</h3>
+                        <h3 className="mt-0.5 text-[14px] font-semibold text-foreground">
+                          {activeCategory.label}
+                        </h3>
                       </div>
                     </div>
                     <span className="shrink-0 font-mono text-[9px] tabular-nums text-muted">
@@ -123,8 +183,12 @@ export function CapabilitiesSection() {
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <div className="min-w-0">
-                          <h4 className="text-[12px] font-semibold text-foreground">{item.name}</h4>
-                          <p className="mt-1 max-w-[560px] text-[11px] leading-relaxed text-muted">{item.detail}</p>
+                          <h4 className="text-[12px] font-semibold text-foreground">
+                            {item.name}
+                          </h4>
+                          <p className="mt-1 max-w-[560px] text-[11px] leading-relaxed text-muted">
+                            {item.detail}
+                          </p>
                         </div>
                       </div>
                       <div className="min-w-0 border-l border-border pl-8 sm:pl-4">
