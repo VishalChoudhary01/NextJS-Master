@@ -204,7 +204,7 @@ export function StepFlow({ prefersReduced }) {
           >
             <motion.span
               className={
-                "relative z-10 flex size-11 shrink-0 items-center justify-center border bg-surface-raised text-muted shadow-[0_1px_0_rgba(20,19,15,0.025)] transition-colors duration-200 " +
+                "relative z-10 flex size-11 shrink-0 items-center justify-center rounded-[4px] border bg-surface-raised text-muted shadow-[0_1px_0_rgba(20,19,15,0.025)] transition-colors duration-200 " +
                 (active
                   ? "border-brand-primary/50 text-brand-primary ring-[3px] ring-brand-primary/[0.07]"
                   : outcome
