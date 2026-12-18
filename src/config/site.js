@@ -3,13 +3,13 @@ export const siteConfig = {
   packageName: "nextjs-master-setup",
   packageInstall: "npx nextjs-master-setup@latest my-project",
 
-  title: "NextJS Master — Custom Next.js Project Generator",
+  title: "NextJS Master — Next.js Project Generator",
 
   description:
-    "Choose a landing page, website or dashboard, select JavaScript or TypeScript, styling and integrations, then generate and validate a focused Next.js foundation.",
+    "Generate a Next.js app around your project type and selected tools. Choose JavaScript or TypeScript, Tailwind CSS v4 or Global CSS, and optional integrations, then validate the result.",
 
   shortDescription:
-    "An interactive Next.js CLI generator for selecting your project structure, stack and capabilities before generating a focused, validated application.",
+    "An interactive CLI that creates a landing page, website or dashboard with the language, styling, components and integrations you choose.",
 
   url: "https://nextjs-master-setup.vercel.app",
   ogImage: "/og",
