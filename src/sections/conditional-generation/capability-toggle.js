@@ -15,8 +15,10 @@ export function CapabilityToggle({ activeChoice, onChoiceChange }) {
         {/* Moving selection background — §51: layoutId preferred */}
         <motion.span
           layoutId="conditional-toggle-bg"
-          className="absolute z-0 rounded-md bg-brand-primary inset-y-[3px] sm:inset-y-1"
-          style={{ width: "calc(50% - 3px)", left: activeChoice === "yes" ? 3 : "calc(50%)" }}
+          className={
+            "absolute z-0 w-[calc(50%-3px)] rounded-md bg-brand-primary inset-y-[3px] sm:inset-y-1 " +
+            (activeChoice === "yes" ? "left-[3px]" : "left-1/2")
+          }
           transition={{
             type: "tween",
             duration: 0.28,
