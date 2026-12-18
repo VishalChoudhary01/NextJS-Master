@@ -72,6 +72,42 @@ function RollingDownloadNumber({ value, prefersReducedMotion }) {
   );
 }
 
+function PerimeterEdgeGlow({ active, axis, positions, opacities, times, className }) {
+  const positionProperty = axis === "x" ? "left" : "top";
+  const initialPosition = positions[0];
+
+  return (
+    <motion.div
+      initial={{ [positionProperty]: initialPosition, opacity: 0 }}
+      animate={
+        active
+          ? {
+              [positionProperty]: positions,
+              opacity: opacities,
+            }
+          : {
+              [positionProperty]: initialPosition,
+              opacity: 0,
+            }
+      }
+      transition={
+        active
+          ? {
+              duration: 12,
+              ease: [0.37, 0, 0.63, 1],
+              repeat: Infinity,
+              times,
+            }
+          : { duration: 0.2, ease: rollEase }
+      }
+      className={
+        "pointer-events-none absolute size-[220px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] " +
+        className
+      }
+    />
+  );
+}
+
 export function NpmActivitySection({ npmVersion = null, downloadCount = null }) {
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = Boolean(prefersReducedMotion);
@@ -94,38 +130,60 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       <div className="relative w-full px-px">
         <div
           ref={activityFrameRef}
-          className="relative isolate overflow-hidden rounded-[6px] bg-[#625C4E]/70 p-[2px]"
+          className="relative isolate overflow-hidden rounded-[6px] bg-[#BDB3A2] p-[2px] shadow-[0_12px_30px_-24px_rgba(25,26,29,0.28)] dark:bg-[#4D4C44] dark:shadow-[0_12px_30px_-22px_rgba(0,0,0,0.48)]"
         >
           {!reduceMotion ? (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px] [-webkit-mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [-webkit-mask-composite:xor] [-webkit-mask-repeat:no-repeat] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] mask-exclude [mask-repeat:no-repeat]"
+              className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[6px]"
             >
-              <motion.div
-                initial={{ left: "50%", top: "0%" }}
-                animate={
-                  activityFrameInView
-                    ? {
-                        left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
-                        top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
-                      }
-                    : { left: "50%", top: "0%" }
-                }
-                transition={
-                  activityFrameInView
-                    ? {
-                        duration: 12,
-                        ease: [0.37, 0, 0.63, 1],
-                        repeat: Infinity,
-                      }
-                    : { duration: 0.2, ease: rollEase }
-                }
-                className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
-              />
+              <div className="absolute inset-x-[2px] top-0 h-[2px] overflow-hidden">
+                <PerimeterEdgeGlow
+                  active={activityFrameInView}
+                  axis="x"
+                  positions={["0%", "0%", "100%", "100%", "0%"]}
+                  opacities={[0, 1, 1, 0, 0]}
+                  times={[0, 0.025, 0.225, 0.25, 1]}
+                  className="left-0 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                />
+              </div>
+
+              <div className="absolute inset-y-[2px] right-0 w-[2px] overflow-hidden">
+                <PerimeterEdgeGlow
+                  active={activityFrameInView}
+                  axis="y"
+                  positions={["0%", "0%", "0%", "100%", "100%", "0%"]}
+                  opacities={[0, 0, 1, 1, 0, 0]}
+                  times={[0, 0.25, 0.275, 0.475, 0.5, 1]}
+                  className="left-1/2 top-0 -translate-x-1/2 -translate-y-1/2"
+                />
+              </div>
+
+              <div className="absolute inset-x-[2px] bottom-0 h-[2px] overflow-hidden">
+                <PerimeterEdgeGlow
+                  active={activityFrameInView}
+                  axis="x"
+                  positions={["100%", "100%", "100%", "0%", "0%", "100%"]}
+                  opacities={[0, 0, 1, 1, 0, 0]}
+                  times={[0, 0.5, 0.525, 0.725, 0.75, 1]}
+                  className="left-0 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                />
+              </div>
+
+              <div className="absolute inset-y-[2px] left-0 w-[2px] overflow-hidden">
+                <PerimeterEdgeGlow
+                  active={activityFrameInView}
+                  axis="y"
+                  positions={["100%", "100%", "0%", "0%", "100%"]}
+                  opacities={[0, 0, 1, 1, 0]}
+                  times={[0, 0.775, 0.8, 0.975, 1]}
+                  className="left-1/2 top-0 -translate-x-1/2 -translate-y-1/2"
+                />
+              </div>
             </div>
           ) : null}
 
-          <div className="relative z-10 overflow-hidden rounded-[4px] bg-[#F4F0E7]/80 backdrop-blur-xl dark:bg-[#10100E]/80">
+          <div className="relative z-10 overflow-hidden rounded-[4px] bg-[#F4F0E7] dark:bg-[#1C1B17]">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 7 }}
               whileInView={{ opacity: 1, y: 0 }}
