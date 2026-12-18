@@ -99,14 +99,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
           {!reduceMotion ? (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px]"
-              style={{
-                WebkitMask:
-                  "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                WebkitMaskComposite: "xor",
-                mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                maskComposite: "exclude",
-              }}
+              className="pointer-events-none absolute inset-0 z-20 rounded-[6px] p-[2px] [-webkit-mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude]"
             >
               <motion.div
                 initial={{ left: "50%", top: "0%" }}
