@@ -264,16 +264,6 @@ samp {
   font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-
-
-
-
-
-
-
-
-
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -287,26 +277,4 @@ samp {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-
-
-
 }
-
-
-
-
-
-
-
-/* The comparison section is styled locally with Tailwind utilities. */
-
-
-
-
-
-
-
-
-
-
-/* Hero coordinate field: technical context in negative space, never behind terminal content. */
