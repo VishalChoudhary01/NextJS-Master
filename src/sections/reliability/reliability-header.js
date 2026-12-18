@@ -29,14 +29,12 @@ export function ReliabilityHeader({ prefersReduced }) {
           id="reliability-heading"
           className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
-          Incomplete output stays out of your project folder.
+          If generation fails, your project folder stays untouched.
         </h2>
       </div>
 
       <p className="max-w-lg text-[14px] leading-6 text-muted-foreground sm:text-[15px] lg:pb-1">
-        Generation happens in a temporary staging directory. Your requested
-        destination is only used after validation succeeds, and the CLI has
-        separate recovery behavior for failed runs and failed final moves.
+        NextJS Master works in a temporary folder first. If generation or validation fails, it attempts to clean up that temporary output. If the final move fails after successful checks, it keeps the complete project available and tells you how to move it yourself.
       </p>
     </motion.header>
   );
