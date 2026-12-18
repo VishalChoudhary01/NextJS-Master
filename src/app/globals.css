@@ -379,7 +379,6 @@ samp {
 
 }
 
-/* The manual setup sequence uses a quiet, traceable step treatment. */
 
 
 
@@ -390,7 +389,11 @@ samp {
 
 
 
-.workflow-phase-icon:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 4px; }
+
+.workflow-phase-icon:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 4px;
+}
 
 
 
