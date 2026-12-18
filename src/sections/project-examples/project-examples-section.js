@@ -180,7 +180,7 @@ export function ProjectExamplesSection() {
 
               <div className="mt-4">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/75">
-                  Sections
+                  Included sections
                 </p>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-foreground/85">
                   {selectedSections.join(" · ")}
