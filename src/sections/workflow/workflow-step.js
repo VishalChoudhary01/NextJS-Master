@@ -20,7 +20,7 @@ export function WorkflowStep({ step, isLast = false, showConnector = true, iconS
           <Icon size={iconSize} strokeWidth={1.8} />
         </div>
         {showConnector && !isLast && (
-          <div className="w-px flex-1 bg-border/40" style={{ minHeight: "16px" }} />
+          <div className="w-px min-h-4 flex-1 bg-border/40" />
         )}
       </div>
       <span
