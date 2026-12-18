@@ -48,10 +48,10 @@ export default function Home() {
       <ProblemSection />
       <ComparisonSection />
       <WorkflowSection />
+      <ProofSection />
       <ProjectExamplesSection />
       <WhatShapesOutputSection />
       <ShadcnSection />
-      <ProofSection />
       <ValidationSection />
       <ProductFaqSection />
       <Suspense fallback={<FinalCtaSection npmVersion={null} downloadCount={null} />}>
