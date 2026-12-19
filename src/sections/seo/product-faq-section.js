@@ -6,6 +6,14 @@ import { MessageCircleQuestion, Plus } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { siteConfig } from "@/config/site";
+import {
+  eyebrowReveal,
+  headingReveal,
+  listItemReveal,
+  paragraphReveal,
+  sectionStagger,
+  shortListStagger,
+} from "@/lib/motion";
 
 const questions = [
   {
@@ -52,35 +60,6 @@ const questions = [
 
 const easing = [0.22, 1, 0.36, 1];
 
-const headerStagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.075,
-      delayChildren: 0.035,
-    },
-  },
-};
-
-const listStagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.045,
-      delayChildren: 0.04,
-    },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.42, ease: easing },
-  },
-};
-
 const staticReveal = {
   hidden: { opacity: 1, y: 0 },
   visible: { opacity: 1, y: 0 },
@@ -93,13 +72,13 @@ export function ProductFaqSection() {
   const faqPanelRef = useRef(null);
   const faqPanelInView = useInView(faqPanelRef, { amount: 0.12 });
 
-  const revealVariants = prefersReducedMotion ? staticReveal : fadeUp;
+  const revealVariants = prefersReducedMotion ? staticReveal : listItemReveal;
   const staggerVariants = prefersReducedMotion
     ? { hidden: {}, visible: {} }
-    : headerStagger;
+    : sectionStagger;
   const listVariants = prefersReducedMotion
     ? { hidden: {}, visible: {} }
-    : listStagger;
+    : shortListStagger;
 
   function toggleQuestion(index) {
     setOpenIndex((current) => (current === index ? null : index));
@@ -124,7 +103,7 @@ export function ProductFaqSection() {
               icon={MessageCircleQuestion}
               label="Product questions"
               tone="accent"
-              variants={revealVariants}
+              variants={eyebrowReveal}
               className="mb-3 sm:mb-4"
             />
 
