@@ -9,6 +9,7 @@ import {
   paragraphReveal,
   sceneReveal,
   sectionStagger,
+  motionTiming,
 } from "@/lib/motion";
 
 const revealPresets = {
@@ -26,8 +27,8 @@ export function RevealGroup({
   className = "",
   amount = 0.2,
   once = true,
-  stagger = 0.065,
-  delayChildren = 0.04,
+  stagger = motionTiming.stagger,
+  delayChildren = motionTiming.groupDelay,
   reducedMotion,
 }) {
   const systemReducedMotion = useReducedMotion();
