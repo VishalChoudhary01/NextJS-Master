@@ -275,12 +275,12 @@ export function ShadcnSection() {
           variants={shortListStagger}
           className="mb-5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:mb-6"
         >
-          <span className="border border-brand-primary/35 bg-brand-primary/[0.055] px-2.5 py-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.09em] text-brand-primary">Tailwind CSS v4 only</span>
-          <span className="text-[9px] text-muted">Optional at setup</span>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
-          <span className="text-[9px] text-muted">Button + Card selected by default</span>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
-          <span className="font-mono text-[9px] tabular-nums text-foreground">06 supported primitives</span>
+          <motion.span variants={listItemReveal} className="border border-brand-primary/35 bg-brand-primary/[0.055] px-2.5 py-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.09em] text-brand-primary">Tailwind CSS v4 only</motion.span>
+          <motion.span variants={listItemReveal} className="text-[9px] text-muted">Optional at setup</motion.span>
+          <motion.span variants={listItemReveal} aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
+          <motion.span variants={listItemReveal} className="text-[9px] text-muted">Button + Card selected by default</motion.span>
+          <motion.span variants={listItemReveal} aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
+          <motion.span variants={listItemReveal} className="font-mono text-[9px] tabular-nums text-foreground">06 supported primitives</motion.span>
         </motion.div>
 
         <motion.div
