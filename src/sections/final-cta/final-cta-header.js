@@ -4,66 +4,47 @@ import { motion } from "motion/react";
 import { Terminal } from "lucide-react";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { AnimatedNumber } from "@/components/common/animated-number";
-
-/* -- Motion ------------------------------------------------ */
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const eyebrowIn = {
-  hidden: { opacity: 0, y: 8 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-/* -- Component --------------------------------------------- */
+import {
+  sectionStagger,
+  eyebrowReveal,
+  headingReveal,
+  paragraphReveal,
+} from "@/lib/motion";
 
 export function FinalCtaHeader({ prefersReduced, npmVersion, downloadCount }) {
   return (
     <motion.div
-      variants={stagger}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
+      variants={sectionStagger}
+      initial={prefersReduced ? false : "hidden"}
+      whileInView={prefersReduced ? undefined : "visible"}
       viewport={{ once: true, amount: 0.2 }}
       className="flex flex-col items-center text-center"
     >
-      {/* Eyebrow */}
-      <SectionEyebrow icon={Terminal} label="Get started" tone="inverse" variants={eyebrowIn} className="mb-5 justify-center" />
+      <SectionEyebrow
+        icon={Terminal}
+        label="Get started"
+        tone="inverse"
+        variants={eyebrowReveal}
+        className="mb-5 justify-center"
+      />
 
-      {/* Headline — §75 */}
       <motion.h2
         id="cta-heading"
-        variants={fadeUp}
+        variants={headingReveal}
         className="mx-auto max-w-2xl text-xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl md:text-[2.5rem] lg:text-[2.75rem]"
       >
         Your next project shouldn&apos;t start<br className="hidden sm:block" /> with cleanup.
       </motion.h2>
 
-      {/* Copy — §75 */}
       <motion.p
-        variants={fadeUp}
+        variants={paragraphReveal}
         className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
       >
         Define what you need. Generate the foundation. Start building.
       </motion.p>
 
-      {/* Trust signal — §76 */}
       <motion.div
-        variants={fadeUp}
+        variants={paragraphReveal}
         className="mt-6 flex items-center gap-2.5 text-[13px] text-muted"
         role="status"
         aria-label={
