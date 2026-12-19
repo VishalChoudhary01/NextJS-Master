@@ -8,9 +8,6 @@ export function ValidationStep({ step, index, prefersReduced }) {
 
   return (
     <motion.li
-      initial={prefersReduced ? false : "hidden"}
-      whileInView={prefersReduced ? undefined : "visible"}
-      viewport={{ once: true, amount: 0.15 }}
       variants={listItemReveal}
       custom={prefersReduced ? 0 : index * 0.05}
       {...triggerProps}
