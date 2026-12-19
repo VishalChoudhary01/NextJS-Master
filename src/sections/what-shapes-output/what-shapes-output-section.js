@@ -150,30 +150,30 @@ function CapabilityLibraryStats({ areaCount, capabilityCount, prefersReduced }) 
 function CapabilityItem({ item, index }) {
   return (
     <motion.li variants={listItemReveal} className="min-w-0 py-4 sm:py-[18px]">
-      <motion.div variants={shortListStagger} className="grid min-w-0 gap-3 min-[1050px]:grid-cols-[minmax(0,1.08fr)_minmax(180px,0.92fr)] min-[1050px]:gap-5">
+      <div className="grid min-w-0 gap-3 min-[1050px]:grid-cols-[minmax(0,1.08fr)_minmax(180px,0.92fr)] min-[1050px]:gap-5">
         <div className="min-w-0">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 shrink-0 font-mono text-[10px] tabular-nums text-brand-primary/85">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <motion.h5 variants={headingReveal} className="min-w-0 text-[13px] font-semibold leading-[1.45] tracking-[-0.015em] text-foreground sm:text-sm">
+            <h5 className="min-w-0 text-[13px] font-semibold leading-[1.45] tracking-[-0.015em] text-foreground sm:text-sm">
               {item.name}
-            </motion.h5>
+            </h5>
           </div>
-          <motion.p variants={paragraphReveal} className="mt-2 pl-[27px] text-[12px] leading-[1.75] text-muted sm:text-[12.5px]">
+          <p className="mt-2 pl-[27px] text-[12px] leading-[1.75] text-muted sm:text-[12.5px]">
             {item.detail}
-          </motion.p>
+          </p>
         </div>
 
-        <motion.div variants={paragraphReveal} className="min-w-0 border-l-2 border-brand-primary/55 bg-surface px-3 py-2.5 min-[1050px]:mt-0.5">
-          <motion.p variants={eyebrowReveal} className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
+        <div className="min-w-0 border-l-2 border-brand-primary/55 bg-surface px-3 py-2.5 min-[1050px]:mt-0.5">
+          <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
             {item.effectLabel}
-          </motion.p>
-          <motion.code variants={paragraphReveal} className="block break-words font-mono text-[11px] leading-[1.7] text-foreground/90 sm:text-[11.5px]">
+          </p>
+          <code className="block break-words font-mono text-[11px] leading-[1.7] text-foreground/90 sm:text-[11.5px]">
             {item.output}
-          </motion.code>
-        </motion.div>
-      </motion.div>
+          </code>
+        </div>
+      </div>
     </motion.li>
   );
 }
@@ -664,22 +664,17 @@ export function WhatShapesOutputSection() {
           className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:gap-14"
         >
           <div className="min-w-0">
-            <SectionEyebrow
+            <div className="mb-4">
+              <SectionEyebrow
                 icon={SlidersHorizontal}
                 label="Configure your project"
                 tone="accent"
-                variants={{
-                  hidden: { opacity: 0, y: 7 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.36, ease: revealEase },
-                  },
-                }}
+                variants={eyebrowReveal}
               />
-            </motion.div>
-            <h2
+            </div>
+            <motion.h2
               id="capabilities-heading"
+              variants={headingReveal}
               className="max-w-[740px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
             >
               Choose what goes into your Next.js project.
@@ -692,10 +687,10 @@ export function WhatShapesOutputSection() {
         </motion.div>
 
         <motion.div
-          variants={sceneReveal}
           initial={prefersReduced ? false : "hidden"}
           whileInView={prefersReduced ? undefined : "visible"}
           viewport={{ once: true, amount: 0.18 }}
+          variants={sceneReveal}
           className="mt-10 grid gap-6 border-y border-border-strong py-7 sm:py-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12"
         >
           <motion.div variants={sectionStagger} className="min-w-0">
@@ -720,7 +715,8 @@ export function WhatShapesOutputSection() {
               <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Routes, layouts and components matched to a landing page,
                 website or dashboard.
-              </motion.p>            </div>
+              </motion.p>
+            </motion.div>
             <motion.div variants={listItemReveal} className="border-t border-border/80 py-3 sm:py-4">
               <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
                 Selected tools
@@ -728,7 +724,8 @@ export function WhatShapesOutputSection() {
               <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Only the state, data, motion, theme and form integrations
                 your project asks for.
-              </motion.p>            </div>
+              </motion.p>
+            </motion.div>
             <motion.div variants={listItemReveal} className="border-t border-border/80 py-3 sm:py-4">
               <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
                 UI components
@@ -736,7 +733,8 @@ export function WhatShapesOutputSection() {
               <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Selected shadcn/ui components and the shared helpers and
                 dependencies they require.
-              </motion.p>            </div>
+              </motion.p>
+            </motion.div>
             <motion.div variants={listItemReveal} className="border-t border-border/80 py-3 sm:py-4">
               <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
                 Ready to run
@@ -744,9 +742,11 @@ export function WhatShapesOutputSection() {
               <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Generated files are inspected and the production build is
                 checked before the project is handed over.
-              </motion.p>            </div>
+              </motion.p>
+            </motion.div>
           </motion.div>
-          </motion.div>
+        </motion.div>
+
         <section
           aria-labelledby="capability-library-heading"
           className="mt-14 min-w-0 sm:mt-16"
@@ -759,14 +759,25 @@ export function WhatShapesOutputSection() {
             className="grid min-w-0 gap-5 border-b border-border-strong pb-6 sm:pb-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10"
           >
             <div className="min-w-0">
-              <div className="mb-3">
+              <motion.div
+                variants={eyebrowReveal}
+                className="mb-3"
+              >
                 <SectionEyebrow
                   icon={Blocks}
                   label="Capabilities"
                   tone="accent"
-                  variants={eyebrowReveal}
+                  variants={{
+                    hidden: { opacity: 0, x: -8, y: 3 },
+                    visible: {
+                      opacity: 1,
+                      x: 0,
+                      y: 0,
+                      transition: { duration: 0.36, ease: revealEase },
+                    },
+                  }}
                 />
-              </div>
+              </motion.div>
               <motion.h3
                 id="capability-library-heading"
                 variants={headingReveal}
@@ -838,8 +849,9 @@ export function WhatShapesOutputSection() {
               providers and source files follow the project foundation, and
               conditional integrations are included only when their requirements
               are met.
-            </p>
-            <a
+            </motion.p>
+            <motion.a
+              variants={paragraphReveal}
               href="#explore-wizard"
               className="inline-flex min-h-9 shrink-0 items-center gap-2 text-[11px] font-semibold text-brand-primary transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
