@@ -2,6 +2,15 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { Container } from "@/components/common/container";
+import {
+  cardReveal,
+  eyebrowReveal,
+  headingReveal,
+  listItemReveal,
+  paragraphReveal,
+  sceneReveal,
+  sectionStagger,
+} from "@/lib/motion";
 import { ExamplesHeader } from "./examples-header";
 import { FolderPreview } from "./folder-preview";
 import { examples, generatorSnapshot } from "./project-examples.data";
@@ -62,14 +71,11 @@ function SupportingExample({ example, index, prefersReduced }) {
 
   return (
     <motion.article
-      initial={prefersReduced ? false : { opacity: 0, y: 7 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={prefersReduced ? false : "hidden"}
+      whileInView={prefersReduced ? undefined : "visible"}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{
-        duration: 0.36,
-        ease: [0.22, 1, 0.36, 1],
-        delay: prefersReduced ? 0 : index * 0.06,
-      }}
+      variants={cardReveal}
+      custom={prefersReduced ? 0 : index * 0.065}
       className={
         "min-w-0 py-5 sm:py-6 " +
         (index === 0
@@ -77,35 +83,36 @@ function SupportingExample({ example, index, prefersReduced }) {
           : "border-t border-border/70 md:border-t-0 md:border-l md:pl-7 lg:pl-9")
       }
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <motion.div variants={sectionStagger}>
+      <motion.div variants={eyebrowReveal} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
           {example.label}
         </p>
         <span className="text-[10px] text-muted">{example.type}</span>
       </div>
 
-      <p className="mt-2 max-w-[440px] text-[12px] leading-[1.7] text-foreground/85 sm:text-[13px]">
+      <motion.p variants={paragraphReveal} className="mt-2 max-w-[440px] text-[12px] leading-[1.7] text-foreground/85 sm:text-[13px]">
         {summary}
-      </p>
+      </motion.p>
 
-      <p className="mt-2 text-[10px] leading-relaxed text-muted">
+      <motion.p variants={paragraphReveal} className="mt-2 text-[10px] leading-relaxed text-muted">
         {example.language} <span aria-hidden="true">·</span> {example.styling}{" "}
         <span aria-hidden="true">·</span> {example.quality}
-      </p>
+      </motion.p>
 
-      <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
+      <motion.div variants={listItemReveal} className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
         <span className="font-medium text-foreground">
           {isWebsite ? "Included pages" : "Included features"}:
         </span>
         <span className="text-muted">{selectedPages.join(" · ")}</span>
-      </div>
+      </motion.div>
 
-      <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
+      <motion.div variants={listItemReveal} className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] leading-relaxed">
         <span className="font-medium text-foreground">Also included:</span>
         <span className="text-muted">{additionalSelections.join(" · ")}</span>
-      </div>
+      </motion.div>
 
-      <p className="mt-3 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[9px] leading-[1.7] text-muted/75">
+      <motion.p variants={paragraphReveal} className="mt-3 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[9px] leading-[1.7] text-muted/75">
         {selectedPaths.map((path, pathIndex) => (
           <span key={path}>
             {path}
@@ -114,7 +121,8 @@ function SupportingExample({ example, index, prefersReduced }) {
             ) : null}
           </span>
         ))}
-      </p>
+      </motion.p>
+      </motion.div>
     </motion.article>
   );
 }
@@ -140,33 +148,33 @@ export function ProjectExamplesSection() {
         <ExamplesHeader prefersReduced={prefersReduced} />
 
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={prefersReduced ? false : "hidden"}
+          whileInView={prefersReduced ? undefined : "visible"}
           viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+          variants={sceneReveal}
           className="overflow-hidden rounded-[4px] border border-border/75 bg-surface-raised"
         >
           <div className="grid min-w-0 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-            <div className="min-w-0 p-5 sm:p-7 lg:p-8">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <motion.div variants={sectionStagger} className="min-w-0 p-5 sm:p-7 lg:p-8">
+              <motion.div variants={eyebrowReveal} className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-primary">
                   Landing page configuration
                 </span>
                 <span className="text-[10px] text-muted">
                   {primaryExample.type}
                 </span>
-              </div>
+              </motion.div>
 
-              <h3 className="mt-3 max-w-[430px] text-[clamp(1.35rem,2.1vw,1.9rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-foreground">
+              <motion.h3 variants={headingReveal} className="mt-3 max-w-[430px] text-[clamp(1.35rem,2.1vw,1.9rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-foreground">
                 {primaryExample.headline}
-              </h3>
+              </motion.h3>
 
-              <p className="mt-3 max-w-[440px] text-[12px] leading-[1.75] text-muted sm:text-[13px]">
+              <motion.p variants={paragraphReveal} className="mt-3 max-w-[440px] text-[12px] leading-[1.75] text-muted sm:text-[13px]">
                 Hero, Features and CTA are generated as separate sections, then
                 imported into the root page.
-              </p>
+              </motion.p>
 
-              <p className="mt-5 border-y border-border/65 py-3 text-[10px] font-medium leading-relaxed text-foreground/85 sm:text-[11px]">
+              <motion.p variants={paragraphReveal} className="mt-5 border-y border-border/65 py-3 text-[10px] font-medium leading-relaxed text-foreground/85 sm:text-[11px]">
                 {primaryExample.language}
                 <span className="px-2 text-muted/65" aria-hidden="true">
                   ·
@@ -176,39 +184,39 @@ export function ProjectExamplesSection() {
                   ·
                 </span>
                 {primaryExample.quality}
-              </p>
+              </motion.p>
 
-              <div className="mt-4">
+              <motion.div variants={listItemReveal} className="mt-4">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/75">
                   Included sections
                 </p>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-foreground/85">
                   {selectedSections.join(" · ")}
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="mt-3">
+              <motion.div variants={listItemReveal} className="mt-3">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted/75">
                   Also included
                 </p>
                 <p className="mt-1.5 max-w-[440px] text-[11px] leading-[1.8] text-muted">
                   {additionalSelections.join(" · ")}
                 </p>
-              </div>
+              </motion.div>
 
-              <p className="mt-5 text-[9px] leading-relaxed text-muted/65">
+              <motion.p variants={paragraphReveal} className="mt-5 text-[9px] leading-relaxed text-muted/65">
                 Generated file example from NextJS Master Setup v
                 {generatorSnapshot.packageVersion}.
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
 
-            <div className="min-w-0 border-t border-border/70 bg-background/35 p-5 sm:p-7 lg:border-l lg:border-t-0 lg:p-8">
+            <motion.div variants={sceneReveal} className="min-w-0 border-t border-border/70 bg-background/35 p-5 sm:p-7 lg:border-l lg:border-t-0 lg:p-8">
               <FolderPreview
                 example={primaryExample}
                 paths={primaryTreePaths}
                 prefersReduced={prefersReduced}
               />
-            </div>
+            </motion.div>
           </div>
 
           <div className="border-t border-border/75 px-5 sm:px-7 lg:px-8">
