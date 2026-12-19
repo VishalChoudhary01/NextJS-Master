@@ -10,5 +10,5 @@ export const revealTransitions = {
   content: { duration: 0.58, ease: motionEase },
   heading: { duration: 0.72, ease: motionEase },
   scene: { duration: 0.88, ease: motionEase },
-  stagger: { delayChildren: 0.12, staggerChildren: 0.1 },
+  stagger: { delayChildren: 0.32, staggerChildren: 0.17 },
 };
