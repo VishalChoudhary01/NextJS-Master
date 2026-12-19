@@ -89,7 +89,7 @@ function SupportingExample({ example, index, prefersReduced }) {
           {example.label}
         </p>
         <span className="text-[10px] text-muted">{example.type}</span>
-      </div>
+      </motion.div>
 
       <motion.p variants={paragraphReveal} className="mt-2 max-w-[440px] text-[12px] leading-[1.7] text-foreground/85 sm:text-[13px]">
         {summary}
@@ -122,7 +122,6 @@ function SupportingExample({ example, index, prefersReduced }) {
           </span>
         ))}
       </motion.p>
-      </motion.div>
       </motion.div>
     </motion.article>
   );
