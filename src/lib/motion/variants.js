@@ -5,8 +5,8 @@ export const motionTiming = {
   content: 0.58,
   heading: 0.72,
   scene: 0.88,
-  stagger: 0.1,
-  groupDelay: 0.12,
+  stagger: 0.17,
+  groupDelay: 0.32,
 };
 
 function revealPreset(from, duration, ease = motionEase) {
@@ -90,8 +90,8 @@ export const shortListStagger = {
   hidden: {},
   visible: {
     transition: {
-      delayChildren: 0.1,
-      staggerChildren: 0.085,
+      delayChildren: 0.24,
+      staggerChildren: 0.14,
     },
   },
 };
