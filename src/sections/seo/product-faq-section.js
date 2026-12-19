@@ -229,25 +229,8 @@ export function ProductFaqSection() {
                           },
                         }}
                         aria-hidden="true"
-                        className="absolute inset-y-1 inset-x-2 z-0 overflow-hidden rounded-[6px] bg-border-strong/90 p-[2px] shadow-[0_8px_22px_-18px_rgba(235,196,93,0.42)] sm:inset-x-2.5"
-                      >
-                        {!prefersReducedMotion ? (
-                          <motion.span
-                            initial={{ left: "50%", top: "0%" }}
-                            animate={{
-                              left: ["50%", "100%", "100%", "100%", "50%", "0%", "0%", "0%", "50%"],
-                              top: ["0%", "0%", "50%", "100%", "100%", "100%", "50%", "0%", "0%"],
-                            }}
-                            transition={{
-                              duration: 12,
-                              ease: [0.37, 0, 0.63, 1],
-                              repeat: Infinity,
-                            }}
-                            className="pointer-events-none absolute left-1/2 top-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
-                          />
-                        ) : null}
-                        <span className="absolute inset-[2px] z-10 rounded-[4px] bg-surface/95 ring-1 ring-inset ring-border/50" />
-                      </motion.div>
+                        className="absolute inset-y-1 inset-x-2 z-0 rounded-[6px] bg-surface/75 ring-1 ring-inset ring-border/45 sm:inset-x-2.5"
+                      />
                     ) : null}
 
                     {isOpen ? (
@@ -259,7 +242,7 @@ export function ProductFaqSection() {
                           duration: prefersReducedMotion ? 0 : 0.3,
                           ease: easing,
                         }}
-                        className="absolute bottom-5 left-4 top-5 z-20 w-[2px] origin-center rounded-full bg-brand-primary shadow-[0_0_10px_rgba(235,196,93,0.28)]"
+                        className="absolute bottom-5 left-2 top-5 z-20 w-[2px] origin-center rounded-full bg-brand-primary shadow-[0_0_10px_rgba(235,196,93,0.28)]"
                       />
                     ) : null}
 
@@ -270,29 +253,40 @@ export function ProductFaqSection() {
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => toggleQuestion(index)}
-                        className="group relative z-10 flex min-h-[64px] w-full items-center justify-between gap-3 px-3.5 py-4 text-left text-[clamp(0.875rem,4vw,1rem)] font-semibold leading-[1.5] text-foreground outline-none transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-primary sm:min-h-[68px] sm:gap-4 sm:px-5 sm:text-[15px] lg:text-[16px]"
+                        className="group relative z-10 flex min-h-[64px] w-full items-center justify-between gap-3 px-5 py-4 text-left text-[clamp(0.875rem,4vw,1rem)] font-semibold leading-[1.5] text-foreground outline-none transition-colors duration-200 hover:text-brand-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-primary sm:min-h-[68px] sm:gap-4 sm:px-6 sm:text-[15px] lg:text-[16px]"
                       >
                         <span className="min-w-0">{item.question}</span>
 
                         <span
                           aria-hidden="true"
                           className={
-                            "relative isolate inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors duration-200 " +
+                            "relative isolate inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors duration-200 " +
                             (isOpen
-                              ? "border-brand-primary/45 bg-brand-primary/10 text-brand-primary shadow-[0_0_14px_rgba(235,196,93,0.12)]"
-                              : "border-border/75 bg-background/65 text-muted group-hover:border-brand-primary/35 group-hover:text-brand-primary")
+                              ? "bg-border-strong p-px text-brand-primary shadow-[0_0_14px_rgba(235,196,93,0.14)]"
+                              : "border border-border/75 bg-background/65 text-muted group-hover:border-brand-primary/35 group-hover:text-brand-primary")
                           }
                         >
                           {isOpen ? (
-                            <motion.span
-                              initial={{ opacity: 0, scale: 0.82 }}
-                              animate={{ opacity: 0.3, scale: 1 }}
-                              transition={{
-                                duration: prefersReducedMotion ? 0 : 0.3,
-                                ease: easing,
-                              }}
-                              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.72)_0%,rgba(195,154,67,0.38)_40%,rgba(195,154,67,0.10)_70%,transparent_72%)]"
-                            />
+                            <>
+                              {prefersReducedMotion ? (
+                                <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)]" />
+                              ) : (
+                                <motion.span
+                                  initial={{ left: "50%", top: "0%" }}
+                                  animate={{
+                                    left: ["50%", "100%", "100%", "0%", "0%", "50%"],
+                                    top: ["0%", "0%", "100%", "100%", "0%", "0%"],
+                                  }}
+                                  transition={{
+                                    duration: 12,
+                                    ease: "linear",
+                                    repeat: Infinity,
+                                  }}
+                                  className="pointer-events-none absolute left-1/2 top-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
+                                />
+                              )}
+                              <span className="absolute inset-px z-10 rounded-full bg-card" />
+                            </>
                           ) : null}
                           <motion.span
                             animate={{ rotate: isOpen ? 45 : 0 }}
@@ -300,7 +294,7 @@ export function ProductFaqSection() {
                               duration: prefersReducedMotion ? 0 : 0.24,
                               ease: easing,
                             }}
-                            className="relative z-10 inline-flex items-center justify-center"
+                            className="relative z-20 inline-flex items-center justify-center"
                           >
                             <Plus size={16} strokeWidth={1.7} />
                           </motion.span>
