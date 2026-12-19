@@ -3,16 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { Check } from "lucide-react";
+import { listItemReveal, shortListStagger } from "@/lib/motion";
 import { workflow } from "./workflow.data";
 
-const stageVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
-  },
-};
 
 function WorkflowPhaseIcon({ Icon, title, active, prefersReduced }) {
   const iconRef = useRef(null);
@@ -199,6 +192,7 @@ export function WorkflowProgress({ prefersReduced }) {
           initial={prefersReduced ? "visible" : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.18 }}
+          variants={shortListStagger}
           className="relative grid grid-cols-1 gap-y-7 md:grid-cols-3 md:gap-x-7 md:gap-y-0 xl:gap-x-12"
         >
           {workflow.map((stage, index) => {
@@ -209,7 +203,7 @@ export function WorkflowProgress({ prefersReduced }) {
             return (
               <motion.li
                 key={stage.id}
-                variants={stageVariants}
+                variants={listItemReveal}
                 className="relative z-10 flex min-w-0 items-start gap-4 md:flex-col md:items-center md:gap-5 md:text-center"
               >
                 <ProgressMarker stage={stage} active={active} complete={complete} />
