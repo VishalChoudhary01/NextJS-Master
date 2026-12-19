@@ -101,7 +101,7 @@ function PerimeterEdgeGlow({ active, axis, positions, opacities, times, classNam
           : { duration: 0.2, ease: rollEase }
       }
       className={
-        "pointer-events-none absolute size-[220px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] " +
+        "pointer-events-none absolute size-[220px] rounded-full bg-[radial-gradient(circle_at_center,rgba(161,122,39,0.78)_0%,rgba(161,122,39,0.34)_27%,rgba(161,122,39,0.09)_54%,transparent_72%)] dark:bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.95)_0%,rgba(195,154,67,0.50)_27%,rgba(195,154,67,0.13)_54%,transparent_72%)] " +
         className
       }
     />
@@ -130,7 +130,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       <div className="relative w-full px-px">
         <div
           ref={activityFrameRef}
-          className="relative isolate overflow-hidden rounded-[6px] bg-[#BDB3A2] p-[2px] shadow-[0_12px_30px_-24px_rgba(25,26,29,0.28)] dark:bg-[#4D4C44] dark:shadow-[0_12px_30px_-22px_rgba(0,0,0,0.48)]"
+          className="relative isolate overflow-hidden rounded-[6px] bg-transparent"
         >
           {!reduceMotion ? (
             <div
@@ -183,7 +183,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
             </div>
           ) : null}
 
-          <div className="relative z-10 overflow-hidden rounded-[4px] bg-[#F4F0E7] dark:bg-[#1C1B17]">
+          <div className="relative z-10 overflow-hidden rounded-[6px] bg-[#F7F3EA] dark:bg-[#1C1B17]">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 7 }}
               whileInView={{ opacity: 1, y: 0 }}
