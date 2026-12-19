@@ -130,7 +130,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       <div className="relative w-full px-px">
         <div
           ref={activityFrameRef}
-          className="relative isolate overflow-hidden rounded-[6px] bg-transparent shadow-[0_12px_30px_-24px_rgba(118,83,0,0.14)] dark:shadow-[0_12px_30px_-22px_rgba(0,0,0,0.42)]"
+          className="relative isolate overflow-hidden rounded-[6px] bg-[#D8C49A] p-[2px] shadow-[0_12px_30px_-24px_rgba(118,83,0,0.18)] dark:bg-[#806B3E] dark:shadow-[0_12px_30px_-22px_rgba(0,0,0,0.42)]"
         >
           {!reduceMotion ? (
             <div
@@ -185,7 +185,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
 
           <div
             className={
-              "relative z-10 overflow-hidden rounded-[6px] bg-[#F7F3EA] dark:bg-[#1C1B17] " +
+              "relative z-10 overflow-hidden rounded-[4px] bg-[#F7F3EA] dark:bg-[#1C1B17] " +
               (reduceMotion
                 ? "ring-1 ring-inset ring-[#D9C9A6]/45 dark:ring-[#625844]/50"
                 : "")
