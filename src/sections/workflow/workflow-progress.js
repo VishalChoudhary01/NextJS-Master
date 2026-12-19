@@ -189,8 +189,8 @@ export function WorkflowProgress({ prefersReduced }) {
 
         <motion.ol
           aria-label="Three steps in the NextJS Master workflow"
-          initial={prefersReduced ? "visible" : "hidden"}
-          whileInView="visible"
+          initial={prefersReduced ? false : "hidden"}
+          whileInView={prefersReduced ? undefined : "visible"}
           viewport={{ once: true, amount: 0.18 }}
           variants={shortListStagger}
           className="relative grid grid-cols-1 gap-y-7 md:grid-cols-3 md:gap-x-7 md:gap-y-0 xl:gap-x-12"
