@@ -154,8 +154,8 @@ export function StepFlow({ prefersReduced }) {
       ref={flowRef}
       aria-label="A typical manual setup sequence"
       variants={shortListStagger}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
+      initial={prefersReduced ? false : "hidden"}
+      whileInView={prefersReduced ? undefined : "visible"}
       viewport={{ once: true, amount: 0.24 }}
       className="relative grid grid-cols-1 gap-y-7 lg:grid-cols-4 lg:gap-0"
     >
