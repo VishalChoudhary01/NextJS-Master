@@ -19,6 +19,7 @@ import {
   sceneReveal,
   sectionStagger,
   shortListStagger,
+  motionEase,
 } from "@/lib/motion";
 
 export function ValidationPipeline({
@@ -57,7 +58,7 @@ export function ValidationPipeline({
                   ease: [0.37, 0, 0.63, 1],
                   repeat: Infinity,
                 }
-              : { duration: 0.2, ease: easeOut }
+              : { duration: 0.2, ease: motionEase }
           }
           className="pointer-events-none absolute left-1/2 top-0 z-0 size-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(235,196,93,0.98)_0%,rgba(195,154,67,0.55)_27%,rgba(195,154,67,0.14)_54%,transparent_72%)] opacity-90"
         />
