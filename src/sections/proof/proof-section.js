@@ -8,15 +8,7 @@ import { cliChapters } from "@/data/media";
 import { ProofHeader } from "./proof-header";
 import { ChapterList } from "./chapter-list";
 import { TrustLines } from "./trust-lines";
-
-const reveal = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+import { cardReveal, sceneReveal } from "@/lib/motion";
 
 export function ProofSection() {
   const prefersReduced = useReducedMotion();
@@ -53,7 +45,7 @@ export function ProofSection() {
 
         <div className="grid min-w-0 gap-7 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-9">
           <motion.div
-            variants={reveal}
+            variants={sceneReveal}
             initial={prefersReduced ? "visible" : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.18 }}
@@ -67,11 +59,11 @@ export function ProofSection() {
           </motion.div>
 
           <motion.aside
-            variants={reveal}
+            variants={cardReveal}
             initial={prefersReduced ? "visible" : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.18 }}
-            transition={{ delay: prefersReduced ? 0 : 0.08 }}
+            custom={prefersReduced ? 0 : 0.08}
             className="min-w-0"
           >
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#39372D] pb-3">
@@ -87,6 +79,7 @@ export function ProofSection() {
               activeId={activeChapterId}
               onSeek={handleSeek}
               variant="responsive"
+              prefersReduced={prefersReduced}
             />
 
             <div className="mt-4 border-t border-[#39372D] pt-4">
