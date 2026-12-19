@@ -111,7 +111,7 @@ export function ValidationPipeline({
             <motion.div variants={sectionStagger} className="mb-5">
               <motion.p variants={eyebrowReveal} className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
                 Configuration-dependent checks
-              </p>
+              </motion.p>
               <motion.h3
                 id="validation-gates-heading"
                 variants={headingReveal}
@@ -172,7 +172,7 @@ export function ValidationPipeline({
             <motion.div variants={sectionStagger} className="mb-5">
               <motion.p variants={eyebrowReveal} className="text-[9px] font-semibold uppercase tracking-[0.17em] text-brand-primary">
                 When a run cannot complete
-              </p>
+              </motion.p>
               <motion.h3
                 id="validation-recovery-heading"
                 variants={headingReveal}
