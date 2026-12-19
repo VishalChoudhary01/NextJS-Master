@@ -1,4 +1,6 @@
+import { motion } from "motion/react";
 import { cliChapters } from "@/data/media";
+import { listItemReveal, shortListStagger } from "@/lib/motion";
 
 function formatChapterTime(seconds) {
   const minutes = Math.floor(seconds / 60);
@@ -7,12 +9,16 @@ function formatChapterTime(seconds) {
   return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
 }
 
-export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
+export function ChapterList({ activeId, onSeek, variant = "responsive", prefersReduced = false }) {
   const isResponsive = variant === "responsive";
 
   return (
     <nav aria-label="CLI recording steps">
-      <ol
+      <motion.ol
+        initial={prefersReduced ? false : "hidden"}
+        whileInView={prefersReduced ? undefined : "visible"}
+        viewport={{ once: true, amount: 0.18 }}
+        variants={shortListStagger}
         className={
           isResponsive
             ? "grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1 lg:gap-1"
@@ -23,7 +29,7 @@ export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
           const isActive = chapter.id === activeId;
 
           return (
-            <li key={chapter.id} className="min-w-0">
+            <motion.li key={chapter.id} variants={listItemReveal} className="min-w-0">
               <button
                 type="button"
                 onClick={() => onSeek(chapter)}
@@ -68,10 +74,10 @@ export function ChapterList({ activeId, onSeek, variant = "responsive" }) {
                   {chapter.label}
                 </span>
               </button>
-            </li>
+            </motion.li>
           );
         })}
-      </ol>
+      </motion.ol>
     </nav>
   );
 }
