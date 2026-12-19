@@ -123,6 +123,7 @@ function SupportingExample({ example, index, prefersReduced }) {
         ))}
       </motion.p>
       </motion.div>
+      </motion.div>
     </motion.article>
   );
 }
