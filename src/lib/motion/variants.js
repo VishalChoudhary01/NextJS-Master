@@ -1,12 +1,12 @@
 export const motionEase = [0.22, 1, 0.36, 1];
 
 export const motionTiming = {
-  micro: 0.18,
-  content: 0.46,
-  heading: 0.58,
-  scene: 0.72,
-  stagger: 0.065,
-  groupDelay: 0.04,
+  micro: 0.22,
+  content: 0.58,
+  heading: 0.72,
+  scene: 0.88,
+  stagger: 0.1,
+  groupDelay: 0.12,
 };
 
 function revealPreset(from, duration, ease = motionEase) {
@@ -29,7 +29,7 @@ function revealPreset(from, duration, ease = motionEase) {
 
 export const eyebrowReveal = revealPreset(
   { opacity: 0, x: -8, y: 3 },
-  0.36,
+  0.46,
 );
 
 export const headingReveal = revealPreset(
@@ -48,12 +48,12 @@ export const paragraphReveal = revealPreset(
 
 export const cardReveal = revealPreset(
   { opacity: 0, y: 17, scale: 0.986 },
-  0.5,
+  0.64,
 );
 
 export const listItemReveal = revealPreset(
   { opacity: 0, y: 11 },
-  0.42,
+  0.54,
 );
 
 export const sceneReveal = revealPreset(
@@ -90,8 +90,8 @@ export const shortListStagger = {
   hidden: {},
   visible: {
     transition: {
-      delayChildren: 0.055,
-      staggerChildren: 0.055,
+      delayChildren: 0.1,
+      staggerChildren: 0.085,
     },
   },
 };
