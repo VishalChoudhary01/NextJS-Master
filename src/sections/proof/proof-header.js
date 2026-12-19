@@ -4,43 +4,47 @@ import { motion } from "motion/react";
 import { PlayCircle } from "lucide-react";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { BrandGradientText } from "@/components/shared/brand-gradient-text";
-
-const eyebrowIn = {
-  hidden: { opacity: 0, x: -5 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] } },
-};
+import {
+  sectionStagger,
+  eyebrowReveal,
+  headingReveal,
+  paragraphReveal,
+} from "@/lib/motion";
 
 export function ProofHeader({ prefersReduced }) {
   return (
     <motion.header
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
+      variants={sectionStagger}
+      initial={prefersReduced ? false : "hidden"}
+      whileInView={prefersReduced ? undefined : "visible"}
       viewport={{ once: true, amount: 0.25 }}
-      variants={{
-        hidden: { opacity: 0, y: 10 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
-        },
-      }}
       className="mb-9 flex flex-col gap-5 sm:mb-10 lg:mb-9 lg:flex-row lg:items-end lg:justify-between"
     >
       <div className="min-w-0">
-        <SectionEyebrow icon={PlayCircle} label="The real CLI run" tone="inverse" variants={eyebrowIn} className="mb-4" />
+        <SectionEyebrow
+          icon={PlayCircle}
+          label="The real CLI run"
+          tone="inverse"
+          variants={eyebrowReveal}
+          className="mb-4"
+        />
 
-        <h2
+        <motion.h2
           id="real-run-title"
+          variants={headingReveal}
           className="max-w-2xl text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
         >
-          Watch NextJS Master
-          {" "}<BrandGradientText>build a project.</BrandGradientText>
-        </h2>
+          Watch NextJS Master{" "}
+          <BrandGradientText>build a project.</BrandGradientText>
+        </motion.h2>
       </div>
 
-      <p className="max-w-md text-[14px] leading-6 text-muted sm:text-[15px] lg:pb-1">
+      <motion.p
+        variants={paragraphReveal}
+        className="max-w-md text-[14px] leading-6 text-muted sm:text-[15px] lg:pb-1"
+      >
         Follow the real CLI prompts, package installation, project generation and validation. Use the steps beside the recording to jump to any part of the run.
-      </p>
+      </motion.p>
     </motion.header>
   );
 }
