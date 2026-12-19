@@ -130,7 +130,12 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
       <div className="relative w-full px-px">
         <div
           ref={activityFrameRef}
-          className="relative isolate overflow-hidden rounded-[6px] bg-[#E2D8C4] p-[2px] shadow-[0_12px_30px_-24px_rgba(118,83,0,0.20)] dark:bg-[#625844] dark:shadow-[0_12px_30px_-22px_rgba(0,0,0,0.48)]"
+          className={
+            "relative isolate overflow-hidden rounded-[6px] bg-transparent p-[2px] shadow-[0_12px_30px_-24px_rgba(118,83,0,0.14)] dark:shadow-[0_12px_30px_-22px_rgba(0,0,0,0.42)] " +
+            (reduceMotion
+              ? "bg-[#EAE2D3]/70 ring-1 ring-inset ring-[#D9C9A6]/45 dark:bg-[#49453B]/70 dark:ring-[#625844]/50"
+              : "")
+          }
         >
           {!reduceMotion ? (
             <div
@@ -183,7 +188,7 @@ export function NpmActivitySection({ npmVersion = null, downloadCount = null }) 
             </div>
           ) : null}
 
-          <div className="relative z-10 overflow-hidden rounded-[4px] bg-[#F7F3EA] ring-1 ring-inset ring-[#EAE2D3] dark:bg-[#1C1B17] dark:ring-[#49453B]">
+          <div className="relative z-10 overflow-hidden rounded-[4px] bg-[#F7F3EA] dark:bg-[#1C1B17]">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 7 }}
               whileInView={{ opacity: 1, y: 0 }}
