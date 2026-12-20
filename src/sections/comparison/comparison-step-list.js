@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { shortListStagger } from "@/lib/motion";
 
 export function ComparisonStepList({ steps, accent = false, rowVariants, prefersReduced = false }) {
   return (
@@ -8,10 +9,7 @@ export function ComparisonStepList({ steps, accent = false, rowVariants, prefers
       initial={prefersReduced ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.16 }}
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: 0.055, delayChildren: 0.08 } },
-      }}
+      variants={shortListStagger}
       className="flex flex-col border-t border-border/55"
     >
       {steps.map((step) => (

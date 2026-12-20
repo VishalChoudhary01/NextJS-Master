@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { FileCode2, Folder } from "lucide-react";
 import { generatorSnapshot } from "./project-examples.data";
+import { listItemReveal, shortListStagger } from "@/lib/motion";
 
 function buildTreeGroups(paths) {
   const groups = new Map();
@@ -40,7 +41,14 @@ export function FolderPreview({ example, paths = example.paths, prefersReduced }
         </span>
       </div>
 
-      <div className="mt-4 space-y-3.5" aria-label={"Representative paths for " + example.label}>
+      <motion.div
+        initial={prefersReduced ? false : "hidden"}
+        whileInView={prefersReduced ? undefined : "visible"}
+        viewport={{ once: true, amount: 0.22 }}
+        variants={shortListStagger}
+        className="mt-4 space-y-3.5"
+        aria-label={"Representative paths for " + example.label}
+      >
         <div className="flex items-center gap-2 font-mono text-[10px] font-semibold text-foreground/85">
           <Folder
             size={12}
@@ -53,14 +61,8 @@ export function FolderPreview({ example, paths = example.paths, prefersReduced }
         {groups.map((group, groupIndex) => (
           <motion.div
             key={group.name}
-            initial={prefersReduced ? false : { opacity: 0, y: 5 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{
-              duration: 0.3,
-              ease: [0.22, 1, 0.36, 1],
-              delay: prefersReduced ? 0 : groupIndex * 0.045,
-            }}
+            variants={listItemReveal}
+            custom={prefersReduced ? 0 : groupIndex * 0.045}
             className="grid min-w-0 grid-cols-[minmax(78px,0.34fr)_minmax(0,1fr)] gap-x-3 sm:gap-x-5"
           >
             <div className="flex items-start gap-1.5 pt-0.5 font-mono text-[10px] font-medium text-foreground/75">
@@ -72,19 +74,12 @@ export function FolderPreview({ example, paths = example.paths, prefersReduced }
               <span className="break-all">{group.name}/</span>
             </div>
 
-            <ul className="min-w-0 space-y-1.5">
+            <motion.ul variants={shortListStagger} className="min-w-0 space-y-1.5">
               {group.files.map((file, fileIndex) => (
                 <motion.li
                   key={file.path}
-                  initial={prefersReduced ? false : { opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{
-                    duration: 0.22,
-                    delay: prefersReduced
-                      ? 0
-                      : groupIndex * 0.045 + fileIndex * 0.025,
-                  }}
+                  variants={listItemReveal}
+                  custom={prefersReduced ? 0 : fileIndex * 0.025}
                   className="flex min-w-0 items-start gap-1.5 font-mono text-[9px] leading-[1.55] text-muted sm:text-[10px]"
                 >
                   <FileCode2
@@ -95,10 +90,10 @@ export function FolderPreview({ example, paths = example.paths, prefersReduced }
                   <span className="min-w-0 break-words">{file.label}</span>
                 </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }

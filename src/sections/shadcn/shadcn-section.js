@@ -6,40 +6,30 @@ import { Container } from "@/components/common/container";
 import { ShadcnHeader } from "./shadcn-header";
 import { ShadcnBentoCard } from "./shadcn-bento-card";
 import { sharedDependencies, sharedFiles } from "./shadcn.data";
+import {
+  cardReveal,
+  eyebrowReveal,
+  headingReveal,
+  listItemReveal,
+  paragraphReveal,
+  sectionStagger,
+  shortListStagger,
+} from "@/lib/motion";
 
-const tileStagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.065, delayChildren: 0.035 } },
-};
-
-const tileReveal = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.44, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const cardParts = {
-  hidden: { opacity: 0, y: 9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+const tileStagger = shortListStagger;
+const tileReveal = cardReveal;
+const cardParts = paragraphReveal;
 
 function TileHeading({ number, title, description, source }) {
   return (
-    <div className="min-w-0">
-      <div className="flex min-w-0 items-baseline justify-between gap-3">
-        <h3 className="text-[12px] font-semibold tracking-[-0.01em] text-foreground">{title}</h3>
+    <motion.div variants={sectionStagger} className="min-w-0">
+      <motion.div variants={eyebrowReveal} className="flex min-w-0 items-baseline justify-between gap-3">
+        <motion.h3 variants={headingReveal} className="text-[12px] font-semibold tracking-[-0.01em] text-foreground">{title}</motion.h3>
         <span className="shrink-0 font-mono text-[8px] tabular-nums tracking-[0.08em] text-brand-primary/80">0{number}</span>
-      </div>
-      <p className="mt-1.5 max-w-[34rem] text-[10px] leading-[1.65] text-muted">{description}</p>
-      <code className="mt-2 block break-all font-mono text-[8px] leading-[1.55] text-muted/85">{source}</code>
-    </div>
+      </motion.div>
+      <motion.p variants={paragraphReveal} className="mt-1.5 max-w-[34rem] text-[10px] leading-[1.65] text-muted">{description}</motion.p>
+      <motion.code variants={paragraphReveal} className="mt-2 block break-all font-mono text-[8px] leading-[1.55] text-muted/85">{source}</motion.code>
+    </motion.div>
   );
 }
 
@@ -76,8 +66,8 @@ function CardSpecimen({ prefersReduced }) {
         <span className="font-mono text-[8px] text-muted">OVERVIEW / 01</span>
       </motion.div>
       <motion.div variants={cardParts} className="px-3.5 py-3.5">
-        <h4 className="text-[13px] font-semibold tracking-[-0.025em] text-foreground">Project overview</h4>
-        <p className="mt-1.5 max-w-[26rem] text-[10px] leading-[1.7] text-muted">A composed surface built from distinct header, title and content primitives.</p>
+        <motion.h4 variants={headingReveal} className="text-[13px] font-semibold tracking-[-0.025em] text-foreground">Project overview</motion.h4>
+        <motion.p variants={paragraphReveal} className="mt-1.5 max-w-[26rem] text-[10px] leading-[1.7] text-muted">A composed surface built from distinct header, title and content primitives.</motion.p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="border border-border bg-surface px-2.5 py-2">
             <span className="block font-mono text-[8px] text-muted">COMPONENTS</span>
@@ -278,14 +268,20 @@ export function ShadcnSection() {
       <Container className="relative z-10">
         <ShadcnHeader prefersReduced={prefersReduced} />
 
-        <div className="mb-5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:mb-6">
-          <span className="border border-brand-primary/35 bg-brand-primary/[0.055] px-2.5 py-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.09em] text-brand-primary">Tailwind CSS v4 only</span>
-          <span className="text-[9px] text-muted">Optional at setup</span>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
-          <span className="text-[9px] text-muted">Button + Card selected by default</span>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
-          <span className="font-mono text-[9px] tabular-nums text-foreground">06 supported primitives</span>
-        </div>
+        <motion.div
+          initial={prefersReduced ? false : "hidden"}
+          whileInView={prefersReduced ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.45 }}
+          variants={shortListStagger}
+          className="mb-5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:mb-6"
+        >
+          <motion.span variants={listItemReveal} className="border border-brand-primary/35 bg-brand-primary/[0.055] px-2.5 py-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.09em] text-brand-primary">Tailwind CSS v4 only</motion.span>
+          <motion.span variants={listItemReveal} className="text-[9px] text-muted">Optional at setup</motion.span>
+          <motion.span variants={listItemReveal} aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
+          <motion.span variants={listItemReveal} className="text-[9px] text-muted">Button + Card selected by default</motion.span>
+          <motion.span variants={listItemReveal} aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
+          <motion.span variants={listItemReveal} className="font-mono text-[9px] tabular-nums text-foreground">06 supported primitives</motion.span>
+        </motion.div>
 
         <motion.div
           ref={bentoRef}
@@ -350,9 +346,15 @@ export function ShadcnSection() {
           </motion.article>
         </motion.div>
 
-        <div className="mt-4 overflow-hidden rounded-[4px] border border-border bg-surface-raised shadow-[0_16px_40px_-38px_rgba(20,19,15,0.4)] dark:shadow-[0_22px_48px_-38px_rgba(0,0,0,0.68)]">
+        <motion.div
+          initial={prefersReduced ? false : "hidden"}
+          whileInView={prefersReduced ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.2 }}
+          variants={cardReveal}
+          className="mt-4 overflow-hidden rounded-[4px] border border-border bg-surface-raised shadow-[0_16px_40px_-38px_rgba(20,19,15,0.4)] dark:shadow-[0_22px_48px_-38px_rgba(0,0,0,0.68)]"
+        >
           <SharedSetupFooter />
-        </div>
+        </motion.div>
       </Container>
     </section>
   );

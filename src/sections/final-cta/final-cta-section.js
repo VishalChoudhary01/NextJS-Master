@@ -9,6 +9,14 @@ import { Container } from "@/components/common/container";
 import { CommandBlock } from "./command-block";
 import { BrandGradientText } from "@/components/shared/brand-gradient-text";
 import { FoundationFlowArtwork } from "./foundation-flow-artwork";
+import {
+  cardReveal,
+  eyebrowReveal,
+  headingReveal,
+  paragraphReveal,
+  sceneReveal,
+  sectionStagger,
+} from "@/lib/motion";
 
 const revealEase = [0.22, 1, 0.36, 1];
 
@@ -54,55 +62,30 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
             initial={prefersReduced ? false : "hidden"}
             whileInView={prefersReduced ? undefined : "visible"}
             viewport={{ once: true, amount: 0.2 }}
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.12, delayChildren: 0.04 } },
-            }}
+            variants={sectionStagger}
             className="relative z-10 max-w-[680px]"
           >
             <SectionEyebrow
               icon={Terminal}
               label="Start building"
               tone="inverse"
-              variants={{
-                hidden: { opacity: 0, x: -8 },
-                visible: {
-                  opacity: 1,
-                  x: 0,
-                  transition: { duration: 0.42, ease: revealEase },
-                },
-              }}
+              variants={eyebrowReveal}
               className="mb-5"
             />
 
-            <h2
+            <motion.h2
               id="cta-heading"
+              variants={headingReveal}
               className="max-w-[680px] text-[clamp(2.35rem,4.35vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-[#F2F0E9]"
             >
-              <motion.span
-                variants={{
-                  hidden: { opacity: 0, y: 18, filter: "blur(5px)" },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    transition: { duration: 0.76, ease: revealEase },
-                  },
-                }}
-                className="block"
-              >
-                <span className="block">Start with the project</span>
-                <span className="mt-0.5 block">
-                  <BrandGradientText>you actually need.</BrandGradientText>
-                </span>
-              </motion.span>
-            </h2>
+              <span className="block">Start with the project</span>
+              <span className="mt-0.5 block">
+                <BrandGradientText>you actually need.</BrandGradientText>
+              </span>
+            </motion.h2>
 
             <motion.p
-              variants={{
-                hidden: { opacity: 0, y: 10 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.52, ease: revealEase } },
-              }}
+              variants={paragraphReveal}
               className="mt-5 max-w-[540px] text-[14px] leading-[1.85] text-[#B6B1A4] sm:text-[15px]"
             >
               Choose your stack, capabilities and structure. Generate a focused
@@ -115,10 +98,7 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View nextjs-master-setup on npm (opens in a new tab)"
-              variants={{
-                hidden: { opacity: 0, y: 10 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: revealEase } },
-              }}
+              variants={paragraphReveal}
               whileHover={prefersReduced ? undefined : { y: -1 }}
               whileTap={prefersReduced ? undefined : { scale: 0.995 }}
               className="group relative mt-7 flex w-full max-w-[520px] items-center gap-3 overflow-hidden rounded-[4px] border border-[#625C4E]/60 bg-[linear-gradient(112deg,rgba(34,32,26,0.88)_0%,rgba(25,24,19,0.92)_58%,rgba(20,19,15,0.92)_100%)] px-3.5 py-3 text-left shadow-[0_12px_30px_-26px_rgba(0,0,0,0.86)] transition-[border-color,box-shadow,background-color] duration-300 hover:border-[#8F7136]/80 hover:shadow-[0_16px_34px_-27px_rgba(0,0,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EBC45D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#14130F] motion-reduce:transform-none motion-reduce:transition-none sm:gap-3.5"
@@ -180,10 +160,10 @@ export function FinalCtaSection({ npmVersion, downloadCount }) {
           </motion.div>
 
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 22, scale: 0.975, filter: "blur(5px)" }}
-            whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            initial={prefersReduced ? false : "hidden"}
+            whileInView={prefersReduced ? undefined : "visible"}
             viewport={{ once: true, amount: 0.24 }}
-            transition={{ duration: 0.82, delay: prefersReduced ? 0 : 0.14, ease: revealEase }}
+            variants={sceneReveal}
             className="relative z-10 min-w-0 lg:pl-1"
           >
             <CommandBlock />

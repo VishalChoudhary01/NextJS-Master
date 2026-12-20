@@ -9,6 +9,7 @@ import {
   useMotionValueEvent,
   useTransform,
 } from "motion/react";
+import { listItemReveal, shortListStagger } from "@/lib/motion";
 import {
   PackageXIcon,
   Trash2Icon,
@@ -44,21 +45,6 @@ const cleanupSteps = [
   },
 ];
 
-const listVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.09, delayChildren: 0.04 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
-  },
-};
 
 function CleanupStepIcon({ Icon, title, active, prefersReduced }) {
   const iconRef = useRef(null);
@@ -167,9 +153,9 @@ export function StepFlow({ prefersReduced }) {
     <motion.ol
       ref={flowRef}
       aria-label="A typical manual setup sequence"
-      variants={listVariants}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
+      variants={shortListStagger}
+      initial={prefersReduced ? false : "hidden"}
+      whileInView={prefersReduced ? undefined : "visible"}
       viewport={{ once: true, amount: 0.24 }}
       className="relative grid grid-cols-1 gap-y-7 lg:grid-cols-4 lg:gap-0"
     >
@@ -199,7 +185,7 @@ export function StepFlow({ prefersReduced }) {
         return (
           <motion.li
             key={number}
-            variants={itemVariants}
+            variants={listItemReveal}
             className="group relative flex min-w-0 items-start gap-4 lg:flex-col lg:items-center lg:gap-4 lg:px-4 lg:text-center"
           >
             <motion.span

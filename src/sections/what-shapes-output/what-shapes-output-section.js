@@ -6,6 +6,16 @@ import { Blocks, SlidersHorizontal } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/shared/section-eyebrow";
 import { categories } from "@/sections/capabilities/capabilities.data";
+import {
+  cardReveal,
+  eyebrowReveal,
+  headingReveal,
+  listItemReveal,
+  paragraphReveal,
+  sceneReveal,
+  sectionStagger,
+  shortListStagger,
+} from "@/lib/motion";
 
 const capabilityCount = categories.reduce(
   (total, category) => total + category.items.length,
@@ -139,7 +149,7 @@ function CapabilityLibraryStats({ areaCount, capabilityCount, prefersReduced }) 
 
 function CapabilityItem({ item, index }) {
   return (
-    <li className="min-w-0 py-4 sm:py-[18px]">
+    <motion.li variants={listItemReveal} className="min-w-0 py-4 sm:py-[18px]">
       <div className="grid min-w-0 gap-3 min-[1050px]:grid-cols-[minmax(0,1.08fr)_minmax(180px,0.92fr)] min-[1050px]:gap-5">
         <div className="min-w-0">
           <div className="flex items-start gap-3">
@@ -164,7 +174,7 @@ function CapabilityItem({ item, index }) {
           </code>
         </div>
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -320,10 +330,10 @@ function CapabilityVisualPanel({
     <div className="sticky top-[104px]">
       <motion.div
         ref={panelRef}
-        initial={reduceMotion ? false : { opacity: 0, y: 7 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : "hidden"}
+        whileInView={reduceMotion ? undefined : "visible"}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.42, ease: revealEase }}
+        variants={sceneReveal}
         className="relative isolate overflow-hidden rounded-[5px] bg-border-strong/85 p-px shadow-[0_24px_56px_-38px_rgba(20,19,15,0.38)]"
       >
         {!reduceMotion ? (
@@ -493,20 +503,17 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
       </div>
 
       <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={prefersReduced ? false : "hidden"}
+        whileInView={prefersReduced ? undefined : "visible"}
         viewport={{ once: true, amount: 0.1 }}
-        transition={{
-          duration: prefersReduced ? 0 : 0.42,
-          ease: revealEase,
-        }}
+        variants={cardReveal}
         className="min-w-0 p-4 sm:p-5 md:p-6"
       >
-        <header className="min-w-0">
+        <motion.header variants={sectionStagger} className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+            <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
               {category.label}
-            </p>
+            </motion.p>
             <span className="h-px w-5 bg-brand-primary/60" aria-hidden="true" />
             <span className="font-mono text-[9px] uppercase tracking-[0.11em] text-muted">
               {category.areaLabel}
@@ -516,40 +523,47 @@ function CapabilityCategory({ category, index, activeIndex, prefersReduced }) {
             </span>
           </div>
 
-          <h4
+          <motion.h4
             id={"capability-" + category.id + "-heading"}
+            variants={headingReveal}
             className="mt-3 text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.14] tracking-[-0.04em] text-foreground"
           >
             {category.heading}
-          </h4>
-          <p className="mt-2.5 max-w-[680px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
+          </motion.h4>
+          <motion.p variants={paragraphReveal} className="mt-2.5 max-w-[680px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
             {category.summary}
-          </p>
-        </header>
+          </motion.p>
+        </motion.header>
 
-        <div className="mt-4 border-l-2 border-brand-primary/65 bg-surface px-3.5 py-3 sm:px-4">
-          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+        <motion.div variants={listItemReveal} className="mt-4 border-l-2 border-brand-primary/65 bg-surface px-3.5 py-3 sm:px-4">
+          <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
             What this adds
-          </p>
-          <p className="mt-1.5 text-[12px] leading-[1.75] text-foreground/85">
+          </motion.p>
+          <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.75] text-foreground/85">
             {category.guidance}
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <ul className="mt-4 divide-y divide-border/80 border-y border-border/80">
+        <motion.ul
+          initial={prefersReduced ? false : "hidden"}
+          whileInView={prefersReduced ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.12 }}
+          variants={shortListStagger}
+          className="mt-4 divide-y divide-border/80 border-y border-border/80"
+        >
           {category.items.map((item, itemIndex) => (
             <CapabilityItem key={item.name} item={item} index={itemIndex} />
           ))}
-        </ul>
+        </motion.ul>
 
-        <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(120px,0.34fr)_minmax(0,1fr)] sm:items-start">
-          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+        <motion.div variants={paragraphReveal} className="mt-4 grid gap-2 sm:grid-cols-[minmax(120px,0.34fr)_minmax(0,1fr)] sm:items-start">
+          <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
             Included in your app
-          </p>
-          <p className="text-[11px] leading-[1.75] text-muted sm:text-[12px]">
+          </motion.p>
+          <motion.p variants={paragraphReveal} className="text-[11px] leading-[1.75] text-muted sm:text-[12px]">
             {category.result}
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
       </motion.div>
     </article>
   );
@@ -642,106 +656,111 @@ export function WhatShapesOutputSection() {
       className="relative isolate bg-background py-14 sm:py-16 md:py-20 lg:py-24"
     >
       <Container>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:gap-14">
+        <motion.div
+          variants={sectionStagger}
+          initial={prefersReduced ? false : "hidden"}
+          whileInView={prefersReduced ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.35 }}
+          className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:gap-14"
+        >
           <div className="min-w-0">
-            <motion.div
-              initial={prefersReduced ? "visible" : "hidden"}
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.45 }}
-              className="mb-4"
-            >
+            <div className="mb-4">
               <SectionEyebrow
                 icon={SlidersHorizontal}
                 label="Configure your project"
                 tone="accent"
-                variants={{
-                  hidden: { opacity: 0, y: 7 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.36, ease: revealEase },
-                  },
-                }}
+                variants={eyebrowReveal}
               />
-            </motion.div>
-            <h2
+            </div>
+            <motion.h2
               id="capabilities-heading"
+              variants={headingReveal}
               className="max-w-[740px] text-section-heading font-semibold leading-[1.08] tracking-[-0.05em] text-foreground"
             >
               Choose what goes into your Next.js project.
-            </h2>
+            </motion.h2>
           </div>
-          <p className="max-w-[590px] text-[13px] leading-[1.85] text-muted sm:text-[14px] lg:justify-self-end">
+          <motion.p variants={paragraphReveal} className="max-w-[590px] text-[13px] leading-[1.85] text-muted sm:text-[14px] lg:justify-self-end">
             Start with your project type, then add the language, styling and tools you
             need. Each selection has a clear effect on the generated codebase.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="mt-10 grid gap-6 border-y border-border-strong py-7 sm:py-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
-          <div className="min-w-0">
-            <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
+        <motion.div
+          initial={prefersReduced ? false : "hidden"}
+          whileInView={prefersReduced ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.18 }}
+          variants={sceneReveal}
+          className="mt-10 grid gap-6 border-y border-border-strong py-7 sm:py-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12"
+        >
+          <motion.div variants={sectionStagger} className="min-w-0">
+            <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-brand-primary">
               Built from your choices
-            </p>
-            <h3 className="mt-3 max-w-[440px] text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-foreground">
+            </motion.p>
+            <motion.h3 variants={headingReveal} className="mt-3 max-w-[440px] text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-foreground">
               Only the tools you choose become part of your app.
-            </h3>
-            <p className="mt-3 max-w-[520px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
+            </motion.h3>
+            <motion.p variants={paragraphReveal} className="mt-3 max-w-[520px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
               NextJS Master connects each selection to the packages, providers,
               configuration and source files it needs. Leave an option out and
               its integration stays out of the generated project.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
-          <div className="grid min-w-0 gap-x-6 sm:grid-cols-2">
-            <div className="border-t border-border/80 py-3 sm:py-4">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+          <motion.div variants={shortListStagger} className="grid min-w-0 gap-x-6 sm:grid-cols-2">
+            <motion.div variants={listItemReveal} className="border-t border-border/80 py-3 sm:py-4">
+              <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
                 Project structure
-              </p>
-              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+              </motion.p>
+              <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Routes, layouts and components matched to a landing page,
                 website or dashboard.
-              </p>
-            </div>
-            <div className="border-t border-border/80 py-3 sm:py-4">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+              </motion.p>
+            </motion.div>
+            <motion.div variants={listItemReveal} className="border-t border-border/80 py-3 sm:py-4">
+              <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
                 Selected tools
-              </p>
-              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+              </motion.p>
+              <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Only the state, data, motion, theme and form integrations
                 your project asks for.
-              </p>
-            </div>
-            <div className="border-t border-border/80 py-3 sm:py-4">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+              </motion.p>
+            </motion.div>
+            <motion.div variants={listItemReveal} className="border-t border-border/80 py-3 sm:py-4">
+              <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
                 UI components
-              </p>
-              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+              </motion.p>
+              <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Selected shadcn/ui components and the shared helpers and
                 dependencies they require.
-              </p>
-            </div>
-            <div className="border-t border-border/80 py-3 sm:py-4">
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
+              </motion.p>
+            </motion.div>
+            <motion.div variants={listItemReveal} className="border-t border-border/80 py-3 sm:py-4">
+              <motion.p variants={eyebrowReveal} className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-brand-primary">
                 Ready to run
-              </p>
-              <p className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
+              </motion.p>
+              <motion.p variants={paragraphReveal} className="mt-1.5 text-[12px] leading-[1.7] text-foreground/85">
                 Generated files are inspected and the production build is
                 checked before the project is handed over.
-              </p>
-            </div>
-          </div>
-        </div>
+              </motion.p>
+            </motion.div>
+          </motion.div>
+        </motion.div>
 
         <section
           aria-labelledby="capability-library-heading"
           className="mt-14 min-w-0 sm:mt-16"
         >
-          <header className="grid min-w-0 gap-5 border-b border-border-strong pb-6 sm:pb-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
+          <motion.header
+            variants={sectionStagger}
+            initial={prefersReduced ? false : "hidden"}
+            whileInView={prefersReduced ? undefined : "visible"}
+            viewport={{ once: true, amount: 0.28 }}
+            className="grid min-w-0 gap-5 border-b border-border-strong pb-6 sm:pb-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10"
+          >
             <div className="min-w-0">
               <motion.div
-                initial={prefersReduced ? "visible" : "hidden"}
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.45 }}
+                variants={eyebrowReveal}
                 className="mb-3"
               >
                 <SectionEyebrow
@@ -749,27 +768,29 @@ export function WhatShapesOutputSection() {
                   label="Capabilities"
                   tone="accent"
                   variants={{
-                    hidden: { opacity: 0, y: 7 },
+                    hidden: { opacity: 0, x: -8, y: 3 },
                     visible: {
                       opacity: 1,
+                      x: 0,
                       y: 0,
                       transition: { duration: 0.36, ease: revealEase },
                     },
                   }}
                 />
               </motion.div>
-              <h3
+              <motion.h3
                 id="capability-library-heading"
+                variants={headingReveal}
                 className="max-w-[760px] text-[clamp(1.65rem,2.8vw,2.3rem)] font-semibold leading-[1.1] tracking-[-0.042em] text-foreground"
               >
                 Choose the tools your project actually needs.
-              </h3>
-              <p className="mt-3 max-w-[720px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
+              </motion.h3>
+              <motion.p variants={paragraphReveal} className="mt-3 max-w-[720px] text-[12px] leading-[1.8] text-muted sm:text-[13px]">
                 Start with the codebase foundation, then add state, interface
                 behavior, form handling and UI tools as your application calls
                 for them. Every option has a defined place in the generated
                 project.
-              </p>
+              </motion.p>
             </div>
 
             <CapabilityLibraryStats
@@ -777,7 +798,7 @@ export function WhatShapesOutputSection() {
               capabilityCount={capabilityCount}
               prefersReduced={Boolean(prefersReduced)}
             />
-          </header>
+          </motion.header>
 
           <div className="mt-7 min-w-0 sm:mt-8">
             <CapabilityCategoryNav
@@ -816,21 +837,28 @@ export function WhatShapesOutputSection() {
             </div>
           </div>
 
-          <footer className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-border-strong pt-5 sm:flex-row sm:items-center">
-            <p className="max-w-[760px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
+          <motion.footer
+            initial={prefersReduced ? false : "hidden"}
+            whileInView={prefersReduced ? undefined : "visible"}
+            viewport={{ once: true, amount: 0.3 }}
+            variants={cardReveal}
+            className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-border-strong pt-5 sm:flex-row sm:items-center"
+          >
+            <motion.p variants={paragraphReveal} className="max-w-[760px] text-[11px] leading-[1.75] text-muted sm:text-[12px]">
               Only the selected capabilities are added. Dependencies,
               providers and source files follow the project foundation, and
               conditional integrations are included only when their requirements
               are met.
-            </p>
-            <a
+            </motion.p>
+            <motion.a
+              variants={paragraphReveal}
               href="#explore-wizard"
               className="inline-flex min-h-9 shrink-0 items-center gap-2 text-[11px] font-semibold text-brand-primary transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
               Configure your project
               <span aria-hidden="true">↗</span>
-            </a>
-          </footer>
+            </motion.a>
+          </motion.footer>
         </section>
       </Container>
     </section>

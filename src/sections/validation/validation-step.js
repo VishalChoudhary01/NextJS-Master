@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
+import { listItemReveal } from "@/lib/motion";
 
 export function ValidationStep({ step, index, prefersReduced }) {
   const Icon = step.icon;
@@ -7,14 +8,8 @@ export function ValidationStep({ step, index, prefersReduced }) {
 
   return (
     <motion.li
-      initial={prefersReduced ? false : { opacity: 0, y: 5 }}
-      whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.34,
-        delay: prefersReduced ? 0 : index * 0.05,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      variants={listItemReveal}
+      custom={prefersReduced ? 0 : index * 0.05}
       {...triggerProps}
       className="group/step grid min-w-0 grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-1 bg-surface-raised px-5 py-4 sm:block sm:p-5 lg:p-6 xl:p-7"
     >

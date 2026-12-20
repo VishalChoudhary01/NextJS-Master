@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { ComparisonStepList } from "./comparison-step-list";
+import { cardReveal, listItemReveal } from "@/lib/motion";
 
 const easeOut = [0.22, 1, 0.36, 1];
 
@@ -23,27 +24,6 @@ const sceneReveal = {
   },
 };
 
-const panelReveal = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.48,
-      delay: 0.12,
-      ease: easeOut,
-    },
-  },
-};
-
-const rowVariants = {
-  hidden: { opacity: 0, x: -7 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.34, ease: easeOut },
-  },
-};
 
 export function ComparisonCard({
   eyebrow,
@@ -116,7 +96,7 @@ export function ComparisonCard({
           </motion.div>
 
           <motion.div
-            variants={panelReveal}
+            variants={cardReveal}
             className={
               "relative z-10 flex min-w-0 flex-1 flex-col rounded-[3px] border border-border-strong/65 border-t-brand-primary/55 bg-surface-raised/80 p-4 shadow-[0_22px_46px_-36px_rgba(20,19,15,0.38),inset_0_1px_0_rgba(255,255,255,0.42)] backdrop-blur-2xl backdrop-saturate-150 dark:bg-surface-raised/80 dark:shadow-[0_24px_50px_-38px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.07)] sm:p-[clamp(17px,2vw,25px)]" +
               (accent
@@ -144,7 +124,7 @@ export function ComparisonCard({
             <ComparisonStepList
               steps={steps}
               accent={accent}
-              rowVariants={rowVariants}
+              rowVariants={listItemReveal}
               prefersReduced={reduceMotion}
             />
           </motion.div>
